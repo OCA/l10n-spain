@@ -260,6 +260,7 @@ class TestL10nEsAtcMod415(TestL10nEsAtcMod415Base):
                 "igic_sop_5_inv",
                 "igic_ISP5",
                 "igic_p_re05",
+                "igic_p_ex",
                 "igic_sop_0_s",
                 "igic_sop_7_s",
                 "igic_sop_20_s",
