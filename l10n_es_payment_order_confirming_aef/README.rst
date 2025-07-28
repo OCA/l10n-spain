@@ -93,9 +93,9 @@ Contributors
   - Pedro M. Baeza
   - Ernesto García Medina
 
-- `APSL-Nagarro <https://apsl.tech>`__:
+-  `APSL-Nagarro <https://apsl.tech>`__:
 
-  - Bernat Obrador <bernat.obrador@nagarro.com>
+   -  Bernat Obrador <bernat.obrador@nagarro.com>
 
 Maintainers
 -----------
