@@ -5,6 +5,11 @@
 from odoo import _, fields
 from odoo.exceptions import UserError
 
+try:
+    from unidecode import unidecode
+except ImportError:
+    unidecode = str
+
 
 class ConfirmingAEF:
     def __init__(self, record):
@@ -91,6 +96,7 @@ class ConfirmingAEF:
         elif isinstance(text, int):
             text = str(text).zfill(size)
         else:
+            text = unidecode(text)
             if justified == "left":
                 text = text[:size].ljust(size)
             else:
