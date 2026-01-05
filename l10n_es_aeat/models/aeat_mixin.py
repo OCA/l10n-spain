@@ -111,6 +111,9 @@ class AeatMixin(models.AbstractModel):
 
     def _is_aeat_unidentified_document(self):
         """Inheritable method to allow control when an document is identified"""
+        # we use the flag added in 17+ as extra check for avoiding to set anything
+        if self.l10n_es_is_simplified:
+            return True
         return self._is_aeat_simplified_invoice()
 
     def _get_document_amount_total(self):
