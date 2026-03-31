@@ -4,7 +4,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 
 from .misc import FISCAL_MANUFACTURERS
 
@@ -16,22 +16,18 @@ class L10nEsAeatmod592LineManufacturer(models.Model):
 
     concept = fields.Selection(
         selection=[
-            ("1", _("(1) Initial existence")),
-            ("2", _("(2) Manufacturing")),
+            ("1", "(1) Initial existence"),
+            ("2", "(2) Manufacturing"),
             (
                 "3",
-                _(
-                    "(3) Return of products for destruction or reincorporation into "
-                    "the manufacturing process"
-                ),
+                "(3) Return of products for destruction or reincorporation into "
+                "the manufacturing process",
             ),
-            ("4", _("(4) Delivery or making available of the products accounted for")),
+            ("4", "(4) Delivery or making available of the products accounted for"),
             (
                 "5",
-                _(
-                    "(5) Other cancellations of the products accounted for other than "
-                    "their delivery or availability"
-                ),
+                "(5) Other cancellations of the products accounted for other than "
+                "their delivery or availability",
             ),
         ],
         compute="_compute_concept",
@@ -90,13 +86,13 @@ class L10nEsAeatmod592LineManufacturer(models.Model):
         for record in self:
             errors = []
             if not record.supplier_social_reason:
-                errors.append(_("Without supplier name"))
+                errors.append(self.env._("Without supplier name"))
             if not record.fiscal_manufacturer:
-                errors.append(_("Without regime"))
+                errors.append(self.env._("Without regime"))
             if not record.supplier_document_type:
-                errors.append(_("Without supplier document"))
+                errors.append(self.env._("Without supplier document"))
             if not record.supplier_document_number:
-                errors.append(_("Without document number"))
+                errors.append(self.env._("Without document number"))
             record.error_text += ", ".join(errors)
         return res
 
