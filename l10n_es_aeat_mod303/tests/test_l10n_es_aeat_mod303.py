@@ -401,7 +401,7 @@ class TestL10nEsAeatMod303Base(TestL10nEsAeatModBase):
             {
                 "name": "9990000000303",
                 "company_id": cls.company.id,
-                "company_vat": "1234567890",
+                "company_vat": "123456789",
                 "contact_name": "Test owner",
                 "statement_type": "N",
                 "support_type": "T",
@@ -620,7 +620,7 @@ class TestL10nEsAeatMod303(TestL10nEsAeatMod303Base):
             {
                 "name": "3030000020251",
                 "company_id": self.company.id,
-                "company_vat": "1234567890",
+                "company_vat": "123456789",
                 "contact_name": "Test owner",
                 "statement_type": "N",
                 "support_type": "T",
