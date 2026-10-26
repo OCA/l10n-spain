@@ -10,3 +10,6 @@ nuestra compañía es posible que sea necesario actualizar la localización fisc
 
 1. Ir a Configuración > Facturación / Contabilidad > Localización fiscal
 2. Pulsar el botón "Recargar"
+
+En las compañías de Canarias, la posición fiscal y los impuestos REAV quedan
+archivados: solo sustituyen el IVA, no el IGIC.
