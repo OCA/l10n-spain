@@ -32,7 +32,7 @@ class TestL10nEsAeatMod123(TestL10nEsAeatModBase):
             {
                 "name": "9990000000123",
                 "company_id": self.company.id,
-                "company_vat": "1234567890",
+                "company_vat": "123456789",
                 "contact_name": "Test owner",
                 "statement_type": "N",
                 "support_type": "T",
@@ -86,7 +86,7 @@ class TestL10nEsAeatMod123(TestL10nEsAeatModBase):
             {
                 "name": "9990000000123",
                 "company_id": self.company.id,
-                "company_vat": "1234567890",
+                "company_vat": "123456789",
                 "contact_name": "Test owner",
                 "statement_type": "N",
                 "support_type": "T",
