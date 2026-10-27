@@ -29,12 +29,6 @@
                             domain="[('aeat_perception_key_id', '=', aeat_perception_key_id)]"
                             invisible="not is_aeat_perception_subkey_visible"
                         />
-                        <field name="ad_required" invisible="1" />
-                        <field name="is_aeat_perception_subkey_visible" invisible="1" />
-                        <field
-                            name="is_first_child_computation_visible"
-                            invisible="1"
-                        />
                     </group>
                     <group string="Perception data" invisible="not incluir_190">
                         <group>
