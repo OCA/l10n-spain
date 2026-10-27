@@ -8,13 +8,10 @@
         <field name="inherit_id" ref="account.view_account_position_form" />
         <field name="arch" type="xml">
             <field name="name" position="after">
-                <field name="aeat_perception_key_id" invisible="1" />
                 <field
                     name="aeat_perception_key_id"
                     groups="l10n_es_aeat.group_account_aeat"
                 />
-                <field name="aeat_perception_subkey_id" invisible="1" />
-                <field name="is_aeat_perception_subkey_visible" invisible="1" />
                 <field
                     name="aeat_perception_subkey_id"
                     invisible="not is_aeat_perception_subkey_visible"
