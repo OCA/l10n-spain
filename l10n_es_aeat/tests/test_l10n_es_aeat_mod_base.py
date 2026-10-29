@@ -13,6 +13,7 @@ _logger = logging.getLogger("aeat")
 
 
 class TestL10nEsAeatModBase(BaseCommon):
+    _test_user_groups = None
     accounts = {}
     # Set 'debug' attribute to True to easy debug this test
     # Do not forget to include '--log-handler aeat:DEBUG' in Odoo command line
@@ -184,7 +185,7 @@ class TestL10nEsAeatModBase(BaseCommon):
         if extra_vals:
             data.update(extra_vals)
         inv = cls.env["account.move"].with_user(cls.billing_user).create(data)
-        inv.sudo().action_post()  # FIXME: Why do we need to do it as sudo?
+        inv.action_post()
         if cls.debug:
             cls._print_move_lines(inv.line_ids)
         return inv
@@ -260,7 +261,7 @@ class TestL10nEsAeatModBase(BaseCommon):
         cls.customer_bank = cls.env["res.partner.bank"].create(
             {
                 "partner_id": cls.customer.id,
-                "acc_number": "ES66 2100 0418 4012 3456 7891",
+                "account_number": "ES66 2100 0418 4012 3456 7891",
             }
         )
         return True
@@ -294,6 +295,8 @@ class TestL10nEsAeatModBase(BaseCommon):
                 "name": "Billing user",
                 "login": "billing_user",
                 "email": "billing.user@example.com",
+                "company_id": cls.company.id,
+                "company_ids": [Command.set([cls.company.id])],
                 "group_ids": [Command.set([invocing_grp.id])],
             }
         )
@@ -302,6 +305,8 @@ class TestL10nEsAeatModBase(BaseCommon):
                 "name": "Account user",
                 "login": "account_user",
                 "email": "account.user@example.com",
+                "company_id": cls.company.id,
+                "company_ids": [Command.set([cls.company.id])],
                 "group_ids": [Command.set([account_user_grp.id])],
             }
         )
@@ -310,6 +315,8 @@ class TestL10nEsAeatModBase(BaseCommon):
                 "name": "Account manager",
                 "login": "account_manager",
                 "email": "account.manager@example.com",
+                "company_id": cls.company.id,
+                "company_ids": [Command.set([cls.company.id])],
                 "group_ids": [Command.set([account_manager_grp.id, aeat_grp.id])],
             }
         )
