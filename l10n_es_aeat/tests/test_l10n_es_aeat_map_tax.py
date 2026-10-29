@@ -51,6 +51,8 @@ _DATES_MAPPING = [
 
 
 class TestL10nEsAeat(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()

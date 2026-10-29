@@ -19,7 +19,7 @@ Para importar el certificado, hay que:
 
 Para gestionar inmuebles, hay que:
 
-1.  Entrar en *Facturación \> Configuración \> AEAT \> Inmuebles*
+1.  Entrar en *Facturación \> Inmuebles*
 2.  Crear uno nuevo, rellenando los datos del formulario.
 3.  Ya se podrá añadir un inmueble en el campo Inmueble de las lineas de factura.
 
@@ -34,3 +34,10 @@ Cada inmueble guarda el código INE de su municipio, que piden los modelos
 180 y 347 (las dos cifras de la provincia y las tres del municipio, que se
 pueden consultar en el Instituto Nacional de Estadística). El campo
 Municipio solo hace falta si la ciudad es una localidad de otro municipio.
+
+## Identificación de clientes para la AEAT
+
+Los documentos de los contactos sin NIF español ni VAT comunitario
+(pasaporte, documento del país de residencia, certificado de residencia u
+otro documento) se introducen en el apartado **Identificadores adicionales**
+de la ficha del contacto.

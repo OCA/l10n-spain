@@ -7,6 +7,8 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestL10nEsAeat(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -19,6 +21,50 @@ class TestL10nEsAeat(BaseCommon):
             self.export_model._format_string(text, len(text)),
             " &'(),-./01:;ABAB_ÇÑAEIOUAEIOU   ".encode("iso-8859-1"),
         )
+
+    def test_parse_vat_info_additional_identifiers(self):
+        """Without a useful VAT, the first additional identifier gives the
+        identifier type; a valid Spanish or intra-community VAT goes first."""
+        es, pt, it, us = (
+            self.env.ref(f"base.{code}").id for code in ("es", "pt", "it", "us")
+        )
+        cases = [
+            ({"country_id": pt, "l10n_es_passport": "P"}, ("PT", "03", "P")),
+            ({"country_id": pt, "l10n_es_foreign_id": "F"}, ("PT", "04", "F")),
+            ({"country_id": pt, "l10n_es_res_cert": "R"}, ("PT", "05", "R")),
+            ({"country_id": pt, "l10n_es_other_id": "O"}, ("PT", "06", "O")),
+            (
+                {"country_id": pt, "l10n_es_passport": "P", "l10n_es_other_id": "O"},
+                ("PT", "03", "P"),
+            ),
+            (
+                {"country_id": us, "vat": "NO_DISPONIBLE", "l10n_es_res_cert": "R"},
+                ("US", "05", "R"),
+            ),
+            (
+                {"country_id": es, "vat": "12345678Z", "l10n_es_passport": "P"},
+                ("ES", "", "12345678Z"),
+            ),
+            (
+                {"country_id": es, "vat": "INVALID-NIF", "l10n_es_passport": "P"},
+                ("ES", "03", "P"),
+            ),
+            (
+                {"country_id": pt, "vat": "FR61954506077", "l10n_es_passport": "P"},
+                ("FR", "02", "61954506077"),
+            ),
+            ({"country_id": es}, ("ES", "", "")),
+            ({"country_id": es, "vat": "ESINVALID-NIF"}, ("ES", "", "INVALIDNIF")),
+            (
+                {"country_id": it, "vat": "ITMRTMTT91D08F205J"},
+                ("IT", "04", "MRTMTT91D08F205J"),
+            ),
+        ]
+        Partner = self.env["res.partner"].with_context(no_vat_validation=True)
+        for vals, expected in cases:
+            with self.subTest(vals=vals):
+                partner = Partner.create({"name": "Test partner", **vals})
+                self.assertEqual(partner._parse_aeat_vat_info(), expected)
 
     def test_parse_vat_info_es_wo_prefix(self):
         self.partner.write(
@@ -42,24 +88,11 @@ class TestL10nEsAeat(BaseCommon):
                 {"vat": "ZZ_MY_PASSPORT", "country_id": self.env.ref("base.es").id}
             )
 
-    def test_parse_vat_info_es_passport(self):
-        self.partner.write(
-            {
-                "aeat_identification": "ZZ_MY_PASSPORT",
-                "aeat_identification_type": "05",
-                "country_id": self.env.ref("base.es").id,
-            }
-        )
-        country_code, identifier_type, identifier = self.partner._parse_aeat_vat_info()
-        self.assertEqual(country_code, "ES")
-        self.assertEqual(identifier_type, "05")
-        self.assertEqual(identifier, "ZZ_MY_PASSPORT")
-
     def test_parse_vat_info_fr_wo_prefix(self):
         self.partner.write(
             {"vat": "61954506077", "country_id": self.env.ref("base.fr").id}
         )
-        country_code, identifier_type, vat_number = self.partner._parse_aeat_vat_info()
+        country_code, _identifier_type, vat_number = self.partner._parse_aeat_vat_info()
         self.assertEqual(country_code, "FR")
         self.assertEqual(vat_number, "61954506077")
 
@@ -129,23 +162,21 @@ class TestL10nEsAeat(BaseCommon):
         """Two partners without VAT and the same country must not share their
         AEAT identification. This guards against a caching regression where the
         result was keyed only on (vat, country_id), so partners without VAT in
-        the same country returned another partner's aeat_identification.
+        the same country returned another partner's additional identifier.
         """
         portugal = self.env.ref("base.pt")
         partner_a = self.env["res.partner"].create(
             {
                 "name": "PT partner A",
                 "country_id": portugal.id,
-                "aeat_identification": "PT_IDENTIFICATION_A",
-                "aeat_identification_type": "06",
+                "l10n_es_other_id": "PT_IDENTIFICATION_A",
             }
         )
         partner_b = self.env["res.partner"].create(
             {
                 "name": "PT partner B",
                 "country_id": portugal.id,
-                "aeat_identification": "PT_IDENTIFICATION_B",
-                "aeat_identification_type": "06",
+                "l10n_es_other_id": "PT_IDENTIFICATION_B",
             }
         )
         self.assertEqual(
@@ -165,6 +196,35 @@ class TestL10nEsAeat(BaseCommon):
             self.env["l10n.es.aeat.map.tax"].create(
                 {"date_to": "2021-01-01", "model": 303}
             )
+
+    def test_tax_map_cache_is_invalidated_after_tax_create_and_delete(self):
+        company = self.env.company
+        tax_template_xmlid = "account_tax_template_aeat_cache_test"
+        self.assertFalse(company._get_tax_id_from_xmlid(tax_template_xmlid))
+        # A new tax with that XML-ID is found
+        tax = self.env["account.tax"].create(
+            {
+                "name": "AEAT cache invalidation test",
+                "amount_type": "percent",
+                "amount": 21,
+                "type_tax_use": "sale",
+                "company_id": company.id,
+            }
+        )
+        external_id = self.env["ir.model.data"].create(
+            {
+                "module": "account",
+                "name": f"{company.id}_{tax_template_xmlid}",
+                "model": "account.tax",
+                "res_id": tax.id,
+                "noupdate": True,
+            }
+        )
+        self.assertEqual(company._get_tax_id_from_xmlid(tax_template_xmlid), tax.id)
+        # And it is no longer found once removed
+        external_id.unlink()
+        tax.unlink()
+        self.assertFalse(company._get_tax_id_from_xmlid(tax_template_xmlid))
 
     def test_map_aeat_iso_code_greece(self):
         res_partner_obj = self.env["res.partner"]
@@ -188,21 +248,27 @@ class TestL10nEsAeat(BaseCommon):
             }
         )
         self.assertTrue(partner_with_vat._has_valid_aeat_identification())
-        partner_with_aeat_identification = self.env["res.partner"].create(
-            {
-                "name": "Partner with AEAT identification",
-                "aeat_identification_type": "06",
-                "aeat_identification": "ABC123456",
-            }
-        )
-        self.assertTrue(
-            partner_with_aeat_identification._has_valid_aeat_identification()
-        )
-        self.assertFalse(
-            partner_with_aeat_identification._has_valid_aeat_identification(
-                allow_alternative_identification=False
+        for field_name in (
+            "l10n_es_passport",
+            "l10n_es_foreign_id",
+            "l10n_es_res_cert",
+            "l10n_es_other_id",
+        ):
+            partner_with_additional_identifier = self.env["res.partner"].create(
+                {
+                    "name": f"Partner with {field_name}",
+                    "country_id": self.env.ref("base.pt").id,
+                    field_name: "ABC123456",
+                }
             )
-        )
+            self.assertTrue(
+                partner_with_additional_identifier._has_valid_aeat_identification()
+            )
+            self.assertFalse(
+                partner_with_additional_identifier._has_valid_aeat_identification(
+                    allow_alternative_identification=False
+                )
+            )
         partner_without_identification = self.env["res.partner"].create(
             {
                 "name": "Partner without identification",
@@ -212,27 +278,51 @@ class TestL10nEsAeat(BaseCommon):
         self.assertFalse(
             partner_without_identification._has_valid_aeat_identification()
         )
-        partner_only_aeat_type = self.env["res.partner"].create(
-            {
-                "name": "Partner only AEAT type",
-                "aeat_identification_type": "06",
-            }
-        )
-        self.assertFalse(partner_only_aeat_type._has_valid_aeat_identification())
-        partner_only_aeat_identification = self.env["res.partner"].create(
-            {
-                "name": "Partner only AEAT identification",
-                "country_id": self.env.ref("base.es").id,
-                "aeat_identification": "ABC123456",
-            }
-        )
-        self.assertFalse(
-            partner_only_aeat_identification._has_valid_aeat_identification()
-        )
         partner_without_identification.country_id = self.env.ref("base.us")
-        self.assertTrue(partner_without_identification._has_valid_aeat_identification())
         self.assertFalse(
-            partner_without_identification._has_valid_aeat_identification(
+            partner_without_identification._has_valid_aeat_identification()
+        )
+        partner_only_identifier = self.env["res.partner"].create(
+            {
+                "name": "Partner with unavailable identifier",
+                "country_id": self.env.ref("base.us").id,
+                "l10n_es_other_id": "NO_DISPONIBLE",
+            }
+        )
+        self.assertFalse(partner_only_identifier._has_valid_aeat_identification())
+        partner_with_blank_identifier = self.env["res.partner"].create(
+            {
+                "name": "Partner with blank identifier",
+                "country_id": self.env.ref("base.us").id,
+                "l10n_es_other_id": "   ",
+            }
+        )
+        self.assertFalse(partner_with_blank_identifier._has_valid_aeat_identification())
+        partner_without_useful_vat = (
+            self.env["res.partner"]
+            .with_context(no_vat_validation=True)
+            .create(
+                {
+                    "name": "Partner with unavailable VAT",
+                    "vat": "NO_DISPONIBLE",
+                }
+            )
+        )
+        self.assertFalse(partner_without_useful_vat._has_valid_aeat_identification())
+        partner_with_vat_and_identifier = self.env["res.partner"].create(
+            {
+                "name": "Partner with VAT and alternative identifier",
+                "vat": "ES12345678Z",
+                "l10n_es_other_id": "ABC123456",
+            }
+        )
+        self.assertTrue(
+            partner_with_vat_and_identifier._has_valid_aeat_identification(
+                allow_alternative_identification=False
+            )
+        )
+        self.assertFalse(
+            partner_only_identifier._has_valid_aeat_identification(
                 allow_alternative_identification=False
             )
         )

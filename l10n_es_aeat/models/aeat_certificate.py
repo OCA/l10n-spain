@@ -5,33 +5,14 @@
 
 import logging
 
+from cryptography import x509
 from cryptography.hazmat.primitives.serialization import Encoding
 
 from odoo import api, exceptions, fields, models
 from odoo.fields import Domain
+from odoo.tools.binary import BinaryBytes
 
 _logger = logging.getLogger(__name__)
-
-try:
-    import cryptography
-    from cryptography import x509
-
-    CRYPTOGRAPHY_VERSION_3 = tuple(map(int, cryptography.__version__.split("."))) >= (
-        3,
-        0,
-    )
-    if not CRYPTOGRAPHY_VERSION_3:
-        from cryptography.hazmat.backends import default_backend
-
-        def load_pem_x509_certificate(*args, **kwargs):
-            return x509.load_pem_x509_certificate(
-                *args, **kwargs, backend=default_backend()
-            )
-
-    else:
-        load_pem_x509_certificate = x509.load_pem_x509_certificate
-except (OSError, ImportError) as err:
-    _logger.debug(err)
 
 
 class L10nEsAeatCertificate(models.Model):
@@ -76,7 +57,7 @@ class L10nEsAeatCertificate(models.Model):
             self.public_key_data = ""
             return
         with open(self.public_key, "rb") as f:
-            certificate = load_pem_x509_certificate(f.read())
+            certificate = x509.load_pem_x509_certificate(f.read())
         self.public_key_data = certificate.public_bytes(Encoding.PEM)
 
     def get_public_key_pem(self):
@@ -96,10 +77,10 @@ class L10nEsAeatCertificate(models.Model):
                 record.public_key_filename = False
                 continue
             with open(record.public_key, "rb") as f:
-                certificate = load_pem_x509_certificate(f.read())
+                certificate = x509.load_pem_x509_certificate(f.read())
             public_key = certificate.public_bytes(Encoding.PEM)
             record.public_key_filename = f"{record.name}.pem"
-            record.public_key_file = public_key
+            record.public_key_file = BinaryBytes(public_key)
 
     def load_password_wizard(self):
         self.ensure_one()
@@ -161,11 +142,11 @@ class L10nEsAeatCertificate(models.Model):
             public_crt = aeat_certificate.public_key
             private_key = aeat_certificate.private_key
         else:
-            public_crt = self.env["ir.config_parameter"].get_param(
-                "l10n_es_aeat_certificate.publicCrt", False
+            public_crt = self.env["ir.config_parameter"].get_str(
+                "l10n_es_aeat_certificate.publicCrt"
             )
-            private_key = self.env["ir.config_parameter"].get_param(
-                "l10n_es_aeat_certificate.privateKey", False
+            private_key = self.env["ir.config_parameter"].get_str(
+                "l10n_es_aeat_certificate.privateKey"
             )
         if not public_crt or not private_key:
             raise exceptions.UserError(self.env._("Error! There aren't certificates."))

@@ -5,6 +5,7 @@
 import logging
 
 from odoo.exceptions import ValidationError
+from odoo.fields import Command
 
 from .test_l10n_es_aeat_mod_base import TestL10nEsAeatModBase
 
@@ -35,6 +36,17 @@ class TestL10nEsAeatRealEstate(TestL10nEsAeatModBase):
             "city": "Madrid",
             "zip": "28001",
         }
+
+    def test_01_foreign_estate_without_state(self):
+        estate = self.env["l10n.es.aeat.real_estate"].create(
+            {
+                **self._base_vals(),
+                "country_id": self.env.ref("base.pt").id,
+                "zip": "1000-001",
+            }
+        )
+        self.assertTrue(estate.check_ok)
+        self.assertEqual(estate.zip, "1000-001")
 
     def test_compute_real_estate_situation(self):
         # Caso 1: Sin referencia → situación 4
@@ -252,3 +264,32 @@ class TestL10nEsAeatRealEstate(TestL10nEsAeatModBase):
                 ),
             ]
         )
+
+    def test_01_invoice_report_queries_and_groups_by_real_estate(self):
+        real_estate = self.env["l10n.es.aeat.real_estate"].create(
+            {
+                **self._base_vals("Invoice report estate"),
+                "partner_id": self.customer.id,
+                "state_id": self.env.ref("base.state_es_m").id,
+            }
+        )
+        invoice = self._invoice_sale_create(
+            "2024-02-01",
+            {
+                "invoice_line_ids": [
+                    Command.create(
+                        {
+                            "name": "Real estate invoice line",
+                            "account_id": self.accounts["700000"].id,
+                            "price_unit": 1000,
+                            "quantity": 1,
+                            "l10n_es_aeat_real_estate_id": real_estate.id,
+                        }
+                    )
+                ]
+            },
+        )
+        report = self.env["account.invoice.report"].search(
+            [("move_id", "=", invoice.id)]
+        )
+        self.assertEqual(report.l10n_es_aeat_real_estate_id, real_estate)

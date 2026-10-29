@@ -232,7 +232,7 @@ class L10nEsAeatReport(models.AbstractModel):
         comodel_name="res.partner.bank",
         string="Bank account",
         help="Company bank account used for the presentation",
-        domain="[('acc_type', '=', 'iban'), ('partner_id', '=', partner_id)]",
+        domain="[('account_type', '=', 'iban'), ('partner_id', '=', partner_id)]",
     )
     error_count = fields.Integer(
         compute="_compute_error_count",
