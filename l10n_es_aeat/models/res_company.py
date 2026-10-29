@@ -4,8 +4,8 @@
 import logging
 
 from odoo import api, fields, models
+from odoo.api import ormcache
 from odoo.fields import Domain
-from odoo.tools import ormcache
 
 _logger = logging.getLogger(__name__)
 
@@ -33,8 +33,8 @@ class ResCompany(models.Model):
         for model in models:
             try:
                 self.env[model.model]._register_hook(companies=companies)
-            except Exception as e:
-                _logger.debug(e)
+            except Exception:
+                _logger.debug("Hook of %s not registered", model.model, exc_info=True)
         return companies
 
     @ormcache("self", "xmlid")
@@ -71,9 +71,8 @@ class ResCompany(models.Model):
         :returns: Company taxes recordset.
         """
         self.ensure_one()
-        tax_ids = set(self._get_tax_id_from_xmlid(x) for x in xmlids)
-        if False in tax_ids:  # for avoiding that incorrect XML-IDs breaks the rest
-            tax_ids.remove(False)
+        tax_ids = {self._get_tax_id_from_xmlid(x) for x in xmlids}
+        tax_ids.discard(False)
         tax_obj = self.env["account.tax"]
         extra_taxes = tax_obj.search([("aeat_equivalent_tax_id", "in", list(tax_ids))])
         return tax_obj.browse(tax_ids) | extra_taxes

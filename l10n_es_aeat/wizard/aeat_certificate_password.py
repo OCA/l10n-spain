@@ -2,46 +2,20 @@
 # License AGPL-3 - See http://www.gnu.org/licenses/agpl-3.0.html
 
 
-import base64
 import contextlib
 import logging
 import os
 import tempfile
+
+from cryptography import x509
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.serialization import pkcs12
 
 from odoo import fields, models, release
 from odoo.exceptions import ValidationError
 from odoo.tools import config
 
 _logger = logging.getLogger(__name__)
-
-try:
-    import cryptography
-    from cryptography import x509
-    from cryptography.hazmat.primitives import serialization
-    from cryptography.hazmat.primitives.serialization import pkcs12
-
-    CRYPTOGRAPHY_VERSION_3 = tuple(map(int, cryptography.__version__.split("."))) >= (
-        3,
-        0,
-    )
-    if not CRYPTOGRAPHY_VERSION_3:
-        from cryptography.hazmat.backends import default_backend
-
-        def load_key_and_certificates(*args, **kwargs):
-            return pkcs12.load_key_and_certificates(
-                *args, **kwargs, backend=default_backend()
-            )
-
-    else:
-        load_key_and_certificates = pkcs12.load_key_and_certificates
-except (OSError, ImportError) as err:
-    _logger.debug(err)
-
-# FIXME To be removed in v16, as it is now specified in the manifest
-if tuple(map(int, cryptography.__version__.split("."))) < (3, 0):
-    _logger.warning(
-        "Cryptography version is not supported. Upgrade to 3.0.0 or greater."
-    )
 
 
 @contextlib.contextmanager
@@ -89,14 +63,14 @@ class L10nEsAeatCertificatePassword(models.TransientModel):
             self.env.cr.dbname,
             record.folder,
         )
-        file = base64.decodebytes(record.file)
+        file = record.file.content
         try:
             if directory and not os.path.exists(directory):
                 os.makedirs(directory)
             pfx_password = self.password
             if isinstance(pfx_password, str):
                 pfx_password = bytes(pfx_password, "utf-8")
-            p12 = load_key_and_certificates(file, pfx_password)
+            p12 = pkcs12.load_key_and_certificates(file, pfx_password)
             vals = self._process_certificate_vals(record, p12, directory)
             record.write(vals)
         except Exception as e:

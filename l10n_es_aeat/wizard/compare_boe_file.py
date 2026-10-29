@@ -1,7 +1,6 @@
 # Copyright 2019 Tecnativa - Pedro M. Baeza
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-import base64
 import logging
 
 from odoo import Command, api, exceptions, fields, models
@@ -28,10 +27,11 @@ class L10nEsAeatReportExportToBoe(models.TransientModel):
     def _compare_boe_lines(self, config, data, offset=0):
         lines = []
         for line in config.config_line_ids:
-            if line.conditional_expression:
+            if line.conditional_expression and not safe_eval(
+                line.conditional_expression
+            ):
                 # Try to evaluate condition to see if it's not report dependent
-                if not safe_eval(line.conditional_expression):
-                    continue
+                continue
             if line.export_type == "subconfig":
                 offset, sub_lines = self._compare_boe_lines(
                     line.subconfig_id, data, offset=offset
@@ -43,7 +43,9 @@ class L10nEsAeatReportExportToBoe(models.TransientModel):
                         {
                             "wizard_id": self.id,
                             "export_line_id": line.id,
-                            "content": data[offset : offset + line.size],
+                            "content": data[offset : offset + line.size].decode(
+                                "iso-8859-1"
+                            ),
                         }
                     ),
                 )
@@ -61,7 +63,7 @@ class L10nEsAeatReportExportToBoe(models.TransientModel):
         if not active_id or not active_model:
             return False
         config = self.env[active_model].browse(active_id)
-        data = base64.decodebytes(self.data)
+        data = self.data.content
         offset, lines = self._compare_boe_lines(config, data)
         # Allow a bit of difference according presence of final CR+LF
         if abs(offset - len(data)) > 2:
@@ -108,16 +110,18 @@ class L10nEsAeatReportExportToBoeLine(models.TransientModel):
         for line in self.filtered(lambda x: x.export_line_id.export_type == "float"):
             content = line.content
             sign = 1
-            if line.export_line_id.apply_sign:
-                if content[0] == line.export_line_id.negative_sign:
-                    content = content[1:]
-                    sign = -1
+            if (
+                line.export_line_id.apply_sign
+                and content[0] == line.export_line_id.negative_sign
+            ):
+                content = content[1:]
+                sign = -1
             if line.export_line_id.decimal_size:
                 try:
                     line.content_float = sign * (
                         float(content) / 10**line.export_line_id.decimal_size
                     )
-                except Exception as e:
+                except ValueError as e:
                     _logger.debug(e)
             else:
-                line.content_float = sign * line.content
+                line.content_float = sign * float(content)
