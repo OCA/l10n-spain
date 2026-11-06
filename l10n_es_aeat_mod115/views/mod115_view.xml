@@ -33,7 +33,6 @@
                     string="Result type"
                     invisible="casilla_05 &gt; 0.0"
                 />
-                <field name="tipo_declaracion" invisible="True" />
             </field>
             <group name="group_declaration" position="after">
                 <group
