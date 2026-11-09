@@ -31,7 +31,8 @@ class TestL10nEsAeatMod303VatProrate(TestL10nEsAeatMod303Base):
 
     def test_model_303_with_prorate(self):
         # Set vat prorate configuration for company
-        self.company.write(
+        # Company data are set by an administrator
+        self.company.sudo().write(
             {
                 "with_vat_prorate": True,
                 "vat_prorate_ids": [
@@ -74,7 +75,8 @@ class TestL10nEsAeatMod303VatProrate(TestL10nEsAeatMod303Base):
 
     def test_model_303_with_special_prorate_default(self):
         # Set vat prorate configuration for company
-        self.company.write(
+        # Company data are set by an administrator
+        self.company.sudo().write(
             {
                 "with_vat_prorate": True,
                 "vat_prorate_ids": [
@@ -110,7 +112,8 @@ class TestL10nEsAeatMod303VatProrate(TestL10nEsAeatMod303Base):
 
     def test_model_303_with_special_prorate_manual(self):
         # Set vat prorate configuration for company
-        self.company.write(
+        # Company data are set by an administrator
+        self.company.sudo().write(
             {
                 "with_vat_prorate": True,
                 "vat_prorate_ids": [
@@ -177,7 +180,8 @@ class TestL10nEsAeatMod303VatProrate(TestL10nEsAeatMod303Base):
         self.assertEqual(self.model303_4t.casilla_44, -4.2)
 
     def test_button_compute(self):
-        self.company.write(
+        # Company data are set by an administrator
+        self.company.sudo().write(
             {
                 "with_vat_prorate": True,
                 "vat_prorate_ids": [
@@ -239,7 +243,8 @@ class TestL10nEsAeatMod303VatProrate(TestL10nEsAeatMod303Base):
         self.assertEqual(self.model303.casilla_44, 0)
 
     def test_button_compute_other_exempt(self):
-        self.company.write(
+        # Company data are set by an administrator
+        self.company.sudo().write(
             {
                 "with_vat_prorate": True,
                 "vat_prorate_ids": [
