@@ -5,6 +5,6 @@ from odoo import models
 
 class L10nEsAeatTestReport(models.Model):
     _name = "l10n.es.aeat.mod999.report"
-    _inherit = "l10n.es.aeat.report"
+    _inherit = "l10n.es.aeat.report.tax.mapping"
     _description = "L10nEsAeatTestReport"
     _aeat_number = "999"
