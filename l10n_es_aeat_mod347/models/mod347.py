@@ -273,7 +273,7 @@ class L10nEsAeatMod347Report(models.Model):
             ]
             if partner_record:
                 vals["move_record_ids"][0:0] = [
-                    (2, x) for x in partner_record.move_record_ids.ids
+                    Command.delete(x) for x in partner_record.move_record_ids.ids
                 ]
                 partner_record.write(vals)
             else:
