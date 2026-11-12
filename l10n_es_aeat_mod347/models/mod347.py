@@ -506,12 +506,13 @@ class L10nEsAeatMod347Report(models.Model):
             self.partner_record_ids.filtered(
                 lambda r: r.partner_id in partners and r.operation_key == "B"
             ).write({"cash_record_ids": [Command.clear()], "cash_amount": 0})
+        company_domain = [("company_id", "child_of", self.company_id.id)]
         cash_journals = self.env["account.journal"].search(
-            [("type", "=", "cash")],
+            [("type", "=", "cash")] + company_domain,
         )
         if not cash_journals:
             return
-        domain = [
+        domain = company_domain + [
             ("account_id.account_type", "=", "asset_receivable"),
             ("journal_id", "in", cash_journals.ids),
             ("date", ">=", self.date_start),

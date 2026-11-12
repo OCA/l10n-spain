@@ -3,6 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo.exceptions import ValidationError
+from odoo.fields import Command
 from odoo.tests import Form
 
 from odoo.addons.l10n_es_aeat.tests.test_l10n_es_aeat_mod_base import (
@@ -635,3 +636,62 @@ class TestL10nEsAeatMod347(TestL10nEsAeatModBase):
         )
         self.assertTrue(records, "the included invoice must still be declared")
         self.assertAlmostEqual(sum(records.mapped("cash_amount")), 0)
+
+    def test_mod347_cash_other_company(self):
+        """Cash collected by another company of the user is not declared."""
+        company_2 = self.env["res.company"].sudo().create({"name": "Company 2"})
+        self.env["account.chart.template"].sudo()._load(
+            template_code="es_pymes", company=company_2, install_demo=False
+        )
+        self.env.user.sudo().company_ids = [Command.link(company_2.id)]
+        env_2 = self.env(
+            context=dict(
+                self.env.context,
+                company_id=company_2.id,
+                allowed_company_ids=[company_2.id, self.company.id],
+            )
+        )
+        # The 18.0 chart creates the cash journal of the company.
+        cash_journal = env_2["account.journal"].search(
+            [("type", "=", "cash"), ("company_id", "=", company_2.id)],
+            limit=1,
+        )
+        receivable = env_2["account.account"].search(
+            [
+                ("company_ids", "=", company_2.id),
+                ("account_type", "=", "asset_receivable"),
+            ],
+            limit=1,
+        )
+        move = env_2["account.move"].create(
+            {
+                "company_id": company_2.id,
+                "journal_id": cash_journal.id,
+                "date": "2019-05-01",
+                "line_ids": [
+                    Command.create(
+                        {
+                            "account_id": cash_journal.default_account_id.id,
+                            "debit": 7000,
+                        }
+                    ),
+                    Command.create(
+                        {
+                            "account_id": receivable.id,
+                            "partner_id": self.customer_2.id,
+                            "credit": 7000,
+                        }
+                    ),
+                ],
+            }
+        )
+        move.action_post()
+        self.model347.with_context(
+            allowed_company_ids=[self.company.id, company_2.id]
+        ).button_calculate()
+        partner_record = self.model347.partner_record_ids.filtered(
+            lambda x: x.partner_id == self.customer_2
+        )
+        self.assertAlmostEqual(partner_record.amount, 4400)
+        self.assertAlmostEqual(partner_record.cash_amount, 0)
+        self.assertAlmostEqual(self.model347.total_cash_amount, 13200)
