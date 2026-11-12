@@ -54,7 +54,11 @@ Usage
 5. Rellenar el teléfono y teléfono móvil.
 6. Guardar y pulsar en el botón "Calcular"
 7. Rellenar (si es necesario) aquellos campos que Odoo no calcula
-   automáticamente.
+   automáticamente. Entre ellos están [75] y [76], la base y la cuota
+   del IGIC devengado por inversión del sujeto pasivo, que se rellenan
+   con el importe neto del año, ya descontadas sus rectificaciones. La
+   cuota deducible de esas compras sí se calcula, en [80] y [81], y sus
+   rectificaciones en [88] y [89].
 8. Cuando los valores sean los correctos, pulsar en el botón
    ``Confirmar``
 9. El boton ``Generar declaración`` permite generar el archivo .xml y
