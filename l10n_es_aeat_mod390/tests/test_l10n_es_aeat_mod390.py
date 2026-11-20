@@ -2,8 +2,12 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl
 
 from collections import OrderedDict
+from datetime import date
+
+from dateutil.relativedelta import relativedelta
 
 from odoo import exceptions
+from odoo.tests import Form
 
 from odoo.addons.l10n_es_aeat.tests.test_l10n_es_aeat_mod_base import (
     TestL10nEsAeatModBase,
@@ -86,17 +90,17 @@ class TestL10nEsAeatMod390Base(TestL10nEsAeatModBase):
             # Régimen ordinario - Cuota 21%
             ("6", 1738.8),
             # Adquisiciones intracomunitarias de bienes - Base 4%
-            ("21", 300.0),
+            ("21", 2400.0),  # (100 + 700) * 3
             # Adquisiciones intracomunitarias de bienes - Cuota 4%
-            ("22", 12.0),
+            ("22", 96.0),
             # Adquisiciones intracomunitarias de bienes - Base 10%
-            ("23", 600.0),
+            ("23", 3000.0),  # (200 + 800) * 3
             # Adquisiciones intracomunitarias de bienes - Cuota 10%
-            ("24", 60.0),
+            ("24", 300.0),
             # Adquisiciones intracomunitarias de bienes - Base 21%
-            ("25", 900.0),
+            ("25", 3600.0),  # (300 + 900) * 3
             # Adquisiciones intracomunitarias de bienes - Cuota 21%
-            ("26", 189.0),
+            ("26", 756.0),
             # IVA devengado otros supuestos de inversión del sujeto pasivo - Base
             ("27", 1950.0),  # (110 + 120 + 130 + 140 + 150) * 3
             # IVA devengado otros supuestos de inversión del sujeto pasivo - Cuota
@@ -282,9 +286,9 @@ class TestL10nEsAeatMod390(TestL10nEsAeatMod390Base):
                 f"Incorrect result in field {field} {ex.exception}",
             )
         # Check computed fields
-        self.assertAlmostEqual(self.model390.casilla_33, 17380.0, 2)
-        self.assertAlmostEqual(self.model390.casilla_34, 2184.8, 2)
-        self.assertAlmostEqual(self.model390.casilla_47, 2449.8, 2)
+        self.assertAlmostEqual(self.model390.casilla_33, 24580.0, 2)
+        self.assertAlmostEqual(self.model390.casilla_34, 3075.8, 2)
+        self.assertAlmostEqual(self.model390.casilla_47, 3340.8, 2)
         self.assertAlmostEqual(self.model390.casilla_48, 6180.0, 2)
         self.assertAlmostEqual(self.model390.casilla_49, 696.6, 2)
         self.assertAlmostEqual(self.model390.casilla_50, 2880.0, 2)
@@ -300,13 +304,13 @@ class TestL10nEsAeatMod390(TestL10nEsAeatMod390Base):
         self.assertAlmostEqual(self.model390.casilla_597, 4500.0, 2)
         self.assertAlmostEqual(self.model390.casilla_598, 576.0, 2)
         self.assertAlmostEqual(self.model390.casilla_64, 2341.25, 2)
-        self.assertAlmostEqual(self.model390.casilla_65, 108.55, 2)
-        self.assertAlmostEqual(self.model390.casilla_86, 108.55, 2)
+        self.assertAlmostEqual(self.model390.casilla_65, 999.55, 2)
+        self.assertAlmostEqual(self.model390.casilla_86, 999.55, 2)
         self.assertAlmostEqual(self.model390.casilla_108, 41880.0, 2)
         # It's not possible to confirm without entering manual 303 summary
         with self.assertRaises(exceptions.UserError):
             self.model390.button_confirm()
-        self.model390.casilla_95 = 108.55
+        self.model390.casilla_95 = 999.55
         self.model390.button_confirm()
         # Export to BOE
         export_to_boe = self.env["l10n.es.aeat.report.export_to_boe"].create(
@@ -522,3 +526,166 @@ class TestL10nEsAeatMod390(TestL10nEsAeatMod390Base):
         self.assertAlmostEqual(self.model390_2023.casilla_97, 0.0, 2)
         self.assertAlmostEqual(self.model390_2023.casilla_98, 560.85, 2)
         self.assertAlmostEqual(self.model390_2023.casilla_662, 0.0, 2)
+
+    def _create_390(self, year):
+        return self.env["l10n.es.aeat.mod390.report"].create(
+            {
+                "name": f"99900000{year}0",
+                "company_id": self.company.id,
+                "company_vat": "123456789",
+                "contact_name": "Test owner",
+                "statement_type": "N",
+                "support_type": "T",
+                "contact_phone": "911234455",
+                "year": year,
+                "period_type": "0A",
+                "date_start": f"{year}-01-01",
+                "date_end": f"{year}-12-31",
+                "journal_id": self.journal_misc.id,
+            }
+        )
+
+    def _box(self, report, box):
+        return sum(
+            report.tax_line_ids.filtered(lambda x: x.field_number == box).mapped(
+                "amount"
+            )
+        )
+
+    def test_model_390_maps(self):
+        """Intra-community investment goods in [21]-[26], only the 472 journal item
+        in the deductible quota of domestic investment goods with reverse charge,
+        the base of the DUA tax group in the import boxes, the exempt deliveries of
+        articles 22 to 24 in [104] and, since 2024, the livestock and fishing
+        compensations in [60]/[61]."""
+        self._get_taxes("P_IVA105_GAN,S_IVA0_ART22,S_IVA0_ART23").active = True
+        self.patch(
+            type(self),
+            "taxes_purchase",
+            {
+                "P_IVA21_IC_BI": (1000, 210),
+                "P_IVA21_ISP_BI": (1000, 210),
+                "P_IVA21_IBC_GROUP": (1000, 210),
+                "P_IVA12_AGR": (1000, 120),
+                "P_IVA105_GAN": (2000, 210),
+            },
+        )
+        self.patch(
+            type(self),
+            "taxes_sale",
+            {"S_IVA0_ART22": (1000, 0), "S_IVA0_ART23": (2000, 0)},
+        )
+        # The map up to 2023 and the one in force since 2024
+        for model390 in (self.model390_2023, self._create_390(2024)):
+            with self.subTest(year=model390.year):
+                self._invoice_purchase_create(f"{model390.year}-03-01")
+                self._invoice_sale_create(f"{model390.year}-03-01")
+                model390.button_calculate()
+                self.assertAlmostEqual(self._box(model390, 25), 1000, 2)
+                self.assertAlmostEqual(self._box(model390, 26), 210, 2)
+                self.assertAlmostEqual(self._box(model390, 634), 210, 2)
+                self.assertAlmostEqual(self._box(model390, 28), 210, 2)
+                self.assertAlmostEqual(self._box(model390, 613), 1000, 2)
+                self.assertAlmostEqual(self._box(model390, 614), 210, 2)
+                self.assertAlmostEqual(self._box(model390, 621), 1000, 2)
+                self.assertAlmostEqual(self._box(model390, 622), 210, 2)
+                self.assertAlmostEqual(self._box(model390, 104), 3000, 2)
+                self.assertAlmostEqual(self._box(model390, 105), 0, 2)
+        self.assertAlmostEqual(self._box(model390, 60), 3000, 2)
+        self.assertAlmostEqual(self._box(model390, 61), 330, 2)
+
+    def test_model_390_bankruptcy_refund(self):
+        """A refund of a debtor in bankruptcy goes to boxes 31/32 and 45/46, and the
+        surcharge of box 46 is counted only once, in [47]."""
+        self.patch(type(self), "taxes_sale", {"S_IVA21B,S_REQ52": (1000, 262)})
+        invoice = self._invoice_sale_create("2024-03-01")
+        refund = invoice.with_user(self.billing_user)._reverse_moves(
+            [{"date": "2024-06-01", "invoice_date": "2024-06-01"}]
+        )
+        with Form(refund) as refund_form:
+            refund_form.is_bankrupcy_uncollectible_debt = True
+        refund.action_post()
+        model390 = self._create_390(2024)
+        model390.button_calculate()
+        self.assertAlmostEqual(self._box(model390, 32), -210, 2)
+        self.assertAlmostEqual(self._box(model390, 46), -52, 2)
+        self.assertAlmostEqual(model390.casilla_34, 0, 2)
+        self.assertAlmostEqual(model390.casilla_47, 0, 2)
+
+    def _create_303(self, year, period_type, first_month, last_month):
+        return self.env["l10n.es.aeat.mod303.report"].create(
+            {
+                "name": f"303{year}{period_type}0000",
+                "company_id": self.company.id,
+                "company_vat": "123456789",
+                "contact_name": "Test owner",
+                "statement_type": "N",
+                "support_type": "T",
+                "contact_phone": "911234455",
+                "year": year,
+                "period_type": period_type,
+                "date_start": date(year, first_month, 1),
+                "date_end": date(year, last_month, 1) + relativedelta(day=31),
+                "journal_id": self.journal_misc.id,
+            }
+        )
+
+    def test_model_390_using_303_monthly(self):
+        """[85] takes the compensation pending from previous years from the first
+        monthly 303, as it does from the first quarterly one."""
+        self.patch(type(self), "taxes_purchase", {"P_IVA21_BC": (500, 105)})
+        self.patch(type(self), "taxes_sale", {"S_IVA21B": (1000, 210)})
+        self._invoice_purchase_create("2023-01-10")
+        self._invoice_sale_create("2023-02-10")
+        report_01 = self._create_303(2023, "01", 1, 1)
+        report_01.potential_cuota_compensar = 100
+        report_01.button_calculate()
+        report_02 = self._create_303(2023, "02", 2, 2)
+        report_02.button_calculate()
+        self.model390_2023.button_calculate()
+        self.assertAlmostEqual(self.model390_2023.casilla_85, 100, 2)
+
+    def _quarterly_303(self, potential_first_period, sales, purchases):
+        """Calculate the four quarterly 303 of 2023, with a sale (S_IVA21B) and a
+        purchase (P_IVA21_BC) of the given bases in each quarter, and the 390."""
+        reports = self.env["l10n.es.aeat.mod303.report"]
+        for quarter, (sale, purchase) in enumerate(zip(sales, purchases, strict=True)):
+            month = quarter * 3 + 1
+            if sale:
+                self.patch(type(self), "taxes_sale", {"S_IVA21B": (sale, 0)})
+                self._invoice_sale_create(f"2023-{month:02d}-10")
+            if purchase:
+                self.patch(type(self), "taxes_purchase", {"P_IVA21_BC": (purchase, 0)})
+                self._invoice_purchase_create(f"2023-{month:02d}-10")
+            report = self._create_303(2023, f"{quarter + 1}T", month, month + 2)
+            if not quarter:
+                report.potential_cuota_compensar = potential_first_period
+            report.button_calculate()
+            reports |= report
+        self.model390_2023.button_calculate()
+        return reports
+
+    def test_model_390_using_303_662(self):
+        """[662] keeps what is generated in the year and still pending at its end,
+        applying first the oldest compensations."""
+        # 1000 from previous years, 105 generated in 2T and 210 applied in 3T, all
+        # of them from previous years: the 105 stay pending
+        reports = self._quarterly_303(1000, (0, 0, 1000, 0), (0, 500, 0, 0))
+        self.assertEqual(reports.mapped("cuota_compensar"), [0, 0, 210, 0])
+        self.assertAlmostEqual(self.model390_2023.casilla_662, 105, 2)
+
+    def test_model_390_using_303_662_previous_years_used_up(self):
+        # 300 from previous years, 210 applied in 1T and 126 in 3T: 90 of the 126
+        # use up what was left of previous years and 36 come from the 105 generated
+        # in 2T, so 69 of them stay pending
+        reports = self._quarterly_303(300, (1000, 0, 600, 0), (0, 500, 0, 0))
+        self.assertEqual(reports.mapped("cuota_compensar"), [210, 0, 126, 0])
+        self.assertAlmostEqual(self.model390_2023.casilla_662, 69, 2)
+
+    def test_model_390_using_303_662_this_year_partly_applied(self):
+        # 100 from previous years, nothing applied in 1T, 105 generated in 2T and
+        # 157.5 applied in 3T: 100 come from previous years and 57.5 from this year,
+        # so 47.5 stay pending
+        reports = self._quarterly_303(100, (0, 0, 750, 0), (0, 500, 0, 0))
+        self.assertEqual(reports.mapped("cuota_compensar"), [0, 0, 157.5, 0])
+        self.assertAlmostEqual(self.model390_2023.casilla_662, 47.5, 2)
