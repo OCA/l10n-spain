@@ -613,6 +613,27 @@ class TestL10nEsAeatMod390(TestL10nEsAeatMod390Base):
         self.assertAlmostEqual(model390.casilla_34, 0, 2)
         self.assertAlmostEqual(model390.casilla_47, 0, 2)
 
+    def test_model_390_intra_community_deliveries(self):
+        """The intra-community deliveries after an exempt import (art. 27.12º) are
+        exempt by art. 25 and go to [103], while the delivery of the Spanish
+        intermediary in a triangular operation takes place in the Member State of
+        arrival of the goods, so it is not subject by the place of supply rules and
+        goes to [110]."""
+        self.patch(
+            type(self),
+            "taxes_sale",
+            {
+                "S_IVA0_EU_E_M": (1000, 0),
+                "S_IVA0_EU_E_H": (500, 0),
+                "S_IVA0_EU_E_T": (2000, 0),
+            },
+        )
+        self._invoice_sale_create("2024-03-01")
+        model390 = self._create_390(2024)
+        model390.button_calculate()
+        self.assertAlmostEqual(self._box(model390, 103), 1500, 2)
+        self.assertAlmostEqual(self._box(model390, 110), 2000, 2)
+
     def _create_303(self, year, period_type, first_month, last_month):
         return self.env["l10n.es.aeat.mod303.report"].create(
             {
