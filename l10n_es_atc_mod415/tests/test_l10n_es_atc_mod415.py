@@ -216,6 +216,19 @@ class TestL10nEsAtcMod415(TestL10nEsAtcMod415Base):
         self.assertEqual(partner_record.partner_vat, "B29805314")
         self.assertEqual(partner_record.partner_country_code, "ES")
 
+    def test_model_415_partner_excluded_in_its_company(self):
+        """A partner left out of the 415 of a company is still declared by
+        another one, as in the 347."""
+        partner = self.customer.copy(
+            {"name": "Test excluded partner", "not_in_mod415": True}
+        )
+        self.assertTrue(partner.not_in_mod415)
+        other_company = self.env["res.company"].sudo().create({"name": "Other company"})
+        self.env.user.sudo().company_ids += other_company
+        partner_form = Form(partner.with_company(other_company))
+        self.assertFalse(partner_form.not_in_mod415)
+        self.assertTrue(Form(partner).not_in_mod415)
+
     def test_model_415_igic_taxes_of_odoo_core(self):
         """Every IGIC tax of Odoo core counts in the key of its side: purchases
         in A and sales in B, with the tax set directly on the invoice line, as
