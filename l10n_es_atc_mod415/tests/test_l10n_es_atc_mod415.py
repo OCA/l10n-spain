@@ -11,6 +11,8 @@ import logging
 from unittest.mock import patch
 from urllib.parse import urlsplit
 
+from odoo.exceptions import ValidationError
+from odoo.fields import Command
 from odoo.tests import Form, HttpCase, tagged
 
 from odoo.addons.l10n_es_aeat.tests.test_l10n_es_aeat_mod_base import (
@@ -263,7 +265,192 @@ class TestL10nEsAtcMod415(TestL10nEsAtcMod415Base):
             self.assertEqual(record.operation_key, key, partner.name)
             self.assertAlmostEqual(record.amount, amount, 2, partner.name)
 
+    def test_model_415_cash_of_another_company(self):
+        """With several companies active, the cash collected by another
+        company is not declared in the 415 of this one."""
+        other_company = (
+            self.env["res.company"]
+            .sudo()
+            .create(
+                {"name": "Other company", "currency_id": self.env.ref("base.EUR").id}
+            )
+        )
+        self.env["account.chart.template"].sudo()._load(
+            template_code="es_pymes", company=other_company, install_demo=False
+        )
+        self.env.user.sudo().company_ids = [Command.link(other_company.id)]
+        env = self.env(
+            context=dict(
+                self.env.context,
+                allowed_company_ids=[self.company.id, other_company.id],
+            )
+        )
+        partner = env["res.partner"].create({"name": "Customer of the other company"})
+        invoice = (
+            env["account.move"]
+            .with_company(other_company)
+            .create(
+                {
+                    "move_type": "out_invoice",
+                    "partner_id": partner.id,
+                    "invoice_date": "2019-03-01",
+                    "invoice_line_ids": [
+                        Command.create(
+                            {"name": "Sale", "price_unit": 7000, "tax_ids": []}
+                        )
+                    ],
+                }
+            )
+        )
+        invoice.action_post()
+        payment_form = Form(
+            env["account.payment.register"]
+            .with_company(other_company)
+            .with_context(active_model="account.move", active_ids=invoice.ids)
+        )
+        # The 20.0 charts do not create a cash journal; reuse the one of
+        # the other company when its chart (18.0) created it.
+        payment_form.journal_id = env["account.journal"].with_company(
+            other_company
+        ).search(
+            [("type", "=", "cash"), ("company_id", "=", other_company.id)],
+            limit=1,
+        ) or env["account.journal"].with_company(other_company).create(
+            {"name": "Cash", "code": "CSHO", "type": "cash"}
+        )
+        payment_form.payment_date = "2019-03-01"
+        payment_form.save().action_create_payments()
+        self.model415.with_env(env).button_calculate()
+        self.assertFalse(
+            self.model415.partner_record_ids.filtered(lambda x: x.partner_id == partner)
+        )
+        # The cash of this company is still declared
+        self.assertTrue(
+            self.model415.partner_record_ids.filtered(
+                lambda x: x.partner_id == self.customer_5
+            ).cash_amount
+        )
 
+    def test_model_415_recompute_a_partner(self):
+        """A bill entered after the calculation reaches the partner record when
+        the user presses Recompute on it, and the record has to be sent again."""
+        self.model415.button_calculate()
+        record = self.model415.partner_record_ids.filtered(
+            lambda x: x.partner_id == self.supplier
+        )
+        record.action_confirm()
+        self.assertAlmostEqual(record.amount, 3210)
+        # A bill of 4000 + 7 % IGIC
+        self._invoice_purchase_create("2019-10-01")
+        record.button_recompute()
+        self.assertAlmostEqual(record.amount, 3210 + 4280)
+        self.assertAlmostEqual(record.fourth_quarter, 4280)
+        self.assertEqual(record.state, "pending")
+
+    def test_model_415_new_partner_record_from_its_list(self):
+        """A partner record added from the list that the declaration opens
+        belongs to that declaration."""
+        self.model415.button_calculate()
+        action = self.model415.btn_list_records()
+        record_form = Form(
+            self.env[action["res_model"]].with_context(**action.get("context", {}))
+        )
+        record_form.partner_id = self.env["res.partner"].create({"name": "New partner"})
+        record = record_form.save()
+        self.assertEqual(record.report_id, self.model415)
+
+    def test_model_415_cash_excluded_invoice(self):
+        """Cash paid for an invoice excluded from the declaration is not
+        counted as received cash of its partner, as in PR 1 of the 347."""
+        partner = self.customer.copy(
+            {"name": "Test excluded cash customer", "vat": "ES12345678Z"}
+        )
+        self.model415.received_cash_limit = 4000
+        with patch.object(
+            type(self),
+            "taxes_sale",
+            {"account_tax_template_igic_r_7": (6000, 420)},
+        ):
+            invoice = self._invoice_sale_create(
+                "2019-07-01", {"partner_id": partner.id, "not_in_mod415": True}
+            )
+        self.assertTrue(invoice.not_in_mod415)
+        payment_form = Form(
+            self.payment_model.with_context(
+                active_model="account.move", active_ids=invoice.ids
+            )
+        )
+        payment_form.journal_id = self.journal_cash
+        payment_form.payment_date = "2019-07-01"
+        payment_form.save().action_create_payments()
+        self.model415.button_calculate()
+        records = self.model415.partner_record_ids.filtered(
+            lambda r: r.partner_id == partner
+        )
+        self.assertAlmostEqual(sum(records.mapped("cash_amount")), 0)
+
+    def test_model_415_confirm_error_shows_partner_vat(self):
+        """The confirmation error lists the partner name and NIF of the
+        records to review, never their database id, as in PR 1."""
+        report = self.model415
+        partner = self.customer.copy(
+            {"name": "Test wrong record", "vat": "ES12345678Z"}
+        )
+        record = self.env["l10n.es.atc.mod415.partner_record"].create(
+            {
+                "report_id": report.id,
+                "partner_id": partner.id,
+                "partner_vat": "12345678Z",
+                "operation_key": "B",
+            }
+        )
+        no_vat = self.customer.copy({"name": "Test record without NIF"})
+        no_vat_record = self.env["l10n.es.atc.mod415.partner_record"].create(
+            {
+                "report_id": report.id,
+                "partner_id": no_vat.id,
+                "operation_key": "B",
+            }
+        )
+        self.assertFalse(record.check_ok)
+        self.assertFalse(no_vat_record.check_ok)
+        with self.assertRaises(ValidationError) as error:
+            report.button_confirm()
+        message = str(error.exception)
+        self.assertIn(f"- {partner.name} {record.partner_vat}", message)
+        self.assertNotIn(f"- {partner.name} {partner.id}", message)
+        self.assertIn(f"- {no_vat.name}", message)
+        self.assertNotIn("False", message)
+
+    def test_model_415_error_count_of_its_records(self):
+        """The error count of the declaration counts its own partner and
+        real estate records with errors, through its record models."""
+        partner = self.customer.copy(
+            {"name": "Test error count partner", "vat": "ES12345678Z"}
+        )
+        record = self.env["l10n.es.atc.mod415.partner_record"].create(
+            {
+                "report_id": self.model415.id,
+                "partner_id": partner.id,
+                "partner_vat": "12345678Z",
+                "operation_key": "B",
+            }
+        )
+        estate_record = self.env["l10n.es.atc.mod415.real_estate_record"].create(
+            {
+                "report_id": self.model415.id,
+                "partner_id": partner.id,
+                "situation": "3",
+                "amount": 1000,
+            }
+        )
+        self.assertFalse(record.check_ok)
+        self.assertFalse(estate_record.check_ok)
+        self.model415.invalidate_recordset(["error_count"])
+        self.assertEqual(self.model415.error_count, 2)
+
+
+@tagged("post_install", "-at_install")
 class TestL10nEsAtcMod415Answer(TestL10nEsAtcMod415Base, HttpCase):
     taxes_purchase = {
         "account_tax_template_igic_sop_7": (4000, 280),
