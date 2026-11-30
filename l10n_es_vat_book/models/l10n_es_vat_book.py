@@ -270,7 +270,7 @@ class L10nEsVatBook(models.Model):
         sign = -1
         if vat_book_line["line_type"] in ["received", "rectification_received"]:
             sign = 1
-        if move_line.tax_line_id:
+        if move_line.tax_line_id in implied_taxes:
             res = {}
             tax = move_line.tax_line_id
             move_line._process_aeat_tax_fee_info(res, tax, sign)
@@ -282,7 +282,7 @@ class L10nEsVatBook(models.Model):
         for i, tax in enumerate(move_line.tax_ids):
             res = {}
             move_line._process_aeat_tax_base_info(res, tax, sign)
-            if i == 0:
+            if i == 0 and move_line.tax_line_id not in implied_taxes:
                 vat_book_line["base_amount"] += res[tax]["base"]
             if tax not in implied_taxes:
                 continue
