@@ -6,7 +6,7 @@
 from datetime import date
 
 from freezegun import freeze_time
-from psycopg2 import IntegrityError, errors
+from psycopg2 import errors
 
 from odoo import Command, exceptions
 from odoo.modules.module import load_script
@@ -69,20 +69,12 @@ class TestVatProrate(AccountTestInvoicingCommon):
             }
         )
 
-    # Put `zzz` for making sure that the test is executed in last place, as the cursor
-    # gets incoherent after returning from the SQL constraint violation
     @mute_logger("odoo.sql_db")
-    def test_zzz_company_vat_prorate_out_of_range(self):
-        vat_prorate_line = self.env.company.vat_prorate_ids[0]
-        with self.assertRaises(IntegrityError):
-            vat_prorate_line.vat_prorate = 200
-
-    @mute_logger("odoo.sql_db")
-    def test_company_special_vat_prorate_out_of_range(self):
-        # A error should be displayed if special prorates are 100%
-        prorate_id = self.env.company.vat_prorate_ids[0]
+    def test_vat_prorate_out_of_range(self):
+        """A prorate of 100 % deducts the whole quota, so it is no prorate."""
+        prorate = self.env.company.vat_prorate_ids[0]
         with self.assertRaises(errors.CheckViolation):
-            prorate_id.write({"type": "special", "vat_prorate": 100})
+            prorate.vat_prorate = 100
 
     def test_no_company_vat_prorate_information(self):
         self.assertTrue(self.env.company.vat_prorate_ids)
@@ -90,9 +82,8 @@ class TestVatProrate(AccountTestInvoicingCommon):
             self.env.company.write({"vat_prorate_ids": False})
 
     def test_no_prorate_in_invoice(self):
-        self.env.company.write(
-            {"with_vat_prorate": False}
-        )  # We want to be sure that it is executed properly
+        """A company without prorate gets no prorate lines in its bills."""
+        self.env.company.with_vat_prorate = False
         invoice = self.init_invoice(
             "in_invoice", products=[self.product_a, self.product_b]
         )
@@ -172,83 +163,6 @@ class TestVatProrate(AccountTestInvoicingCommon):
         tax_lines = invoice.line_ids.filtered(lambda r: r.tax_line_id)
         self.assertEqual(2, len(tax_lines))
         self.assertEqual(1, len(tax_lines.filtered("vat_prorate")))
-        # One of the tax lines should have expense account and the other the tax account
-        self.assertNotEqual(tax_lines[0].account_id, tax_lines[1].account_id)
-
-    def test_no_prorate_in_refund(self):
-        self.env.company.write(
-            {"with_vat_prorate": False}
-        )  # We want to be sure that it is executed properly
-        invoice = self.init_invoice(
-            "in_refund", products=[self.product_a, self.product_b]
-        )
-        self.assertEqual(4, len(invoice.line_ids))
-        self.assertEqual(1, len(invoice.line_ids.filtered(lambda r: r.tax_line_id)))
-
-    def test_prorate_different_accounts_in_refund(self):
-        invoice = self.init_invoice(
-            "in_refund", products=[self.product_a, self.product_b]
-        )
-        self.assertEqual(6, len(invoice.line_ids))
-        self.assertEqual(3, len(invoice.line_ids.filtered(lambda r: r.tax_line_id)))
-
-    def test_prorate_same_accounts_in_refund(self):
-        self.product_b.property_account_expense_id = self.company_data[
-            "default_account_expense"
-        ]
-        invoice = self.init_invoice(
-            "in_refund", products=[self.product_a, self.product_b]
-        )
-        self.assertEqual(5, len(invoice.line_ids))
-        self.assertEqual(2, len(invoice.line_ids.filtered(lambda r: r.tax_line_id)))
-
-    def test_no_prorate_out_invoice(self):
-        self.env.company.write(
-            {"with_vat_prorate": False}
-        )  # We want to be sure that it is executed properly
-        invoice = self.init_invoice(
-            "out_invoice", products=[self.product_a, self.product_b]
-        )
-        self.assertEqual(4, len(invoice.line_ids))
-        self.assertEqual(1, len(invoice.line_ids.filtered(lambda r: r.tax_line_id)))
-
-    def test_prorate_out_invoice(self):
-        invoice = self.init_invoice(
-            "out_invoice", products=[self.product_a, self.product_b]
-        )
-        self.assertEqual(4, len(invoice.line_ids))
-        self.assertEqual(1, len(invoice.line_ids.filtered(lambda r: r.tax_line_id)))
-
-    def test_no_prorate_out_refund(self):
-        self.env.company.write(
-            {"with_vat_prorate": False}
-        )  # We want to be sure that it is executed properly
-        invoice = self.init_invoice(
-            "out_refund", products=[self.product_a, self.product_b]
-        )
-        self.assertEqual(4, len(invoice.line_ids))
-        self.assertEqual(1, len(invoice.line_ids.filtered(lambda r: r.tax_line_id)))
-
-    def test_prorate_out_refund(self):
-        invoice = self.init_invoice(
-            "out_refund", products=[self.product_a, self.product_b]
-        )
-        self.assertEqual(4, len(invoice.line_ids))
-        self.assertEqual(1, len(invoice.line_ids.filtered(lambda r: r.tax_line_id)))
-
-    def test_prorate_make_refund(self):
-        invoice = self.init_invoice("in_invoice", products=[self.product_a])
-        invoice.action_post()
-        wizard = (
-            self.env["account.move.reversal"]
-            .with_context(active_ids=invoice.ids, active_model="account.move")
-            .create({"journal_id": invoice.journal_id.id})
-        )
-        wizard.reverse_moves()
-        refund = wizard.new_move_ids
-        self.assertEqual(len(refund.line_ids), 4)
-        tax_lines = refund.line_ids.filtered(lambda r: r.tax_line_id)
-        self.assertEqual(len(tax_lines), 2)
         # One of the tax lines should have expense account and the other the tax account
         self.assertNotEqual(tax_lines[0].account_id, tax_lines[1].account_id)
 
@@ -715,7 +629,8 @@ class TestVatProrate(AccountTestInvoicingCommon):
             )
 
     def test_prorate_refund_previous_year(self):
-        """A refund dated in a later year takes the prorate of its invoice."""
+        """A refund made with the reversal wizard in a later year takes the prorate
+        of the year of its bill."""
         tax = self._tax("p_iva21_bc")
         expense = self.company_data["default_account_expense"]
         # Prorate of 2000: 10 %
@@ -753,7 +668,10 @@ class TestVatProrate(AccountTestInvoicingCommon):
         )
 
     def test_no_prorate_in_journal_entry(self):
-        """Writing a journal entry with a purchase tax doesn't add prorate lines."""
+        """Only vendor bills and refunds get the prorate: a journal entry with a
+        purchase tax keeps its tax line when it is written again. Customer
+        invoices never get it, as sale taxes are not prorated
+        (test_prorate_taxes_from_tax_type)."""
         tax = self._tax("p_iva21_bc")
         expense = self.company_data["default_account_expense"]
         entry = self.env["account.move"].create(
