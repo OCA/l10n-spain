@@ -264,6 +264,14 @@ class AccountMoveLine(models.Model):
         readonly=False,
         copy=False,
     )
+    # Not readonly, so the form changes read it from the saved line
+    with_vat_prorate_special = fields.Boolean(
+        string="VAT prorate chosen with a special prorate",
+        compute="_compute_with_vat_prorate",
+        store=True,
+        readonly=False,
+        copy=False,
+    )
 
     prorate_line_ids = fields.Many2many(
         "account.move.line",
@@ -276,10 +284,34 @@ class AccountMoveLine(models.Model):
     @api.depends("move_id.prorate_id", "company_id")
     def _compute_with_vat_prorate(self):
         for rec in self:
-            rec.with_vat_prorate = rec.move_id.company_id.with_vat_prorate and (
-                rec.move_id.prorate_id.type == "general"
-                or rec.move_id.prorate_id.special_vat_prorate_default
+            prorate = rec.move_id.prorate_id
+            special = (
+                rec.move_id.company_id.with_vat_prorate and prorate.type == "special"
             )
+            if special and rec.with_vat_prorate_special:
+                # The prorate is computed again each time the date changes: keep
+                # what the user chose for the line while the prorate stays special
+                continue
+            rec.with_vat_prorate = rec.move_id.company_id.with_vat_prorate and (
+                prorate.type == "general" or prorate.special_vat_prorate_default
+            )
+            rec.with_vat_prorate_special = special
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            # A given with_vat_prorate leaves the other field of its compute out
+            if (
+                "with_vat_prorate" in vals
+                and "with_vat_prorate_special" not in vals
+                and vals.get("move_id")
+            ):
+                move = self.env["account.move"].browse(vals["move_id"])
+                vals["with_vat_prorate_special"] = (
+                    move.company_id.with_vat_prorate
+                    and move.prorate_id.type == "special"
+                )
+        return super().create(vals_list)
 
     def _process_aeat_tax_fee_info(self, res, tax, sign):
         result = super()._process_aeat_tax_fee_info(res, tax, sign)
