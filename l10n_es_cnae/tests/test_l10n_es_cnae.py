@@ -17,16 +17,13 @@ class TestL10nEsCnae(BaseCommon):
     def test_create_spanish_industries(self):
         wizard = self.env["res.partner.industry.eu.nace.wizard"].create({})
         wizard.create_spanish_industries()
+        partner_industry = self.env["res.partner.industry"]
         with file_open("l10n_es_cnae/data/res.partner.industry.csv", "r") as csvfile:
             reader = csv.reader(csvfile, delimiter=",", quotechar='"')
-            all_naces = self.env["res.partner.industry"].search_read(
-                [("full_name", "like", " - ")], ["full_name"]
-            )
-            nace_map = {
-                nace.get("full_name").split(" - ")[0]: nace.get("id")
-                for nace in all_naces
-            }
             for row in reader:
-                self.assertTrue(row[2] in nace_map)
-                nace = self.env["res.partner.industry"].browse(nace_map[row[2]])
-                self.assertEqual(nace.with_context(lang="es_ES").name, row[4])
+                nace = partner_industry.with_context(lang="es_ES").search(
+                    [("full_name", "=", f"{row[2]} - {row[4]}")],
+                    limit=1,
+                )
+                self.assertTrue(nace, f"Spanish CNAE {row[2]} not found")
+                self.assertEqual(nace.name, row[4])
