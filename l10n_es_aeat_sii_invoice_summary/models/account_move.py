@@ -17,12 +17,14 @@ class AccountMove(models.Model):
         if self.is_invoice_summary and self.is_sale_document():
             tipo_factura = "F4"
             if self.sii_invoice_summary_start:
+                # The SII key must be the real simplified invoice number(s),
+                # not the Odoo name of the summary entry
+                inv_dict["IDFactura"]["NumSerieFacturaEmisor"] = (
+                    self.sii_invoice_summary_start
+                )
                 if self.sii_invoice_summary_start == self.sii_invoice_summary_end:
                     tipo_factura = "F2" if self.move_type == "out_invoice" else "R5"
                 else:
-                    inv_dict["IDFactura"]["NumSerieFacturaEmisor"] = (
-                        self.sii_invoice_summary_start
-                    )
                     inv_dict["IDFactura"]["NumSerieFacturaEmisorResumenFin"] = (
                         self.sii_invoice_summary_end
                     )
