@@ -37,23 +37,8 @@ class TestSIIVatProrate(TestL10nEsAeatSiiBase):
         )
 
     def test_get_invoice_data(self):
+        # Vendor bills only: the prorate does not change customer invoices
         mapping = [
-            ("out_invoice", [(100, ["s_iva10b"]), (200, ["s_iva21s"])], {}),
-            ("out_invoice", [(100, ["s_iva10b"]), (200, ["s_iva0_ns"])], {}),
-            (
-                "out_invoice",
-                [(100, ["s_iva10b", "s_req014"]), (200, ["s_iva21s", "s_req52"])],
-                {},
-            ),
-            (
-                "out_refund",
-                [(100, ["s_iva10b"]), (100, ["s_iva10b"]), (200, ["s_iva21s"])],
-                {},
-            ),
-            ("out_invoice", [(100, ["s_iva0_sp_i"]), (200, ["s_iva0_g_i"])], {}),
-            ("out_refund", [(100, ["s_iva0_sp_i"]), (200, ["s_iva0_g_i"])], {}),
-            ("out_invoice", [(100, ["s_iva_e"]), (200, ["s_iva0_g_e"])], {}),
-            ("out_refund", [(100, ["s_iva_e"]), (200, ["s_iva0_g_e"])], {}),
             (
                 "in_invoice",
                 [(100, ["p_iva10_bc", "p_irpf19"]), (200, ["p_iva21_sc", "p_irpf19"])],
@@ -82,14 +67,6 @@ class TestSIIVatProrate(TestL10nEsAeatSiiBase):
                 "in_invoice",
                 [(100, ["p_iva0_ns"]), (200, ["p_iva10_bc"])],
                 {"ref": "sup0005", "sii_account_registration_date": "2020-10-01"},
-            ),
-            # Out invoice with currency
-            ("out_invoice", [(100, ["s_iva10b"])], {"currency_id": self.usd.id}),
-            # Out invoice with currency and with not included in total amount
-            (
-                "out_invoice",
-                [(100, ["s_iva10b", "s_irpf1"])],
-                {"currency_id": self.usd.id},
             ),
             # In invoice with currency
             (
