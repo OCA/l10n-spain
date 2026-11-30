@@ -310,6 +310,40 @@ class TestVatProrate(AccountTestInvoicingCommon):
             / 10000,
         )
 
+    def test_special_prorate_line_choice_kept_on_date_change(self):
+        self.env.company.vat_prorate_ids[0].write(
+            {
+                "type": "special",
+                "special_vat_prorate_default": True,
+            }
+        )
+        invoice = self.init_invoice(
+            "in_invoice", products=[self.product_a, self.product_b]
+        )
+        with (
+            Form(invoice) as invoice_form,
+            invoice_form.invoice_line_ids.edit(0) as line_form,
+        ):
+            line_form.with_vat_prorate = False
+        line_a = invoice.invoice_line_ids.filtered(
+            lambda r: r.product_id == self.product_a
+        )
+        self.assertFalse(line_a.with_vat_prorate)
+        # Another date in the same prorate period keeps the choice of the user
+        with Form(invoice) as invoice_form:
+            invoice_form.invoice_date = date(2019, 12, 31)
+        self.assertFalse(line_a.with_vat_prorate)
+        self.assertEqual(1, len(invoice.line_ids.filtered("vat_prorate")))
+        # A general prorate applies to every line
+        with Form(invoice) as invoice_form:
+            invoice_form.invoice_date = date(2000, 6, 1)
+        self.assertEqual(invoice.prorate_id.type, "general")
+        self.assertTrue(line_a.with_vat_prorate)
+        # Back to the special prorate, the lines take its default again
+        with Form(invoice) as invoice_form:
+            invoice_form.invoice_date = date(2019, 1, 1)
+        self.assertTrue(line_a.with_vat_prorate)
+
     def test_prorate_update_with_wizard(self):
         wizard = (
             self.env["account.update.vat_prorate"]
