@@ -1,7 +1,3 @@
-.. image:: https://odoo-community.org/readme-banner-image
-   :target: https://odoo-community.org/get-involved?utm_source=readme
-   :alt: Odoo Community Association
-
 ======================================
 Spanish supplier payment period report
 ======================================
@@ -17,57 +13,62 @@ Spanish supplier payment period report
 .. |badge1| image:: https://img.shields.io/badge/maturity-Alpha-red.png
     :target: https://odoo-community.org/page/development-status
     :alt: Alpha
-.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fl10n--spain-lightgray.png?logo=github
-    :target: https://github.com/OCA/l10n-spain/tree/15.0/l10n_es_payment_period_report
+    :target: https://github.com/OCA/l10n-spain/tree/18.0/l10n_es_payment_period_report
     :alt: OCA/l10n-spain
 .. |badge4| image:: https://img.shields.io/badge/weblate-Translate%20me-F47D42.png
-    :target: https://translation.odoo-community.org/projects/l10n-spain-15-0/l10n-spain-15-0-l10n_es_payment_period_report
+    :target: https://translation.odoo-community.org/projects/l10n-spain-18-0/l10n-spain-18-0-l10n_es_payment_period_report
     :alt: Translate me on Weblate
 .. |badge5| image:: https://img.shields.io/badge/runboat-Try%20me-875A7B.png
-    :target: https://runboat.odoo-community.org/builds?repo=OCA/l10n-spain&target_branch=15.0
+    :target: https://runboat.odoo-community.org/builds?repo=OCA/l10n-spain&target_branch=18.0
     :alt: Try me on Runboat
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
 
-This module computes the average payment period to suppliers that Spanish
-companies disclose in the notes of their annual accounts (additional provision
-three of Law 15/2010, ICAC Resolution of 29 January 2016 and Law 18/2022).
+This module computes the average payment period to suppliers that
+Spanish companies disclose in the notes of their annual accounts
+(additional provision three of Law 15/2010, ICAC Resolution of 29
+January 2016 and Law 18/2022).
 
-Two methods are available in the wizard, and only the selected one is computed:
+Two methods are available in the wizard, and only the selected one is
+computed:
 
-* **Normal annual accounts** (ICAC Resolution, article 5.1 to 5.4):
+- **Normal annual accounts** (ICAC Resolution, article 5.1 to 5.4):
 
-  * Ratio of paid operations: each payment made in the period is weighted by
-    the days from the invoice start date to the payment date. An invoice paid
-    in instalments contributes each instalment with its own days, and the
-    invoices of previous years paid in the period count up to their payment.
-  * Ratio of operations pending payment: the amount still unpaid at the end of
-    the period, rebuilt from the reconciliations done up to that date, is
-    weighted by the days from the invoice start date to the end of the period.
-  * Average payment period: weighted average of both ratios, with the total
-    payments made and pending.
-  * Law 18/2022 figures: monetary volume and number of invoices paid in a
-    period shorter than the legal one, and their percentages. The legal period
-    is 30 days, or the one agreed with the supplier for each instalment up to
-    60 days.
+  - Ratio of paid operations: each payment made in the period is
+    weighted by the days from the invoice start date to the payment
+    date. An invoice paid in instalments contributes each instalment
+    with its own days, and the invoices of previous years paid in the
+    period count up to their payment.
+  - Ratio of operations pending payment: the amount still unpaid at the
+    end of the period, rebuilt from the reconciliations done up to that
+    date, is weighted by the days from the invoice start date to the end
+    of the period.
+  - Average payment period: weighted average of both ratios, with the
+    total payments made and pending.
+  - Law 18/2022 figures: monetary volume and number of invoices paid in
+    a period shorter than the legal one, and their percentages. The
+    legal period is 30 days, or the one agreed with the supplier for
+    each instalment up to 60 days.
 
-* **Abbreviated annual accounts or SME** (article 5.5): average trade creditors
-  balance (opening and closing) divided by net purchases plus external
-  services, multiplied by 365.
+- **Abbreviated annual accounts or SME** (article 5.5): average trade
+  creditors balance (opening and closing) divided by net purchases plus
+  external services, multiplied by 365.
 
-The normal method takes posted supplier invoices and receipts. Only payments
-count as such: credit notes, other invoices and exchange differences reconciled
-with an invoice reduce its amount instead. Credit notes are not operations
-pending payment, so the ones still not applied at the end of the period, or
-refunded by the supplier, are left out.
+The normal method takes posted supplier invoices and receipts. Only
+payments count as such: credit notes, other invoices and exchange
+differences reconciled with an invoice reduce its amount instead. Credit
+notes are not operations pending payment, so the ones still not applied
+at the end of the period, or refunded by the supplier, are left out.
 
-Both methods read the Spanish chart of accounts: suppliers (400, 401, 403,
-404, 405, 406) and sundry creditors (41) for the trade creditors, and the
-abbreviated method also subgroup 60 for net purchases and subgroup 62 for
-external services. See the configuration section to adapt them.
+Both methods read the Spanish chart of accounts: suppliers (400, 401,
+403, 404, 405, 406) and sundry creditors (41) for the trade creditors,
+and the abbreviated method also subgroup 60 for net purchases and
+subgroup 62 for external services. See the configuration section to
+adapt them.
 
 .. IMPORTANT::
    This is an alpha version, the data model and design can change at any time without warning.
@@ -82,34 +83,34 @@ external services. See the configuration section to adapt them.
 Configuration
 =============
 
-Both methods select the trade creditors by account code prefix. The prefixes
-are returned by ``_get_account_prefixes`` of the wizard, which follows the
-standard Spanish chart of accounts:
+Both methods select the trade creditors by account code prefix. The
+prefixes are returned by ``_get_account_prefixes`` of the wizard, which
+follows the standard Spanish chart of accounts:
 
-* Suppliers (400, 401, 403, 404, 405, 406) and sundry creditors (41) for the
-  trade creditors. The normal method takes the supplier invoices and receipts
-  booked on payable accounts with these codes, and the abbreviated method
-  their balances.
-* Subgroup 60 for net purchases and subgroup 62 for external services, used
-  only by the abbreviated method.
+- Suppliers (400, 401, 403, 404, 405, 406) and sundry creditors (41) for
+  the trade creditors. The normal method takes the supplier invoices and
+  receipts booked on payable accounts with these codes, and the
+  abbreviated method their balances.
+- Subgroup 60 for net purchases and subgroup 62 for external services,
+  used only by the abbreviated method.
 
-The ICAC Resolution leaves fixed asset suppliers and finance lease creditors
-out of the scope, which these prefixes already do (523, 524). Companies with
-other account codes, or that need to leave out more creditors, extend that
-method; ``_get_invoice_line_domain`` allows further filters on the invoices of
-the normal method.
+The ICAC Resolution leaves fixed asset suppliers and finance lease
+creditors out of the scope, which these prefixes already do (523, 524).
+Companies with other account codes, or that need to leave out more
+creditors, extend that method; ``_get_invoice_line_domain`` allows
+further filters on the invoices of the normal method.
 
-The law starts the payment period on the receipt of the goods or the provision
-of the services, and on the invoice receipt date only in the cases of Law
-3/2004. Invoices do not record those dates, so the wizard offers the invoice
-date or the accounting date as an approximation. A module that knows the real
-date, from the receipts of the purchase orders for instance, can return it by
-extending ``_get_date_start``.
+The law starts the payment period on the receipt of the goods or the
+provision of the services, and on the invoice receipt date only in the
+cases of Law 3/2004. Invoices do not record those dates, so the wizard
+offers the invoice date or the accounting date as an approximation. A
+module that knows the real date, from the receipts of the purchase
+orders for instance, can return it by extending ``_get_date_start``.
 
-The agreed payment period is taken for each instalment of an invoice, from
-the invoice date to the due date of that instalment, so the payment terms of
-the suppliers must reflect what was agreed with them. ``_get_legal_days`` can
-be extended to read it from elsewhere.
+The agreed payment period is taken for each instalment of an invoice,
+from the invoice date to the due date of that instalment, so the payment
+terms of the suppliers must reflect what was agreed with them.
+``_get_legal_days`` can be extended to read it from elsewhere.
 
 For the abbreviated method, trade creditors balances include VAT while
 purchases and external services do not; the Resolution does not set any
@@ -120,27 +121,31 @@ Usage
 
 To use this module:
 
-#. Go to *Invoicing / Accounting > Reporting > Generic Statements > Supplier
-   Payment Period*.
-#. Select the company and the dates, by default the last closed fiscal year.
-#. Select the method that applies to the company's annual accounts.
-#. For the normal method, select the date used as the start of the period for
-   each invoice and the legal payment days: 30, or the period agreed with the
-   suppliers up to 60. Check *Agreed payment terms* to take the period agreed
-   for each instalment, from the invoice date to its due date, up to 60 days.
-#. Press *Compute*.
-#. Review the figures. With the normal method, review the paid and pending
-   operations in the detail, open them with *View Details*, or export the
-   report to XLSX. Exporting or viewing the detail computes the report again
-   when any parameter changed after the last computation.
+1. Go to *Invoicing / Accounting > Reporting > Generic Statements >
+   Supplier Payment Period*.
+2. Select the company and the dates, by default the last closed fiscal
+   year.
+3. Select the method that applies to the company's annual accounts.
+4. For the normal method, select the date used as the start of the
+   period for each invoice and the legal payment days: 30, or the period
+   agreed with the suppliers up to 60. Check *Agreed payment terms* to
+   take the period agreed for each instalment, from the invoice date to
+   its due date, up to 60 days.
+5. Press *Compute*.
+6. Review the figures. With the normal method, review the paid and
+   pending operations in the detail, open them with *View Details*, or
+   export the report to XLSX. Exporting or viewing the detail computes
+   the report again when any parameter changed after the last
+   computation.
 
-The Law 18/2022 figures only count the payments made in fewer days than the
-legal period: a payment on its last day is not within it (ICAC, BOICAC
-146/2026, query 2). The monetary volume adds every payment made within the
-legal period, while an invoice counts as paid within it only when all its
-payments in the period were. An invoice paid in two instalments, one in time
-and one late, adds the first instalment to the monetary volume but is not
-counted among the invoices paid within the legal period.
+The Law 18/2022 figures only count the payments made in fewer days than
+the legal period: a payment on its last day is not within it (ICAC,
+BOICAC 146/2026, query 2). The monetary volume adds every payment made
+within the legal period, while an invoice counts as paid within it only
+when all its payments in the period were. An invoice paid in two
+instalments, one in time and one late, adds the first instalment to the
+monetary volume but is not counted among the invoices paid within the
+legal period.
 
 Bug Tracker
 ===========
@@ -148,7 +153,7 @@ Bug Tracker
 Bugs are tracked on `GitHub Issues <https://github.com/OCA/l10n-spain/issues>`_.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
-`feedback <https://github.com/OCA/l10n-spain/issues/new?body=module:%20l10n_es_payment_period_report%0Aversion:%2015.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
+`feedback <https://github.com/OCA/l10n-spain/issues/new?body=module:%20l10n_es_payment_period_report%0Aversion:%2018.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
 
 Do not contact contributors directly about support or help with technical issues.
 
@@ -156,19 +161,20 @@ Credits
 =======
 
 Authors
-~~~~~~~
+-------
 
 * Tecnativa
 
 Contributors
-~~~~~~~~~~~~
+------------
 
-* Tecnativa <https://www.tecnativa.com>
+- Tecnativa
+  <`https://www.tecnativa.com\\> <https://www.tecnativa.com\>>`__
 
-  * Carlos Dauden
+  - Carlos Dauden
 
 Maintainers
-~~~~~~~~~~~
+-----------
 
 This module is maintained by the OCA.
 
@@ -188,6 +194,6 @@ Current `maintainer <https://odoo-community.org/page/maintainer-role>`__:
 
 |maintainer-carlosdauden| 
 
-This module is part of the `OCA/l10n-spain <https://github.com/OCA/l10n-spain/tree/15.0/l10n_es_payment_period_report>`_ project on GitHub.
+This module is part of the `OCA/l10n-spain <https://github.com/OCA/l10n-spain/tree/18.0/l10n_es_payment_period_report>`_ project on GitHub.
 
 You are welcome to contribute. To learn how please visit https://odoo-community.org/page/Contribute.
