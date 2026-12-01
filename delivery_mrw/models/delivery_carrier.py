@@ -15,6 +15,7 @@ from .mrw_request import MRWRequest
 MRW_NATIONAL_SERVICES = [
     ("0000", "Urgente 10"),
     ("0005", "Urgente Hoy"),
+    ("0006", "Urgente Hoy Expedición"),
     ("0010", "Promociones"),
     ("0015", "Urgente 10 Expedición"),
     ("0100", "Urgente 12"),
@@ -356,10 +357,11 @@ class DeliveryCarrier(models.Model):
             # Indicador de recogida/entrega en franquicia. De momento la única
             # que esta implementada es la entrega en franquicia.
             vals["DatosServicio"]["EnFranquicia"] = self.mrw_en_franquicia
-            # En caso de servicio URGENTE HOY hay que indicar en que frecuencia
-            # saldrá el servicio. Valores posibles: Frecuencia 1, Frecuencia 2
+            # En caso de servicio URGENTE HOY (o URGENTE HOY EXPEDICIÓN) hay
+            # que indicar en que frecuencia saldrá el servicio. Valores
+            # posibles: Frecuencia 1, Frecuencia 2
             vals["DatosServicio"]["Frecuencia"] = (
-                "Frecuencia 1" if self.mrw_service == "0005" else ""
+                "Frecuencia 1" if self.mrw_service in ("0005", "0006") else ""
             )
             # Número sobre para servicios prepagados.
             vals["DatosServicio"]["NumeroSobre"] = ""

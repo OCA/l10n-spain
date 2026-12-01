@@ -766,6 +766,11 @@ msgid "Urgente Hoy"
 msgstr "Urgente Hoy"
 
 #. module: delivery_mrw
+#: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0006
+msgid "Urgente Hoy Expedición"
+msgstr "Urgente Hoy Expedición"
+
+#. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_delivery_carrier__mrw_username
 msgid "Username"
 msgstr "Usuario"
