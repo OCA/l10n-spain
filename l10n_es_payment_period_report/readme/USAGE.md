@@ -1,6 +1,6 @@
 To use this module:
 
-1.  Go to *Invoicing / Accounting \> Reporting \> Generic Statements \>
+1.  Go to *Invoicing / Accounting \> Reporting \> Partner Reports \>
     Supplier Payment Period*.
 2.  Select the company and the dates, by default the last closed fiscal
     year.

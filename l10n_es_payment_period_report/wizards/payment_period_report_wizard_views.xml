@@ -172,7 +172,7 @@
                     string="Out of legal period"
                     domain="[('within_legal_period', '=', False)]"
                 />
-                <group expand="0" string="Group By">
+                <group>
                     <filter
                         name="group_by_line_type"
                         string="Type"
@@ -198,7 +198,7 @@
     <menuitem
         id="payment_period_report_menu"
         name="Supplier Payment Period"
-        parent="account_financial_report.menu_oca_reports"
+        parent="account.account_reports_partners_reports_menu"
         action="payment_period_report_wizard_action"
         groups="account.group_account_readonly"
         sequence="70"

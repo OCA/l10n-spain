@@ -3,16 +3,16 @@
 
 {
     "name": "Spanish supplier payment period report",
-    "version": "18.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Accounting",
     "summary": "Supplier payment period report for Spanish legal disclosure",
     "author": "Tecnativa, Odoo Community Association (OCA)",
     "maintainers": ["carlosdauden"],
     "website": "https://github.com/OCA/l10n-spain",
     "license": "AGPL-3",
-    "depends": ["account_financial_report"],
+    "depends": ["account", "report_xlsx"],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "wizards/payment_period_report_wizard_views.xml",
         "report/payment_period_report_xlsx.xml",
     ],

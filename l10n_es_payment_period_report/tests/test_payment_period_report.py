@@ -2,9 +2,10 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from datetime import date
+from io import BytesIO
 
-import xlrd
 from freezegun import freeze_time
+from openpyxl import load_workbook
 
 from odoo import Command
 from odoo.exceptions import ValidationError
@@ -107,8 +108,8 @@ class TestPaymentPeriodReport(AccountTestInvoicingCommon):
             action["report_name"], wizard.ids
         )
         self.assertEqual(report_type, "xlsx")
-        sheet = xlrd.open_workbook(file_contents=content).sheet_by_index(0)
-        return [sheet.row_values(row) for row in range(sheet.nrows)]
+        sheet = load_workbook(BytesIO(content)).worksheets[0]
+        return [list(row) for row in sheet.iter_rows(values_only=True)]
 
     def _get_row(self, rows, label):
         return next(row for row in rows if row[0] == label)
