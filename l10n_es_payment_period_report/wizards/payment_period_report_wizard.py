@@ -1,9 +1,10 @@
 # Copyright 2026 Tecnativa - Carlos Dauden
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from collections import defaultdict
 from datetime import timedelta
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.osv import expression
 
@@ -19,6 +20,7 @@ class L10nEsPaymentPeriodReportWizard(models.TransientModel):
         comodel_name="res.company",
         required=True,
         default=lambda self: self.env.company,
+        help="Its branches are included.",
     )
     currency_id = fields.Many2one(related="company_id.currency_id")
     date_from = fields.Date(
@@ -132,11 +134,13 @@ class L10nEsPaymentPeriodReportWizard(models.TransientModel):
     def _check_parameters(self):
         for wizard in self:
             if wizard.date_from > wizard.date_to:
-                raise ValidationError(_("Start date must be before end date."))
+                raise ValidationError(self.env._("Start date must be before end date."))
             if not 0 < wizard.legal_payment_days <= MAX_LEGAL_PAYMENT_DAYS:
                 raise ValidationError(
-                    _("Legal payment days must be between 1 and %s.")
-                    % MAX_LEGAL_PAYMENT_DAYS
+                    self.env._(
+                        "Legal payment days must be between 1 and %s.",
+                        MAX_LEGAL_PAYMENT_DAYS,
+                    )
                 )
 
     # Scope of the report
@@ -161,14 +165,28 @@ class L10nEsPaymentPeriodReportWizard(models.TransientModel):
             [[("account_id.code", "=like", f"{prefix}%")] for prefix in prefixes]
         )
 
+    def _get_move_line_model(self):
+        """Journal items with the account codes of the selected company.
+
+        Account codes depend on the company, and are read from the active one.
+        """
+        return self.env["account.move.line"].with_company(self.company_id)
+
+    def _get_company_domain(self):
+        """The selected company and its branches, which share its accounts."""
+        return [("company_id", "child_of", self.company_id.id)]
+
     def _get_invoice_line_domain(self):
         """Payable journal items of the supplier invoices in scope."""
-        return [
-            ("company_id", "=", self.company_id.id),
-            ("parent_state", "=", "posted"),
-            ("move_id.move_type", "in", ["in_invoice", "in_receipt"]),
-            ("account_id.internal_type", "=", "payable"),
-        ] + self._get_account_domain(self._get_account_prefixes()["creditor"])
+        return (
+            self._get_company_domain()
+            + [
+                ("parent_state", "=", "posted"),
+                ("move_id.move_type", "in", ["in_invoice", "in_receipt"]),
+                ("account_id.account_type", "=", "liability_payable"),
+            ]
+            + self._get_account_domain(self._get_account_prefixes()["creditor"])
+        )
 
     def _get_date_start(self, move):
         if self.date_start_type == "date":
@@ -190,8 +208,13 @@ class L10nEsPaymentPeriodReportWizard(models.TransientModel):
                 return min(agreed, MAX_LEGAL_PAYMENT_DAYS)
         return self.legal_payment_days
 
-    @api.model
-    def _is_payment(self, counterpart):
+    def _get_exchange_journals(self):
+        companies = self.env["res.company"].search(
+            [("id", "child_of", self.company_id.id)]
+        )
+        return companies.currency_exchange_journal_id
+
+    def _is_payment(self, counterpart, exchange_journals):
         """Tell whether a reconciliation counterpart is a material payment.
 
         Credit notes, other invoices and exchange differences settle the
@@ -200,8 +223,25 @@ class L10nEsPaymentPeriodReportWizard(models.TransientModel):
         move = counterpart.move_id
         return (
             not move.is_invoice(include_receipts=True)
-            and move.journal_id != self.company_id.currency_exchange_journal_id
+            and move.journal_id not in exchange_journals
         )
+
+    def _get_paid_share(self, invoice_line, payment_move, epd_moves):
+        """Share of the amount reconciled with a payment that is actually paid.
+
+        An early payment discount settles part of the instalment in the payment
+        entry itself, in lines marked as such, when it is paid by its discount
+        date. That part reduces the operation amount instead of being paid: the
+        instalment keeps the discounted balance it was paid for.
+        """
+        if (
+            payment_move in epd_moves
+            and invoice_line.discount_date
+            and payment_move.date <= invoice_line.discount_date
+            and invoice_line.balance
+        ):
+            return invoice_line.discount_balance / invoice_line.balance
+        return 1.0
 
     # Normal method
 
@@ -237,52 +277,68 @@ class L10nEsPaymentPeriodReportWizard(models.TransientModel):
         query 2), and the payments of invoices of previous years count up to
         the actual payment.
         """
-        partials = self.env["account.partial.reconcile"].search(
-            [
-                ("company_id", "=", self.company_id.id),
-                ("max_date", ">=", self.date_from),
-                ("max_date", "<=", self.date_to),
-            ],
-            order="max_date, id",
+        date_from, date_to = self.date_from, self.date_to
+        period = [("max_date", ">=", date_from), ("max_date", "<=", date_to)]
+        invoice_lines = self._get_move_line_model().search(
+            self._get_invoice_line_domain()
+            + [
+                "|",
+                ("matched_debit_ids", "any", period),
+                ("matched_credit_ids", "any", period),
+            ]
         )
-        invoice_line_ids = set(
-            self.env["account.move.line"]
-            .search(
-                self._get_invoice_line_domain()
-                + [
-                    (
-                        "id",
-                        "in",
-                        (partials.debit_move_id | partials.credit_move_id).ids,
-                    )
-                ]
-            )
-            .ids
-        )
+        exchange_journals = self._get_exchange_journals()
+        currency = self.company_id.currency_id
+        payment_moves = (
+            invoice_lines.matched_debit_ids.debit_move_id
+            | invoice_lines.matched_credit_ids.credit_move_id
+        ).move_id
+        epd_moves = payment_moves.line_ids.filtered(
+            lambda line: line.display_type == "epd"
+        ).move_id
         lines = []
-        for partial in partials:
-            if partial.credit_move_id.id in invoice_line_ids:
-                invoice_line, counterpart = (
-                    partial.credit_move_id,
-                    partial.debit_move_id,
+        for invoice_line in invoice_lines:
+            matches = [
+                (partial, partial.debit_move_id)
+                for partial in invoice_line.matched_debit_ids
+            ] + [
+                (partial, partial.credit_move_id)
+                for partial in invoice_line.matched_credit_ids
+            ]
+            for partial, counterpart in matches:
+                if not (
+                    date_from <= partial.max_date <= date_to
+                    and self._is_payment(counterpart, exchange_journals)
+                ):
+                    continue
+                payment_move = counterpart.move_id
+                amount = currency.round(
+                    partial.amount
+                    * self._get_paid_share(invoice_line, payment_move, epd_moves)
                 )
-            elif partial.debit_move_id.id in invoice_line_ids:
-                invoice_line, counterpart = (
-                    partial.debit_move_id,
-                    partial.credit_move_id,
-                )
-            else:
-                continue
-            if self._is_payment(counterpart):
-                lines.append(
-                    self._prepare_line(
-                        invoice_line,
-                        partial.amount,
-                        partial.max_date,
-                        payment_move=counterpart.move_id,
+                if not currency.is_zero(amount):
+                    lines.append(
+                        self._prepare_line(
+                            invoice_line,
+                            amount,
+                            partial.max_date,
+                            payment_move=payment_move,
+                        )
                     )
-                )
         return lines
+
+    def _get_settled_amounts(self, invoice_lines):
+        """Amount reconciled with each journal item up to the end of the period."""
+        settled = defaultdict(float)
+        partial_model = self.env["account.partial.reconcile"]
+        for side in ("debit_move_id", "credit_move_id"):
+            for line, amount in partial_model._read_group(
+                [(side, "in", invoice_lines.ids), ("max_date", "<=", self.date_to)],
+                [side],
+                ["amount:sum"],
+            ):
+                settled[line.id] += amount
+        return settled
 
     def _get_pending_lines(self):
         """One line per invoice instalment still unpaid at the end of the period.
@@ -293,7 +349,8 @@ class L10nEsPaymentPeriodReportWizard(models.TransientModel):
         ``amount_residual`` reflects today's state.
         """
         date_to = self.date_to
-        invoice_lines = self.env["account.move.line"].search(
+        after_period = [("max_date", ">", date_to)]
+        invoice_lines = self._get_move_line_model().search(
             self._get_invoice_line_domain()
             + [
                 "|",
@@ -302,20 +359,18 @@ class L10nEsPaymentPeriodReportWizard(models.TransientModel):
                 "|",
                 "|",
                 ("reconciled", "=", False),
-                ("matched_debit_ids.max_date", ">", date_to),
-                ("matched_credit_ids.max_date", ">", date_to),
+                ("matched_debit_ids", "any", after_period),
+                ("matched_credit_ids", "any", after_period),
             ],
             order="date, id",
         )
+        settled = self._get_settled_amounts(invoice_lines)
         currency = self.company_id.currency_id
         lines = []
         for invoice_line in invoice_lines:
             if self._get_date_start(invoice_line.move_id) > date_to:
                 continue
-            partials = invoice_line.matched_debit_ids | invoice_line.matched_credit_ids
-            residual = abs(invoice_line.balance) - sum(
-                partials.filtered(lambda p: p.max_date <= date_to).mapped("amount")
-            )
+            residual = abs(invoice_line.balance) - settled[invoice_line.id]
             if currency.compare_amounts(residual, 0.0) > 0:
                 lines.append(self._prepare_line(invoice_line, residual, date_to))
         return lines
@@ -368,17 +423,14 @@ class L10nEsPaymentPeriodReportWizard(models.TransientModel):
     # Abbreviated method
 
     def _get_balance(self, prefixes, domain):
-        result = self.env["account.move.line"].read_group(
-            [
-                ("company_id", "=", self.company_id.id),
-                ("parent_state", "=", "posted"),
-            ]
+        [(balance,)] = self._get_move_line_model()._read_group(
+            self._get_company_domain()
+            + [("parent_state", "=", "posted")]
             + self._get_account_domain(prefixes)
             + domain,
-            ["balance"],
-            [],
+            aggregates=["balance:sum"],
         )
-        return result[0]["balance"] or 0.0
+        return balance or 0.0
 
     def _compute_abbreviated(self):
         """(Average trade creditors / (Net purchases + External services)) x 365"""
@@ -474,9 +526,9 @@ class L10nEsPaymentPeriodReportWizard(models.TransientModel):
         self._ensure_computed()
         return {
             "type": "ir.actions.act_window",
-            "name": _("Supplier Payment Period Detail"),
+            "name": self.env._("Supplier Payment Period Detail"),
             "res_model": "l10n.es.payment.period.report.line",
-            "view_mode": "tree,form",
+            "view_mode": "list,form",
             "domain": [("wizard_id", "=", self.id)],
             "context": {"search_default_group_by_line_type": 1},
             "target": "current",
@@ -533,8 +585,9 @@ class L10nEsPaymentPeriodReportLine(models.TransientModel):
     )
     within_legal_period = fields.Boolean(readonly=True)
 
-    def name_get(self):
-        return [
-            (line.id, f"{line.move_id.name or ''} - {line.partner_id.name or ''}")
-            for line in self
-        ]
+    @api.depends("move_id.name", "partner_id.name")
+    def _compute_display_name(self):
+        for line in self:
+            line.display_name = (
+                f"{line.move_id.name or ''} - {line.partner_id.name or ''}"
+            )

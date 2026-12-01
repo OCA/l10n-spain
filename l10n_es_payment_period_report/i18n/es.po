@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 15.0\n"
+"Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-15 19:15+0000\n"
 "PO-Revision-Date: 2026-07-06 19:35+0200\n"
@@ -32,16 +32,16 @@ msgid "Accounting date"
 msgstr "Fecha contable"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
 #: model:ir.model.fields,field_description:l10n_es_payment_period_report.field_l10n_es_payment_period_report_wizard__use_agreed_terms
-#, python-format
 msgid "Agreed payment terms"
 msgstr "Plazos de pago pactados"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
 #: model:ir.model.fields,field_description:l10n_es_payment_period_report.field_l10n_es_payment_period_report_line__amount
-#, python-format
 msgid "Amount"
 msgstr "Importe"
 
@@ -61,23 +61,23 @@ msgid "Amount paid, or amount pending payment at the end of the period."
 msgstr "Importe pagado, o importe pendiente de pago al cierre del periodo."
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
 #: model:ir.model.fields,field_description:l10n_es_payment_period_report.field_l10n_es_payment_period_report_wizard__average_payment_period
 #: model_terms:ir.ui.view,arch_db:l10n_es_payment_period_report.payment_period_report_wizard_form
-#, python-format
 msgid "Average payment period to suppliers"
 msgstr "Periodo medio de pago a proveedores"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
-#, python-format
 msgid "Average payment period to suppliers (days)"
 msgstr "Periodo medio de pago a proveedores (días)"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
 #: model:ir.model.fields,field_description:l10n_es_payment_period_report.field_l10n_es_payment_period_report_wizard__creditor_average_balance
-#, python-format
 msgid "Average trade creditors balance"
 msgstr "Saldo medio de acreedores comerciales"
 
@@ -107,8 +107,8 @@ msgid "Computed Parameters"
 msgstr "Parámetros calculados"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
-#, python-format
 msgid "Concept"
 msgstr "Concepto"
 
@@ -141,21 +141,21 @@ msgid "Date To"
 msgstr "Fecha hasta"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
-#, python-format
 msgid "Date from"
 msgstr "Fecha desde"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
-#, python-format
 msgid "Date to"
 msgstr "Fecha hasta"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
 #: model:ir.model.fields,field_description:l10n_es_payment_period_report.field_l10n_es_payment_period_report_line__days
-#, python-format
 msgid "Days"
 msgstr "Días"
 
@@ -180,9 +180,9 @@ msgid "Export XLSX"
 msgstr "Exportar XLSX"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
 #: model:ir.model.fields,field_description:l10n_es_payment_period_report.field_l10n_es_payment_period_report_wizard__external_services
-#, python-format
 msgid "External services"
 msgstr "Servicios exteriores"
 
@@ -198,9 +198,9 @@ msgid "ID"
 msgstr ""
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
 #: model:ir.model.fields,field_description:l10n_es_payment_period_report.field_l10n_es_payment_period_report_line__move_id
-#, python-format
 msgid "Invoice"
 msgstr "Factura"
 
@@ -225,10 +225,9 @@ msgid "Invoices paid within legal period"
 msgstr "Facturas pagadas dentro del plazo legal"
 
 #. module: l10n_es_payment_period_report
-#: model:ir.model.fields,field_description:l10n_es_payment_period_report.field_l10n_es_payment_period_report_line____last_update
-#: model:ir.model.fields,field_description:l10n_es_payment_period_report.field_l10n_es_payment_period_report_wizard____last_update
-msgid "Last Modified on"
-msgstr "Última modificación el"
+#: model:ir.model.fields,help:l10n_es_payment_period_report.field_l10n_es_payment_period_report_wizard__company_id
+msgid "Its branches are included."
+msgstr "Incluye sus sucursales."
 
 #. module: l10n_es_payment_period_report
 #: model:ir.model.fields,field_description:l10n_es_payment_period_report.field_l10n_es_payment_period_report_line__write_uid
@@ -248,21 +247,21 @@ msgid "Legal Payment Days"
 msgstr "Días legales de pago"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
 #: model:ir.model.fields,field_description:l10n_es_payment_period_report.field_l10n_es_payment_period_report_line__legal_days
-#, python-format
 msgid "Legal days"
 msgstr "Días legales"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
-#, python-format
 msgid "Legal payment days"
 msgstr "Días legales de pago"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/wizards/payment_period_report_wizard.py:0
-#, python-format
 msgid "Legal payment days must be between 1 and %s."
 msgstr "Los días legales de pago deben estar entre 1 y %s."
 
@@ -276,9 +275,9 @@ msgstr ""
 "menos días."
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
 #: model:ir.model.fields,field_description:l10n_es_payment_period_report.field_l10n_es_payment_period_report_wizard__method
-#, python-format
 msgid "Method"
 msgstr "Método"
 
@@ -288,21 +287,21 @@ msgid "Method of the figures shown."
 msgstr "Método de las cifras mostradas."
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
-#, python-format
 msgid "Monetary volume"
 msgstr "Volumen monetario"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
 #: model:ir.model.fields,field_description:l10n_es_payment_period_report.field_l10n_es_payment_period_report_wizard__net_purchases
-#, python-format
 msgid "Net purchases"
 msgstr "Compras netas"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
-#, python-format
 msgid "No"
 msgstr "No"
 
@@ -326,9 +325,9 @@ msgstr ""
 "netas y servicios exteriores, multiplicado por 365 (art. 5.5)."
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
 #: model:ir.model.fields,field_description:l10n_es_payment_period_report.field_l10n_es_payment_period_report_wizard__invoice_count
-#, python-format
 msgid "Number of invoices"
 msgstr "Número de facturas"
 
@@ -358,15 +357,15 @@ msgid "Payment Date"
 msgstr "Fecha de pago"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
-#, python-format
 msgid "Payment date"
 msgstr "Fecha de pago"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
 #: model:ir.model.fields,field_description:l10n_es_payment_period_report.field_l10n_es_payment_period_report_line__payment_move_id
-#, python-format
 msgid "Payment entry"
 msgstr "Asiento de pago"
 
@@ -382,9 +381,9 @@ msgstr ""
 "legal los pagos hechos en menos días (ICAC, BOICAC 146/2026, consulta 2)."
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
 #: model_terms:ir.ui.view,arch_db:l10n_es_payment_period_report.payment_period_report_wizard_form
-#, python-format
 msgid "Payments within legal period"
 msgstr "Pagos dentro del plazo legal"
 
@@ -395,14 +394,14 @@ msgid "Pending payment"
 msgstr "Pendiente de pago"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
-#, python-format
 msgid "Percentage of total invoices"
 msgstr "Porcentaje sobre el total de facturas"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
-#, python-format
 msgid "Percentage of total payments"
 msgstr "Porcentaje sobre el total de pagos"
 
@@ -412,8 +411,8 @@ msgid "Ratio of operations pending payment"
 msgstr "Ratio de operaciones pendientes de pago"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
-#, python-format
 msgid "Ratio of operations pending payment (days)"
 msgstr "Ratio de operaciones pendientes de pago (días)"
 
@@ -423,8 +422,8 @@ msgid "Ratio of paid operations"
 msgstr "Ratio de operaciones pagadas"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
-#, python-format
 msgid "Ratio of paid operations (days)"
 msgstr "Ratio de operaciones pagadas (días)"
 
@@ -444,24 +443,24 @@ msgid "Spanish supplier payment period report wizard"
 msgstr "Asistente del informe español de periodo de pago a proveedores"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
 #: model:ir.model.fields,field_description:l10n_es_payment_period_report.field_l10n_es_payment_period_report_line__date_start
 #: model:ir.model.fields,field_description:l10n_es_payment_period_report.field_l10n_es_payment_period_report_wizard__date_start_type
-#, python-format
 msgid "Start date"
 msgstr "Fecha de inicio"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/wizards/payment_period_report_wizard.py:0
-#, python-format
 msgid "Start date must be before end date."
 msgstr "La fecha de inicio debe ser anterior a la fecha final."
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
 #: model:ir.model.fields,field_description:l10n_es_payment_period_report.field_l10n_es_payment_period_report_line__partner_id
 #: model_terms:ir.ui.view,arch_db:l10n_es_payment_period_report.payment_period_report_line_search
-#, python-format
 msgid "Supplier"
 msgstr "Proveedor"
 
@@ -471,17 +470,17 @@ msgid "Supplier Payment Period"
 msgstr "Periodo de pago a proveedores"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/wizards/payment_period_report_wizard.py:0
 #: model_terms:ir.ui.view,arch_db:l10n_es_payment_period_report.payment_period_report_line_form
-#, python-format
 msgid "Supplier Payment Period Detail"
 msgstr "Detalle del periodo de pago a proveedores"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
 #: model:ir.actions.act_window,name:l10n_es_payment_period_report.payment_period_report_wizard_action
 #: model_terms:ir.ui.view,arch_db:l10n_es_payment_period_report.payment_period_report_wizard_form
-#, python-format
 msgid "Supplier Payment Period Report"
 msgstr "Informe de periodo de pago a proveedores"
 
@@ -520,50 +519,50 @@ msgstr ""
 "así que se toma como aproximación la fecha de factura o la fecha contable."
 
 #. module: l10n_es_payment_period_report
-#: model_terms:ir.ui.view,arch_db:l10n_es_payment_period_report.payment_period_report_line_tree
+#: model_terms:ir.ui.view,arch_db:l10n_es_payment_period_report.payment_period_report_line_list
 #: model_terms:ir.ui.view,arch_db:l10n_es_payment_period_report.payment_period_report_wizard_form
 msgid "Total"
 msgstr ""
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
 #: model:ir.model.fields,field_description:l10n_es_payment_period_report.field_l10n_es_payment_period_report_wizard__total_amount_paid
-#, python-format
 msgid "Total payments made"
 msgstr "Total pagos realizados"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
 #: model:ir.model.fields,field_description:l10n_es_payment_period_report.field_l10n_es_payment_period_report_wizard__total_amount_pending
-#, python-format
 msgid "Total payments pending"
 msgstr "Total pagos pendientes"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
 #: model:ir.model.fields,field_description:l10n_es_payment_period_report.field_l10n_es_payment_period_report_wizard__creditor_closing_balance
-#, python-format
 msgid "Trade creditors closing balance"
 msgstr "Saldo final de acreedores comerciales"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
 #: model:ir.model.fields,field_description:l10n_es_payment_period_report.field_l10n_es_payment_period_report_wizard__creditor_opening_balance
-#, python-format
 msgid "Trade creditors opening balance"
 msgstr "Saldo inicial de acreedores comerciales"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
 #: model:ir.model.fields,field_description:l10n_es_payment_period_report.field_l10n_es_payment_period_report_line__line_type
 #: model_terms:ir.ui.view,arch_db:l10n_es_payment_period_report.payment_period_report_line_search
-#, python-format
 msgid "Type"
 msgstr "Tipo"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
-#, python-format
 msgid "Value"
 msgstr "Valor"
 
@@ -578,8 +577,8 @@ msgid "Within Legal Period"
 msgstr "Dentro del plazo legal"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
-#, python-format
 msgid "Within legal period"
 msgstr "Dentro del plazo legal"
 
@@ -589,8 +588,8 @@ msgid "Wizard"
 msgstr "Asistente"
 
 #. module: l10n_es_payment_period_report
+#. odoo-python
 #: code:addons/l10n_es_payment_period_report/report/payment_period_report_xlsx.py:0
-#, python-format
 msgid "Yes"
 msgstr "Sí"
 
