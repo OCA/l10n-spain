@@ -1,7 +1,7 @@
 # Copyright 2026 Tecnativa - Carlos Dauden
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo import _, models
+from odoo import models
 
 
 class L10nEsPaymentPeriodReportXlsx(models.AbstractModel):
@@ -19,44 +19,59 @@ class L10nEsPaymentPeriodReportXlsx(models.AbstractModel):
 
     def _get_report_name(self, report, data=False):
         return self._get_report_complete_name(
-            report, _("Supplier Payment Period Report")
+            report, self.env._("Supplier Payment Period Report")
         )
 
     def _get_report_columns(self, report):
         if report.computed_method == "abbreviated":
             return {
-                0: {"header": _("Concept"), "field": "label", "width": 45},
-                1: {"header": _("Value"), "field": "value", "width": 18},
+                0: {"header": self.env._("Concept"), "field": "label", "width": 45},
+                1: {"header": self.env._("Value"), "field": "value", "width": 18},
             }
         return {
-            0: {"header": _("Type"), "field": "line_type", "width": 16},
-            1: {"header": _("Invoice"), "field": "move", "width": 20},
-            2: {"header": _("Payment entry"), "field": "payment_move", "width": 20},
-            3: {"header": _("Supplier"), "field": "partner", "width": 35},
-            4: {"header": _("Start date"), "field": "date_start", "width": 12},
-            5: {"header": _("Payment date"), "field": "payment_date", "width": 12},
-            6: {"header": _("Amount"), "field": "amount", "width": 16},
-            7: {"header": _("Days"), "field": "days", "width": 8},
-            8: {"header": _("Legal days"), "field": "legal_days", "width": 8},
-            9: {"header": _("Within legal period"), "field": "within", "width": 12},
+            0: {"header": self.env._("Type"), "field": "line_type", "width": 16},
+            1: {"header": self.env._("Invoice"), "field": "move", "width": 20},
+            2: {
+                "header": self.env._("Payment entry"),
+                "field": "payment_move",
+                "width": 20,
+            },
+            3: {"header": self.env._("Supplier"), "field": "partner", "width": 35},
+            4: {"header": self.env._("Start date"), "field": "date_start", "width": 12},
+            5: {
+                "header": self.env._("Payment date"),
+                "field": "payment_date",
+                "width": 12,
+            },
+            6: {"header": self.env._("Amount"), "field": "amount", "width": 16},
+            7: {"header": self.env._("Days"), "field": "days", "width": 8},
+            8: {"header": self.env._("Legal days"), "field": "legal_days", "width": 8},
+            9: {
+                "header": self.env._("Within legal period"),
+                "field": "within",
+                "width": 12,
+            },
         }
 
     def _get_report_filters(self, report):
         filters = [
-            [_("Date from"), report.date_from.strftime("%d/%m/%Y")],
-            [_("Date to"), report.date_to.strftime("%d/%m/%Y")],
+            [self.env._("Date from"), report.date_from.strftime("%d/%m/%Y")],
+            [self.env._("Date to"), report.date_to.strftime("%d/%m/%Y")],
             [
-                _("Method"),
+                self.env._("Method"),
                 self._get_selection_label(report, "method", report.computed_method),
             ],
         ]
         if report.computed_method == "normal":
             filters += [
-                [_("Start date"), self._get_selection_label(report, "date_start_type")],
-                [_("Legal payment days"), str(report.legal_payment_days)],
                 [
-                    _("Agreed payment terms"),
-                    _("Yes") if report.use_agreed_terms else _("No"),
+                    self.env._("Start date"),
+                    self._get_selection_label(report, "date_start_type"),
+                ],
+                [self.env._("Legal payment days"), str(report.legal_payment_days)],
+                [
+                    self.env._("Agreed payment terms"),
+                    self.env._("Yes") if report.use_agreed_terms else self.env._("No"),
                 ],
             ]
         return filters
@@ -86,10 +101,10 @@ class L10nEsPaymentPeriodReportXlsx(models.AbstractModel):
         report_data["row_pos"] += 1
 
     def _generate_report_content(self, workbook, report, data, report_data):
-        title = _("Average payment period to suppliers")
+        title = self.env._("Average payment period to suppliers")
         rows = [
             (
-                _("Average payment period to suppliers (days)"),
+                self.env._("Average payment period to suppliers (days)"),
                 report.average_payment_period,
                 "format_amount",
             )
@@ -97,56 +112,68 @@ class L10nEsPaymentPeriodReportXlsx(models.AbstractModel):
         if report.computed_method == "abbreviated":
             rows += [
                 (
-                    _("Trade creditors opening balance"),
+                    self.env._("Trade creditors opening balance"),
                     report.creditor_opening_balance,
                     "format_amount",
                 ),
                 (
-                    _("Trade creditors closing balance"),
+                    self.env._("Trade creditors closing balance"),
                     report.creditor_closing_balance,
                     "format_amount",
                 ),
                 (
-                    _("Average trade creditors balance"),
+                    self.env._("Average trade creditors balance"),
                     report.creditor_average_balance,
                     "format_amount",
                 ),
-                (_("Net purchases"), report.net_purchases, "format_amount"),
-                (_("External services"), report.external_services, "format_amount"),
+                (self.env._("Net purchases"), report.net_purchases, "format_amount"),
+                (
+                    self.env._("External services"),
+                    report.external_services,
+                    "format_amount",
+                ),
             ]
             self._write_summary(title, rows, report_data)
             return
         rows += [
             (
-                _("Ratio of paid operations (days)"),
+                self.env._("Ratio of paid operations (days)"),
                 report.paid_operations_ratio,
                 "format_amount",
             ),
             (
-                _("Ratio of operations pending payment (days)"),
+                self.env._("Ratio of operations pending payment (days)"),
                 report.pending_operations_ratio,
                 "format_amount",
             ),
-            (_("Total payments made"), report.total_amount_paid, "format_amount"),
-            (_("Total payments pending"), report.total_amount_pending, "format_amount"),
+            (
+                self.env._("Total payments made"),
+                report.total_amount_paid,
+                "format_amount",
+            ),
+            (
+                self.env._("Total payments pending"),
+                report.total_amount_pending,
+                "format_amount",
+            ),
         ]
         self._write_summary(title, rows, report_data)
         self._write_summary(
-            _("Payments within legal period"),
+            self.env._("Payments within legal period"),
             [
                 (
-                    _("Monetary volume"),
+                    self.env._("Monetary volume"),
                     report.total_amount_paid_within,
                     "format_amount",
                 ),
                 (
-                    _("Percentage of total payments"),
+                    self.env._("Percentage of total payments"),
                     report.amount_within_percent / 100,
                     "format_percent_bold_italic",
                 ),
-                (_("Number of invoices"), report.invoice_count_within, False),
+                (self.env._("Number of invoices"), report.invoice_count_within, False),
                 (
-                    _("Percentage of total invoices"),
+                    self.env._("Percentage of total invoices"),
                     report.invoice_within_percent / 100,
                     "format_percent_bold_italic",
                 ),
@@ -173,5 +200,7 @@ class L10nEsPaymentPeriodReportXlsx(models.AbstractModel):
         sheet.write_number(row, 6, line.amount, report_data["formats"]["format_amount"])
         sheet.write_number(row, 7, line.days)
         sheet.write_number(row, 8, line.legal_days)
-        sheet.write_string(row, 9, _("Yes") if line.within_legal_period else _("No"))
+        sheet.write_string(
+            row, 9, self.env._("Yes") if line.within_legal_period else self.env._("No")
+        )
         report_data["row_pos"] += 1

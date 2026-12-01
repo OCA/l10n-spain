@@ -401,14 +401,18 @@ external services, multiplied by 365.</li>
 </ul>
 <p>The normal method takes posted supplier invoices and receipts. Only
 payments count as such: credit notes, other invoices and exchange
-differences reconciled with an invoice reduce its amount instead. Credit
-notes are not operations pending payment, so the ones still not applied
-at the end of the period, or refunded by the supplier, are left out.</p>
+differences reconciled with an invoice reduce its amount instead, and so
+does an early payment discount taken when paying it. Credit notes are
+not operations pending payment, so the ones still not applied at the end
+of the period, or refunded by the supplier, are left out.</p>
 <p>Both methods read the Spanish chart of accounts: suppliers (400, 401,
 403, 404, 405, 406) and sundry creditors (41) for the trade creditors,
 and the abbreviated method also subgroup 60 for net purchases and
 subgroup 62 for external services. See the configuration section to
 adapt them.</p>
+<p>The report covers the selected company and its branches, which file the
+same annual accounts, and reads the account codes of that company
+whatever the active one is.</p>
 <div class="admonition important">
 <p class="first admonition-title">Important</p>
 <p class="last">This is an alpha version, the data model and design can change at any time without warning.

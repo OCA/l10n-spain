@@ -31,9 +31,8 @@ class TestPaymentPeriodReport(AccountTestInvoicingCommon):
             {
                 "code": "400099",
                 "name": "Suppliers",
-                "user_type_id": cls.env.ref("account.data_account_type_payable").id,
+                "account_type": "liability_payable",
                 "reconcile": True,
-                "company_id": cls.company.id,
             }
         )
         cls.partner_a.with_company(
@@ -49,59 +48,64 @@ class TestPaymentPeriodReport(AccountTestInvoicingCommon):
         date=None,
         date_due=None,
         payment_term=None,
+        currency=None,
+        company=None,
     ):
-        invoice = self.env["account.move"].create(
-            {
-                "move_type": move_type,
-                "partner_id": self.partner_a.id,
-                "invoice_date": invoice_date,
-                "invoice_date_due": date_due or invoice_date,
-                "invoice_payment_term_id": payment_term and payment_term.id,
-                "date": date or invoice_date,
-                "company_id": self.company.id,
-                "invoice_line_ids": [
-                    Command.create(
-                        {
-                            "name": "Test line",
-                            "quantity": 1,
-                            "price_unit": amount,
-                            "account_id": (account or self.expense_account).id,
-                            "tax_ids": [Command.clear()],
-                        }
-                    )
-                ],
-            }
+        company = company or self.company
+        invoice = (
+            self.env["account.move"]
+            .with_company(company)
+            .create(
+                {
+                    "move_type": move_type,
+                    "partner_id": self.partner_a.id,
+                    "invoice_date": invoice_date,
+                    "invoice_date_due": date_due or invoice_date,
+                    "invoice_payment_term_id": payment_term.id
+                    if payment_term
+                    else False,
+                    "currency_id": (currency or company.currency_id).id,
+                    "date": date or invoice_date,
+                    "company_id": company.id,
+                    "invoice_line_ids": [
+                        Command.create(
+                            {
+                                "name": "Test line",
+                                "quantity": 1,
+                                "price_unit": amount,
+                                "account_id": (account or self.expense_account).id,
+                                "tax_ids": [Command.clear()],
+                            }
+                        )
+                    ],
+                }
+            )
         )
         invoice.action_post()
         return invoice
 
-    def _register_payment(self, invoice, payment_date, amount=None):
+    def _register_payment(self, invoices, payment_date, amount=None, **values):
+        values.update(payment_date=payment_date, journal_id=self.bank_journal.id)
+        if amount:
+            values.update(amount=amount, payment_difference_handling="open")
         wizard = (
             self.env["account.payment.register"]
-            .with_context(active_model="account.move", active_ids=invoice.ids)
-            .create(
-                {
-                    "payment_date": payment_date,
-                    "journal_id": self.bank_journal.id,
-                    "amount": amount or invoice.amount_residual,
-                    "payment_difference_handling": "open",
-                }
-            )
+            .with_context(active_model="account.move", active_ids=invoices.ids)
+            .create(values)
         )
         return wizard._create_payments()
 
     def _assign_credit_note(self, invoice, refund):
         refund_line = refund.line_ids.filtered(
-            lambda line: line.account_id.internal_type == "payable"
+            lambda line: line.account_id.account_type == "liability_payable"
         )
         invoice.js_assign_outstanding_line(refund_line.id)
 
     def _export_xlsx_rows(self, wizard):
         action = wizard.action_export_xlsx()
-        report = self.env["ir.actions.report"]._get_report_from_name(
-            action["report_name"]
+        content, report_type = self.env["ir.actions.report"]._render(
+            action["report_name"], wizard.ids
         )
-        content, report_type = report._render(wizard.ids)
         self.assertEqual(report_type, "xlsx")
         sheet = xlrd.open_workbook(file_contents=content).sheet_by_index(0)
         return [sheet.row_values(row) for row in range(sheet.nrows)]
@@ -251,9 +255,11 @@ class TestPaymentPeriodReport(AccountTestInvoicingCommon):
                 "name": "30/60 days",
                 "line_ids": [
                     Command.create(
-                        {"value": "percent", "value_amount": 50.0, "days": 30}
+                        {"value": "percent", "value_amount": 50.0, "nb_days": 30}
                     ),
-                    Command.create({"value": "balance", "days": 60}),
+                    Command.create(
+                        {"value": "percent", "value_amount": 50.0, "nb_days": 60}
+                    ),
                 ],
             }
         )
@@ -293,6 +299,113 @@ class TestPaymentPeriodReport(AccountTestInvoicingCommon):
         wizard.action_view_lines()
         self.assertFalse(wizard.line_ids)
 
+    def test_other_active_company(self):
+        # Account codes depend on the company, and the report reads the ones of
+        # the selected company whatever the active one is
+        invoice = self._create_supplier_invoice("2024-01-01", 100)
+        self._register_payment(invoice, "2024-01-21")
+        company_2 = self.setup_other_company()["company"]
+        wizard = (
+            self.env["l10n.es.payment.period.report.wizard"]
+            .with_context(allowed_company_ids=(company_2 + self.company).ids)
+            .create(
+                {
+                    "company_id": self.company.id,
+                    "date_from": "2024-01-01",
+                    "date_to": "2024-12-31",
+                }
+            )
+        )
+        self.assertEqual(wizard.env.company, company_2)
+        wizard.action_compute()
+        self.assertEqual(wizard.line_ids.move_id, invoice)
+        self.assertEqual(wizard.total_amount_paid, 100)
+
+    def test_branch(self):
+        branch = self.env["res.company"].create(
+            {"name": "Branch", "parent_id": self.company.id}
+        )
+        self.env.user.company_ids |= branch
+        self.env = self.env(
+            context=dict(
+                self.env.context, allowed_company_ids=(self.company + branch).ids
+            )
+        )
+        self.partner_a.with_company(
+            branch
+        ).property_account_payable_id = self.payable_account
+        invoice = self._create_supplier_invoice("2024-01-01", 100, company=branch)
+        self.assertEqual(invoice.company_id, branch)
+        wizard = self._open_wizard("normal")
+        self.assertEqual(wizard.line_ids.move_id, invoice)
+        self.assertEqual(wizard.total_amount_pending, 100)
+
+    def test_exchange_difference(self):
+        # The company pays less than booked because the rate changed: the
+        # exchange difference settles the rest of the invoice, it is not paid
+        currency = self.setup_other_currency(
+            "EUR", rates=[("2024-01-01", 2.0), ("2024-02-01", 2.5)]
+        )
+        invoice = self._create_supplier_invoice("2024-01-01", 200, currency=currency)
+        payment = self._register_payment(invoice, "2024-02-10")
+        self.assertEqual(invoice.payment_state, "paid")
+
+        wizard = self._open_wizard("normal")
+
+        self.assertEqual(
+            wizard.line_ids.mapped(lambda line: (line.line_type, line.amount)),
+            [("paid", 80)],
+        )
+        self.assertEqual(wizard.line_ids.payment_move_id, payment.move_id)
+        self.assertEqual(wizard.total_amount_paid, 80)
+        self.assertFalse(wizard.total_amount_pending)
+
+    def test_early_payment_discount(self):
+        # The discount settles part of the invoice in the payment entry itself:
+        # it reduces the operation instead of being paid
+        payment_term = self.env["account.payment.term"].create(
+            {
+                "name": "2% 10 days, net 30",
+                "early_discount": True,
+                "discount_percentage": 2.0,
+                "discount_days": 10,
+                "line_ids": [
+                    Command.create(
+                        {"value": "percent", "value_amount": 100.0, "nb_days": 30}
+                    )
+                ],
+            }
+        )
+        invoice = self._create_supplier_invoice(
+            "2024-01-01", 1000, payment_term=payment_term
+        )
+        invoice_late = self._create_supplier_invoice(
+            "2024-01-01", 1000, payment_term=payment_term
+        )
+        invoice_no_term = self._create_supplier_invoice("2024-01-01", 500)
+        payment = self._register_payment(
+            invoice + invoice_no_term, "2024-01-08", group_payment=True
+        )
+        self.assertEqual(payment.amount, 1480)
+        self.assertEqual(invoice.payment_state, "paid")
+        # Paid after the discount date, so without discount
+        self._register_payment(invoice_late, "2024-01-20")
+
+        wizard = self._open_wizard("normal")
+
+        self.assertEqual(
+            self._get_paid(wizard),
+            sorted(
+                [
+                    (invoice.id, 980, 7),
+                    (invoice_late.id, 1000, 19),
+                    (invoice_no_term.id, 500, 7),
+                ]
+            ),
+        )
+        self.assertEqual(wizard.total_amount_paid, 2480)
+        self.assertFalse(wizard.total_amount_pending)
+
     @freeze_time("2025-03-15")
     def test_default_dates(self):
         wizard = self.env["l10n.es.payment.period.report.wizard"].create({})
@@ -309,22 +422,11 @@ class TestPaymentPeriodReport(AccountTestInvoicingCommon):
 
     def test_abbreviated_method(self):
         account_model = self.env["account.account"]
-        expense_type = self.env.ref("account.data_account_type_expenses")
         purchase = account_model.create(
-            {
-                "code": "600099",
-                "name": "Purchases",
-                "user_type_id": expense_type.id,
-                "company_id": self.company.id,
-            }
+            {"code": "600099", "name": "Purchases", "account_type": "expense"}
         )
         service = account_model.create(
-            {
-                "code": "621099",
-                "name": "Leases",
-                "user_type_id": expense_type.id,
-                "company_id": self.company.id,
-            }
+            {"code": "621099", "name": "Leases", "account_type": "expense"}
         )
         invoice_previous_year = self._create_supplier_invoice(
             "2023-12-01", 1000, account=purchase
