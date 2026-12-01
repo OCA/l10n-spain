@@ -43,3 +43,10 @@ class TestStockPickingDecaBatch(TransactionCase):
         """Test report printing for batch"""
         report = self.env.ref("l10n_es_deca_oca_batch.action_report_deca_batch")
         self.assertTrue(report)
+
+    def test_02_render_report_batch(self):
+        """The batch report renders the DeCA of the pickings in the batch"""
+        self.picking.tractor_license_plate = "1111AAA"
+        report = self.env.ref("l10n_es_deca_oca_batch.action_report_deca_batch")
+        html, _ext = report._render_qweb_html(report.report_name, self.batch.ids)
+        self.assertIn("1111AAA", html.decode())

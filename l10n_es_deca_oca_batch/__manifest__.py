@@ -4,7 +4,7 @@
 {
     "name": "España - Reporte DeCA (Lotes)",
     "summary": "Impresión de DeCA desde Agrupaciones de Albaranes",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Stock",
     "website": "https://github.com/OCA/l10n-spain",
     "author": "Acysos S.L., Odoo Community Association (OCA)",
@@ -13,7 +13,6 @@
     "installable": True,
     "depends": [
         "l10n_es_deca_oca",
-        "stock_picking_batch",
     ],
     "data": [
         "report/stock_picking_batch_reports.xml",
