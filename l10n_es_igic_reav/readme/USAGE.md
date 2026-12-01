@@ -9,7 +9,7 @@ podremos asignar los impuestos REAV a los productos de la empresa:
 3.  Asignar el siguiente impuesto en el campo "Impuestos proveedor"
     *IGIC Soportado no deducible REAV*
 
-Tambien podemos asignar la posicion fiscal a los proveedores y clientes
+También podemos asignar la posición fiscal a los proveedores y clientes
 para cambiar los impuestos de compra y venta en las facturas:
 
 1.  Crear o ir a la ficha de un contacto

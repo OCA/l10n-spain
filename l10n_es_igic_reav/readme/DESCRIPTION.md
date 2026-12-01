@@ -10,4 +10,4 @@ en sus facturas, sino que se entenderá incluido en el precio final.
 Este módulo pretende ser una extensión del módulo l10n_es_reav aplicado a la
 localización canaria.
 
-`Ver enlace de la AEAT <https://sede.agenciatributaria.gob.es/Sede/iva/regimenes-tributacion-iva/regimen-especial-agencias-viajes.html>`
+[Ver enlace de la AEAT](https://sede.agenciatributaria.gob.es/Sede/iva/regimenes-tributacion-iva/regimen-especial-agencias-viajes.html)
