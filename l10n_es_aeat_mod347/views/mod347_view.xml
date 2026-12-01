@@ -15,6 +15,7 @@
                 <field name="operation_key" />
                 <field name="partner_vat" />
                 <field name="partner_id" />
+                <field name="bussiness_real_estate_rent" optional="show" />
                 <field name="amount" />
                 <field name="cash_amount" />
                 <field name="real_estate_transmissions_amount" />
@@ -269,6 +270,8 @@
             <list decoration-danger="check_ok==False">
                 <field name="partner_vat" select="1" />
                 <field name="partner_id" select="1" />
+                <field name="real_estate_id" optional="show" />
+                <field name="calculated" optional="hide" />
                 <field name="reference" select="2" />
                 <field name="amount" />
                 <field name="address" />
@@ -304,6 +307,7 @@
                 </group>
                 <group string="Real estate info">
                     <group>
+                        <field name="real_estate_id" />
                         <field name="situation" />
                         <field name="reference" />
                     </group>
