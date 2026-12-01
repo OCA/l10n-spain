@@ -193,7 +193,7 @@
                                             <span t-field="move.quantity" />
                                         </td>
                                         <td>
-                                            <span t-field="move.product_uom.name" />
+                                            <span t-field="move.uom_id.name" />
                                         </td>
                                         <td class="text-end"><span
                                             t-field="move.deca_weight"
