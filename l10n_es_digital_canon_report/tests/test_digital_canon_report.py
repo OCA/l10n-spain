@@ -94,10 +94,15 @@ class TestDigitalCanonReport(BaseCommon):
                 "product_id": cls.product.id,
             }
         )
-        cls.create_purchase_with_invoice(cls.vendor_es, cls.product, cls.lot_mobile_1)
+        cls.create_purchase_with_invoice(
+            cls.vendor_es,
+            cls.product,
+            cls.lot_mobile_1,
+            bill_name="TEST-CANON-BILL-0001",
+        )
 
     @classmethod
-    def create_purchase_with_invoice(self, vendor, product, lot, qty=1):
+    def create_purchase_with_invoice(self, vendor, product, lot, qty=1, bill_name=None):
         purchase = self.env["purchase.order"].create(
             {
                 "partner_id": vendor.id,
@@ -120,6 +125,7 @@ class TestDigitalCanonReport(BaseCommon):
         picking.button_validate()
         purchase.action_create_invoice()
         bill = purchase.invoice_ids
+        bill.name = bill_name
         bill.invoice_date = fields.Date.today()
         bill.action_post()
 
@@ -223,9 +229,9 @@ class TestDigitalCanonReport(BaseCommon):
         self.assertEqual(data_row[7], "Sí")
         self.assertEqual(data_row[8], "Test Vendor ES")
         self.assertEqual(data_row[9], "ESB87530432")
-        self.assertEqual(data_row[10], "BILL/2025/09/0001")
+        self.assertEqual(data_row[10], "TEST-CANON-BILL-0001")
         self.assertEqual(data_row[11], 0.0)
-        self.assertEqual(data_row[13], "BILL/2025/09/0001")
+        self.assertEqual(data_row[13], "TEST-CANON-BILL-0001")
         self.assertEqual(data_row[20], "Test Excepted Customer ES")
 
     def test_report_xlsx_sale_to_export_customer(self):
@@ -244,9 +250,9 @@ class TestDigitalCanonReport(BaseCommon):
         self.assertEqual(data_row[7], "Sí")
         self.assertEqual(data_row[8], "Test Vendor ES")
         self.assertEqual(data_row[9], "ESB87530432")
-        self.assertEqual(data_row[10], "BILL/2025/09/0001")
+        self.assertEqual(data_row[10], "TEST-CANON-BILL-0001")
         self.assertEqual(data_row[11], 0.0)
-        self.assertEqual(data_row[13], "BILL/2025/09/0001")
+        self.assertEqual(data_row[13], "TEST-CANON-BILL-0001")
         self.assertEqual(data_row[20], "Test Customer US")
 
     def test_report_xlsx_sale_backorder(self):
