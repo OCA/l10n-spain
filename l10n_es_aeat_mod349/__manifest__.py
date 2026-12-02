@@ -9,7 +9,7 @@
 
 {
     "name": "AEAT modelo 349",
-    "version": "19.0.1.1.5",
+    "version": "19.0.1.1.6",
     "author": "Tecnativa, ForgeFlow, Odoo Community Association (OCA)",
     "license": "AGPL-3",
     "category": "Localisation/Accounting",
