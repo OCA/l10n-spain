@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="paperformat_vat_book_received" model="report.paperformat">
+        <field name="name">VAT book received A4</field>
+        <field name="default" eval="False" />
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">52</field>
+        <field name="margin_bottom">32</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_line" eval="False" />
+        <field name="header_spacing">52</field>
+        <field name="dpi">90</field>
+    </record>
+    <record
+        id="l10n_es_vat_book.act_report_vat_book_invoices_received_pdf"
+        model="ir.actions.report"
+    >
+        <field name="paperformat_id" ref="paperformat_vat_book_received" />
+    </record>
+    <record
+        id="l10n_es_vat_book.act_report_vat_book_invoices_received_html"
+        model="ir.actions.report"
+    >
+        <field name="paperformat_id" ref="paperformat_vat_book_received" />
+    </record>
+    <template id="vat_book_received_tax_row">
+        <td id="data_summary_invoice_number" />
+        <td id="data_summary_invoice_date" />
+        <td id="data_summary_invoice_company" />
+        <td id="data_summary_invoice_vat" />
+        <td class="text-right" id="data_summary_base_amount">
+            <span
+                t-out="row['base_amount']"
+                t-options='{"widget": "monetary", "display_currency": o.company_id.currency_id}'
+            />
+        </td>
+        <td id="data_summary_tax_name" style="white-space: nowrap;">
+            <span t-out="row['tax_name']" />
+        </td>
+        <td class="text-right" id="data_summary_tax_amount">
+            <span
+                t-out="row['tax_amount']"
+                t-options='{"widget": "monetary", "display_currency": o.company_id.currency_id}'
+            />
+        </td>
+        <td class="text-right" id="data_summary_tax_total_amount">
+            <span
+                t-out="row['total_amount']"
+                t-options='{"widget": "monetary", "display_currency": o.company_id.currency_id}'
+            />
+        </td>
+    </template>
+    <template
+        id="report_vat_book_invoices_received_document_sii"
+        inherit_id="l10n_es_vat_book.report_vat_book_invoices_received_document"
+        priority="99"
+    >
+        <xpath
+            expr="//table[@id='detail_table']//tr[@t-foreach='o.received_line_ids']"
+            position="attributes"
+        >
+            <attribute
+                name="t-foreach"
+            >o._received_report_lines(False, 'received')</attribute>
+        </xpath>
+        <xpath
+            expr="//table[@id='rectification_invoices_received_detail_table']//tr[@t-foreach='o.rectification_received_line_ids']"
+            position="attributes"
+        >
+            <attribute
+                name="t-foreach"
+            >o._received_report_lines(False, 'rectification_received')</attribute>
+        </xpath>
+        <xpath expr="//div[@id='title_summary_invoices']/.." position="before">
+            <t t-if="o._received_report_lines(True)">
+                <div
+                    id="later_deduction_block"
+                    style="display: block; clear: both; width: 100%; page-break-before: always;"
+                >
+                    <h4
+                        id="title_later_deduction"
+                        style="margin-top: 16px;"
+                    >Later deduction</h4>
+                    <table
+                        class="table table-sm"
+                        id="later_deduction_table"
+                        style="width: 100%;"
+                    >
+                        <thead>
+                            <tr style="font-weight: bold;">
+                                <td>Number</td>
+                                <td>Issue Date</td>
+                                <td>Company Name</td>
+                                <td>VAT</td>
+                                <td class="text-right">Base</td>
+                                <td>Tax</td>
+                                <td class="text-right">Fee</td>
+                                <td class="text-right">Total</td>
+                                <td>Year</td>
+                                <td>Period</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="o._received_report_lines(True)" t-as="l">
+                                <tr
+                                    t-foreach="l.tax_line_ids"
+                                    t-as="tax"
+                                    style="page-break-inside: avoid;"
+                                >
+                                    <td>
+                                        <span t-if="not tax_index" t-field="l.ref" />
+                                    </td>
+                                    <td style="white-space: nowrap;">
+                                        <span
+                                            t-if="not tax_index"
+                                            t-out="o._format_date(l.invoice_date)"
+                                        />
+                                    </td>
+                                    <td>
+                                        <span
+                                            t-if="not tax_index"
+                                            t-field="l.partner_id.name"
+                                        />
+                                    </td>
+                                    <td style="white-space: nowrap;">
+                                        <span
+                                            t-if="not tax_index"
+                                            t-field="l.vat_number"
+                                        />
+                                    </td>
+                                    <td class="text-right" style="white-space: nowrap;">
+                                        <span
+                                            t-field="tax.base_amount"
+                                            t-options='{"widget": "monetary", "display_currency": o.company_id.currency_id}'
+                                        />
+                                    </td>
+                                    <td>
+                                        <span t-field="tax.tax_id.name" />
+                                    </td>
+                                    <td class="text-right" style="white-space: nowrap;">
+                                        <span
+                                            t-field="tax.tax_amount"
+                                            t-options='{"widget": "monetary", "display_currency": o.company_id.currency_id}'
+                                        />
+                                    </td>
+                                    <td class="text-right" style="white-space: nowrap;">
+                                        <span
+                                            t-field="tax.total_amount"
+                                            t-options='{"widget": "monetary", "display_currency": o.company_id.currency_id}'
+                                        />
+                                    </td>
+                                    <td style="white-space: nowrap;">
+                                        <span
+                                            t-if="not tax_index"
+                                            t-field="l.sii_ejercicio_deduccion"
+                                        />
+                                    </td>
+                                    <td style="white-space: nowrap;">
+                                        <span
+                                            t-if="not tax_index"
+                                            t-field="l.sii_periodo_deduccion"
+                                        />
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </xpath>
+        <xpath
+            expr="//table[@id='table_summary_invoices']/tbody/tr[@t-foreach='o.received_tax_summary_ids']"
+            position="replace"
+        >
+            <tr t-foreach="o._received_report_tax_rows(False)" t-as="row">
+                <t t-call="l10n_es_vat_book_sii.vat_book_received_tax_row" />
+            </tr>
+            <t t-if="o._received_report_tax_rows(True)">
+                <tr>
+                    <td
+                        colspan="8"
+                        style="background-color: #fff6d1; font-weight: bold;"
+                    >Later deduction</td>
+                </tr>
+                <tr
+                    t-foreach="o._received_report_tax_rows(True)"
+                    t-as="row"
+                    style="background-color: #fff6d1;"
+                >
+                    <t t-call="l10n_es_vat_book_sii.vat_book_received_tax_row" />
+                </tr>
+                <tr>
+                    <td colspan="8" />
+                </tr>
+            </t>
+        </xpath>
+        <xpath
+            expr="//table[@id='table_summary_invoices']/tbody/tr[@t-foreach='o.received_summary_ids']"
+            position="replace"
+        >
+            <tr t-foreach="o._received_report_total_rows()" t-as="total">
+                <td colspan="4" style="white-space: nowrap;">
+                    <strong t-out="total['label']" />
+                </td>
+                <td class="text-right">
+                    <span
+                        t-out="total['base_amount']"
+                        t-options='{"widget": "monetary", "display_currency": o.company_id.currency_id}'
+                    />
+                </td>
+                <td />
+                <td class="text-right">
+                    <span
+                        t-out="total['tax_amount']"
+                        t-options='{"widget": "monetary", "display_currency": o.company_id.currency_id}'
+                    />
+                </td>
+                <td class="text-right">
+                    <span
+                        t-out="total['total_amount']"
+                        t-options='{"widget": "monetary", "display_currency": o.company_id.currency_id}'
+                    />
+                </td>
+            </tr>
+        </xpath>
+    </template>
+</odoo>
