@@ -73,6 +73,43 @@ class TestL10nEsAeatMod303VatProrate(TestL10nEsAeatMod303Base):
             self.model303_4t.move_id.line_ids.filtered(lambda x: x.debit == 2.1)
         )
 
+    def test_model_303_prorate_compensation(self):
+        """The quota of previous periods to compensate [78] is limited to the
+        result with the regularization of the definitive prorate [44]."""
+        # Company data are set by an administrator
+        self.company.sudo().write(
+            {
+                "with_vat_prorate": True,
+                "vat_prorate_ids": [
+                    Command.create({"date": "2024-01-01", "vat_prorate": 50}),
+                ],
+            }
+        )
+        # A sale refunded in 3T leaves 210 to compensate
+        invoice = self._invoice_sale_create("2024-05-01")
+        self._invoice_refund(invoice, "2024-08-01")
+        model303_3t = self.model303.copy(
+            {
+                "name": "9990000000307",
+                "period_type": "3T",
+                "date_start": "2024-07-01",
+                "date_end": "2024-09-30",
+            }
+        )
+        model303_3t.button_calculate()
+        model303_3t.button_confirm()
+        self.assertEqual(model303_3t.resultado_liquidacion, -210)
+        self._invoice_sale_create("2024-11-01")
+        self._invoice_purchase_create("2024-11-01")
+        self.model303_4t.vat_prorate_percent = 100
+        self.model303_4t.button_calculate()
+        # 50 % of 105 in 4T
+        self.assertEqual(self.model303_4t.casilla_44, 52.5)
+        self.assertEqual(self.model303_4t.casilla_46, 105)
+        self.assertEqual(self.model303_4t.potential_cuota_compensar, 210)
+        self.assertEqual(self.model303_4t.cuota_compensar, 105)
+        self.assertEqual(self.model303_4t.resultado_liquidacion, 0)
+
     def test_model_303_with_special_prorate_default(self):
         # Set vat prorate configuration for company
         self.company.write(
