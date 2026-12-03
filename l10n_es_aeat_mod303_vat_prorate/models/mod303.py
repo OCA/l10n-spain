@@ -140,6 +140,14 @@ class L10nEsAeatMod303Report(models.Model):
             if report.period_type not in {"4T", "12"} or not report.with_vat_prorate:
                 continue
             report._calculate_casilla_44_mod303_vat_prorate()
+            # The quota to compensate [78] is limited to the result, which [44]
+            # changes after l10n_es_aeat_mod303 calculated it
+            if not report.return_last_period:
+                report.cuota_compensar = 0
+                report.cuota_compensar = max(
+                    0,
+                    min(report.potential_cuota_compensar, report.resultado_liquidacion),
+                )
             account_number = "6391%" if report.casilla_44 >= 0 else "6341%"
             # Choose default account according result
             report.prorate_account_id = self.env["account.account"].search(
