@@ -114,6 +114,38 @@ class TestL10nEsAeatMod303VatProrate(TestL10nEsAeatMod303Base):
         # 1 % of 189 in 1T and of 94.5 in 4T
         self.assertEqual(self.model303_4t.casilla_44, -3.15)
 
+    def test_model_303_prorate_compensation(self):
+        """The quota of previous periods to compensate [78] is limited to the
+        result with the regularization of the definitive prorate [44]."""
+        self._set_general_prorate("2024-01-01", 50)
+        self._invoice_purchase_create(
+            "2024-08-01", self._purchase_lines(("P_IVA21_BC", 2000))
+        )
+        model303_3t = self.model303.copy(
+            {
+                "name": "9990000000307",
+                "period_type": "3T",
+                "date_start": "2024-07-01",
+                "date_end": "2024-09-30",
+            }
+        )
+        model303_3t.button_calculate()
+        model303_3t.button_confirm()
+        self.assertEqual(model303_3t.resultado_liquidacion, -210)
+        self._invoice_sale_create("2024-11-01")
+        self._invoice_purchase_create(
+            "2024-11-01", self._purchase_lines(("P_IVA21_BC", 400))
+        )
+        self.model303_4t.vat_prorate_percent = 100
+        self.model303_4t.button_calculate()
+        # 50 % of 420 in 3T and of 84 in 4T
+        self.assertEqual(self.model303_4t.casilla_44, 252)
+        self.assertEqual(self.model303_4t.total_deducir, 294)
+        self.assertEqual(self.model303_4t.casilla_46, -84)
+        self.assertEqual(self.model303_4t.potential_cuota_compensar, 210)
+        self.assertEqual(self.model303_4t.cuota_compensar, 0)
+        self.assertEqual(self.model303_4t.resultado_liquidacion, -84)
+
     def test_model_303_with_prorate_non_deductible_line(self):
         """Fuel of a car used 50 % in the activity (art. 95 LIVA) with a prorate of
         80 %: [29] has the prorate of the quota left deductible (art. 104.Uno
