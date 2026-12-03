@@ -505,6 +505,13 @@ class L10nEsAeatMod303Report(models.Model):
     def calculate(self):
         self.cuota_compensar = 0
         res = super().calculate()
+        self._calculate_cuota_compensar()
+        return res
+
+    def _calculate_cuota_compensar(self):
+        """Set the quota of previous periods to compensate [78], limited to the
+        result of the declaration, so the boxes that change the result must be
+        calculated before."""
         for mod303 in self:
             prev_reports = self.search(
                 [
@@ -541,7 +548,6 @@ class L10nEsAeatMod303Report(models.Model):
             else:
                 cuota_compensar = 0
             mod303.cuota_compensar = cuota_compensar
-        return res
 
     def button_confirm(self):
         """Check records"""
