@@ -147,9 +147,9 @@ class L10nEsAeatMod303Report(models.Model):
         else:
             self._general_prorate_method()
 
-    def calculate(self):
-        """Calculate the field 44 according the definitive one and adjust results."""
-        res = super().calculate()
+    def _calculate_cuota_compensar(self):
+        """Calculate the field 44 according the definitive prorate before the
+        quota to compensate, which is limited to the result with [44]."""
         for report in self:
             report.casilla_44 = 0
             if report.period_type not in {"4T", "12"} or not report.with_vat_prorate:
@@ -164,7 +164,7 @@ class L10nEsAeatMod303Report(models.Model):
                 ],
                 limit=1,
             )
-        return res
+        return super()._calculate_cuota_compensar()
 
     def _get_move_line_domain(self, date_start, date_end, map_line):
         """Restrict the deductible taxes to the lines that are not prorate ones."""
