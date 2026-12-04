@@ -3,8 +3,10 @@
 
 import base64
 import contextlib
+import hashlib
 import logging
 import os
+import shlex
 import subprocess
 import tempfile
 import zipfile
@@ -144,9 +146,7 @@ class L10nEsAtcReport(models.AbstractModel):
         )
         cmd = self._atc_make_cmd(dir_paths, filename, jar_filename, main_class)
         try:
-            result = subprocess.run(
-                " ".join(cmd), shell=True, capture_output=True, text=True
-            )
+            result = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
             if result.returncode != 0:
                 raise UserError(
                     self.env._(
@@ -219,25 +219,50 @@ class L10nEsAtcReport(models.AbstractModel):
         servicio_path = dir_paths["servicio_path"]
         jar_attachment = self._get_or_download_atc_jar(jar_filename)
         jar_path = jar_attachment._full_path(jar_attachment.store_fname)
+        # Build an argument list and run it without a shell (see _atc_run_cmd).
+        # java_param is split into individual tokens so its value cannot inject
+        # extra shell commands, and the paths are passed verbatim as arguments.
         cmd = [
-            "java ",
-            java_param,
-            f" -cp {jar_path}",
+            "java",
+            *shlex.split(java_param or ""),
+            "-cp",
+            jar_path,
             main_class,
-            f'/E:"{xml_path}"',
-            f'/R:"{errores_path}"',
-            f'/F:"{control_path}"',
-            f'/S:"{self.output_type}"',
-            f'/T:"{resultado_path}"',
-            f'/P:"{filename}"',
-            '/N:"N"',
-            f'/W:"{servicio_path}"',
+            f"/E:{xml_path}",
+            f"/R:{errores_path}",
+            f"/F:{control_path}",
+            f"/S:{self.output_type}",
+            f"/T:{resultado_path}",
+            f"/P:{filename}",
+            "/N:N",
+            f"/W:{servicio_path}",
         ]
         return cmd
 
+    def _atc_jar_sha256(self, content):
+        """Return the SHA-256 hex digest of the given binary content."""
+        return hashlib.sha256(content).hexdigest()
+
+    def _atc_jar_sha256_param_key(self, jar_filename):
+        """Config parameter key that stores the trusted hash of a JAR.
+
+        Only members of ``base.group_system`` can read or write
+        ``ir.config_parameter``, so this value cannot be tampered with by a
+        regular user. It is written exclusively by this model right after a
+        successful download from the official ATC URL.
+        """
+        return f"l10n_es_atc.jar_sha256.{jar_filename}"
+
     def _get_or_download_atc_jar(self, jar_filename, timeout=60):
         """
-        Get the ATC jar file from the database or download it from the server
+        Get the ATC jar file from the database or download it from the server.
+
+        Security: a cached JAR is executed only when its content matches the
+        trusted SHA-256 stored in ``ir.config_parameter``. When no trusted
+        hash exists yet, every cached attachment is ignored and the JAR is
+        re-downloaded from the official URL, so a JAR planted by a user (for
+        example an ``ir.attachment`` with the expected name) is never run.
+
         :param timeout: max timeout for the request"""
         url = ATC_JAR_URL.get(self._aeat_number)
         if not url:
@@ -248,9 +273,24 @@ class L10nEsAtcReport(models.AbstractModel):
                     self._aeat_number,
                 )
             )
-        attachment = self.env["ir.attachment"].search(
-            [("name", "=", jar_filename)], limit=1
-        )
+        irc_param = self.env["ir.config_parameter"].sudo()
+        param_key = self._atc_jar_sha256_param_key(jar_filename)
+        trusted_hash = irc_param.get_param(param_key)
+        Attachment = self.env["ir.attachment"].sudo()
+        attachment = None
+        if trusted_hash:
+            # Trust only a cached attachment whose content matches the hash
+            # saved on the last official download. Any other same-named
+            # attachment (e.g. one planted by a user) is discarded here.
+            candidates = Attachment.search(
+                [
+                    ("name", "=", jar_filename),
+                    ("res_model", "=", self._name),
+                ]
+            )
+            attachment = candidates.filtered(
+                lambda a: self._atc_jar_sha256(a.raw) == trusted_hash
+            )[:1]
         if attachment:
             # Check if there's a newer version available using HEAD request
             try:
@@ -262,9 +302,7 @@ class L10nEsAtcReport(models.AbstractModel):
                     if server_date and server_date.replace(
                         tzinfo=None
                     ) > attachment.create_date.replace(tzinfo=None):
-                        # Server version is newer,
-                        # delete old attachment to force re-download
-                        attachment.unlink()
+                        # Server version is newer, force re-download.
                         attachment = None
 
             except Exception as error:
@@ -278,7 +316,8 @@ class L10nEsAtcReport(models.AbstractModel):
                 )
             if attachment:
                 return attachment
-        # If no attachment exists or need to download new version
+        # No trusted hash, no matching cached JAR, or a newer version exists:
+        # download a fresh copy from the official URL.
         try:
             response = requests.get(url, timeout=timeout)
             response.raise_for_status()
@@ -313,14 +352,25 @@ class L10nEsAtcReport(models.AbstractModel):
                     url=url,
                 )
             )
-        # Save the jar file in the database
-        return self.env["ir.attachment"].create(
+        # Save the jar file in the database and record its trusted hash.
+        # Remove any previous cached copy (same name and res_model) so the
+        # cache does not accumulate stale duplicates.
+        Attachment.search(
+            [("name", "=", jar_filename), ("res_model", "=", self._name)]
+        ).unlink()
+        attachment = Attachment.create(
             {
                 "name": jar_filename,
                 "raw": jar_content,
+                # Scope the JAR to this model so finding and deleting old copies
+                # never touches same-named attachments from elsewhere
+                "res_model": self._name,
+                "res_id": 0,
                 "company_id": False,
             }
         )
+        irc_param.set_param(param_key, self._atc_jar_sha256(jar_content))
+        return attachment
 
     def _atc_get_report_data(self, dir_paths, file_name):
         """
