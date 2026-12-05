@@ -12,6 +12,8 @@ from .aeat_address_types import AEAT_ADDRESS_TYPES
 
 # Provinces with their own cadastre: Basque Country and Navarre
 FORAL_STATE_CODES = ("BI", "NA", "SS", "VI")
+# Situation of the model 180 list in the one of the SII (L6) and the model 347
+SITUATION_180_TO_SII_347 = {"1": "1", "2": "2", "3": "2", "4": "3"}
 
 
 class L10nEsAeatRealEstate(models.Model):
@@ -105,7 +107,8 @@ class L10nEsAeatRealEstate(models.Model):
     )
     municipality = fields.Char(
         size=30,
-        help="Name of the municipality, when the city is a locality of another one.",
+        help="Name of the municipality, when the city is a locality of another "
+        "one. The models 180 and 347 take the city when it is empty.",
     )
     municipality_code = fields.Char(
         string="INE Municipality Code",
@@ -213,6 +216,33 @@ class L10nEsAeatRealEstate(models.Model):
     def _is_in_spain(self):
         self.ensure_one()
         return not self.country_id or self.country_id.code == "ES"
+
+    def _get_sii_347_situation(self):
+        """Situation in the list of the SII (L6) and the model 347, which
+        joins the Basque Country and Navarre and adds the real estates abroad,
+        taken from the situation of the model 180 so a manual one is kept."""
+        self.ensure_one()
+        if not self._is_in_spain():
+            return "4"
+        return SITUATION_180_TO_SII_347.get(self.real_estate_situation, "3")
+
+    def _get_aeat_location(self):
+        """Locality, municipality, INE municipality code, province code and zip
+        of the address of the models 180 and 347. The locality is only given
+        when it is not the municipality, and the province is the numeric code
+        of the INE, not the code of the state."""
+        self.ensure_one()
+        municipality = self.municipality or self.city or ""
+        in_spain = self._is_in_spain()
+        return {
+            "locality": self.city if self.city != municipality else "",
+            "municipality": municipality,
+            "municipality_code": self.municipality_code or "",
+            "province_code": (
+                (self.municipality_code or self.zip or "")[:2] if in_spain else ""
+            ),
+            "zip": self.zip or "",
+        }
 
     def _has_dgc_reference(self):
         """The cadastral reference is given by the Spanish General Directorate
