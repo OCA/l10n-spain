@@ -6,6 +6,7 @@ import re
 
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.tools import SQL
 
 from .aeat_address_types import AEAT_ADDRESS_TYPES
 
@@ -32,7 +33,8 @@ class L10nEsAeatRealEstate(models.Model):
     )
     owned_by_company = fields.Boolean(
         compute="_compute_owned_by_company",
-        store=True,
+        compute_sql="_compute_sql_owned_by_company",
+        compute_sudo=True,
         help="The owner of the real estate is its company, as the premises it "
         "leases to the partner of an invoice.",
     )
@@ -161,6 +163,10 @@ class L10nEsAeatRealEstate(models.Model):
     def _compute_owned_by_company(self):
         for rec in self:
             rec.owned_by_company = rec.partner_id == rec.company_id.partner_id
+
+    def _compute_sql_owned_by_company(self, table):
+        # The same comparison in SQL, so searching the field gives what it shows
+        return SQL("%s = %s", table.partner_id, table.company_id.partner_id)
 
     @api.constrains("municipality_code", "zip", "country_id")
     def _check_municipality_code(self):
