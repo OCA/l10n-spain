@@ -207,6 +207,26 @@ class TestL10nEsAeatMod349Flows(TestL10nEsAeatModBase):
                 report.button_confirm()
                 self.assertEqual(self._export_boe(report)[0][120:122], expected)
 
+    def test_boe_export_frequency_change(self):
+        """Position 186 carries an X in the monthly declaration of the first two
+        months of a quarter, when the declarant changes from quarterly to monthly."""
+        self._sale("2025-02-10", self._get_taxes("S_IVA0_G_I"), 60000)
+        for number, frequency_change, expected in (
+            ("3490000000021", False, " "),
+            ("3490000000022", True, "X"),
+        ):
+            with self.subTest(frequency_change=frequency_change):
+                report = self._create_report(
+                    "02",
+                    "2025-01-01",
+                    "2025-02-28",
+                    name=number,
+                    frequency_change=frequency_change,
+                )
+                report.button_calculate()
+                report.button_confirm()
+                self.assertEqual(self._export_boe(report)[0][185], expected)
+
     def test_substitution_key_c(self):
         """A substitution under a call-off stock arrangement (key C) is declared
         for the replaced recipient, the partner of the invoice, with the
