@@ -227,6 +227,26 @@ class TestL10nEsAeatMod349Flows(TestL10nEsAeatModBase):
                 report.button_confirm()
                 self.assertEqual(self._export_boe(report)[0][185], expected)
 
+    def test_confirmed_declaration_readonly(self):
+        """The options and the records of a declaration can be changed after
+        computing it, but not once it is confirmed."""
+        self._sale("2025-01-10", self._get_taxes("S_IVA0_G_I"), 1000)
+        report = self._create_report("01", "2025-01-01", "2025-01-31")
+        report.button_calculate()
+        with Form(report, view=self.form_view) as form:
+            form.frequency_change = True
+            self.assertFalse(form._get_modifier("partner_record_ids", "readonly"))
+        report.button_confirm()
+        with Form(report, view=self.form_view) as form:
+            for field in (
+                "frequency_change",
+                "partner_record_ids",
+                "partner_record_detail_ids",
+                "partner_refund_ids",
+                "partner_refund_detail_ids",
+            ):
+                self.assertTrue(form._get_modifier(field, "readonly"), field)
+
     def test_substitution_key_c(self):
         """A substitution under a call-off stock arrangement (key C) is declared
         for the replaced recipient, the partner of the invoice, with the
