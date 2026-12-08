@@ -189,6 +189,24 @@ class TestL10nEsAeatMod349Flows(TestL10nEsAeatModBase):
         self.assertEqual(refund[152:165], "0000000000000")
         self.assertEqual(refund[165:178], "0000000100000")
 
+    def test_boe_export_statement_type(self):
+        """Position 121 carries the C of a complementary declaration and 122 the S
+        of a substitutive one."""
+        self._sale("2025-01-10", self._get_taxes("S_IVA0_G_I"), 1000)
+        for number, statement_type, expected in (
+            ("3490000000011", "N", "  "),
+            ("3490000000012", "C", "C "),
+            ("3490000000013", "S", " S"),
+        ):
+            with self.subTest(statement_type=statement_type):
+                vals = {"name": number, "statement_type": statement_type}
+                if statement_type != "N":
+                    vals["previous_number"] = "3490000000001"
+                report = self._create_report("01", "2025-01-01", "2025-01-31", **vals)
+                report.button_calculate()
+                report.button_confirm()
+                self.assertEqual(self._export_boe(report)[0][120:122], expected)
+
     def test_substitution_key_c(self):
         """A substitution under a call-off stock arrangement (key C) is declared
         for the replaced recipient, the partner of the invoice, with the
