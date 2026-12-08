@@ -20,3 +20,9 @@ Consideraciones importantes:
   la base del impuesto. Para cambiarla o declarar un impuesto propio,
   basta con poner esa etiqueta en el impuesto. Las facturas marcadas como
   operación triangular se declaran con la clave T.
+- En la clave C (sustituciones en acuerdos de ventas de bienes en
+  consigna), la empresa de la factura es el destinatario sustituido. Tras
+  calcular, se indica el empresario sustituto en cada registro de clave
+  C; se mantiene al volver a calcular, y las rectificaciones toman el de
+  la declaración que corrigen. Debe ser del mismo Estado miembro que el
+  sustituido.

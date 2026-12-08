@@ -122,6 +122,12 @@ Consideraciones importantes:
   la base del impuesto. Para cambiarla o declarar un impuesto propio,
   basta con poner esa etiqueta en el impuesto. Las facturas marcadas
   como operación triangular se declaran con la clave T.
+- En la clave C (sustituciones en acuerdos de ventas de bienes en
+  consigna), la empresa de la factura es el destinatario sustituido.
+  Tras calcular, se indica el empresario sustituto en cada registro de
+  clave C; se mantiene al volver a calcular, y las rectificaciones toman
+  el de la declaración que corrigen. Debe ser del mismo Estado miembro
+  que el sustituido.
 
 Known issues / Roadmap
 ======================
@@ -130,8 +136,8 @@ Known issues / Roadmap
   factura quedarán descolgadas y no se presentarán en el 349.
 - Añadir aclaración de cuál es el error en los registros.
 - En la clave C (sustituciones en acuerdos de ventas de bienes en
-  consigna) no se rellenan el NIF ni el nombre del empresario sustituto
-  (posiciones 179 a 235 del registro de operador intracomunitario).
+  consigna) el empresario sustituto se indica en el registro de la
+  declaración, así que admite uno solo por operador y periodo.
 
 Bug Tracker
 ===========
