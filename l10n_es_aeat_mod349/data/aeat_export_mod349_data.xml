@@ -196,7 +196,8 @@
         <field
             name="name"
         >Indicador cambio periodicidad en la obligación a declarar</field>
-        <field name="fixed_value" />
+        <field name="expression">${object.frequency_change and 'X' or ''}</field>
+        <field name="export_type">string</field>
         <field name="size">1</field>
         <field name="alignment">left</field>
     </record>
