@@ -226,7 +226,7 @@
                         <group string="Options" colspan="4">
                             <field
                                 name="frequency_change"
-                                readonly="state == 'confirmed'"
+                                readonly="state not in ('draft', 'calculated')"
                             />
                         </group>
                     </page>
@@ -239,7 +239,7 @@
                         <separator string="Details" />
                         <field
                             name="partner_record_detail_ids"
-                            readonly="state == 'confirmed'"
+                            readonly="state not in ('draft', 'calculated')"
                         />
                     </page>
                     <page string="Refunds from other periods">
@@ -251,7 +251,7 @@
                         <separator string="Details" />
                         <field
                             name="partner_refund_detail_ids"
-                            readonly="state == 'confirmed'"
+                            readonly="state not in ('draft', 'calculated')"
                         />
                     </page>
                 </notebook>
