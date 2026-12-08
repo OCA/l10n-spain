@@ -48,7 +48,6 @@ class Mod349(models.Model):
         comodel_name="l10n.es.aeat.mod349.partner_record",
         inverse_name="report_id",
         string="Partner records",
-        readonly=True,
     )
     partner_record_detail_ids = fields.One2many(
         comodel_name="l10n.es.aeat.mod349.partner_record_detail",
@@ -59,7 +58,6 @@ class Mod349(models.Model):
         comodel_name="l10n.es.aeat.mod349.partner_refund",
         inverse_name="report_id",
         string="Partner refund IDS",
-        readonly=True,
     )
     partner_refund_detail_ids = fields.One2many(
         comodel_name="l10n.es.aeat.mod349.partner_refund_detail",
@@ -284,9 +282,15 @@ class Mod349(models.Model):
                 # Without a previous declaration, each origin invoice adds its
                 # own amount to the period
                 data[key]["original_amount"] += origin_amount
+            # A rectification of key C keeps the substitute declared
+            declared_records = original_details.partner_record_id
             key_vals = data.setdefault(
                 key,
-                {"original_amount": origin_amount, "refund_details": refund_detail_obj},
+                {
+                    "original_amount": origin_amount,
+                    "refund_details": refund_detail_obj,
+                    "substitute": declared_records.substitute_partner_id[:1],
+                },
             )
             key_vals["refund_details"] += refund_details
         for key, key_vals in data.items():
@@ -301,6 +305,7 @@ class Mod349(models.Model):
                     "total_origin_amount": key_vals["original_amount"],
                     "period_type": period_type,
                     "year": year,
+                    "substitute_partner_id": key_vals["substitute"].id,
                 }
             )
             key_vals["refund_details"].write({"refund_id": partner_refund.id})
@@ -350,9 +355,29 @@ class Mod349(models.Model):
         self.partner_record_detail_ids.unlink()
         self.partner_refund_detail_ids.unlink()
 
+    def _get_349_substitutes(self):
+        """Substitutes entered in the records of key C, by the values that
+        identify each record, to keep them when the report is computed again."""
+        self.ensure_one()
+        return {
+            (record._name, record.partner_id, *record._get_349_record_key()): (
+                record.substitute_partner_id
+            )
+            for record in [*self.partner_record_ids, *self.partner_refund_ids]
+            if record.substitute_partner_id
+        }
+
+    def _set_349_substitutes(self, substitutes):
+        self.ensure_one()
+        for record in [*self.partner_record_ids, *self.partner_refund_ids]:
+            key = (record._name, record.partner_id, *record._get_349_record_key())
+            if key in substitutes:
+                record.substitute_partner_id = substitutes[key]
+
     def calculate(self):
         """Computes the records in report."""
         self.ensure_one()
+        substitutes = self._get_349_substitutes()
         self._cleanup_report()
         taxes = self._get_taxes()
         # Get all the account moves
@@ -379,6 +404,7 @@ class Mod349(models.Model):
         self._create_349_details(move_lines)
         self._create_349_invoice_records()
         self._create_349_refund_records()
+        self._set_349_substitutes(substitutes)
         self.env.flush_all()
         return True
 
@@ -398,16 +424,16 @@ class Mod349(models.Model):
                 if not partner_record.partner_record_ok:
                     raise exceptions.UserError(
                         self.env._(
-                            "All partner records fields (country, VAT number) "
-                            "must be filled."
+                            "All partner records fields (country, VAT number "
+                            "and, in key C, the substitute) must be filled."
                         )
                     )
             for partner_record in item.partner_refund_ids:
                 if not partner_record.partner_refund_ok:
                     raise exceptions.UserError(
                         self.env._(
-                            "All partner refunds fields (country, VAT number) "
-                            "must be filled."
+                            "All partner refunds fields (country, VAT number "
+                            "and, in key C, the substitute) must be filled."
                         )
                     )
 
@@ -442,16 +468,48 @@ class Mod349PartnerRecord(models.Model):
             allfields=["l10n_es_aeat_349_operation_key"],
         )["l10n_es_aeat_349_operation_key"]["selection"]
 
-    def _get_and_assign_country_code(self, record):
+    @api.model
+    def _get_aeat_349_country_code(self, partner):
+        """Country code of the VAT number of the partner as the 349 expects it"""
         # Get country code from partner in a first place
-        country_code = record.partner_id._parse_aeat_vat_info()[0]
+        country_code = partner._parse_aeat_vat_info()[0]
 
         # Map country code with _map_aeat_country_code
         # and then to ISO code with _map_aeat_country_iso_code
-        country_code = record.partner_id._map_aeat_country_code(country_code)
+        country_code = partner._map_aeat_country_code(country_code)
         country = self.env["res.country"].search([("code", "=", country_code)])
         if country:
-            country_code = record.partner_id._map_aeat_country_iso_code(country)
+            country_code = partner._map_aeat_country_iso_code(country)
+        return country_code
+
+    @api.model
+    def _get_aeat_349_vat(self, partner):
+        """Country code and number of the VAT number of the partner, as the 349
+        expects them in the substitute of key C"""
+        if not partner:
+            return ""
+        country_code = self._get_aeat_349_country_code(partner)
+        return f"{country_code}{partner._parse_aeat_vat_info()[-1]}"
+
+    @api.model
+    def _get_aeat_349_substitute_errors(self, record):
+        """Errors of the substitute, only filled in records of key C"""
+        if record.operation_key != "C":
+            return []
+        if not record.substitute_partner_id:
+            return [self.env._("Without substitute")]
+        if self._get_aeat_349_country_code(
+            record.substitute_partner_id
+        ) != self._get_aeat_349_country_code(record.partner_id):
+            return [self.env._("Substitute from another member state")]
+        return []
+
+    def _get_349_record_key(self):
+        """Values that identify the record in a report, besides its partner"""
+        return (self.operation_key,)
+
+    def _get_and_assign_country_code(self, record):
+        country_code = self._get_aeat_349_country_code(record.partner_id)
 
         # If country code is found, and it's not in the VAT, assign it
         if country_code and not record.partner_vat.startswith(country_code):
@@ -473,7 +531,9 @@ class Mod349PartnerRecord(models.Model):
                 errors.append(self.env._("Country code not found in Europe"))
         return errors
 
-    @api.depends("partner_vat", "country_id", "total_operation_amount")
+    @api.depends(
+        "partner_vat", "country_id", "total_operation_amount", "substitute_partner_id"
+    )
     def _compute_partner_record_ok(self):
         """Checks if all line fields are filled."""
         for record in self:
@@ -488,6 +548,7 @@ class Mod349PartnerRecord(models.Model):
                 errors.append(self.env._("Negative amount"))
             if record.partner_vat:
                 errors = self._process_vat(record, errors)
+            errors += self._get_aeat_349_substitute_errors(record)
             record.partner_record_ok = bool(not errors)
             record.error_text = ", ".join(errors)
 
@@ -505,6 +566,13 @@ class Mod349PartnerRecord(models.Model):
     operation_key = fields.Selection(
         selection=_selection_operation_key,
     )
+    substitute_partner_id = fields.Many2one(
+        comodel_name="res.partner",
+        string="Substitute",
+        help="Entrepreneur who replaces the partner as recipient of the goods "
+        "sent under a call-off stock arrangement (key C)",
+    )
+    substitute_vat = fields.Char(compute="_compute_substitute_vat")
     total_operation_amount = fields.Float(
         compute="_compute_total_operation_amount",
         store=True,
@@ -524,6 +592,11 @@ class Mod349PartnerRecord(models.Model):
         inverse_name="partner_record_id",
         string="Partner record detail IDS",
     )
+
+    @api.depends("substitute_partner_id.vat")
+    def _compute_substitute_vat(self):
+        for record in self:
+            record.substitute_vat = self._get_aeat_349_vat(record.substitute_partner_id)
 
     @api.depends("record_detail_ids")
     def _compute_total_operation_amount(self):
@@ -631,18 +704,43 @@ class Mod349PartnerRefund(models.Model):
         inverse_name="refund_id",
         string="Partner refund detail IDS",
     )
+    substitute_partner_id = fields.Many2one(
+        comodel_name="res.partner",
+        string="Substitute",
+        help="Entrepreneur who replaces the partner as recipient of the goods "
+        "sent under a call-off stock arrangement (key C)",
+    )
+    substitute_vat = fields.Char(compute="_compute_substitute_vat")
+
+    def _get_349_record_key(self):
+        """Values that identify the record in a report, besides its partner"""
+        return (self.operation_key, self.period_type, self.year)
+
+    @api.depends("substitute_partner_id.vat")
+    def _compute_substitute_vat(self):
+        record_obj = self.env["l10n.es.aeat.mod349.partner_record"]
+        for record in self:
+            record.substitute_vat = record_obj._get_aeat_349_vat(
+                record.substitute_partner_id
+            )
 
     @api.depends(
-        "partner_vat", "country_id", "total_operation_amount", "total_origin_amount"
+        "partner_vat",
+        "country_id",
+        "total_operation_amount",
+        "total_origin_amount",
+        "substitute_partner_id",
     )
     def _compute_partner_refund_ok(self):
         """Checks if partner refund line have all fields filled."""
+        record_obj = self.env["l10n.es.aeat.mod349.partner_record"]
         for record in self:
             record.partner_refund_ok = bool(
                 record.partner_vat
                 and record.country_id
                 and record.total_operation_amount >= 0.0
                 and record.total_origin_amount >= 0.0
+                and not record_obj._get_aeat_349_substitute_errors(record)
             )
 
     @api.depends("refund_detail_ids.amount_untaxed", "total_origin_amount")

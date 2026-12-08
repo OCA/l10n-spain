@@ -3,6 +3,7 @@
 
 from odoo import Command
 from odoo.exceptions import UserError
+from odoo.tests import Form
 from odoo.tests.common import tagged
 
 from odoo.addons.l10n_es_aeat.tests.test_l10n_es_aeat_mod_base import (
@@ -12,6 +13,10 @@ from odoo.addons.l10n_es_aeat.tests.test_l10n_es_aeat_mod_base import (
 
 @tagged("post_install", "-at_install")
 class TestL10nEsAeatMod349Flows(TestL10nEsAeatModBase):
+    # The declaration form extends the form of the AEAT reports: the action of the
+    # menu opens it, while a Form without view would take a generated one
+    form_view = "l10n_es_aeat_mod349.view_l10n_es_aeat_mod349_report_form"
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -183,6 +188,70 @@ class TestL10nEsAeatMod349Flows(TestL10nEsAeatModBase):
         self.assertEqual(refund[146:152], "202501")
         self.assertEqual(refund[152:165], "0000000000000")
         self.assertEqual(refund[165:178], "0000000100000")
+
+    def test_substitution_key_c(self):
+        """A substitution under a call-off stock arrangement (key C) is declared
+        for the replaced recipient, the partner of the invoice, with the
+        substitute of the same member state in positions 179-235."""
+        Partner = self.env["res.partner"]
+        substitute = Partner.create(
+            {
+                "name": "Substitute",
+                "vat": "BE0477472701",
+                "country_id": self.env.ref("base.be").id,
+            }
+        )
+        foreign = Partner.create(
+            {
+                "name": "Other state",
+                "vat": "FR40303265045",
+                "country_id": self.env.ref("base.fr").id,
+            }
+        )
+        invoice = self._sale("2025-01-10", self._get_taxes("S_IVA_0_BC_SUS"), 700)
+        report_1 = self._create_report("01", "2025-01-01", "2025-01-31")
+        report_1.button_calculate()
+        record = report_1.partner_record_ids
+        self.assertEqual(record.operation_key, "C")
+        self.assertEqual(record.partner_id, self.customer)
+        self.assertFalse(record.partner_record_ok)
+        self.assertEqual(record.error_text, "Without substitute")
+        with self.assertRaises(UserError):
+            report_1.button_confirm()
+        # The substitute is entered in the record from the declaration
+        with (
+            Form(report_1, view=self.form_view) as form,
+            form.partner_record_ids.edit(0) as line,
+        ):
+            line.substitute_partner_id = foreign
+        self.assertEqual(record.error_text, "Substitute from another member state")
+        with (
+            Form(report_1, view=self.form_view) as form,
+            form.partner_record_ids.edit(0) as line,
+        ):
+            self.assertTrue(line._get_modifier("partner_id", "readonly"))
+            line.substitute_partner_id = substitute
+        self.assertTrue(record.partner_record_ok)
+        # Computing again keeps the substitute entered
+        report_1.button_calculate()
+        self.assertEqual(report_1.partner_record_ids.substitute_partner_id, substitute)
+        report_1.button_confirm()
+        operator = self._export_boe(report_1)[1]
+        self.assertEqual(operator[132], "C")
+        self.assertEqual(operator[146:178], " " * 32)
+        self.assertEqual(operator[178:195], "BE0477472701     ")
+        self.assertEqual(operator[195:235].strip().upper(), "SUBSTITUTE")
+        self.assertEqual(operator[235:], " " * 265)
+        # The rectification takes the substitute of the corrected declaration
+        self._invoice_refund(invoice, "2025-02-10")
+        report_2 = self._create_report("02", "2025-02-01", "2025-02-28")
+        report_2.button_calculate()
+        self.assertEqual(report_2.partner_refund_ids.substitute_partner_id, substitute)
+        report_2.button_confirm()
+        refund = self._export_boe(report_2)[1]
+        self.assertEqual(refund[132], "C")
+        self.assertEqual(refund[178:195], "BE0477472701     ")
+        self.assertEqual(refund[195:235].strip().upper(), "SUBSTITUTE")
 
     def test_no_349_tags(self):
         """Without the 349 tags of Odoo core no tax has a key: the calculation
