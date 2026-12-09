@@ -4,12 +4,13 @@
 
 import base64
 from datetime import timedelta
+from decimal import ROUND_HALF_UP, Decimal
 from unittest import mock
 
 import xmlsig
 from lxml import etree
 
-from odoo import exceptions, fields
+from odoo import Command, exceptions, fields
 from odoo.tools.misc import mute_logger
 
 from odoo.addons.l10n_es_aeat.tests.test_l10n_es_aeat_certificate import (
@@ -234,7 +235,7 @@ class CommonTest(TestL10nEsAeatCertificateBase, TestL10nEsAeatModBase):
         self.refund_check_amount = ["-100.000000", "-100.000000", "-100.00", "-21.00"]
         self.refund_check_totals = ["-100.00", "-100.00", "-21.00", "-121.00"]
         self.hided_discount_check_amount = [
-            "133.217000",
+            "133.220000",
             "133.220000",
             "133.22",
             "27.98",
@@ -567,6 +568,7 @@ class CommonTest(TestL10nEsAeatCertificateBase, TestL10nEsAeatModBase):
             move.action_post()
             move.name = "2999/99999"
         facturae_xml = self._create_facturae_file(move)
+        self._check_euro_amounts(facturae_xml.find("Invoices/Invoice"))
         self.assertEqual(
             facturae_xml.xpath("//InvoiceLine/TotalCost")[0].text,
             wo_discount,
@@ -636,6 +638,188 @@ class CommonTest(TestL10nEsAeatCertificateBase, TestL10nEsAeatModBase):
         self.assertEqual(
             generated_facturae.xpath("//InvoiceTotals//TotalExecutableAmount")[0].text,
             ("%.2f" if version == "3_2" else "%.8f") % (float(total) - (sign * 5)),
+        )
+
+    def _check_euro_amounts(self, invoice):
+        # Annex II, rule 6 of Order HAP/492/2014. The XSD alone accepts
+        # fractional cents. Unit prices and rates may retain extra precision.
+        cent = Decimal("0.01")
+        gross = Decimal(0)
+        for line in invoice.findall("Items/InvoiceLine"):
+            unit = Decimal(line.findtext("UnitPriceWithoutTax"))
+            quantity = Decimal(line.findtext("Quantity"))
+            cost = Decimal(line.findtext("TotalCost"))
+            self.assertEqual(cost, (unit * quantity).quantize(cent, ROUND_HALF_UP))
+            discount = Decimal(line.findtext(".//DiscountAmount", "0"))
+            self.assertEqual(discount, discount.quantize(cent))
+            self.assertEqual(Decimal(line.findtext("GrossAmount")), cost - discount)
+            gross += cost - discount
+        totals = invoice.find("InvoiceTotals")
+        self.assertEqual(Decimal(totals.findtext("TotalGrossAmount")), gross)
+        self.assertEqual(Decimal(totals.findtext("TotalGrossAmountBeforeTaxes")), gross)
+        for node in invoice.xpath(".//TaxableBase | .//TaxAmount"):
+            amount = Decimal(node.findtext("TotalAmount"))
+            self.assertEqual(amount, amount.quantize(cent))
+            self.assertEqual(Decimal(node.findtext("EquivalentInEuros")), amount)
+        for group, field in (
+            ("TaxesOutputs", "TotalTaxOutputs"),
+            ("TaxesWithheld", "TotalTaxesWithheld"),
+        ):
+            path = f"{group}/Tax/TaxAmount/TotalAmount"
+            header = sum(Decimal(n.text) for n in invoice.findall(path))
+            lines = sum(
+                Decimal(n.text) for n in invoice.findall(f"Items/InvoiceLine/{path}")
+            )
+            self.assertEqual(lines, header)
+            self.assertEqual(Decimal(totals.findtext(field)), header)
+        output = Decimal(totals.findtext("TotalTaxOutputs"))
+        withheld = Decimal(totals.findtext("TotalTaxesWithheld"))
+        if gross > 0:
+            self.assertGreaterEqual(withheld, 0)
+        self.assertEqual(
+            Decimal(totals.findtext("InvoiceTotal")), gross + output - withheld
+        )
+
+    def _render_tax_test_invoice(self, move):
+        self._activate_certificate(self.certificate_password)
+        move.action_post()
+        invoice = self._create_facturae_file(move).find("Invoices/Invoice")
+        self._check_euro_amounts(invoice)
+        return invoice
+
+    def test_line_tax_rounding(self):
+        self.company.tax_calculation_rounding_method = "round_per_line"
+        withholding = self.tax.copy(
+            {"name": "Withholding", "amount": -15.0, "facturae_code": "04"}
+        )
+        self.move_line.write(
+            {
+                "price_unit": 1757.50,
+                "tax_ids": [Command.set((self.tax | withholding).ids)],
+            }
+        )
+        invoice = self._render_tax_test_invoice(self.move)
+        for group, expected in (
+            ("TaxesOutputs", "369.08"),
+            ("TaxesWithheld", "263.63"),
+        ):
+            with self.subTest(group=group):
+                path = f"{group}/Tax/TaxAmount"
+                for parent in (invoice, invoice.find("Items/InvoiceLine")):
+                    amount = parent.find(path)
+                    self.assertEqual(
+                        Decimal(amount.findtext("TotalAmount")), Decimal(expected)
+                    )
+                    self.assertEqual(amount.findtext("EquivalentInEuros"), expected)
+
+    def _check_split_tax(self, rounding, expected):
+        # Two identical lines give a one-cent difference between rounding methods.
+        self.company.tax_calculation_rounding_method = rounding
+        self.move_line.price_unit = 6097.74
+        self.move.invoice_line_ids = [
+            Command.create(
+                {
+                    "product_id": self.product.id,
+                    "price_unit": 6097.74,
+                    "tax_ids": [Command.set(self.tax.ids)],
+                }
+            )
+        ]
+        invoice = self._render_tax_test_invoice(self.move)
+        path = "TaxesOutputs/Tax/TaxAmount"
+        amounts = invoice.findall(f"Items/InvoiceLine/{path}")
+        values = [Decimal(node.findtext("TotalAmount")) for node in amounts]
+        self.assertCountEqual(values, [Decimal(value) for value in expected])
+        self.assertEqual(sum(values), Decimal(str(self.move.amount_tax)))
+
+    def test_refund_with_withholding(self):
+        self.company.tax_calculation_rounding_method = "round_globally"
+        withholding = self.tax.copy(
+            {"name": "Withholding", "amount": -15.0, "facturae_code": "04"}
+        )
+        self.refund_move.invoice_line_ids.write(
+            {
+                "price_unit": 1757.50,
+                "tax_ids": [Command.set((self.tax | withholding).ids)],
+            }
+        )
+        invoice = self._render_tax_test_invoice(self.refund_move)
+        self.assertEqual(
+            Decimal(invoice.findtext("InvoiceTotals/TotalTaxOutputs")),
+            Decimal("-369.08"),
+        )
+        self.assertEqual(
+            Decimal(invoice.findtext("InvoiceTotals/TotalTaxesWithheld")),
+            Decimal("-263.63"),
+        )
+
+    def test_global_withholding_with_negative_line(self):
+        self.company.tax_calculation_rounding_method = "round_globally"
+        withholding = self.tax.copy(
+            {"name": "Withholding", "amount": -15.0, "facturae_code": "04"}
+        )
+        taxes = [Command.set((self.tax | withholding).ids)]
+        self.move_line.write({"price_unit": 1757.50, "tax_ids": taxes})
+        self.move.invoice_line_ids = [
+            Command.create(
+                {
+                    "product_id": self.product.id,
+                    "price_unit": -100.10,
+                    "tax_ids": taxes,
+                }
+            )
+        ]
+        invoice = self._render_tax_test_invoice(self.move)
+        # Classify by tax, even when a negative line reverses both amounts.
+        amounts = invoice.findall(
+            "Items/InvoiceLine/TaxesWithheld/Tax/TaxAmount/TotalAmount"
+        )
+        self.assertEqual(len(amounts), 2)
+        self.assertLess(min(Decimal(n.text) for n in amounts), 0)
+        self.assertEqual(
+            Decimal(invoice.findtext("InvoiceTotals/TotalTaxesWithheld")),
+            Decimal("248.61"),
+        )
+
+    def test_global_tax_rounding(self):
+        self._check_split_tax("round_globally", ["1280.52", "1280.53"])
+
+    def test_per_line_tax_rounding(self):
+        self._check_split_tax("round_per_line", ["1280.53", "1280.53"])
+
+    def test_global_rounding_with_included_tax(self):
+        self.company.tax_calculation_rounding_method = "round_globally"
+        tax = self.tax.copy({"price_include_override": "tax_included"})
+        self.move_line.write({"price_unit": 21.53, "tax_ids": [Command.set(tax.ids)]})
+        self.move.invoice_line_ids = [
+            Command.create(
+                {
+                    "product_id": self.product.id,
+                    "price_unit": 21.53,
+                    "tax_ids": [Command.set(tax.ids)],
+                }
+            )
+        ]
+        invoice = self._render_tax_test_invoice(self.move)
+        lines = invoice.findall("Items/InvoiceLine")
+        self.assertEqual(len(lines), 2)
+        for line in lines:
+            gross = Decimal(line.findtext("GrossAmount"))
+            self.assertEqual(Decimal(line.findtext("TotalCost")), gross)
+            self.assertEqual(
+                Decimal(line.findtext("TaxesOutputs/Tax/TaxableBase/TotalAmount")),
+                gross,
+            )
+        self.assertEqual(
+            sum(Decimal(line.findtext("GrossAmount")) for line in lines),
+            Decimal("35.59"),
+        )
+        self.assertEqual(
+            sum(
+                Decimal(line.findtext("TaxesOutputs/Tax/TaxAmount/TotalAmount"))
+                for line in lines
+            ),
+            Decimal("7.47"),
         )
 
     def test_move_rounding(self):

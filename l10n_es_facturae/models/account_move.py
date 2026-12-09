@@ -2,13 +2,12 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
 import base64
-from collections import defaultdict
 
 from markupsafe import Markup
 
-from odoo import api, fields, models, tools
+from odoo import api, fields, models
 from odoo.exceptions import ValidationError
-from odoo.tools import html2plaintext
+from odoo.tools import float_round, html2plaintext
 
 
 class AccountMove(models.Model):
@@ -243,25 +242,52 @@ class AccountMove(models.Model):
         )
 
     def _get_facturae_tax_info(self):
+        """Use the same distributed amounts for invoice and line taxes.
+
+        With global rounding Odoo allocates residual cents across the lines
+        of each tax. Computing each line separately loses that allocation.
+        """
         self.ensure_one()
-        sign = -1 if self.move_type[:3] == "out" else 1
-        output_taxes = defaultdict(lambda: {"base": 0, "amount": 0})
-        withheld_taxes = defaultdict(lambda: {"base": 0, "amount": 0})
-        for line in self.line_ids:
-            base = line.balance * sign
-            for tax in line.tax_ids:
-                tax_amount = base * tax.amount / 100
-                if self.company_id.tax_calculation_rounding_method == "round_per_line":
-                    tax_amount = tools.float_round(
-                        tax_amount, precision_rounding=self.currency_id.rounding
-                    )
-                if tools.float_compare(tax.amount, 0, precision_digits=2) >= 0:
-                    output_taxes[tax]["base"] += base
-                    output_taxes[tax]["amount"] += tax_amount
-                else:
-                    withheld_taxes[tax]["base"] += base
-                    withheld_taxes[tax]["amount"] += tax_amount
-        return output_taxes, withheld_taxes
+        sign = -1 if self.move_type == "out_refund" else 1
+        base_lines, _tax_lines = self._get_rounded_base_and_tax_lines()
+        totals = {"outputs": {}, "withheld": {}}
+        lines = {}
+        for base_line in base_lines:
+            details = base_line["tax_details"]
+            line = base_line["record"]
+            values = {"outputs": {}, "withheld": {}}
+            if line.display_type == "product":
+                values.update(line._facturae_line_prices(details))
+                lines[line] = values
+            for data in details["taxes_data"]:
+                tax = data["tax"]
+                withheld = tax.amount < 0
+                group = "withheld" if withheld else "outputs"
+                base = sign * data["base_amount_currency"]
+                amount = sign * data["tax_amount_currency"]
+                if withheld:
+                    amount = -amount
+                values[group][tax] = {"base": base or 0.0, "amount": amount or 0.0}
+                total = totals[group].setdefault(tax, {"base": 0.0, "amount": 0.0})
+                total["base"] += base
+                total["amount"] += amount
+        # Normalize floating-point sums and avoid negative zero in the XML.
+        for group in totals.values():
+            for tax in group.values():
+                tax["base"] = self.currency_id.round(tax["base"])
+                tax["amount"] = self.currency_id.round(tax["amount"])
+        return {
+            "lines": lines,
+            **totals,
+            "total_outputs": self.currency_id.round(
+                sum(t["amount"] for t in totals["outputs"].values())
+            )
+            or 0.0,
+            "total_withheld": self.currency_id.round(
+                sum(t["amount"] for t in totals["withheld"].values())
+            )
+            or 0.0,
+        }
 
     def get_facturae_hide_discount(self):
         return (
@@ -331,23 +357,39 @@ class AccountMoveLine(models.Model):
             "context": self.env.context,
         }
 
-    def _get_subtotal_without_discount(self):
+    def _facturae_line_prices(self, details):
+        """Keep unit price precision and use the distributed base for the gross."""
         self.ensure_one()
-        if self.display_type != "product":
-            return 0
-        subtotal = self.quantity * self.price_unit
-        if self.tax_ids:
-            taxes_res = self.tax_ids.compute_all(
-                self.price_unit,
-                quantity=self.quantity,
-                currency=self.currency_id,
-                product=self.product_id,
-                partner=self.partner_id,
-                is_refund=self.is_refund,
-            )
-            return taxes_res["total_excluded"]
+        gross = self.currency_id.round(
+            details["total_excluded_currency"]
+            + details["delta_total_excluded_currency"]
+        )
+        show_discount = self.discount and not self.move_id.get_facturae_hide_discount()
+        if show_discount:
+            unit = self._facturae_get_price_unit()
+        elif self.quantity and any(
+            t["tax"].price_include for t in details["taxes_data"]
+        ):
+            unit = details["raw_total_excluded_currency"] / self.quantity
         else:
-            return subtotal
+            unit = self.price_unit * (1 - self.discount / 100)
+        precision = 6 if self.move_id.get_facturae_version() == "3_2" else 8
+        unit = float_round(unit, precision_digits=precision)
+        # RCF06002 checks the product of the exported unit price and quantity.
+        # With price-included taxes Odoo can also distribute a cent of base.
+        if (
+            not show_discount
+            and self.quantity
+            and self.currency_id.compare_amounts(self.quantity * unit, gross)
+        ):
+            unit = float_round(gross / self.quantity, precision_digits=precision)
+        cost = self.currency_id.round(self.quantity * unit)
+        return {
+            "unit": unit,
+            "cost": cost,
+            "gross": gross,
+            "discount": self.currency_id.round(cost - gross) if show_discount else 0.0,
+        }
 
     def _facturae_get_price_unit(self):
         # Se añade esta funcionalidad para el caso en el cual algún impuesto de la
@@ -356,8 +398,9 @@ class AccountMoveLine(models.Model):
         # deben tener en cuenta los descuentos que pueda tener la factura
         self.ensure_one()
         if any(tax.price_include for tax in self.tax_ids):
-            taxes_res = self.tax_ids.compute_all(
+            taxes_res = self.tax_ids.with_context(round_base=False).compute_all(
                 self.price_unit,
+                rounding_method="round_globally",
                 quantity=1.0,
                 currency=self.currency_id,
                 product=self.product_id,
