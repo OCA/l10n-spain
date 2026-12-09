@@ -1,2 +1,6 @@
+# Temporary: install the base addon from PR #5464 until it is merged into 20.0.
+# Remove this PR reference before merging the batch migration.
 odoo-addon-l10n_es_deca_oca @ git+https://github.com/OCA/l10n-spain@refs/pull/5464/head#subdirectory=l10n_es_deca_oca
+# Temporary: the 20.0 CI image installs reportlab 4 without a renderPM backend.
+# Remove rl-renderPM once the oca-ci image provides the backend.
 rl-renderPM
