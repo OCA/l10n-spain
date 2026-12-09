@@ -1,0 +1,4 @@
+# Temporary: the 20.0 CI image installs reportlab 4 without a renderPM backend,
+# so rendering barcodes/QR codes in reports fails (l10n_es_deca_oca tests).
+# To be removed once the oca-ci image provides it.
+rl-renderPM
