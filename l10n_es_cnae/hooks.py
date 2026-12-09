@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl-3).
 """Migration of CNAE 2009 subclasses to CNAE 2025, offline.
 
-It runs from the ``18.0.2.0.0`` migration script, after ``l10n_eu_nace``
+It runs from the ``19.0.3.0.0`` migration script, after ``l10n_eu_nace``
 migrates NACE Rev. 2 to NACE Rev. 2.1, and when installing the module.
 """
 
