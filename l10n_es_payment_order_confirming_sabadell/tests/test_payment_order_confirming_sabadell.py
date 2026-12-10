@@ -11,6 +11,8 @@ from ..models.confirming_sabadell import ConfirmingSabadell
 
 
 class TestPaymentOrderConfirmingSabadell(common.TransactionCase):
+    freeze_time = "2026-12-09 12:40:00"
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -98,7 +100,7 @@ class TestPaymentOrderConfirmingSabadell(common.TransactionCase):
                 active_model="account.payment.order",
                 active_id=payment_order.id,
             )
-            .create({"date_type": "move", "filter_date": self.invoice.date})
+            .create({"date_type": "move", "filter_date": fields.Date.today()})
         )
         line_create.journal_ids = self.purchase_journal.ids
         line_create.populate()
@@ -336,7 +338,8 @@ class TestPaymentOrderConfirmingSabadell(common.TransactionCase):
         if not other:
             self.skipTest("No hay valor extra en date_prefered para probar el else")
         order.date_prefered = other
-        scheduled = fields.Date.context_today(order) + timedelta(days=5)
+        scheduled = fields.Date.today()
+        timedelta(days=5)
         order.date_scheduled = scheduled
         content, _ = order.generate_payment_file()
         self.assertIn(scheduled.strftime("%Y%m%d").encode(), content)
