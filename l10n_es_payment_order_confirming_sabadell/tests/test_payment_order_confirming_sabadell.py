@@ -5,14 +5,13 @@ from datetime import timedelta
 
 from odoo import fields
 from odoo.exceptions import UserError
-from odoo.tests import Form, common
+from odoo.tests import Form, common, freeze_time
 
 from ..models.confirming_sabadell import ConfirmingSabadell
 
 
+@freeze_time("2026-12-09 12:40:00")
 class TestPaymentOrderConfirmingSabadell(common.TransactionCase):
-    freeze_time = "2026-12-09 12:40:00"
-
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
