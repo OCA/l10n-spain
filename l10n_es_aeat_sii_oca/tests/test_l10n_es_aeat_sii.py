@@ -8,6 +8,8 @@
 
 import json
 
+from freezegun import freeze_time
+
 from odoo import exceptions
 from odoo.fields import Date
 from odoo.modules.module import get_resource_path
@@ -582,6 +584,7 @@ class TestL10nEsAeatSii(TestL10nEsAeatSiiBase):
         self.assertFalse(invoice.aeat_header_sent)
         self.assertFalse(invoice.aeat_content_sent)
 
+    @freeze_time("2026-06-15 10:00:00")
     def test_guard_lets_other_invoices_through(self):
         """The guard doesn't block a received invoice with a valid date nor an
         issued invoice dated in the future."""
