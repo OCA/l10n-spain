@@ -89,6 +89,7 @@ addon | version | maintainers | summary
 [l10n_es_verifactu_oca](l10n_es_verifactu_oca/) | 18.0.1.5.4 |  | Comunicación VERI*FACTU
 [payment_redsys](payment_redsys/) | 18.0.1.0.2 |  | Payment Acquirer: Redsys Implementation
 [sale_insurance_caser](sale_insurance_caser/) | 18.0.1.0.0 | <a href='https://github.com/juancarlosonate-tecnativa'><img src='https://github.com/juancarlosonate-tecnativa.png' width='32' height='32' style='border-radius:50%;' alt='juancarlosonate-tecnativa'/></a> | Automate insurance policy request with Caser
+[website_sale_insurance_caser](website_sale_insurance_caser/) | 18.0.1.0.0 | <a href='https://github.com/juancarlosonate-tecnativa'><img src='https://github.com/juancarlosonate-tecnativa.png' width='32' height='32' style='border-radius:50%;' alt='juancarlosonate-tecnativa'/></a> | Add Caser insurance to eCommerce products
 
 [//]: # (end addons)
 
