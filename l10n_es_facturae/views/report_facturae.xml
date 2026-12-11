@@ -201,6 +201,22 @@
             <AdditionalContactDetails t-esc="''" t-length="60" />
         </ContactDetails>
     </template>
+    <template id="facturae_tax">
+        <TaxTypeCode t-out="tax.facturae_code" />
+        <TaxRate t-out="tax_format % abs(tax.amount)" />
+        <TaxableBase>
+            <TotalAmount t-out="tax_format % tax_value['base']" />
+            <EquivalentInEuros
+                t-out="'%.2f' % (tax_value['base'] * euro_rate / currency_rate)"
+            />
+        </TaxableBase>
+        <TaxAmount>
+            <TotalAmount t-out="tax_format % tax_value['amount']" />
+            <EquivalentInEuros
+                t-out="'%.2f' % (tax_value['amount'] * euro_rate / currency_rate)"
+            />
+        </TaxAmount>
+    </template>
     <template id="template_facturae">
         <t t-set="move" t-value="docs[0]" />
         <t t-set="company" t-value="move.company_id" />
@@ -299,26 +315,12 @@
             <Invoices>
                 <Invoice>
                     <t t-set="tax_info" t-value="move._get_facturae_tax_info()" />
-                    <t t-set="output_taxes" t-value="tax_info[0]" />
-                    <t t-set="withheld_taxes" t-value="tax_info[1]" />
-                    <t t-set="withheld" t-value="False" />
-                    <t t-set="amount_tax" t-value="0.00" />
-                    <t t-set="amount_tax_withheld" t-value="0.00" />
-                    <t t-foreach="move.line_ids" t-as="tax_line">
-                        <t t-if="tax_line.tax_line_id.amount &lt; 0">
-                            <t t-set="withheld" t-value="True" />
-                            <t
-                                t-set="amount_tax_withheld"
-                                t-value="amount_tax_withheld - tax_line.balance"
-                            />
-                        </t>
-                        <t t-if="tax_line.tax_line_id.amount &gt; 0">
-                            <t
-                                t-set="amount_tax"
-                                t-value="amount_tax + tax_line.balance"
-                            />
-                        </t>
-                    </t>
+                    <t
+                        t-set="tax_format"
+                        t-value="'%.2f' if version == '3_2' else '%.8f'"
+                    />
+                    <t t-set="output_taxes" t-value="tax_info['outputs']" />
+                    <t t-set="withheld_taxes" t-value="tax_info['withheld']" />
                     <InvoiceHeader>
                         <t t-if="not move.thirdparty_number">
                             <InvoiceNumber t-length="20" t-out="move.name" />
@@ -413,62 +415,18 @@
                         </t>
                     </InvoiceIssueData>
                     <TaxesOutputs>
-                        <t t-foreach="output_taxes" t-as="tax">
-                            <Tax>
-                                <t t-set="tax_line" t-value="output_taxes[tax]" />
-                                <TaxTypeCode t-out="tax.facturae_code" />
-                                <TaxRate
-                                    t-out="('%.2f' if version == '3_2' else '%.8f') % (tax.amount)"
-                                />
-                                <TaxableBase>
-                                    <TotalAmount
-                                        t-out="('%.2f' if version == '3_2' else '%.8f') % tax_line['base']"
-                                    />
-                                    <EquivalentInEuros
-                                        t-out="'%.2f' % (tax_line['base'] * euro_rate / currency_rate)"
-                                    />
-                                </TaxableBase>
-                                <TaxAmount>
-                                    <TotalAmount
-                                        t-out="('%.2f' if version == '3_2' else '%.8f') % ( tax_line['amount'] )"
-                                    />
-                                    <EquivalentInEuros
-                                        t-out="'%.2f' % (( tax_line['amount']) * euro_rate / currency_rate)"
-                                    />
-                                </TaxAmount>
-                                <SpecialTaxableBase />
-                                <SpecialTaxAmount />
-                                <EquivalenceSurcharge />
-                                <EquivalenceSurchargeAmount />
-                            </Tax>
-                        </t>
+                        <Tax t-foreach="output_taxes" t-as="tax">
+                            <t t-call="l10n_es_facturae.facturae_tax" />
+                            <SpecialTaxableBase />
+                            <SpecialTaxAmount />
+                            <EquivalenceSurcharge />
+                            <EquivalenceSurchargeAmount />
+                        </Tax>
                     </TaxesOutputs>
-                    <TaxesWithheld t-if="withheld">
-                        <t t-foreach="withheld_taxes" t-as="tax">
-                            <Tax>
-                                <t t-set="tax_line" t-value="withheld_taxes[tax]" />
-                                <TaxTypeCode t-out="tax.facturae_code" />
-                                <TaxRate
-                                    t-out="('%.2f' if version == '3_2' else '%.8f') % (-tax.amount)"
-                                />
-                                <TaxableBase>
-                                    <TotalAmount
-                                        t-out="('%.2f' if version == '3_2' else '%.8f') % tax_line['base']"
-                                    />
-                                    <EquivalentInEuros
-                                        t-out="'%.2f' % (tax_line['base'] * euro_rate / currency_rate)"
-                                    />
-                                </TaxableBase>
-                                <TaxAmount>
-                                    <TotalAmount
-                                        t-out="('%.2f' if version == '3_2' else '%.8f') % (- tax_line['amount'])"
-                                    />
-                                    <EquivalentInEuros
-                                        t-out="'%.2f' % (( -tax_line['amount'] ) * euro_rate / currency_rate)"
-                                    />
-                                </TaxAmount>
-                            </Tax>
-                        </t>
+                    <TaxesWithheld t-if="withheld_taxes">
+                        <Tax t-foreach="withheld_taxes" t-as="tax">
+                            <t t-call="l10n_es_facturae.facturae_tax" />
+                        </Tax>
                     </TaxesWithheld>
                     <InvoiceTotals>
                         <TotalGrossAmount
@@ -482,10 +440,10 @@
                             t-out="('%.2f' if version == '3_2' else '%.8f') % (sign * move.amount_untaxed)"
                         />
                         <TotalTaxOutputs
-                            t-out="('%.2f' if version == '3_2' else '%.8f') % ((-amount_tax) or 0.0)"
+                            t-out="tax_format % tax_info['total_outputs']"
                         />
                         <TotalTaxesWithheld
-                            t-out="('%.2f' if version == '3_2' else '%.8f') % ((-amount_tax_withheld) or 0.0)"
+                            t-out="tax_format % tax_info['total_withheld']"
                         />
                         <InvoiceTotal
                             t-out="('%.2f' if version == '3_2' else '%.8f') % (sign * move.amount_total)"
@@ -525,12 +483,7 @@
                             t-foreach="move.line_ids.filtered(lambda r: r.display_type == 'product')"
                             t-as="line"
                         >
-                            <t t-set="withheld" t-value="False" />
-                            <t t-foreach="line.tax_ids" t-as="line_tax">
-                                <t t-if="line_tax.amount &lt; 0">
-                                    <t t-set="withheld" t-value="True" />
-                                </t>
-                            </t>
+                            <t t-set="line_values" t-value="tax_info['lines'][line]" />
                             <IssuerContractReference
                                 t-length="20"
                                 t-if="line.facturae_issuer_contract_reference"
@@ -581,19 +534,11 @@
                             <ItemDescription t-length="2500" t-esc="line.name" />
                             <Quantity t-esc="sign * line.quantity" />
                             <UnitOfMeasure />
-                            <t
-                                t-set="discount_factor"
-                                t-value="1 - line.discount/100 if move.get_facturae_hide_discount() else 1"
-                            />
                             <UnitPriceWithoutTax
-                                t-out="('%.6f' if version == '3_2' else '%.8f') % (line._facturae_get_price_unit() * discount_factor)"
-                            />
-                            <t
-                                t-set="subtotal_gross"
-                                t-value="line._get_subtotal_without_discount()"
+                                t-out="('%.6f' if version == '3_2' else '%.8f') % line_values['unit']"
                             />
                             <TotalCost
-                                t-esc="('%.6f' if version == '3_2' else '%.8f') % (sign * subtotal_gross * discount_factor)"
+                                t-esc="('%.6f' if version == '3_2' else '%.8f') % (sign * line_values['cost'])"
                             />
                             <DiscountsAndRebates
                                 t-if="line.discount != 0 and not move.get_facturae_hide_discount()"
@@ -604,65 +549,23 @@
                                         t-out="('%.4f' if version == '3_2' else '%.8f') % line.discount"
                                     />
                                     <DiscountAmount
-                                        t-esc="('%.6f' if version == '3_2' else '%.8f') % (sign * (subtotal_gross - line.price_subtotal))"
+                                        t-esc="('%.6f' if version == '3_2' else '%.8f') % (sign * line_values['discount'])"
                                     />
                                 </Discount>
                             </DiscountsAndRebates>
                             <Charges />
                             <GrossAmount
-                                t-esc="('%.6f' if version == '3_2' else '%.8f') % (sign * line.price_subtotal)"
+                                t-esc="('%.6f' if version == '3_2' else '%.8f') % (sign * line_values['gross'])"
                             />
-                            <TaxesWithheld t-if="withheld">
-                                <t t-foreach="line.tax_ids" t-as="line_tax">
-                                    <Tax t-if="line_tax.amount &lt; 0">
-                                        <TaxTypeCode t-esc="line_tax.facturae_code" />
-                                        <TaxRate
-                                            t-esc="('%.2f' if version == '3_2' else '%.8f') % (-line_tax.amount)"
-                                        />
-                                        <TaxableBase>
-                                            <TotalAmount
-                                                t-esc="('%.2f' if version == '3_2' else '%.8f') % (sign * line.price_subtotal)"
-                                            />
-                                            <EquivalentInEuros
-                                                t-esc="'%.2f' % (sign * (line.price_subtotal * euro_rate / currency_rate))"
-                                            />
-                                        </TaxableBase>
-                                        <TaxAmount>
-                                            <TotalAmount
-                                                t-esc="('%.2f' if version == '3_2' else '%.8f') % (sign * (line.price_subtotal * (-line_tax.amount) / 100))"
-                                            />
-                                            <EquivalentInEuros
-                                                t-esc="'%.2f' % (sign * (line.price_subtotal * (-line_tax.amount) / 100 * euro_rate / currency_rate))"
-                                            />
-                                        </TaxAmount>
-                                    </Tax>
-                                </t>
+                            <TaxesWithheld t-if="line_values['withheld']">
+                                <Tax t-foreach="line_values['withheld']" t-as="tax">
+                                    <t t-call="l10n_es_facturae.facturae_tax" />
+                                </Tax>
                             </TaxesWithheld>
                             <TaxesOutputs>
-                                <t t-foreach="line.tax_ids" t-as="line_tax">
-                                    <Tax t-if="line_tax.amount &gt;= 0">
-                                        <TaxTypeCode t-esc="line_tax.facturae_code" />
-                                        <TaxRate
-                                            t-esc="('%.2f' if version == '3_2' else '%.8f') % (line_tax.amount)"
-                                        />
-                                        <TaxableBase>
-                                            <TotalAmount
-                                                t-esc="('%.2f' if version == '3_2' else '%.8f') % (sign * line.price_subtotal)"
-                                            />
-                                            <EquivalentInEuros
-                                                t-esc="'%.2f' % (sign * (line.price_subtotal * euro_rate / currency_rate))"
-                                            />
-                                        </TaxableBase>
-                                        <TaxAmount>
-                                            <TotalAmount
-                                                t-esc="('%.2f' if version == '3_2' else '%.8f') % (sign * (line.price_subtotal * (line_tax.amount) / 100))"
-                                            />
-                                            <EquivalentInEuros
-                                                t-esc="'%.2f' % (sign * (line.price_subtotal * (line_tax.amount) / 100 * euro_rate / currency_rate))"
-                                            />
-                                        </TaxAmount>
-                                    </Tax>
-                                </t>
+                                <Tax t-foreach="line_values['outputs']" t-as="tax">
+                                    <t t-call="l10n_es_facturae.facturae_tax" />
+                                </Tax>
                             </TaxesOutputs>
                             <LineItemPeriod
                                 t-if="line.facturae_start_date and line.facturae_end_date"
