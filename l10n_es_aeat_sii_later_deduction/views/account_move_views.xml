@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="invoice_sii_form_later_deduction" model="ir.ui.view">
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="l10n_es_aeat_sii_oca.invoice_sii_form" />
+        <field name="arch" type="xml">
+            <group name="group_sii_information" position="before">
+                <group name="group_sii_information_columns" />
+            </group>
+            <group name="group_sii_information_columns" position="inside">
+                <xpath expr="//group[@name='group_sii_information']" position="move" />
+                <group
+                    string="Later deduction"
+                    name="group_sii_later_deduction"
+                    invisible="move_type not in ['in_invoice', 'in_refund']"
+                >
+                    <field name="invoice_date" invisible="1" />
+                    <field name="date" invisible="1" />
+                    <field name="sii_account_registration_date" invisible="1" />
+                    <field name="sii_deduction_year_whitelist" invisible="1" />
+                    <field name="sii_deduction_period_whitelist" invisible="1" />
+                    <field
+                        name="sii_deducir_en_periodo_posterior"
+                        string="Deduct in a later period"
+                    />
+                    <div
+                        class="alert alert-info"
+                        role="alert"
+                        colspan="2"
+                        invisible="not sii_deducir_en_periodo_posterior"
+                    >
+                            The deduction year ranges from the liquidation year (or the following year if registered in December/4Q) up to four years from the accounting registration date (SII registration date or, if empty, the invoice accounting date). The period (01-12 or 1T-4T, matching company periodicity) must be strictly later than the liquidation period.
+                        </div>
+                    <field
+                        name="sii_ejercicio_deduccion"
+                        string="Deduction year"
+                        widget="filterable_selection"
+                        options="{'whitelist_fname': 'sii_deduction_year_whitelist'}"
+                        invisible="not sii_deducir_en_periodo_posterior"
+                        required="sii_deducir_en_periodo_posterior"
+                    />
+                    <field
+                        name="sii_periodo_deduccion"
+                        string="Deduction period"
+                        widget="filterable_selection"
+                        options="{'whitelist_fname': 'sii_deduction_period_whitelist'}"
+                        invisible="not sii_deducir_en_periodo_posterior"
+                        required="sii_deducir_en_periodo_posterior"
+                    />
+                </group>
+            </group>
+        </field>
+    </record>
+    <record id="view_account_invoice_sii_filter_later_deduction" model="ir.ui.view">
+        <field name="model">account.move</field>
+        <field
+            name="inherit_id"
+            ref="l10n_es_aeat_sii_oca.view_account_invoice_sii_filter"
+        />
+        <field name="arch" type="xml">
+            <field name="date" position="after">
+                <field
+                    name="sii_account_registration_date"
+                    string="SII Registration Date"
+                />
+                <field name="sii_ejercicio_deduccion" />
+                <field name="sii_periodo_deduccion" />
+            </field>
+            <filter name="aeat_send_failed" position="after">
+                <filter
+                    name="sii_later_deduction"
+                    string="Later deduction"
+                    domain="[('sii_deducir_en_periodo_posterior', '=', True), ('move_type', 'in', ('in_invoice', 'in_refund'))]"
+                    help="Vendor bills and refunds with deduction in a later period"
+                />
+            </filter>
+            <filter name="date" position="after">
+                <filter
+                    name="sii_registration_date"
+                    string="SII Registration Date"
+                    date="sii_account_registration_date"
+                />
+            </filter>
+            <filter name="sii_error" position="after">
+                <filter
+                    string="SII Registration Date"
+                    name="group_sii_registration_date"
+                    context="{'group_by': 'sii_account_registration_date'}"
+                />
+                <filter
+                    string="Deduction year"
+                    name="group_sii_deduction_year"
+                    context="{'group_by': 'sii_ejercicio_deduccion'}"
+                />
+                <filter
+                    string="Deduction period"
+                    name="group_sii_deduction_period"
+                    context="{'group_by': 'sii_periodo_deduccion'}"
+                />
+            </filter>
+        </field>
+    </record>
+    <record id="invoice_sii_tree_later_deduction" model="ir.ui.view">
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree" />
+        <field name="arch" type="xml">
+            <field name="date" position="after">
+                <field
+                    name="sii_account_registration_date"
+                    string="SII Registration Date"
+                    optional="hide"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>
