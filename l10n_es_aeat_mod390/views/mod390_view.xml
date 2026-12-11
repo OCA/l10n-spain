@@ -46,14 +46,14 @@
                             <field
                                 name="main_activity_code"
                                 readonly="state != 'calculated'"
-                                required="state == 'calculated' and year &lt;= 2022"
-                                invisible="year &gt; 2022"
+                                required="state == 'calculated' and year &lt; 2022"
+                                invisible="year &gt;= 2022"
                             />
                             <field
                                 name="main_activity_code_id"
                                 readonly="state != 'calculated'"
-                                invisible="year &lt;= 2022"
-                                required="state == 'calculated' and year &gt; 2022"
+                                invisible="year &lt; 2022"
+                                required="state == 'calculated' and year &gt;= 2022"
                             />
                             <field
                                 name="main_activity_iae"
@@ -73,12 +73,12 @@
                                 <field
                                     name="other_first_activity_code"
                                     readonly="state != 'calculated'"
-                                    invisible="year &gt; 2022"
+                                    invisible="year &gt;= 2022"
                                 />
                                 <field
                                     name="other_first_activity_code_id"
                                     readonly="state != 'calculated'"
-                                    invisible="year &lt;= 2022"
+                                    invisible="year &lt; 2022"
                                 />
                                 <field
                                     name="other_first_activity_iae"
@@ -96,12 +96,12 @@
                                 <field
                                     name="other_second_activity_code"
                                     readonly="state != 'calculated'"
-                                    invisible="year &gt; 2022"
+                                    invisible="year &gt;= 2022"
                                 />
                                 <field
                                     name="other_second_activity_code_id"
                                     readonly="state != 'calculated'"
-                                    invisible="year &lt;= 2022"
+                                    invisible="year &lt; 2022"
                                 />
                                 <field
                                     name="other_second_activity_iae"
@@ -119,12 +119,12 @@
                                 <field
                                     name="other_third_activity_code"
                                     readonly="state != 'calculated'"
-                                    invisible="year &gt; 2022"
+                                    invisible="year &gt;= 2022"
                                 />
                                 <field
                                     name="other_third_activity_code_id"
                                     readonly="state != 'calculated'"
-                                    invisible="year &lt;= 2022"
+                                    invisible="year &lt; 2022"
                                 />
                                 <field name="other_third_activity_iae" />
                             </group>
@@ -139,12 +139,12 @@
                                 <field
                                     name="other_fourth_activity_code"
                                     readonly="state != 'calculated'"
-                                    invisible="year &gt; 2022"
+                                    invisible="year &gt;= 2022"
                                 />
                                 <field
                                     name="other_fourth_activity_code_id"
                                     readonly="state != 'calculated'"
-                                    invisible="year &lt;= 2022"
+                                    invisible="year &lt; 2022"
                                 />
                                 <field
                                     name="other_fourth_activity_iae"
@@ -162,12 +162,12 @@
                                 <field
                                     name="other_fifth_activity_code"
                                     readonly="state != 'calculated'"
-                                    invisible="year &gt; 2022"
+                                    invisible="year &gt;= 2022"
                                 />
                                 <field
                                     name="other_fifth_activity_code_id"
                                     readonly="state != 'calculated'"
-                                    invisible="year &lt;= 2022"
+                                    invisible="year &lt; 2022"
                                 />
                                 <field
                                     name="other_fifth_activity_iae"
