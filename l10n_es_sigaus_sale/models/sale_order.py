@@ -2,7 +2,6 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from odoo import api, models
-from odoo.tools import frozendict
 
 
 class SaleOrder(models.Model):
@@ -23,13 +22,13 @@ class SaleOrder(models.Model):
     def _compute_sigaus_is_date(self):
         return super()._compute_sigaus_is_date()
 
-    @api.depends("order_line")
+    @api.depends("order_line.is_sigaus")
     def _compute_sigaus_has_line(self):
         return super()._compute_sigaus_has_line()
 
     @api.depends("company_id")
-    def _compute_company_sigaus(self):
-        return super()._compute_company_sigaus()
+    def _compute_sigaus_company(self):
+        return super()._compute_sigaus_company()
 
     def _get_sigaus_line_vals(self, lines=False, **kwargs):
         sigaus_vals = super()._get_sigaus_line_vals(lines, **kwargs)
@@ -42,11 +41,12 @@ class SaleOrder(models.Model):
         for rec in self.filtered(
             lambda a: a.is_sigaus and a.sigaus_is_date and a.state in ["draft", "sent"]
         ):
-            sigaus_vals = rec._get_sigaus_line_vals()
-            self.env["sale.order.line"].create(sigaus_vals)
+            sigaus_vals = rec.with_context(avoid_recursion=True)._get_sigaus_line_vals()
+            self.env["sale.order.line"].with_context(
+                avoid_recursion=True, avoid_line_recursion=True
+            ).create(sigaus_vals)
 
-    def write(self, vals):
-        res = super().write(vals)
+    def _update_sigaus(self):
         sigaus_sales = self.filtered(
             lambda a: a.is_sigaus
             and a.sigaus_is_date
@@ -56,23 +56,24 @@ class SaleOrder(models.Model):
             )
         )
         for sale in sigaus_sales.filtered("id"):
-            if self.env.context.get("avoid_recursion"):
-                continue
             sale.automatic_sigaus_exception()
             sale.with_context(avoid_recursion=True).apply_sigaus()
-            sale.env.context = frozendict(
-                {**sale.env.context, "avoid_recursion": False}
-            )
-        (self - sigaus_sales).filtered(
-            lambda a: (
-                not a.is_sigaus
-                or not any(
-                    line.product_id.sigaus_has_amount
-                    for line in a.order_line.filtered("product_id")
-                )
-            )
-            and a.sigaus_has_line
+
+        (self - sigaus_sales).filtered("sigaus_has_line").with_context(
+            avoid_recursion=True
         )._delete_sigaus()
+
+    def write(self, vals):
+        # Avoid recursion when creating/updating SIGAUS lines
+        if self.env.context.get("avoid_recursion"):
+            return super().write(vals)
+        res = super(SaleOrder, self.with_context(avoid_recursion=True)).write(vals)
+        self._update_sigaus()
+        return res
+
+    def _prepare_invoice(self):
+        res = super()._prepare_invoice()
+        res["is_sigaus"] = self.is_sigaus
         return res
 
     @api.model_create_multi
@@ -80,14 +81,5 @@ class SaleOrder(models.Model):
         sales = super(SaleOrder, self.with_context(avoid_line_recursion=True)).create(
             vals_list
         )
-        for sale in sales.filtered(
-            lambda a: a.is_sigaus
-            and a.sigaus_is_date
-            and any(
-                line.product_id.sigaus_has_amount
-                for line in a.order_line.filtered("product_id")
-            )
-        ):
-            sale.automatic_sigaus_exception()
-            sale.apply_sigaus()
+        sales._update_sigaus()
         return sales

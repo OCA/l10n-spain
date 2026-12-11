@@ -21,11 +21,16 @@ class AccountMove(models.Model):
             * line.product_id.weight
             for line in lines
         )
-        sigaus_line.write({"quantity": weight})
+        sigaus_line.quantity = weight
 
     def _get_sigaus_line_vals(self, lines=False, **kwargs):
         vals = super()._get_sigaus_line_vals(lines, **kwargs)
         if kwargs.get("sale_sigaus_line"):
+            # In Odoo 18, action_confirm() overwrites date_order with now
+            # (via _prepare_confirmation_values), so the SIGAUS rate frozen on
+            # the sale order's SIGAUS line is reused instead of recomputing it
+            # from the (now changed) date_order.
+            vals["price_unit"] = kwargs.get("sale_sigaus_line").price_unit
             vals["sale_line_ids"] = [kwargs.get("sale_sigaus_line").id]
         return vals
 
@@ -36,7 +41,7 @@ class AccountMove(models.Model):
         for sigaus_line in sigaus_lines:
             order_id = sigaus_line.sale_line_ids.order_id[0]
             lines_from_order = self.invoice_line_ids.filtered(
-                lambda a: a.sale_line_ids.order_id == order_id
+                lambda a, order_id=order_id: a.sale_line_ids.order_id == order_id
                 and a.product_id
                 and a.product_id.sigaus_has_amount
             )
@@ -52,23 +57,22 @@ class AccountMove(models.Model):
         for sigaus_line in not_used_sigaus_lines_in_orders:
             order_id = sigaus_line.order_id
             lines = self.invoice_line_ids.filtered(
-                lambda a: a.sale_line_ids.order_id == order_id
+                lambda a, order_id=order_id: a.sale_line_ids.order_id == order_id
                 and a.product_id
                 and a.product_id.sigaus_has_amount
             )
             if lines:
-                self.create_sigaus_line(lines, **{"sale_sigaus_line": sigaus_line})
+                self.create_sigaus_line(lines, sale_sigaus_line=sigaus_line)
         sigaus_lines = self.invoice_line_ids.filtered(
             lambda a: a.is_sigaus and a.sale_line_ids
         )
         if len(sigaus_lines) > 1:
             for sigaus_line in sigaus_lines.filtered(
-                lambda a: a.sale_line_ids.order_id.name not in a.name
+                lambda a: a.sale_line_ids.order_id.name not in (a.name or "")
             ):
-                sigaus_line.write(
-                    {
-                        "name": f"{sigaus_line.sale_line_ids.order_id.name}: {sigaus_line.name}"
-                    }
+                sigaus_line.name = (
+                    f"{sigaus_line.sale_line_ids.order_id.name}: "
+                    f"{sigaus_line.name or ''}"
                 )
 
     @api.model
@@ -81,19 +85,8 @@ class AccountMove(models.Model):
         for rec in self.filtered(
             lambda a: a.is_sigaus
             and a.sigaus_is_date
-            and a.move_type in ["out_invoice", "out_refund"]
+            and a.state == "draft"
+            and a.is_sale_document()
         ):
             rec.manage_sale_sigaus_lines()
-        ret = super().apply_sigaus()
-        return ret
-
-    @api.model_create_multi
-    def create(self, vals_list):
-        moves = super().create(vals_list)
-        for move in moves:
-            orders = move.line_ids.sale_line_ids.order_id.filtered(
-                lambda a: a.is_sigaus
-            )
-            if orders:
-                move.manage_sale_sigaus_lines()
-        return moves
+        return super().apply_sigaus()

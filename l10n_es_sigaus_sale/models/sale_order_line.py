@@ -26,13 +26,15 @@ class SaleOrderLine(models.Model):
     @api.depends("is_sigaus")
     def _compute_invoice_status(self):
         precision = self.env["decimal.precision"].precision_get(
-            "Product Unit of Measure"
+            "Product Unit of Measure",
         )
         sigaus_lines = self.filtered("is_sigaus")
         for line in sigaus_lines:
-            if (
+            if line.state == "sale" and (
                 float_compare(
-                    line.qty_invoiced, line.product_uom_qty, precision_digits=precision
+                    line.qty_invoiced,
+                    line.product_uom_qty,
+                    precision_digits=precision,
                 )
                 >= 0
             ):
@@ -41,13 +43,36 @@ class SaleOrderLine(models.Model):
                 line.invoice_status = "no"
         return super(SaleOrderLine, self - sigaus_lines)._compute_invoice_status()
 
+    def write(self, vals):
+        res = super().write(vals)
+        if not self.env.context.get("avoid_recursion") and any(
+            f in vals for f in ("product_id", "product_uom_qty", "product_uom")
+        ):
+            self.filtered(lambda li: not li.is_sigaus).mapped("order_id").filtered(
+                lambda o: o.state in ["draft", "sent"],
+            )._update_sigaus()
+        return res
+
+    def unlink(self):
+        orders = (
+            self.filtered(lambda li: not li.is_sigaus)
+            .mapped("order_id")
+            .filtered(lambda o: o.state in ["draft", "sent"])
+        )
+        res = super().unlink()
+        if orders and not self.env.context.get("avoid_recursion"):
+            orders._update_sigaus()
+        return res
+
     @api.model_create_multi
     def create(self, vals_list):
         lines = super().create(vals_list)
-        if not self.env.context.get("avoid_line_recursion"):
-            sales = lines.filtered(lambda li: li.product_id.sigaus_has_amount).mapped(
-                "order_id"
-            )
-            sales.automatic_sigaus_exception()
-            sales.apply_sigaus()
+        if not self.env.context.get(
+            "avoid_line_recursion"
+        ) and not self.env.context.get(
+            "avoid_recursion",
+        ):
+            lines.filtered(
+                lambda li: not li.is_sigaus and li.product_id.sigaus_has_amount,
+            ).mapped("order_id")._update_sigaus()
         return lines
