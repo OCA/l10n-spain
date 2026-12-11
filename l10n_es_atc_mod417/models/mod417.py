@@ -5,11 +5,18 @@
 
 from odoo import _, api, fields, models
 
-from odoo.addons.l10n_es_atc.models.l10n_es_atc_report import ATC_JAR_URL
+from odoo.addons.l10n_es_atc.models.l10n_es_atc_report import (
+    ATC_JAR_SHA256,
+    ATC_JAR_URL,
+)
 
 ATC_JAR_URL[
     "417"
 ] = "https://www3.gobiernodecanarias.org/tributos/atc/documents/d/agencia-tributaria-canaria/m417v231e26-zip-1"
+# SHA-256 of pa-mod417.jar in that zip: update it together with the URL
+ATC_JAR_SHA256[
+    "417"
+] = "ba3a6e74f752a9d4849a1192a73e4b700795f899e749591a865b5af68ea5b882"
 
 
 class L10nEsAtcmod417Report(models.Model):

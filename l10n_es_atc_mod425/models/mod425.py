@@ -1,11 +1,18 @@
 # Copyright 2025 Tecnativa - Carlos Lopez
 from odoo import _, api, exceptions, fields, models
 
-from odoo.addons.l10n_es_atc.models.l10n_es_atc_report import ATC_JAR_URL
+from odoo.addons.l10n_es_atc.models.l10n_es_atc_report import (
+    ATC_JAR_SHA256,
+    ATC_JAR_URL,
+)
 
 ATC_JAR_URL[
     "425"
 ] = "https://www3.gobiernodecanarias.org/tributos/atc/documents/d/agencia-tributaria-canaria/m425v631e25-zip-1"
+# SHA-256 of pa-mod425.jar in that zip: update it together with the URL
+ATC_JAR_SHA256[
+    "425"
+] = "50609d7cb02b74cd26bbb77325979e88a0a2e4dc23167a578e15a79f304be625"
 
 ACTIVITY_CODE_SELECTION = [
     (
