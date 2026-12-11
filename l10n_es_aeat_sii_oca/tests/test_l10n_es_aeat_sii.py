@@ -1043,10 +1043,14 @@ class TestL10nEsAeatSii(TestL10nEsAeatSiiBase):
         self.assertLess(invoice.sii_send_date, future_send_date)
 
     def test_fixed_send_time(self):
-        """The fixed sending time is the one of the user's timezone, and the
-        documents validated after it wait for the next day."""
+        """The fixed sending time is the one of the company's timezone, whoever
+        validates the document, and the documents validated after it wait for the
+        next day."""
         # Company data are set by an administrator
         self.company.sudo().send_mode = "fixed"
+        self.company.sudo().partner_id.tz = "Europe/Madrid"
+        # Validated by a user in the Canary Islands, one hour behind Madrid
+        self.env.user.tz = "Atlantic/Canary"
         cases = [
             # (sending time, expected send date in UTC); in Madrid it is 10:30
             (10.0, "2026-03-11 09:00:00"),
@@ -1057,7 +1061,7 @@ class TestL10nEsAeatSii(TestL10nEsAeatSiiBase):
             with self.subTest(sent_time=sent_time), freeze_time("2026-03-10 09:30:00"):
                 self.company.sudo().sent_time = sent_time
                 invoice = self._create_invoice("out_invoice")
-                invoice.with_context(tz="Europe/Madrid").action_post()
+                invoice.action_post()
                 self.assertEqual(
                     invoice.sii_send_date, fields.Datetime.to_datetime(expected)
                 )
