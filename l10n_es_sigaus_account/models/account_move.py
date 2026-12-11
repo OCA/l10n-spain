@@ -2,7 +2,6 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from odoo import api, models
-from odoo.osv import expression
 
 
 class AccountMove(models.Model):
@@ -64,36 +63,21 @@ class AccountMove(models.Model):
         return []
 
     def manage_sigaus_invoice_lines(self):
-        for rec in self:
-            independent_lines_domain = rec.get_independent_invoice_lines_domain()
-            independent_sigaus_lines_domain = expression.AND(
-                [
-                    [
-                        ("move_id", "=", rec.id),
-                        ("is_sigaus", "=", True),
-                    ],
-                    independent_lines_domain,
-                ]
-            )
-            rec.env["account.move.line"].search(
-                independent_sigaus_lines_domain
-            ).unlink()
+        for move in self:
+            domain = move.get_independent_invoice_lines_domain()
+            # Reuse relation instead of search([("move_id","=",move.id)])
+            sigaus_lines = move.invoice_line_ids.filtered(lambda line: line.is_sigaus)
+            if domain:
+                sigaus_lines = sigaus_lines.filtered_domain(domain)
+            sigaus_lines.unlink()
             # Invoice lines not related to other documents (i.e. sales)
-            independent_lines_domain = expression.AND(
-                [
-                    [
-                        ("move_id", "=", rec.id),
-                        ("product_id", "!=", False),
-                        ("product_id.sigaus_has_amount", "=", True),
-                    ],
-                    independent_lines_domain,
-                ]
+            product_lines = move.invoice_line_ids.filtered(
+                lambda line: line.product_id and line.product_id.sigaus_has_amount
             )
-            independent_lines = rec.env["account.move.line"].search(
-                independent_lines_domain
-            )
-            if independent_lines:
-                rec.create_sigaus_line(independent_lines)
+            if domain:
+                product_lines = product_lines.filtered_domain(domain)
+            if product_lines:
+                move.create_sigaus_line(product_lines)
 
     def create_sigaus_line(self, lines, **kwargs):
         values = self._get_sigaus_line_vals(lines, **kwargs)

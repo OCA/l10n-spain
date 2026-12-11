@@ -10,7 +10,8 @@
                 <field name="sigaus_company" invisible="1" />
                 <field
                     name="is_sigaus"
-                    attrs="{'readonly': [('state', '!=', 'draft')], 'invisible': [('sigaus_company', '=', False)]}"
+                    readonly="state != 'draft'"
+                    invisible="not sigaus_company"
                 />
             </xpath>
             <xpath
@@ -20,10 +21,10 @@
                 <field name="is_sigaus" invisible="1" />
             </xpath>
             <xpath
-                expr="//field[@name='invoice_line_ids']/tree/field[@name='price_unit']"
+                expr="//field[@name='invoice_line_ids']/list/field[@name='price_unit']"
                 position="before"
             >
-                <field name="is_sigaus" invisible="1" />
+                <field name="is_sigaus" column_invisible="1" />
             </xpath>
         </field>
     </record>

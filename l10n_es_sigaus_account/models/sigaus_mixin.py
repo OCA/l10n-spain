@@ -3,7 +3,7 @@
 
 from datetime import date
 
-from odoo import SUPERUSER_ID, fields, models
+from odoo import fields, models
 
 
 class SigausMixin(models.AbstractModel):
@@ -73,16 +73,25 @@ class SigausMixin(models.AbstractModel):
     def _get_sigaus_line_vals(self, lines=False, **kwargs):
         self.ensure_one()
         sigaus_vals = dict()
-        sigaus_product_id = self.env.ref(
+        sigaus_product_template = self.env.ref(
             "l10n_es_sigaus_account.aportacion_sigaus_product_template"
         )
+        # Get the product.product variant from the template
+        sigaus_product_id = sigaus_product_template.product_variant_id
         sigaus_vals["product_id"] = sigaus_product_id.id
         kg_uom_id = self.env.ref("uom.product_uom_kgm")
-        sigaus_vals[
-            self[
-                self._sigaus_secondary_unit_fields["line_ids"]
-            ]._sigaus_secondary_unit_fields["uom_field"]
-        ] = kg_uom_id.id
+
+        # Set the UoM field directly for account.move.line
+        if self._name == "account.move":
+            sigaus_vals["product_uom_id"] = kg_uom_id.id
+        else:
+            # For other models, use the dynamic field mapping
+            sigaus_vals[
+                self[
+                    self._sigaus_secondary_unit_fields["line_ids"]
+                ]._sigaus_secondary_unit_fields["uom_field"]
+            ] = kg_uom_id.id
+
         date = False
         sigaus_lines = (
             lines
@@ -170,22 +179,13 @@ class SigausMixin(models.AbstractModel):
                     "l10n_es_sigaus_account.exception_sigaus", values
                 )
                 if not rec.sigaus_automated_exception_id:
-                    odoobot_id = rec.env.ref("base.partner_root").id
-                    activity = rec.activity_schedule(
+                    odoobot_user = rec.env.ref("base.user_root")
+                    activity = rec.with_user(odoobot_user).activity_schedule(
                         "mail.mail_activity_data_warning",
                         date.today(),
                         note=note,
-                        user_id=rec.user_id.id or SUPERUSER_ID,
+                        user_id=rec.user_id.id or rec.env.ref("base.user_admin").id,
                     )
-                    activity.write(
-                        {
-                            "create_uid": odoobot_id,
-                        }
-                    )
-                    rec.write(
-                        {
-                            "sigaus_automated_exception_id": activity.id,
-                        }
-                    )
+                    rec.sigaus_automated_exception_id = activity.id
                 else:
-                    rec.sigaus_automated_exception_id.write({"note": note})
+                    rec.sigaus_automated_exception_id.note = note
