@@ -337,7 +337,7 @@ class L10nEsAtcMod425Report(models.Model):
     casilla_119 = fields.Monetary(
         string="[119] A devolver",
         help="si el resultado de la última autoliquidación del año fue a "
-        "compensar, consigne en esta casilla el importe de la misma.",
+        "devolver, consigne en esta casilla el importe de la misma.",
     )
 
     casilla_120 = fields.Monetary(
@@ -522,4 +522,38 @@ class L10nEsAtcMod425Report(models.Model):
                     "- Please set the Public Way in the company",
                 )
             )
+        messages += self._atc_get_last_result_messages()
         return messages
+
+    def _atc_get_last_result_messages(self):
+        """[118] and [119] as the ATC program checks them: only one of them,
+        only when [115] minus [116] is negative, and one of them when [115] is
+        negative and there are no monthly refunds in [117]."""
+        compare = self.currency_id.compare_amounts
+        if self.casilla_118 and self.casilla_119:
+            return [
+                self.env._(
+                    "- [118] To compensate and [119] To return can't be filled "
+                    "in together"
+                )
+            ]
+        if compare(self.casilla_115 - self.casilla_116, 0) >= 0:
+            if self.casilla_118 or self.casilla_119:
+                return [
+                    self.env._(
+                        "- [118] To compensate and [119] To return only apply "
+                        "when [115] minus [116] is negative"
+                    )
+                ]
+        elif (
+            compare(self.casilla_115, 0) < 0
+            and not self.casilla_117
+            and not (self.casilla_118 or self.casilla_119)
+        ):
+            return [
+                self.env._(
+                    "- Fill in [118] To compensate or [119] To return: [115] "
+                    "is negative"
+                )
+            ]
+        return []

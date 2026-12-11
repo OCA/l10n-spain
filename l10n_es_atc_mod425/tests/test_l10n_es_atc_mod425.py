@@ -561,7 +561,6 @@ class TestL10nEsAeatMod425(TestL10nEsAtcMod425Base):
         self.model425.first_representative_vat = "B12345674"
         self.model425.first_representative_notary = "01"
         self.model425.first_representative_date = "2025-01-01"
-        self.model425.casilla_118 = "1"  # Valor a compensar
         with Form(company) as company_form:
             company_form.zip_id = self.palmas_zip
 
@@ -594,6 +593,20 @@ class TestL10nEsAeatMod425(TestL10nEsAtcMod425Base):
         ):
             self.model425.button_confirm()
         self._set_f425_fields()
+        # [118] and [119] as the ATC program checks them
+        self.model425.casilla_118 = 1
+        with self.assertRaisesRegex(UserError, r"only apply when \[115\] minus"):
+            self.model425.button_confirm()
+        self.model425.casilla_116 = 800
+        self.model425._atc_validate_fields()
+        self.model425.casilla_119 = 1
+        with self.assertRaisesRegex(UserError, r"can't be filled in together"):
+            self.model425.button_confirm()
+        self.model425.casilla_114 = 1000
+        self.model425.casilla_118 = self.model425.casilla_119 = 0
+        with self.assertRaisesRegex(UserError, r"\[115\] is negative"):
+            self.model425.button_confirm()
+        self.model425.casilla_114 = self.model425.casilla_116 = 0
         self.model425.button_confirm()
         self.assertEqual(self.model425.state, "done")
         self.model425.button_unpost()
