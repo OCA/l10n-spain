@@ -5,6 +5,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from datetime import UTC, datetime, timedelta
+from zoneinfo import ZoneInfo
 
 from odoo import fields, models
 
@@ -95,8 +96,10 @@ class ResCompany(models.Model):
 
     def _get_sii_sending_time(self):
         if self.send_mode == "fixed":
-            # The time is the one of the user's timezone (UTC by default)
-            now = datetime.now(self.env.tz).replace(second=0, microsecond=0)
+            # The time is the one of the company's timezone (the user's one when
+            # the company has none, then Madrid), whoever validates the document
+            tz = ZoneInfo(self.partner_id.tz or self.env.user.tz or "Europe/Madrid")
+            now = datetime.now(tz).replace(second=0, microsecond=0)
             send_time = now.replace(hour=0, minute=0) + timedelta(
                 minutes=round(self.sent_time * 60)
             )
