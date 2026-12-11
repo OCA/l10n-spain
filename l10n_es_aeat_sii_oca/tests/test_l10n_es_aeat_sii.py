@@ -7,7 +7,9 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html)
 
 import json
-from datetime import timedelta
+from datetime import datetime, timedelta
+
+from freezegun import freeze_time
 
 from odoo import exceptions, fields
 from odoo.fields import Domain
@@ -769,6 +771,16 @@ class TestL10nEsAeatSii(TestL10nEsAeatSiiBase):
         self.assertEqual(wizard.moves_to_send, 1)
         invoice.send_sii_now()
         self.assertLess(invoice.sii_send_date, future_send_date)
+
+    def test_fixed_sending_time_on_post(self):
+        self.company.write({"send_mode": "fixed", "sent_time": 0.0})
+        self.company.partner_id.tz = "Europe/Madrid"
+        invoice = self._create_invoice("out_invoice")
+        # Posted at 12:00 in Madrid by a user in the Canary Islands: sent at
+        # the next midnight of the company
+        with freeze_time("2026-01-15 11:00:00"):
+            invoice.with_context(tz="Atlantic/Canary").action_post()
+        self.assertEqual(invoice.sii_send_date, datetime(2026, 1, 15, 23, 0))
 
     def test_start_date(self):
         self.company.sii_start_date = "2018-01-01"

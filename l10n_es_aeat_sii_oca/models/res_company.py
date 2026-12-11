@@ -4,7 +4,7 @@
 # Copyright 2018 Javi Melendez <javimelex@gmail.com>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from datetime import datetime, timedelta
+from datetime import datetime, time, timedelta
 
 import pytz
 
@@ -78,19 +78,40 @@ class ResCompany(models.Model):
         default="monthly",
     )
 
+    def _get_sii_sending_tz(self):
+        """Timezone in which the fixed sending time (``sent_time``) is expressed.
+        As it's a company setting, the company's timezone has priority, so the
+        sending time doesn't depend on the user posting the invoice. Falls back
+        to the user's timezone, and to Europe/Madrid if none of them is set."""
+        self.ensure_one()
+        tz_name = (
+            self.partner_id.tz
+            or self.env.context.get("tz")
+            or self.env.user.tz
+            or "Europe/Madrid"
+        )
+        try:
+            return pytz.timezone(tz_name)
+        except pytz.UnknownTimeZoneError:
+            return pytz.timezone("Europe/Madrid")
+
     def _get_sii_sending_time(self):
         if self.send_mode == "fixed":
-            tz = self.env.tz
-            offset = datetime.now(pytz.timezone(tz)).strftime("%z") if tz else "+00"
-            hour_diff = int(offset[:3])
-            hour, minute = divmod(self.sent_time * 60, 60)
-            hour = int(hour - hour_diff)
-            minute = int(minute)
-            now = datetime.now()
-            if now.hour > hour or (now.hour == hour and now.minute > minute):
-                now += timedelta(days=1)
-            now = now.replace(hour=hour, minute=minute)
-            return now
+            # Next occurrence of the local sending time, computed on the local
+            # date and localized on that date, so the UTC offset of the sending
+            # day is used (DST changes, offsets with minutes).
+            tz = self._get_sii_sending_tz()
+            minutes = round(self.sent_time * 60) % (24 * 60)
+            sending_time = time(*divmod(minutes, 60))
+            now = datetime.now(pytz.utc)
+            local_date = now.astimezone(tz).date()
+            send_date = tz.localize(datetime.combine(local_date, sending_time))
+            if send_date < now:
+                send_date = tz.localize(
+                    datetime.combine(local_date + timedelta(days=1), sending_time)
+                )
+            # Datetime fields are stored as naive UTC
+            return send_date.astimezone(pytz.utc).replace(tzinfo=None)
         else:
             delay_time = (
                 0.0
