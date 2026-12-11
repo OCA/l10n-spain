@@ -4,13 +4,14 @@
 {
     "name": "SIGAUS - Ventas",
     "summary": "Sist. gestión aceites industriales usados en España - Ventas",
-    "version": "16.0.1.0.3",
+    "version": "18.0.1.0.0",
     "license": "AGPL-3",
     "author": "Sygel, Odoo Community Association (OCA)",
     "category": "Accounting",
     "website": "https://github.com/OCA/l10n-spain",
     "depends": ["l10n_es_sigaus_account", "sale"],
     "data": [
+        "security/ir.model.access.csv",
         "data/exception_templates.xml",
         "views/sale_order_views.xml",
         "report/ir_actions_report_templates.xml",

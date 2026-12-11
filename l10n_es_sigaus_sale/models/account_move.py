@@ -21,7 +21,7 @@ class AccountMove(models.Model):
             * line.product_id.weight
             for line in lines
         )
-        sigaus_line.write({"quantity": weight})
+        sigaus_line.quantity = weight
 
     def _get_sigaus_line_vals(self, lines=False, **kwargs):
         vals = super()._get_sigaus_line_vals(lines, **kwargs)
@@ -36,7 +36,7 @@ class AccountMove(models.Model):
         for sigaus_line in sigaus_lines:
             order_id = sigaus_line.sale_line_ids.order_id[0]
             lines_from_order = self.invoice_line_ids.filtered(
-                lambda a: a.sale_line_ids.order_id == order_id
+                lambda a, order_id=order_id: a.sale_line_ids.order_id == order_id
                 and a.product_id
                 and a.product_id.sigaus_has_amount
             )
@@ -52,7 +52,7 @@ class AccountMove(models.Model):
         for sigaus_line in not_used_sigaus_lines_in_orders:
             order_id = sigaus_line.order_id
             lines = self.invoice_line_ids.filtered(
-                lambda a: a.sale_line_ids.order_id == order_id
+                lambda a, order_id=order_id: a.sale_line_ids.order_id == order_id
                 and a.product_id
                 and a.product_id.sigaus_has_amount
             )
@@ -65,10 +65,8 @@ class AccountMove(models.Model):
             for sigaus_line in sigaus_lines.filtered(
                 lambda a: a.sale_line_ids.order_id.name not in a.name
             ):
-                sigaus_line.write(
-                    {
-                        "name": f"{sigaus_line.sale_line_ids.order_id.name}: {sigaus_line.name}"
-                    }
+                sigaus_line.name = (
+                    f"{sigaus_line.sale_line_ids.order_id.name}: " f"{sigaus_line.name}"
                 )
 
     @api.model
@@ -79,13 +77,10 @@ class AccountMove(models.Model):
 
     def apply_sigaus(self):
         for rec in self.filtered(
-            lambda a: a.is_sigaus
-            and a.sigaus_is_date
-            and a.move_type in ["out_invoice", "out_refund"]
+            lambda a: a.is_sigaus and a.sigaus_is_date and a.is_sale_document()
         ):
             rec.manage_sale_sigaus_lines()
-        ret = super().apply_sigaus()
-        return ret
+        return super().apply_sigaus()
 
     @api.model_create_multi
     def create(self, vals_list):

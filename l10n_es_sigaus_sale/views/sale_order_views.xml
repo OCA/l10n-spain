@@ -10,7 +10,8 @@
                 <field name="sigaus_company" invisible="1" />
                 <field
                     name="is_sigaus"
-                    attrs="{'readonly': [('state', '!=', 'draft')], 'invisible': [('sigaus_company', '=', False)]}"
+                    invisible="not sigaus_company"
+                    readonly="state != 'draft'"
                 />
             </field>
         </field>
