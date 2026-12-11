@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <meta name="generator" content="Docutils: https://docutils.sourceforge.io/" />
-<title>ATC Menú</title>
+<title>README.rst</title>
 <style type="text/css">
 
 /*
@@ -404,15 +404,15 @@ del sistema <tt class="docutils literal">l10n_es_atc.java_parameters</tt></p>
 <div class="section" id="verificacion-del-fichero-jar">
 <h3><a class="toc-backref" href="#toc-entry-3">Verificación del fichero JAR</a></h3>
 <p>El fichero <tt class="docutils literal">.jar</tt> que genera cada modelo se descarga de la web oficial
-de la ATC y se ejecuta en el servidor. Por seguridad, el módulo guarda
-el hash SHA-256 de lo descargado en el parámetro del sistema
+de la ATC y se ejecuta en el servidor. Por seguridad, cada módulo de
+modelo fija junto a la URL de descarga el hash SHA-256 del JAR, y solo
+se ejecuta un JAR cuyo contenido coincida con ese hash.</p>
+<p>Si la ATC publica un fichero nuevo antes de que se actualice el módulo,
+la generación del modelo da un error que muestra el hash del fichero
+descargado. Tras comprobar que el fichero es el publicado por la ATC, un
+administrador puede aceptarlo creando el parámetro del sistema
 <tt class="docutils literal"><span class="pre">l10n_es_atc.jar_sha256.&lt;nombre_del_jar&gt;</span></tt> (por ejemplo
-<tt class="docutils literal"><span class="pre">l10n_es_atc.jar_sha256.pa-mod420.jar</span></tt>) y solo ejecuta un JAR cacheado
-si su contenido coincide con ese hash.</p>
-<p>Este parámetro se gestiona de forma automática: se escribe tras cada
-descarga oficial correcta. No es necesario configurarlo a mano. Si se
-elimina, el módulo volverá a descargar el JAR de la web de la ATC y
-recalculará el hash en el siguiente uso.</p>
+<tt class="docutils literal"><span class="pre">l10n_es_atc.jar_sha256.pa-mod420.jar</span></tt>) con ese hash.</p>
 </div>
 </div>
 <div class="section" id="bug-tracker">

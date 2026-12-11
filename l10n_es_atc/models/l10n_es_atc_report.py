@@ -10,7 +10,6 @@ import shlex
 import subprocess
 import tempfile
 import zipfile
-from email.utils import parsedate_to_datetime
 from io import BytesIO
 
 import requests
@@ -32,6 +31,14 @@ _logger = logging.getLogger(__name__)
 # from odoo.addons.l10n_es_atc.models.l10n_es_atc_report import ATC_JAR_URL
 # ATC_JAR_URL["420"] = "https://example.com/atc_420.zip"
 ATC_JAR_URL = {}
+
+# The SHA-256 of the jar file inside the zip of ATC_JAR_URL
+# this should be set together with the URL, and updated with it
+# only a jar file with this hash is executed
+# Example:
+# from odoo.addons.l10n_es_atc.models.l10n_es_atc_report import ATC_JAR_SHA256
+# ATC_JAR_SHA256["420"] = "<sha256 of the jar file>"
+ATC_JAR_SHA256 = {}
 
 
 class L10nEsAtcReport(models.AbstractModel):
@@ -235,24 +242,34 @@ class L10nEsAtcReport(models.AbstractModel):
         return hashlib.sha256(content).hexdigest()
 
     def _atc_jar_sha256_param_key(self, jar_filename):
-        """Config parameter key that stores the trusted hash of a JAR.
+        """Config parameter key of a JAR hash accepted by an administrator.
 
-        Only members of ``base.group_system`` can read or write
-        ``ir.config_parameter``, so this value cannot be tampered with by a
-        regular user. It is written exclusively by this model right after a
-        successful download from the official ATC URL.
+        It lets a system administrator accept a new JAR published by the ATC
+        before the module pins its hash. Only members of ``base.group_system``
+        can read or write ``ir.config_parameter``.
         """
         return f"l10n_es_atc.jar_sha256.{jar_filename}"
+
+    def _atc_jar_trusted_hashes(self, jar_filename):
+        """Return the SHA-256 hashes a JAR may have to be executed: the one
+        pinned in ``ATC_JAR_SHA256`` and the one accepted by an administrator.
+        """
+        accepted_hash = (
+            self.env["ir.config_parameter"]
+            .sudo()
+            .get_param(self._atc_jar_sha256_param_key(jar_filename))
+        )
+        pinned_hash = ATC_JAR_SHA256.get(self._aeat_number)
+        return {h for h in (pinned_hash, accepted_hash) if h}
 
     def _get_or_download_atc_jar(self, jar_filename, timeout=60):
         """
         Get the ATC jar file from the database or download it from the server.
 
-        Security: a cached JAR is executed only when its content matches the
-        trusted SHA-256 stored in ``ir.config_parameter``. When no trusted
-        hash exists yet, every cached attachment is ignored and the JAR is
-        re-downloaded from the official URL, so a JAR planted by a user (for
-        example an ``ir.attachment`` with the expected name) is never run.
+        Security: a JAR is executed only when its content matches a trusted
+        SHA-256 (see ``_atc_jar_trusted_hashes``), so neither a JAR planted by
+        a user (for example an ``ir.attachment`` with the expected name) nor a
+        file changed on the server is ever run.
 
         :param timeout: max timeout for the request"""
         url = ATC_JAR_URL.get(self._aeat_number)
@@ -264,51 +281,24 @@ class L10nEsAtcReport(models.AbstractModel):
                     self._aeat_number,
                 )
             )
-        irc_param = self.env["ir.config_parameter"].sudo()
-        param_key = self._atc_jar_sha256_param_key(jar_filename)
-        trusted_hash = irc_param.get_param(param_key)
-        Attachment = self.env["ir.attachment"].sudo()
-        attachment = None
-        if trusted_hash:
-            # Trust only a cached attachment whose content matches the hash
-            # saved on the last official download. Any other same-named
-            # attachment (e.g. one planted by a user) is discarded here.
-            candidates = Attachment.search(
-                [
-                    ("name", "=", jar_filename),
-                    ("res_model", "=", self._name),
-                ]
-            )
-            attachment = candidates.filtered(
-                lambda a: self._atc_jar_sha256(a.raw) == trusted_hash
-            )[:1]
-        if attachment:
-            # Check if there's a newer version available using HEAD request
-            try:
-                response = requests.head(url, timeout=timeout)
-                response.raise_for_status()
-                last_modified_header = response.headers.get("last-modified")
-                if last_modified_header:
-                    server_date = parsedate_to_datetime(last_modified_header)
-                    if server_date and server_date.replace(
-                        tzinfo=None
-                    ) > attachment.create_date.replace(tzinfo=None):
-                        # Server version is newer, force re-download.
-                        attachment = None
-
-            except Exception as error:
-                # If we can't check for updates,
-                # log error but continue with existing attachment
-                _logger.debug(
-                    "Could not check for JAR updates from %s: %s",
-                    url,
-                    ustr(error),
-                    exc_info=True,
+        trusted_hashes = self._atc_jar_trusted_hashes(jar_filename)
+        if not trusted_hashes:
+            raise UserError(
+                _(
+                    "Please configure the JAR SHA-256 for %s "
+                    "by inheriting the variable `ATC_JAR_SHA256`.",
+                    self._aeat_number,
                 )
-            if attachment:
-                return attachment
-        # No trusted hash, no matching cached JAR, or a newer version exists:
-        # download a fresh copy from the official URL.
+            )
+        Attachment = self.env["ir.attachment"].sudo()
+        domain = [("name", "=", jar_filename), ("res_model", "=", self._name)]
+        # Any same-named attachment not matching a trusted hash (e.g. one
+        # planted by a user) is discarded here
+        attachment = Attachment.search(domain).filtered(
+            lambda a: self._atc_jar_sha256(a.raw) in trusted_hashes
+        )[:1]
+        if attachment:
+            return attachment
         try:
             response = requests.get(url, timeout=timeout)
             response.raise_for_status()
@@ -341,13 +331,24 @@ class L10nEsAtcReport(models.AbstractModel):
                     url=url,
                 )
             )
-        # Save the jar file in the database and record its trusted hash.
-        # Remove any previous cached copy (same name and res_model) so the
-        # cache does not accumulate stale duplicates.
-        Attachment.search(
-            [("name", "=", jar_filename), ("res_model", "=", self._name)]
-        ).unlink()
-        attachment = Attachment.create(
+        jar_hash = self._atc_jar_sha256(jar_content)
+        if jar_hash not in trusted_hashes:
+            raise UserError(
+                _(
+                    "The file %(jar_filename)s downloaded from %(url)s does not "
+                    "match the expected SHA-256, so it has not been executed. "
+                    "If the ATC has published a new version, update the module. "
+                    "A system administrator can accept this file by setting the "
+                    "system parameter %(param)s to %(hash)s.",
+                    jar_filename=jar_filename,
+                    url=url,
+                    param=self._atc_jar_sha256_param_key(jar_filename),
+                    hash=jar_hash,
+                )
+            )
+        # Save the jar file in the database, replacing any previous copy
+        Attachment.search(domain).unlink()
+        return Attachment.create(
             {
                 "name": jar_filename,
                 "raw": jar_content,
@@ -358,8 +359,6 @@ class L10nEsAtcReport(models.AbstractModel):
                 "company_id": False,
             }
         )
-        irc_param.set_param(param_key, self._atc_jar_sha256(jar_content))
-        return attachment
 
     def _atc_get_report_data(self, dir_paths, file_name):
         """
