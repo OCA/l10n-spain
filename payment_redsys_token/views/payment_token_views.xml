@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="payment_token_view_form_redsys" model="ir.ui.view">
+        <field name="name">payment.token.form.redsys</field>
+        <field name="model">payment.token</field>
+        <field name="inherit_id" ref="payment.payment_token_form" />
+        <field name="arch" type="xml">
+            <field name="provider_id" position="after">
+                <field
+                    name="redsys_cof_txnid"
+                    readonly="1"
+                    invisible="provider_code != 'redsys'"
+                />
+                <field
+                    name="redsys_expiry_date"
+                    readonly="1"
+                    invisible="provider_code != 'redsys'"
+                />
+                <field
+                    name="redsys_card_last4"
+                    readonly="1"
+                    invisible="provider_code != 'redsys'"
+                />
+                <field
+                    name="redsys_card_brand"
+                    readonly="1"
+                    invisible="provider_code != 'redsys'"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>
