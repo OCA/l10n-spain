@@ -1,6 +1,6 @@
 <odoo>
     <!-- Copyright 2023 Manuel Regidor <manuel.regidor@sygel.es>
- License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
     <template
         id="report_purchaseorder_document"
         inherit_id="purchase.report_purchaseorder_document"
@@ -12,10 +12,12 @@
                 <br />
                 <span
                     style="font-size: 70%; opacity: 0.7;"
-                >Aportación SIGAUS (RD 679/2006): <span
+                >Aportación SIGAUS (RD 679/2006):
+                    <span
                     t-field="line.sigaus_amount"
                     t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"
-                /></span>
+                />
+                </span>
             </t>
         </xpath>
     </template>

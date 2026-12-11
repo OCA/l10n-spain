@@ -1,6 +1,7 @@
 # Copyright 2023 Manuel Regidor <manuel.regidor@sygel.es>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from odoo import Command
 from odoo.exceptions import ValidationError
 
 from odoo.addons.l10n_es_sigaus_account.tests.common import TestL10nEsSigausCommon
@@ -10,39 +11,17 @@ class TestL10nEsSigausPurchase(TestL10nEsSigausCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.product_sigaus_no.write(
-            {
-                "purchase_method": "purchase",
-            }
-        )
-        cls.product_sigaus_in_product.write(
-            {
-                "purchase_method": "purchase",
-            }
-        )
-        cls.product_sigaus_in_category.write(
-            {
-                "purchase_method": "purchase",
-            }
-        )
-        cls.product_sigaus_in_category_excluded.write(
-            {
-                "purchase_method": "purchase",
-            }
-        )
-        cls.product_sigaus_no_weight.write(
-            {
-                "purchase_method": "purchase",
-            }
-        )
+        cls.product_sigaus_no.purchase_method = "purchase"
+        cls.product_sigaus_in_product.purchase_method = "purchase"
+        cls.product_sigaus_in_category.purchase_method = "purchase"
+        cls.product_sigaus_in_category_excluded.purchase_method = "purchase"
+        cls.product_sigaus_no_weight.purchase_method = "purchase"
 
     def create_purchase_order(self, date, fiscal_position, lines, sigaus_no=False):
         order_lines = []
         for line in lines:
             order_lines.append(
-                (
-                    0,
-                    False,
+                Command.create(
                     {
                         "product_id": line["product"].id,
                         "product_qty": line["quantity"],
@@ -115,26 +94,20 @@ class TestL10nEsSigausPurchase(TestL10nEsSigausCommon):
         )
         self.assertEqual(product_sigaus_in_category_excluded_line.sigaus_amount, 0.00)
 
-        purchase.write({"is_sigaus": True})
+        purchase.is_sigaus = True
         self.assertEqual(purchase.sigaus_has_line, True)
         self.assertEqual(purchase.amount_untaxed, 20.3)
-        purchase.write(
-            {
-                "order_line": [
-                    (
-                        0,
-                        False,
-                        {
-                            "product_id": self.product_sigaus_in_product.id,
-                            "product_qty": 1.0,
-                            "price_unit": 2,
-                        },
-                    )
-                ]
-            }
-        )
+        purchase.order_line = [
+            Command.create(
+                {
+                    "product_id": self.product_sigaus_in_product.id,
+                    "product_qty": 1.0,
+                    "price_unit": 2,
+                },
+            )
+        ]
         self.assertEqual(purchase.amount_untaxed, 22.36)
-        purchase.write({"is_sigaus": False})
+        purchase.is_sigaus = False
         self.assertEqual(purchase.amount_untaxed, 22.00)
 
     def test_single_invoice_from_purchase(self):
@@ -173,44 +146,13 @@ class TestL10nEsSigausPurchase(TestL10nEsSigausCommon):
         )
         self.assertEqual(sigaus_line_in_order, sigaus_line_in_invoice.purchase_line_id)
 
+        # A copied bill is not linked to the purchase (core purchase_line_id is
+        # copy=False), so its SIGAUS line is an independent one.
         invoice_copy = invoice.copy()
-        self.assertTrue(invoice_copy.is_sigaus)
-        self.assertTrue(invoice_copy.sigaus_has_line)
-        sigaus_line_in_copy_order = invoice_copy.invoice_line_ids.filtered("is_sigaus")
-        self.assertEqual(len(sigaus_line_in_copy_order), 1)
-        self.assertEqual(
-            sigaus_line_in_copy_order.purchase_line_id, sigaus_line_in_order
-        )
-        invoice_copy.write(
-            {
-                "invoice_line_ids": [
-                    (
-                        0,
-                        False,
-                        {
-                            "product_id": self.product_sigaus_in_product.id,
-                            "quantity": 1.0,
-                            "price_unit": 2,
-                        },
-                    )
-                ]
-            }
-        )
-
-        copy_invoice_sigaus_lines = invoice_copy.invoice_line_ids.filtered("is_sigaus")
-        self.assertEqual(len(copy_invoice_sigaus_lines), 2)
-        sigaus_line_in_copy_order_from_purchase = copy_invoice_sigaus_lines.filtered(
-            "purchase_line_id"
-        )
-        self.assertEqual(len(sigaus_line_in_copy_order_from_purchase), 1)
-        self.assertEqual(
-            sigaus_line_in_copy_order_from_purchase.purchase_line_id,
-            sigaus_line_in_order,
-        )
-        independent_sigaus_line_in_copy_order = copy_invoice_sigaus_lines.filtered(
-            lambda a: not a.purchase_line_id
-        )
-        self.assertEqual(len(independent_sigaus_line_in_copy_order), 1)
+        sigaus_line_in_copy = invoice_copy.invoice_line_ids.filtered("is_sigaus")
+        self.assertEqual(len(sigaus_line_in_copy), 1)
+        self.assertFalse(sigaus_line_in_copy.purchase_line_id)
+        self.assertEqual(sigaus_line_in_order.qty_invoiced, 5.0)
 
     def test_invoice_from_multiple_purchases(self):
         lines_1 = [
@@ -257,7 +199,7 @@ class TestL10nEsSigausPurchase(TestL10nEsSigausCommon):
         invoice_purchase_1_sigaus_line = invoice.invoice_line_ids.filtered(
             lambda a: a.purchase_line_id == purchase_1_sigaus_line
         )
-        self.assertTrue(
+        self.assertEqual(
             invoice_purchase_1_sigaus_line.price_subtotal,
             purchase_1_sigaus_line.price_subtotal,
         )
@@ -265,51 +207,16 @@ class TestL10nEsSigausPurchase(TestL10nEsSigausCommon):
         invoice_purchase_2_sigaus_line = invoice.invoice_line_ids.filtered(
             lambda a: a.purchase_line_id == purchase_2_sigaus_line
         )
-        self.assertTrue(
+        self.assertEqual(
             invoice_purchase_2_sigaus_line.price_subtotal,
             purchase_2_sigaus_line.price_subtotal,
         )
         self.assertTrue(invoice_purchase_2_sigaus_line)
 
         invoice_copy = invoice.copy()
-        self.assertTrue(invoice_copy.is_sigaus)
-        self.assertTrue(invoice_copy.sigaus_has_line)
-        self.assertEqual(len(invoice_copy.invoice_line_ids.filtered("is_sigaus")), 2)
-        invoice_copy.write(
-            {
-                "invoice_line_ids": [
-                    (
-                        0,
-                        False,
-                        {
-                            "product_id": self.product_sigaus_in_product.id,
-                            "quantity": 1.0,
-                            "price_unit": 2,
-                        },
-                    )
-                ]
-            }
-        )
-        copy_invoice_sigaus_lines = invoice_copy.invoice_line_ids.filtered("is_sigaus")
-        self.assertEqual(len(copy_invoice_sigaus_lines), 3)
-        sigaus_lines_in_copy_order_from_purchase = copy_invoice_sigaus_lines.filtered(
-            "purchase_line_id"
-        )
-        self.assertEqual(len(sigaus_lines_in_copy_order_from_purchase), 2)
-        self.assertTrue(
-            sigaus_lines_in_copy_order_from_purchase.filtered(
-                lambda a: a.purchase_line_id == purchase_1_sigaus_line
-            )
-        )
-        self.assertTrue(
-            sigaus_lines_in_copy_order_from_purchase.filtered(
-                lambda a: a.purchase_line_id == purchase_2_sigaus_line
-            )
-        )
-        independent_sigaus_line_in_copy_order = copy_invoice_sigaus_lines.filtered(
-            lambda a: not a.purchase_line_id
-        )
-        self.assertEqual(len(independent_sigaus_line_in_copy_order), 1)
+        sigaus_line_in_copy = invoice_copy.invoice_line_ids.filtered("is_sigaus")
+        self.assertEqual(len(sigaus_line_in_copy), 1)
+        self.assertFalse(sigaus_line_in_copy.purchase_line_id)
 
     def test_sigaus_purchase_copy(self):
         lines = [
@@ -413,30 +320,128 @@ class TestL10nEsSigausPurchase(TestL10nEsSigausCommon):
         self.assertEqual(purchase.amount_untaxed, 11.18)
         purchase.order_line.filtered(
             lambda a: a.product_id == self.product_sigaus_in_product
-        ).write(
-            {
-                "product_qty": 6.0,
-            }
-        )
+        ).product_qty = 6.0
         self.assertEqual(purchase.sigaus_company, True)
         self.assertEqual(purchase.sigaus_has_line, True)
         self.assertEqual(purchase.amount_untaxed, 20.36)
-        purchase.write(
-            {
-                "order_line": [
-                    (
-                        0,
-                        0,
-                        {
-                            "product_id": self.product_sigaus_in_category.id,
-                            "product_uom_qty": 2,
-                            "price_unit": 1,
-                            "product_qty": 2.0,
-                        },
-                    ),
-                ],
-            }
-        )
+        purchase.order_line = [
+            Command.create(
+                {
+                    "product_id": self.product_sigaus_in_category.id,
+                    "product_uom_qty": 2,
+                    "price_unit": 1,
+                    "product_qty": 2.0,
+                },
+            ),
+        ]
         self.assertEqual(purchase.sigaus_company, True)
         self.assertEqual(purchase.sigaus_has_line, True)
         self.assertEqual(purchase.amount_untaxed, 22.6)
+
+    def test_bill_from_purchase_not_subject(self):
+        lines = [
+            {
+                "product": self.product_sigaus_in_product,
+                "quantity": 1.0,
+                "price_unit": 2,
+            }
+        ]
+        purchase = self.create_purchase_order(
+            "2023-01-01", self.fiscal_position_sigaus, lines
+        )
+        purchase.button_confirm()
+        purchase.action_create_invoice()
+        invoice = purchase.invoice_ids
+        self.assertEqual(invoice.amount_untaxed, 2.06)
+        invoice.is_sigaus = False
+        self.assertFalse(invoice.invoice_line_ids.filtered("is_sigaus"))
+        self.assertEqual(invoice.amount_untaxed, 2.0)
+
+    def test_refund_bill_from_purchase(self):
+        lines = [
+            {
+                "product": self.product_sigaus_in_product,
+                "quantity": 3.0,
+                "price_unit": 2,
+            }
+        ]
+        purchase = self.create_purchase_order(
+            "2023-06-01", self.fiscal_position_sigaus, lines
+        )
+        purchase.button_confirm()
+        purchase.action_create_invoice()
+        invoice = purchase.invoice_ids
+        invoice.invoice_date = "2023-06-01"
+        invoice.action_post()
+        reversal = (
+            self.env["account.move.reversal"]
+            .with_context(active_model="account.move", active_ids=invoice.ids)
+            .create({"date": "2024-02-01", "journal_id": invoice.journal_id.id})
+            .refund_moves()
+        )
+        refund = self.env["account.move"].browse(reversal["res_id"])
+        sigaus_line = refund.invoice_line_ids.filtered("is_sigaus")
+        self.assertEqual(
+            sigaus_line.purchase_line_id, purchase.order_line.filtered("is_sigaus")
+        )
+        # The SIGAUS amount of the bill is refunded, not the one of the refund date
+        self.assertEqual(refund.amount_untaxed, invoice.amount_untaxed)
+        self.assertEqual(sigaus_line.balance, -0.18)
+
+    def test_bill_from_purchase_without_sigaus_line(self):
+        lines = [
+            {
+                "product": self.product_sigaus_in_product,
+                "quantity": 1.0,
+                "price_unit": 2,
+            }
+        ]
+        purchase = self.create_purchase_order(
+            "2023-01-01", self.fiscal_position_sigaus, lines, sigaus_no=True
+        )
+        purchase.is_sigaus = False
+        self.assertFalse(purchase.order_line.filtered("is_sigaus"))
+        purchase.button_confirm()
+        purchase.action_create_invoice()
+        invoice = purchase.invoice_ids
+        self.assertFalse(invoice.invoice_line_ids.filtered("is_sigaus"))
+
+    def test_purchase_user_without_billing_rights(self):
+        user = self.env["res.users"].create(
+            {
+                "name": "Purchase user without billing rights",
+                "login": "purchase_user_no_billing",
+                "company_id": self.company.id,
+                "company_ids": [Command.set(self.company.ids)],
+                "groups_id": [
+                    Command.set(
+                        [
+                            self.env.ref("base.group_user").id,
+                            self.env.ref("purchase.group_purchase_user").id,
+                        ]
+                    )
+                ],
+            }
+        )
+        purchase = (
+            self.env["purchase.order"]
+            .with_user(user)
+            .create(
+                {
+                    "company_id": self.company.id,
+                    "partner_id": self.partner.id,
+                    "date_order": "2023-01-01",
+                    "fiscal_position_id": self.fiscal_position_sigaus.id,
+                    "order_line": [
+                        Command.create(
+                            {
+                                "product_id": self.product_sigaus_in_product.id,
+                                "product_qty": 1.0,
+                                "price_unit": 2,
+                            }
+                        )
+                    ],
+                }
+            )
+        )
+        self.assertEqual(len(purchase.order_line.filtered("is_sigaus")), 1)

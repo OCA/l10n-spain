@@ -2,7 +2,6 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from odoo import api, models
-from odoo.tools import DEFAULT_SERVER_DATETIME_FORMAT
 
 
 class PurchaseOrder(models.Model):
@@ -37,11 +36,9 @@ class PurchaseOrder(models.Model):
         if self.order_line:
             sigaus_vals["sequence"] = self.order_line[-1].sequence + 1
         if sigaus_vals.get("invoice_lines"):
-            sigaus_vals["date_planned"] = (
-                self.env["purchase.order.line"]
-                ._get_date_planned(False)
-                .strftime(DEFAULT_SERVER_DATETIME_FORMAT)
-            )
+            sigaus_vals["date_planned"] = self.env[
+                "purchase.order.line"
+            ]._get_date_planned(False)
         return sigaus_vals
 
     def apply_sigaus(self):
@@ -99,7 +96,12 @@ class PurchaseOrder(models.Model):
     def copy(self, default=None):
         # Do not calculate SIGAUS through create method in purchase.order.lines
         # but calculate it through create method in purchase.order
-        new_po = super(PurchaseOrder, self.with_context(avoid_recursion=True)).copy(
-            default
-        )
-        return new_po
+        # 18.0: copy now works on multiple records — handle per-record
+        copied = self.env["purchase.order"]
+        for rec in self:
+            rec_default = dict(default or {}) if default else None
+            new_po = super(PurchaseOrder, rec.with_context(avoid_recursion=True)).copy(
+                rec_default
+            )
+            copied |= new_po
+        return copied
