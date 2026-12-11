@@ -4,7 +4,7 @@
 # Copyright 2018 Javi Melendez <javimelex@gmail.com>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from datetime import datetime, timedelta
+from datetime import datetime, time, timedelta
 
 import pytz
 
@@ -80,17 +80,18 @@ class ResCompany(models.Model):
 
     def _get_sii_sending_time(self):
         if self.send_mode == "fixed":
-            tz = self.env.tz
-            offset = datetime.now(pytz.timezone(tz)).strftime("%z") if tz else "+00"
-            hour_diff = int(offset[:3])
-            hour, minute = divmod(self.sent_time * 60, 60)
-            hour = int(hour - hour_diff)
-            minute = int(minute)
-            now = datetime.now()
-            if now.hour > hour or (now.hour == hour and now.minute > minute):
-                now += timedelta(days=1)
-            now = now.replace(hour=hour, minute=minute)
-            return now
+            # Next sending time in the company timezone, localized on its own day
+            # so that the UTC offset of that day (DST) is used
+            tz = pytz.timezone(
+                self.partner_id.tz or self.env.user.tz or "Europe/Madrid"
+            )
+            now = datetime.now(pytz.utc)
+            today = datetime.combine(now.astimezone(tz).date(), time())
+            sent_time = timedelta(minutes=round(self.sent_time * 60))
+            send_date = tz.localize(today + sent_time)
+            if send_date < now:
+                send_date = tz.localize(today + timedelta(days=1) + sent_time)
+            return send_date.astimezone(pytz.utc).replace(tzinfo=None)
         else:
             delay_time = (
                 0.0
