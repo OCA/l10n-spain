@@ -67,10 +67,7 @@ class AccountMove(models.Model):
             ):
                 sigaus_line.write(
                     {
-                        "name": "{}: {}".format(
-                            sigaus_line.sale_line_ids.order_id.name,
-                            sigaus_line.name,
-                        )
+                        "name": f"{sigaus_line.sale_line_ids.order_id.name}: {sigaus_line.name}"
                     }
                 )
 
