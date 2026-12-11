@@ -5,15 +5,16 @@
 # Copyright 2016 Tecnativa - Antonio Espinosa
 # Copyright 2016 Tecnativa - Angel Moya <odoo@tecnativa.com>
 # Copyright 2018 PESOL - Angel Moya <info@pesol.es>
-# Copyright 2019 Tecnativa - Carlos Dauden
+# Copyright 2019-2026 Tecnativa - Carlos Dauden
 # Copyright 2014-2022 Tecnativa - Pedro M. Baeza
 # Copyright 2023 FactorLibre - Alejandro Ji Cheung
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 import datetime
 from calendar import monthrange
+from collections import defaultdict
 
-from odoo import api, exceptions, fields, models
+from odoo import Command, api, exceptions, fields, models
 from odoo.tools import float_compare
 
 KEY_TAX_MAPPING = {
@@ -227,10 +228,148 @@ class L10nEsAeatMod347Report(models.Model):
                 "partner_country_code": country_code,
             }
 
+    def _real_estate_move_line_domain(self, taxes, partners=None):
+        """Return domain for searching the customer invoice lines with a real
+        estate, with the same exclusions as the partner records."""
+        domain = self._account_move_line_domain(taxes) + [
+            ("move_type", "in", ("out_invoice", "out_refund")),
+            ("display_type", "=", "product"),
+            ("l10n_es_aeat_real_estate_id", "!=", False),
+        ]
+        if partners is not None:
+            domain += [("partner_id", "in", partners.ids)]
+        return domain
+
+    def _get_line_amounts_with_taxes(self, lines, taxes):
+        """Amounts of the invoice lines with their taxes, as the tax lines of
+        the invoice distribute them.
+
+        :return: iterator of (line, amount with the taxes given, amount with
+            all the taxes, withholdings included, which is the amount to
+            receive)
+        """
+        line_ids = set(lines.ids)
+        for move in lines.move_id:
+            sign = -move.direction_sign
+            for base_line in move._get_rounded_base_and_tax_lines()[0]:
+                line = base_line["record"]
+                if line.id not in line_ids:
+                    continue
+                taxes_data = base_line["tax_details"]["taxes_data"]
+                tax_amount = sum(
+                    tax_data["tax_amount"]
+                    for tax_data in taxes_data
+                    if tax_data["tax"] in taxes
+                )
+                total_tax_amount = sum(
+                    tax_data["tax_amount"] for tax_data in taxes_data
+                )
+                yield (
+                    line,
+                    -line.balance + sign * tax_amount,
+                    -line.balance + sign * total_tax_amount,
+                )
+
+    def _get_real_estate_rents(self, taxes, partners=None):
+        """Rents of the customer invoice lines with a real estate per partner,
+        VAT included like the partner records: the base plus the taxes of the
+        B mapping, as the tax lines of the invoice distribute them, so the
+        rent part of an invoice fully leased is the whole invoice.
+
+        :return: {partner: {"moves": {move_id: amount},
+                            "real_estates": {real_estate: amount}}}
+        """
+        lines = self.env["account.move.line"].search(
+            self._real_estate_move_line_domain(taxes, partners)
+        )
+        rents = defaultdict(
+            lambda: {"moves": defaultdict(float), "real_estates": defaultdict(float)}
+        )
+        for line, amount, _total in self._get_line_amounts_with_taxes(lines, taxes):
+            rent = rents[line.partner_id]
+            rent["moves"][line.move_id.id] += amount
+            rent["real_estates"][line.l10n_es_aeat_real_estate_id] += amount
+        return rents
+
+    def _get_real_estate_rent_shares(self, moves):
+        """Share of the rents in the amount to receive of each customer
+        invoice, to split the cash payments of the invoice.
+
+        :return: {move: share}, only the moves with rents
+        """
+        lines = self.env["account.move.line"].search(
+            [
+                ("move_id", "in", moves.ids),
+                ("move_type", "in", ("out_invoice", "out_refund")),
+                ("display_type", "=", "product"),
+                ("l10n_es_aeat_real_estate_id", "!=", False),
+            ]
+        )
+        rents = defaultdict(float)
+        for line, _amount, total in self._get_line_amounts_with_taxes(
+            lines, self.env["account.tax"]
+        ):
+            rents[line.move_id] += total
+        return {
+            move: rent / move.amount_total_signed
+            for move, rent in rents.items()
+            if move.amount_total_signed
+        }
+
+    def _create_real_estate_records(self, taxes, partners=None):
+        """Create again the calculated real estate records, of the partners
+        given or of all, one per partner and real estate with its rents,
+        whatever their amount, keeping the manual ones and leaving out the
+        partners and real estates they declare already, by the real estate
+        or by its cadastral reference.
+
+        :return: the rents, as _get_real_estate_rents returns them
+        """
+        real_estate_record_obj = self.env["l10n.es.aeat.mod347.real_estate_record"]
+        currency = self.company_id.currency_id
+        self.real_estate_record_ids.filtered(
+            lambda r: r.calculated and (partners is None or r.partner_id in partners)
+        ).unlink()
+        manual_records = self.real_estate_record_ids
+        manual_estates = {(r.partner_id, r.real_estate_id) for r in manual_records}
+        manual_references = {(r.partner_id, r.reference) for r in manual_records}
+        rents = self._get_real_estate_rents(taxes, partners)
+        vals_list = []
+        for partner, rent in rents.items():
+            partner_vat = self._get_partner_347_identification(partner).get(
+                "partner_vat"
+            )
+            vals_list += [
+                {
+                    "report_id": self.id,
+                    "partner_id": partner.id,
+                    "partner_vat": partner_vat,
+                    "real_estate_id": real_estate.id,
+                    "calculated": True,
+                    "amount": currency.round(amount),
+                    **real_estate_record_obj._prepare_real_estate_vals(real_estate),
+                }
+                for real_estate, amount in rent["real_estates"].items()
+                if not currency.is_zero(amount)
+                and (partner, real_estate) not in manual_estates
+                and (
+                    not real_estate.reference
+                    or (partner, real_estate.reference) not in manual_references
+                )
+            ]
+        real_estate_record_obj.create(vals_list)
+        return rents
+
     def _create_partner_records(self, key, map_ref, partner_record=None):
+        """Create the partner records of the operation key, or rewrite the ones
+        of the partner of partner_record. The rents of the real estates of a
+        B partner go to their own partner record, which the AEAT asks to
+        declare aside, and to the real estate records."""
+        self.ensure_one()
         sign = -1 if key == "B" else 1
         partner_record_obj = self.env["l10n.es.aeat.mod347.partner_record"]
         partner_obj = self.env["res.partner"]
+        currency = self.company_id.currency_id
         map_line = self.env.ref(map_ref)
         taxes = map_line.get_taxes_for_company(self.company_id)
         domain = self._account_move_line_domain(taxes)
@@ -244,6 +383,20 @@ class L10nEsAeatMod347Report(models.Model):
         filtered_groups = list(
             filter(lambda d: abs(d["balance"]) > self.operations_limit, groups)
         )
+        if partner_record and not filtered_groups:
+            # The partner has no operations above the limit any more: its
+            # records lose them and keep only their cash, if any
+            records = self.partner_record_ids.filtered(
+                lambda r: r.partner_id == partner_record.partner_id
+                and r.operation_key == key
+            )
+            records.move_record_ids.unlink()
+            records.write({"amount": 0})
+        rents = {}
+        if key == "B":
+            rents = self._create_real_estate_records(
+                taxes, partner_record.partner_id if partner_record else None
+            )
         for group in filtered_groups:
             partner = partner_obj.browse(group["partner_id"][0])
             vals = {
@@ -259,28 +412,83 @@ class L10nEsAeatMod347Report(models.Model):
                 ["move_id", "balance"],
                 ["move_id"],
             )
-            vals["move_record_ids"] = [
-                (
-                    0,
-                    0,
-                    {
-                        "move_id": move_group["move_id"][0],
-                        "amount": sign * move_group["balance"],
-                    },
-                )
+            move_amounts = {
+                move_group["move_id"][0]: sign * move_group["balance"]
                 for move_group in move_groups
-            ]
-            if partner_record:
-                vals["move_record_ids"][0:0] = [
-                    (2, x) for x in partner_record.move_record_ids.ids
+            }
+            # Values and move amounts of the general record and the rent one
+            records_data = {False: (vals, move_amounts)}
+            rent = rents.get(partner)
+            rent_amount = currency.round(sum(rent["moves"].values())) if rent else 0
+            if rent_amount:
+                rent_move_amounts = {
+                    move_id: currency.round(amount)
+                    for move_id, amount in rent["moves"].items()
+                    if not currency.is_zero(amount)
+                }
+                records_data[True] = (
+                    {**vals, "amount": rent_amount, "bussiness_real_estate_rent": True},
+                    rent_move_amounts,
+                )
+                vals["amount"] = currency.round(vals["amount"] - rent_amount)
+                for move_id, amount in rent_move_amounts.items():
+                    remaining = currency.round(move_amounts.get(move_id, 0.0) - amount)
+                    if remaining:
+                        move_amounts[move_id] = remaining
+                    else:
+                        move_amounts.pop(move_id, None)
+            partner_records = partner_record_obj
+            if partner_record and key == "B":
+                partner_records = self.partner_record_ids.filtered(
+                    lambda r, p=partner: r.partner_id == p and r.operation_key == "B"
+                )
+            for is_rent, (record_vals, amounts) in records_data.items():
+                record = partner_record or partner_record_obj
+                if partner_records:
+                    # The general or rent record of the partner, the one
+                    # recomputed first
+                    record = partner_records.filtered(
+                        lambda r, rent=is_rent: r.bussiness_real_estate_rent == rent
+                    )
+                    record = (record & partner_record) or record[:1]
+                    if not record and True not in records_data:
+                        # The rents are gone: the rent record becomes the
+                        # general one, with its cash
+                        record = (partner_records & partner_record) or (
+                            partner_records[:1]
+                        )
+                        record_vals["bussiness_real_estate_rent"] = False
+                if not amounts and not record.cash_amount:
+                    # All the operations are rents
+                    partner_records -= record
+                    record.unlink()
+                    continue
+                record_vals["move_record_ids"] = [
+                    Command.delete(move_record.id)
+                    for move_record in record.move_record_ids
+                ] + [
+                    Command.create({"move_id": move_id, "amount": amount})
+                    for move_id, amount in amounts.items()
                 ]
-                partner_record.write(vals)
-            else:
-                partner_record_obj.create(vals)
+                if record:
+                    record.write(record_vals)
+                else:
+                    partner_record_obj.create(record_vals)
+            if True not in records_data:
+                # The rents taken in a previous calculation are not split now
+                partner_records.filtered(
+                    lambda r: r.bussiness_real_estate_rent and r.move_record_ids
+                ).unlink()
 
-    def _create_cash_moves(self):
+    def _create_cash_moves(self, partners=None):
+        """Put the cash payments in the B partner records, of the partners
+        given, splitting their cash again, or of all."""
         partner_obj = self.env["res.partner"]
         move_line_obj = self.env["account.move.line"]
+        if partners is not None:
+            self.partner_record_ids.filtered(
+                lambda r: r.partner_id in partners and r.operation_key == "B"
+            ).write({"cash_record_ids": [Command.clear()], "cash_amount": 0})
         cash_journals = self.env["account.journal"].search(
             [("type", "=", "cash")],
         )
@@ -293,29 +501,41 @@ class L10nEsAeatMod347Report(models.Model):
             ("date", "<=", self.date_end),
             ("partner_id.not_in_mod347", "=", False),
         ]
+        if partners is not None:
+            domain += [("partner_id", "in", partners.ids)]
         cash_groups = move_line_obj.read_group(
             domain, ["partner_id", "balance"], ["partner_id"]
         )
+        currency = self.company_id.currency_id
+        partner_record_obj = self.env["l10n.es.aeat.mod347.partner_record"]
         for cash_group in cash_groups:
             partner = partner_obj.browse(cash_group["partner_id"][0])
-            partner_record_obj = self.env["l10n.es.aeat.mod347.partner_record"]
             amount = abs(cash_group["balance"])
-            if amount > self.received_cash_limit:
-                move_lines = move_line_obj.search(cash_group["__domain"])
+            if amount <= self.received_cash_limit:
+                continue
+            move_lines = move_line_obj.search(cash_group["__domain"])
+            # Each record carries the cash of its operations: the rent one,
+            # the share of the rents in the invoices paid
+            for is_rent, (lines, cash_amount) in self._split_cash_lines(
+                move_lines, amount
+            ).items():
+                if currency.is_zero(cash_amount):
+                    continue
                 partner_record = partner_record_obj.search(
                     [
                         ("partner_id", "=", partner.id),
                         ("operation_key", "=", "B"),
+                        ("bussiness_real_estate_rent", "=", is_rent),
                         ("report_id", "=", self.id),
-                    ]
+                    ],
+                    limit=1,
                 )
+                cash_vals = {
+                    "cash_record_ids": [Command.set(lines.ids)],
+                    "cash_amount": cash_amount,
+                }
                 if partner_record:
-                    partner_record.write(
-                        {
-                            "cash_record_ids": [(6, 0, move_lines.ids)],
-                            "cash_amount": amount,
-                        }
-                    )
+                    partner_record.write(cash_vals)
                 else:
                     vals = {
                         "report_id": self.id,
@@ -323,19 +543,54 @@ class L10nEsAeatMod347Report(models.Model):
                         "representative_vat": "",
                         "operation_key": "B",
                         "amount": 0,
-                        "cash_amount": amount,
-                        "cash_record_ids": [(6, 0, move_lines.ids)],
+                        "bussiness_real_estate_rent": is_rent,
+                        **cash_vals,
                     }
                     vals.update(self._get_partner_347_identification(partner))
                     partner_record_obj.create(vals)
 
+    def _split_cash_lines(self, move_lines, amount):
+        """Split the cash payment lines of a partner between the general
+        record and the rent one, by the share of the rents in the invoices
+        each payment is reconciled with.
+
+        :param amount: the cash amount of the lines
+        :return: {is_rent: (lines, amount)}
+        """
+        currency = self.company_id.currency_id
+        partials = move_lines.matched_debit_ids | move_lines.matched_credit_ids
+        shares = self._get_real_estate_rent_shares(
+            (partials.debit_move_id | partials.credit_move_id).move_id
+        )
+        lines = {False: move_lines.browse(), True: move_lines.browse()}
+        rent_amount = 0.0
+        for line in move_lines:
+            line_rent = 0.0
+            for partial in line.matched_debit_ids | line.matched_credit_ids:
+                invoice_line = (partial.debit_move_id | partial.credit_move_id) - line
+                line_rent += partial.amount * shares.get(invoice_line.move_id, 0.0)
+            if not currency.is_zero(line_rent):
+                lines[True] |= line
+            if currency.compare_amounts(abs(line.balance), line_rent) > 0:
+                lines[False] |= line
+            # Received, or paid back for a refund
+            rent_amount += line_rent if line.balance < 0 else -line_rent
+        if sum(move_lines.mapped("balance")) > 0:
+            rent_amount = -rent_amount
+        rent_amount = currency.round(rent_amount)
+        return {
+            False: (lines[False], currency.round(amount - rent_amount)),
+            True: (lines[True], rent_amount),
+        }
+
     def calculate(self):
         for report in self:
-            # Delete previous partner records
+            # Delete previous partner records, the calculated real estate
+            # records are created again with the B ones
             report.partner_record_ids.unlink()
-            self._create_partner_records("A", KEY_TAX_MAPPING["A"])
-            self._create_partner_records("B", KEY_TAX_MAPPING["B"])
-            self._create_cash_moves()
+            report._create_partner_records("A", KEY_TAX_MAPPING["A"])
+            report._create_partner_records("B", KEY_TAX_MAPPING["B"])
+            report._create_cash_moves()
             self.env.flush_all()
             report.partner_record_ids.calculate_quarter_totals()
         return True
@@ -639,18 +894,44 @@ class L10nEsAeatMod347PartnerRecord(models.Model):
         return self.env.ref("l10n_es_aeat_mod347.347_partner").report_action(self)
 
     def button_recompute(self):
+        """Recompute the record, and the general and rent B records of the
+        partner together, as they split its operations and its cash. When the
+        record is gone, because the operations of its side are, open the
+        other one, or the declaration when none is left."""
         self.ensure_one()
-        if self.operation_key not in ("A", "B"):
+        key = self.operation_key
+        if key not in ("A", "B"):
             return
-        prev_amount = self.amount
-        self.report_id._create_partner_records(
-            self.operation_key,
-            KEY_TAX_MAPPING[self.operation_key],
-            partner_record=self,
-        )
-        self.calculate_quarter_totals()
-        if float_compare(self.amount, prev_amount, 2) != 0:
-            self.action_pending()
+        report = self.report_id
+        partner = self.partner_id
+
+        def partner_records():
+            return report.partner_record_ids.filtered(
+                lambda r: r.partner_id == partner and r.operation_key == key
+            )
+
+        prev_amounts = {
+            record.id: (record.amount, record.cash_amount)
+            for record in partner_records()
+        }
+        report._create_partner_records(key, KEY_TAX_MAPPING[key], partner_record=self)
+        if key == "B":
+            report._create_cash_moves(partners=partner)
+        partner_records().filtered(
+            lambda r: not r.move_record_ids and not r.cash_amount
+        ).unlink()
+
+        def changed(record):
+            amount, cash_amount = prev_amounts.get(record.id, (0.0, 0.0))
+            return float_compare(record.amount, amount, 2) or float_compare(
+                record.cash_amount, cash_amount, 2
+            )
+
+        records = partner_records()
+        records.calculate_quarter_totals()
+        records.filtered(changed).action_pending()
+        if not self.exists():
+            return (records[:1] or report).get_formview_action()
 
     def send_email_direct(self):
         template = self._get_partner_report_email_template()
@@ -718,6 +999,20 @@ class L10nEsAeatMod347RealStateRecord(models.Model):
         help="Legal Representative VAT number",
     )
     amount = fields.Float(digits="Account")
+    real_estate_id = fields.Many2one(
+        comodel_name="l10n.es.aeat.real_estate",
+        string="Real Estate",
+        ondelete="set null",
+        domain="[('owned_by_company', '=', True)]",
+        help="Real estate the record data are taken from.",
+    )
+    calculated = fields.Boolean(
+        readonly=True,
+        help="Created by the calculation from the customer invoice lines with "
+        "a real estate. Calculating again creates these records again and "
+        "keeps the manual ones, leaving out the partners and real estates "
+        "they declare already.",
+    )
     situation = fields.Selection(
         selection=[
             ("1", "1 - Spain but Basque Country and Navarra"),
@@ -760,11 +1055,12 @@ class L10nEsAeatMod347RealStateRecord(models.Model):
     )
     error_text = fields.Char(string="Errors", compute="_compute_check_ok", store=True)
 
-    @api.depends("state_code")
+    @api.depends("state_code", "situation")
     def _compute_check_ok(self):
         for record in self:
             errors = []
-            if not record.state_code:
+            # The AEAT gives no province code to a real estate abroad
+            if not record.state_code and record.situation != "4":
                 errors.append(self.env._("Without state code"))
             record.check_ok = not bool(errors)
             record.error_text = ", ".join(errors)
@@ -774,12 +1070,40 @@ class L10nEsAeatMod347RealStateRecord(models.Model):
         """Loads some partner data when the selected partner changes."""
         if self.partner_id:
             vals = self.report_id._get_partner_347_identification(self.partner_id)
-            self.update(
-                {
-                    "partner_vat": vals.pop("partner_vat"),
-                    "state_code": vals.pop("partner_state_code"),
-                }
-            )
+            self.partner_vat = vals.get("partner_vat")
+            # The province of a real estate chosen is kept
+            if not self.real_estate_id:
+                self.state_code = vals["partner_state_code"]
+
+    @api.onchange("real_estate_id")
+    def _onchange_real_estate_id(self):
+        if self.real_estate_id:
+            self.update(self._prepare_real_estate_vals(self.real_estate_id))
+
+    @api.model
+    def _prepare_real_estate_vals(self, real_estate):
+        """Values of the record taken from the real estate."""
+        location = real_estate._get_mod347_location()
+        return {
+            "situation": real_estate._get_mod347_situation(),
+            "reference": real_estate.reference,
+            "address_type": real_estate.address_type,
+            "address": real_estate.address,
+            "number_type": real_estate.number_type,
+            "number": real_estate.number,
+            "number_calification": real_estate.number_calification,
+            "block": real_estate.block,
+            "portal": real_estate.portal,
+            "stairway": real_estate.stairway,
+            "floor": real_estate.floor,
+            "door": real_estate.door,
+            "complement": real_estate.complement,
+            "city": location["locality"] or False,
+            "township": location["municipality"] or False,
+            "township_code": location["municipality_code"] or False,
+            "state_code": location["province_code"] or False,
+            "postal_code": location["zip"] or False,
+        }
 
 
 class L10nEsAeatMod347MoveRecord(models.Model):
