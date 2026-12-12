@@ -22,6 +22,15 @@ class TestL10nEsVatBookInvoiceSummary(TestL10nEsAeatModBase):
         "S_IVA10S": (100, 10),
     }
 
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        # The tests run as an administrator, who gets the document layout
+        # configurator instead of the report while the company has no layout
+        cls.company.external_report_layout_id = cls.env.ref(
+            "web.external_layout_standard"
+        )
+
     def _summary_vals(self, start, end, **vals):
         """Summary data as the user fills them in the draft invoice."""
         return {
