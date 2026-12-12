@@ -377,8 +377,9 @@ class TestL10nEsAeatSii(TestL10nEsAeatSiiBase):
         self.assertFalse(invoice._is_sii_type_breakdown_required())
 
     def test_partner_sii_enabled(self):
-        company_02 = self.env["res.company"].create({"name": "Company 02"})
-        self.env.user.company_ids += company_02
+        # Companies and their users are set by an administrator
+        company_02 = self.env["res.company"].sudo().create({"name": "Company 02"})
+        self.env.user.sudo().company_ids += company_02
         self.assertTrue(self.partner.sii_enabled)
         self.partner.company_id = company_02
         self.assertFalse(self.partner.sii_enabled)
@@ -516,7 +517,8 @@ class TestL10nEsAeatSii(TestL10nEsAeatSiiBase):
                 self.assertEqual(invoice.sii_dua_invoice, is_dua)
 
     def test_sii_description(self):
-        company = self.invoice.company_id
+        # Company data are set by an administrator
+        company = self.invoice.company_id.sudo()
         company.write(
             {
                 "sii_header_customer": "Test customer header",
@@ -1043,7 +1045,8 @@ class TestL10nEsAeatSii(TestL10nEsAeatSiiBase):
     def test_fixed_send_time(self):
         """The fixed sending time is the one of the user's timezone, and the
         documents validated after it wait for the next day."""
-        self.company.send_mode = "fixed"
+        # Company data are set by an administrator
+        self.company.sudo().send_mode = "fixed"
         cases = [
             # (sending time, expected send date in UTC); in Madrid it is 10:30
             (10.0, "2026-03-11 09:00:00"),
@@ -1052,7 +1055,7 @@ class TestL10nEsAeatSii(TestL10nEsAeatSiiBase):
         ]
         for sent_time, expected in cases:
             with self.subTest(sent_time=sent_time), freeze_time("2026-03-10 09:30:00"):
-                self.company.sent_time = sent_time
+                self.company.sudo().sent_time = sent_time
                 invoice = self._create_invoice("out_invoice")
                 invoice.with_context(tz="Europe/Madrid").action_post()
                 self.assertEqual(
@@ -1060,7 +1063,7 @@ class TestL10nEsAeatSii(TestL10nEsAeatSiiBase):
                 )
 
     def test_start_date(self):
-        self.company.sii_start_date = "2018-01-01"
+        self.company.sudo().sii_start_date = "2018-01-01"
         invoice1 = self._create_invoice("out_invoice")
         invoice1.invoice_date = "2019-01-01"
         self.assertTrue(invoice1.sii_enabled)
@@ -1069,12 +1072,12 @@ class TestL10nEsAeatSii(TestL10nEsAeatSiiBase):
         invoice2.invoice_date = "2017-01-01"
         self.assertFalse(invoice2.sii_enabled)
         self.assertTrue(invoice2.filtered_domain(Domain("sii_enabled", "=", False)))
-        self.company.sii_start_date = False
+        self.company.sudo().sii_start_date = False
         self.assertTrue(invoice2.sii_enabled)
         self.assertTrue(invoice2.filtered_domain(Domain("sii_enabled", "=", True)))
 
     def test_journals_dashboard_data(self):
-        self.company.sii_start_date = "2018-01-01"
+        self.company.sudo().sii_start_date = "2018-01-01"
         invoice1 = self._create_invoice("out_invoice")
         invoice1.invoice_date = "2019-01-01"
         invoice1._post()
