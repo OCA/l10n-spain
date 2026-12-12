@@ -23,14 +23,6 @@ _logger = logging.getLogger("aeat.592")
 
 
 class TestL10nEsAeatMod592(TestL10nEsAeatModBase):
-    _test_user_groups = (
-        *TestL10nEsAeatModBase._test_user_groups,
-        "stock.group_stock_user",
-        "product.group_product_manager",
-        "uom.group_uom",
-        "l10n_es_aeat_mod592.group_mod592_acquirer",
-        "l10n_es_aeat_mod592.group_mod592_manufacturer",
-    )
     # Set 'debug' attribute to True to easy debug this test
     # Do not forget to include '--log-handler aeat:DEBUG' in Odoo command line
     debug = False
@@ -38,6 +30,15 @@ class TestL10nEsAeatMod592(TestL10nEsAeatModBase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # The tests run as the user of the AEAT tests base
+        for xmlid in (
+            "stock.group_stock_user",
+            "product.group_product_manager",
+            "uom.group_uom",
+            "l10n_es_aeat_mod592.group_mod592_acquirer",
+            "l10n_es_aeat_mod592.group_mod592_manufacturer",
+        ):
+            cls.env.user.group_ids += cls.env.ref(xmlid)
         cls.company.write(
             {
                 "company_plastic_acquirer": True,
