@@ -29,16 +29,12 @@ class TestL10nEsAeatMod190Base(TestL10nEsAeatModBase):
         "P_IRPF21TDIT": (1500, -15),
     }
 
-    # The tests run as the BaseCommon test user: an AEAT user who may see the
-    # sensitive data of the perceptors
-    _test_user_groups = (
-        *TestL10nEsAeatModBase._test_user_groups,
-        "l10n_es_aeat_mod190.group_aeat_mod190",
-    )
-
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # The tests run as the user of the AEAT tests base, who may see the
+        # sensitive data of the perceptors
+        cls.env.user.group_ids += cls.env.ref("l10n_es_aeat_mod190.group_aeat_mod190")
         cls.supplier.write(
             {
                 "incluir_190": True,
