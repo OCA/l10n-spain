@@ -32,6 +32,15 @@ class TestL10nEsAeatVatBookBase(TestL10nEsAeatModBase):
         "P_IVA21_IBC_GROUP": (1000, 210),
     }
 
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        # The tests run as an administrator, who gets the document layout
+        # configurator instead of the report while the company has no layout
+        cls.company.external_report_layout_id = cls.env.ref(
+            "web.external_layout_standard"
+        )
+
 
 class TestL10nEsAeatVatBook(TestL10nEsAeatVatBookBase):
     def test_model_vat_book(self):
