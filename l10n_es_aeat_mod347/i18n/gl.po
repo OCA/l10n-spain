@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: l10n-spain (8.0)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2015-10-01 08:00+0000\n"
-"PO-Revision-Date: 2026-05-23 04:25+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (http://www.transifex.com/oca/OCA-l10n-spain-8-0/"
 "language/gl/)\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_es_aeat_mod347
 #: model:mail.template,body_html:l10n_es_aeat_mod347.email_template_347
@@ -415,16 +415,19 @@ msgstr "B - Entregas de bens e servicios superiores ó límite (1)"
 
 #. module: l10n_es_aeat_mod347
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod347.field_l10n_es_aeat_mod347_partner_record__bdns_number
+#, fuzzy
 msgid "BDNS Call Number"
-msgstr ""
+msgstr "Número de convocatoria BDNS"
 
 #. module: l10n_es_aeat_mod347
 #. odoo-python
 #: code:addons/l10n_es_aeat_mod347/models/mod347.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "BDNS Call Number is mandatory for operation key E and it must have 6 digits"
 msgstr ""
+"O número de convocatoria BDNS é obrigatorio para a chave de operación E e "
+"debe ter 6 díxitos"
 
 #. module: l10n_es_aeat_mod347
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod347.field_l10n_es_aeat_mod347_report__partner_bank_id
@@ -547,10 +550,13 @@ msgstr "Redactar correo electrónico"
 
 #. module: l10n_es_aeat_mod347
 #: model:mail.template,subject:l10n_es_aeat_mod347.email_template_347
+#, fuzzy
 msgid ""
 "Comprobación datos de modelo 347 año {{object.report_id.year}} de "
 "{{object.report_id.company_id.name}}"
 msgstr ""
+"Comprobación de datos do modelo 347 ano {{object.report_id.year}} de {"
+"{object.report_id.company_id.name}}"
 
 #. module: l10n_es_aeat_mod347
 #: model:mail.template,name:l10n_es_aeat_mod347.email_template_347
@@ -666,8 +672,9 @@ msgstr ""
 
 #. module: l10n_es_aeat_mod347
 #: model:ir.model,name:l10n_es_aeat_mod347.model_mail_compose_message
+#, fuzzy
 msgid "Email composition wizard"
-msgstr ""
+msgstr "Asistente de redacción de correo electrónico"
 
 #. module: l10n_es_aeat_mod347
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod347.field_l10n_es_aeat_mod347_report__date_end
@@ -1351,10 +1358,13 @@ msgstr "Rexistros con excepción"
 
 #. module: l10n_es_aeat_mod347
 #: model:ir.model.fields,help:l10n_es_aeat_mod347.field_l10n_es_aeat_mod347_partner_record__bdns_number
+#, fuzzy
 msgid ""
 "Reference of Call of the subsidy or assistance in National Grands Database "
 "(BDNS)."
 msgstr ""
+"Código de convocatoria da subvención ou axuda na Base de Datos Nacional de "
+"Subvencións (BDNS)."
 
 #. module: l10n_es_aeat_mod347
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod347.field_l10n_es_aeat_mod347_partner_record__related_goods_operation
@@ -1537,9 +1547,9 @@ msgstr ""
 #. module: l10n_es_aeat_mod347
 #. odoo-python
 #: code:addons/l10n_es_aeat_mod347/models/mod347.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "The selected partner doesn't have a VAT or a state code"
-msgstr ""
+msgstr "O contacto seleccionado non ten IVE nin código de provincia"
 
 #. module: l10n_es_aeat_mod347
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod347.field_l10n_es_aeat_mod347_partner_record__third_quarter
@@ -1690,8 +1700,9 @@ msgstr ""
 
 #. module: l10n_es_aeat_mod347
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod347.field_l10n_es_aeat_mod347_partner_record__visible_bdns_number
+#, fuzzy
 msgid "Visible Bdns Number"
-msgstr ""
+msgstr "Número BDNS visible"
 
 #. module: l10n_es_aeat_mod347
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod347.field_l10n_es_aeat_mod347_partner_record__website_message_ids
