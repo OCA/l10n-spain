@@ -9,223 +9,281 @@ msgstr ""
 "Project-Id-Version: Odoo Server 11.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2018-02-10 03:41+0000\n"
-"PO-Revision-Date: 2018-02-10 03:41+0000\n"
-"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2017\n"
+"PO-Revision-Date: 2026-12-14 17:46+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.ui.menu,name:l10n_es_aeat_mod123.menu_aeat_mod123_report
+#, fuzzy
 msgid "AEAT 123 Model"
-msgstr ""
+msgstr "Modelo 123"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model,name:l10n_es_aeat_mod123.model_l10n_es_aeat_mod123_report
+#, fuzzy
 msgid "AEAT 123 report"
-msgstr ""
+msgstr "Modelo 123"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__move_id
+#, fuzzy
 msgid "Account entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__message_needaction
+#, fuzzy
 msgid "Action Needed"
-msgstr ""
+msgstr "Acción necesaria"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__activity_ids
+#, fuzzy
 msgid "Activities"
-msgstr ""
+msgstr "Actividades"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__activity_exception_decoration
+#, fuzzy
 msgid "Activity Exception Decoration"
-msgstr ""
+msgstr "Indicador de excepción de actividade"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__activity_state
+#, fuzzy
 msgid "Activity State"
-msgstr ""
+msgstr "Estado da actividade"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__activity_type_icon
+#, fuzzy
 msgid "Activity Type Icon"
-msgstr ""
+msgstr "Icona do tipo de actividade"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__allow_posting
+#, fuzzy
 msgid "Allow Posting"
-msgstr ""
+msgstr "Permitir publicación"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__message_attachment_count
+#, fuzzy
 msgid "Attachment Count"
-msgstr ""
+msgstr "Número de ficheiros adxuntos"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__partner_bank_id
+#, fuzzy
 msgid "Bank account"
-msgstr ""
+msgstr "Conta bancaria"
 
 #. module: l10n_es_aeat_mod123
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod123.view_l10n_es_aeat_mod123_report_form
+#, fuzzy
 msgid "Base de retenciones e ingresos a cuenta"
-msgstr ""
+msgstr "Base de retencións e ingresos a conta"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__calculation_date
+#, fuzzy
 msgid "Calculation Date"
-msgstr ""
+msgstr "Data de cálculo"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_01_2024
+#, fuzzy
 msgid ""
 "Casilla [01] Número de Rentas. Dividendos y otras rentas de participación en "
 "fondos propios de entidades. Totales de número de perceptores (se contará "
 "por números de NIF)."
 msgstr ""
+"Casilla [01] Número de rendas. Dividendos e outras rendas de participación "
+"en fondos propios de entidades. Totais de número de perceptores (contarase "
+"por números de NIF)."
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_01
+#, fuzzy
 msgid "Casilla [01] Número de perceptores"
-msgstr ""
+msgstr "Casilla [01] Número de perceptores"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_02
+#, fuzzy
 msgid "Casilla [02] Base de la retención y/o del ingreso a cuenta"
-msgstr ""
+msgstr "Casilla [02] Base da retención e/ou do ingreso a conta"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_03_2024
+#, fuzzy
 msgid "Casilla [03] ([01] + [02]). Número de Rentas. Totales."
-msgstr ""
+msgstr "Casilla [03] ([01] + [02]). Número de rendas. Totais."
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_03
+#, fuzzy
 msgid "Casilla [03] Retenciones e ingresos a cuenta"
-msgstr ""
+msgstr "Casilla [03] Retencións e ingresos a conta"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_04_2024
+#, fuzzy
 msgid ""
 "Casilla [04] Base de retenciones e ingresos a cuenta. Dividendos y otras "
 "rentas de participación en fondos propios de entidades."
 msgstr ""
+"Casilla [04] Base de retencións e ingresos a conta. Dividendos e outras "
+"rendas de participación en fondos propios de entidades."
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_04
+#, fuzzy
 msgid "Casilla [04] Periodificación - Ingresos ejercicios anteriores"
-msgstr ""
+msgstr "Casilla [04] Periodificación - Ingresos de exercicios anteriores"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_05_2024
+#, fuzzy
 msgid "Casilla [05] Base de retenciones e ingresos a cuenta. Resto de rentas."
-msgstr ""
+msgstr "Casilla [05] Base de retencións e ingresos a conta. Resto de rendas."
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_05
+#, fuzzy
 msgid "Casilla [05] Periodificación - Regularización"
-msgstr ""
+msgstr "Casilla [05] Periodificación - Regularización"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_06_2024
+#, fuzzy
 msgid "Casilla [06] ([05] + [06]). Base de retenciones e ingresos a cuenta."
-msgstr ""
+msgstr "Casilla [06] ([05] + [06]). Base de retencións e ingresos a conta."
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_06
+#, fuzzy
 msgid ""
 "Casilla [06] Suma de retenciones e ingresos a cuenta y regularización, en su "
 "caso ([3] + [5])"
 msgstr ""
+"Casilla [06] Suma de retencións e ingresos a conta e regularización, se "
+"procede ([3] + [5])"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_07
+#, fuzzy
 msgid ""
 "Casilla [07] A deducir (exclusivamente en caso de declaración "
 "complementaria) Resultados a ingresar de anteriores declaraciones por el "
 "mismo concepto, ejercicio y período"
 msgstr ""
+"Casilla [07] A deducir (exclusivamente en caso de declaración "
+"complementaria) Resultados a ingresar de declaracións anteriores polo mesmo "
+"concepto, exercicio e período"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_07_2024
+#, fuzzy
 msgid ""
 "Casilla [07] Retenciones e ingresos a cuenta. Dividendos y otras rentas de "
 "participación en fondos propios de entidades"
 msgstr ""
+"Casilla [07] Retencións e ingresos a conta. Dividendos e outras rendas de "
+"participación en fondos propios de entidades"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_08_2024
+#, fuzzy
 msgid "Casilla [08] Retenciones e ingresos a cuenta. Resto de rentas."
-msgstr ""
+msgstr "Casilla [08] Retencións e ingresos a conta. Resto de rendas."
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_09_2024
+#, fuzzy
 msgid "Casilla [09]([07] + [08]). Retenciones e ingresos a cuenta."
-msgstr ""
+msgstr "Casilla [09]([07] + [08]). Retencións e ingresos a conta."
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_10_2024
+#, fuzzy
 msgid "Casilla [10] Periodificación - Ingresos ejercicios anteriores"
-msgstr ""
+msgstr "Casilla [10] Periodificación - Ingresos de exercicios anteriores"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_11_2024
+#, fuzzy
 msgid "Casilla [11] Periodificación - Regularización"
-msgstr ""
+msgstr "Casilla [11] Periodificación - Regularización"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_12_2024
+#, fuzzy
 msgid ""
 "Casilla [12] Suma de retenciones e ingresos a cuenta y regularización, en su "
 "caso ([9] + [11])"
 msgstr ""
+"Casilla [12] Suma de retencións e ingresos a conta e regularización, se é o "
+"caso ([9] + [11])"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_13_2024
+#, fuzzy
 msgid ""
 "Casilla [13] A deducir (exclusivamente en caso de declaración "
 "complementaria) Resultados a ingresar de anteriores declaraciones por el "
 "mismo concepto, ejercicio y período"
 msgstr ""
+"Casilla [13] A deducir (exclusivamente en caso de declaración "
+"complementaria) Resultados a ingresar de declaracións anteriores polo mesmo "
+"concepto, exercicio e período"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_14_2024
+#, fuzzy
 msgid "Casilla [14] Resultado a ingresar ([12] - [13])"
-msgstr ""
+msgstr "Casilla [14] Resultado a ingresar ([12] - [13])"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__partner_bank_id
+#, fuzzy
 msgid "Company bank account used for the presentation"
-msgstr ""
+msgstr "Conta bancaria da empresa usada para a presentación"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__contact_email
+#, fuzzy
 msgid "Contact Email"
-msgstr ""
+msgstr "Correo electrónico de contacto"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__counterpart_account_id
+#, fuzzy
 msgid "Counterpart account"
-msgstr ""
+msgstr "Conta de contrapartida"
 
 #. module: l10n_es_aeat_mod123
 #: model_terms:ir.actions.act_window,help:l10n_es_aeat_mod123.action_l10n_es_aeat_mod123_report
+#, fuzzy
 msgid ""
 "Crea y consulta las declaraciones del modelo 123 de\n"
 "            la AEAT."
 msgstr ""
+"Crea e consulta as declaracións do modelo 123 da\n"
+"            AEAT."
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__create_uid
@@ -239,13 +297,15 @@ msgstr "Creado o"
 
 #. module: l10n_es_aeat_mod123
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod123.view_l10n_es_aeat_mod123_report_tree
+#, fuzzy
 msgid "Declaraciones AEAT 123"
-msgstr ""
+msgstr "Declaracións AEAT 123"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.actions.act_window,name:l10n_es_aeat_mod123.action_l10n_es_aeat_mod123_report
+#, fuzzy
 msgid "Declaración AEAT 123"
-msgstr ""
+msgstr "Declaración AEAT 123"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__display_name
@@ -254,48 +314,57 @@ msgstr "Display Name"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod123.selection__l10n_es_aeat_mod123_report__tipo_declaracion__u
+#, fuzzy
 msgid "Domiciliación"
-msgstr ""
+msgstr "Domiciliación"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__date_end
+#, fuzzy
 msgid "Ending date"
-msgstr ""
+msgstr "Data de finalización"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__error_count
+#, fuzzy
 msgid "Error Count"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__export_config_id
+#, fuzzy
 msgid "Export config"
-msgstr ""
+msgstr "Exportar configuración"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__message_follower_ids
+#, fuzzy
 msgid "Followers"
-msgstr ""
+msgstr "Seguidores"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__message_partner_ids
+#, fuzzy
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguidores (Contactos)"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__activity_type_icon
+#, fuzzy
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Icona de Font Awesome p. ex. fa-tasks"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__contact_name
+#, fuzzy
 msgid "Full Name"
-msgstr ""
+msgstr "Nome completo"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__has_message
+#, fuzzy
 msgid "Has Message"
-msgstr ""
+msgstr "Ten unha mensaxe"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__id
@@ -304,53 +373,63 @@ msgstr "ID"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__activity_exception_icon
+#, fuzzy
 msgid "Icon"
-msgstr ""
+msgstr "Icona"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__activity_exception_icon
+#, fuzzy
 msgid "Icon to indicate an exception activity."
-msgstr ""
+msgstr "Icona para indicar unha actividade de excepción."
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__message_needaction
+#, fuzzy
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__message_has_error
+#, fuzzy
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod123.selection__l10n_es_aeat_mod123_report__tipo_declaracion__i
+#, fuzzy
 msgid "Ingreso"
-msgstr ""
+msgstr "Ingreso"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod123.selection__l10n_es_aeat_mod123_report__tipo_declaracion__g
+#, fuzzy
 msgid "Ingreso a anotar en CCT"
-msgstr ""
+msgstr "Ingreso a anotar en CCT"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__message_is_follower
+#, fuzzy
 msgid "Is Follower"
-msgstr ""
+msgstr "É seguidor"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__journal_id
+#, fuzzy
 msgid "Journal"
-msgstr ""
+msgstr "Diario"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__journal_id
+#, fuzzy
 msgid "Journal in which post the move."
-msgstr ""
+msgstr "Diario no que se publica o movemento."
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__representative_vat
+#, fuzzy
 msgid "L.R. VAT number"
-msgstr ""
+msgstr "NIF do representante legal"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__write_uid
@@ -364,18 +443,21 @@ msgstr "Actualizado por derradeira vez o"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__representative_vat
+#, fuzzy
 msgid "Legal Representative VAT number."
-msgstr ""
+msgstr "NIF do representante legal."
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__message_has_error
+#, fuzzy
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Erro de envío de mensaxe"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__message_ids
+#, fuzzy
 msgid "Messages"
-msgstr ""
+msgstr "Mensaxes"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__number
@@ -384,110 +466,133 @@ msgstr "Nº modelo"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__currency_id
+#, fuzzy
 msgid "Moneda"
-msgstr ""
+msgstr "Moeda"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__contact_name
+#, fuzzy
 msgid "Must have name and surname."
-msgstr ""
+msgstr "Debe ter nome e apelidos."
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__my_activity_date_deadline
+#, fuzzy
 msgid "My Activity Deadline"
-msgstr ""
+msgstr "Data límite da miña actividade"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod123.selection__l10n_es_aeat_mod123_report__tipo_declaracion__n
+#, fuzzy
 msgid "Negativa"
-msgstr ""
+msgstr "Negativa"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__activity_date_deadline
+#, fuzzy
 msgid "Next Activity Deadline"
-msgstr ""
+msgstr "Data límite da seguinte actividade"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__activity_summary
+#, fuzzy
 msgid "Next Activity Summary"
-msgstr ""
+msgstr "Resumo da seguinte actividade"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__activity_type_id
+#, fuzzy
 msgid "Next Activity Type"
-msgstr ""
+msgstr "Tipo da seguinte actividade"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__message_needaction_counter
+#, fuzzy
 msgid "Number of Actions"
-msgstr ""
+msgstr "Número de accións"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__message_has_error_counter
+#, fuzzy
 msgid "Number of errors"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__message_needaction_counter
+#, fuzzy
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensaxes que requiren unha acción"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__message_has_error_counter
+#, fuzzy
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Número de mensaxes con erro de envío"
 
 #. module: l10n_es_aeat_mod123
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod123.view_l10n_es_aeat_mod123_report_form
+#, fuzzy
 msgid "Número de rentas"
-msgstr ""
+msgstr "Número de rendas"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_02_2024
+#, fuzzy
 msgid ""
 "Número de rentas. Resto de rentas. Totales de número de perceptores (se "
 "contará por números de NIF)."
 msgstr ""
+"Número de rendas. Resto de rendas. Totais de número de perceptores "
+"(contarase por números de NIF)."
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__partner_id
+#, fuzzy
 msgid "Partner"
-msgstr ""
+msgstr "Contacto"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__period_type
+#, fuzzy
 msgid "Period Type"
-msgstr ""
+msgstr "Tipo de período"
 
 #. module: l10n_es_aeat_mod123
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod123.view_l10n_es_aeat_mod123_report_form
+#, fuzzy
 msgid "Periodificación"
-msgstr ""
+msgstr "Periodificación"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__contact_phone
+#, fuzzy
 msgid "Phone"
-msgstr ""
+msgstr "Teléfono"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__previous_number
+#, fuzzy
 msgid "Previous declaration number"
-msgstr ""
+msgstr "Número de declaración anterior"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__rating_ids
+#, fuzzy
 msgid "Ratings"
-msgstr ""
+msgstr "Valoracións"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__name
+#, fuzzy
 msgid "Report identifier"
-msgstr ""
+msgstr "Identificador do informe"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__activity_user_id
+#, fuzzy
 msgid "Responsible User"
-msgstr ""
+msgstr "Usuario responsable"
 
 #. module: l10n_es_aeat_mod123
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod123.view_l10n_es_aeat_mod123_report_form
@@ -496,47 +601,59 @@ msgstr "Resultado"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__amount_result
+#, fuzzy
 msgid "Resultado a ingresar"
-msgstr ""
+msgstr "Resultado a ingresar"
 
 #. module: l10n_es_aeat_mod123
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod123.view_l10n_es_aeat_mod123_report_form
+#, fuzzy
 msgid "Retenciones e ingresos a cuenta"
-msgstr ""
+msgstr "Retencións e ingresos a conta"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__date_start
+#, fuzzy
 msgid "Starting date"
-msgstr ""
+msgstr "Data de inicio"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__state
+#, fuzzy
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__statement_type
+#, fuzzy
 msgid "Statement Type"
-msgstr ""
+msgstr "Tipo de declaración"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__activity_state
+#, fuzzy
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
+"Estado baseado en actividades\n"
+"Vencida: a data límite xa pasou\n"
+"Hoxe: a data límite é hoxe\n"
+"Planificada: actividades futuras."
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__support_type
+#, fuzzy
 msgid "Support Type"
-msgstr ""
+msgstr "Tipo de soporte"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__tax_agency_ids
+#, fuzzy
 msgid "Tax Agency"
-msgstr ""
+msgstr "Axencia Tributaria"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__tax_line_ids
@@ -546,30 +663,37 @@ msgstr "Líneas de impuestos"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__counterpart_account_id
+#, fuzzy
 msgid ""
 "This account will be the counterpart for all the journal items that are "
 "regularized when posting the report."
 msgstr ""
+"Esta conta será a contrapartida de todos os apuntes do diario que se "
+"regularizan ao publicar o informe."
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__tipo_declaracion
+#, fuzzy
 msgid "Tipo de declaración"
-msgstr ""
+msgstr "Resultado da declaración"
 
 #. module: l10n_es_aeat_mod123
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod123.view_l10n_es_aeat_mod123_report_form
+#, fuzzy
 msgid "Total Liquidación"
-msgstr ""
+msgstr "Total liquidación"
 
 #. module: l10n_es_aeat_mod123
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod123.view_l10n_es_aeat_mod123_report_form
+#, fuzzy
 msgid "Total liquidación"
-msgstr ""
+msgstr "Total liquidación"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__activity_exception_decoration
+#, fuzzy
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "Tipo de actividade de excepción no rexistro."
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__company_vat
@@ -579,197 +703,242 @@ msgstr "Nº modelo"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__valued_tax_line_ids
+#, fuzzy
 msgid "Valued tax lines"
-msgstr ""
+msgstr "Liñas de impostos con valores"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__website_message_ids
+#, fuzzy
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensaxes do sitio web"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,help:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__website_message_ids
+#, fuzzy
 msgid "Website communication history"
-msgstr ""
+msgstr "Historial de comunicación do sitio web"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__year
+#, fuzzy
 msgid "Year"
-msgstr ""
+msgstr "Ano"
 
 #. module: l10n_es_aeat_mod123
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod123.view_l10n_es_aeat_mod123_report_form
+#, fuzzy
 msgid ""
 "[01] Dividendos y otras rentas de participación en fondos propios de "
 "entidades"
 msgstr ""
+"[01] Dividendos e outras rendas de participación en fondos propios de "
+"entidades"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_01
+#, fuzzy
 msgid "[01] Número de perceptores"
-msgstr ""
+msgstr "[01] Número de perceptores"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_01_2024
+#, fuzzy
 msgid ""
 "[01] Número de rentas. Dividendos y otras rentas de participación en fondos "
 "propios de entidades"
 msgstr ""
+"[01] Número de rendas. Dividendos e outras rendas de participación en fondos "
+"propios de entidades"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_02
+#, fuzzy
 msgid "[02] Base retenciones"
-msgstr ""
+msgstr "[02] Base de retencións"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_02_2024
+#, fuzzy
 msgid "[02] Número de Rentas. Resto de rentas"
-msgstr ""
+msgstr "[02] Número de rendas. Resto de rendas"
 
 #. module: l10n_es_aeat_mod123
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod123.view_l10n_es_aeat_mod123_report_form
+#, fuzzy
 msgid "[02] Resto de rentas"
-msgstr ""
+msgstr "[02] Resto de rendas"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_03_2024
+#, fuzzy
 msgid "[03] Número de Rentas. Totales"
-msgstr ""
+msgstr "[03] Número de rendas. Totais"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_03
+#, fuzzy
 msgid "[03] Retenciones"
-msgstr ""
+msgstr "[03] Retencións"
 
 #. module: l10n_es_aeat_mod123
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod123.view_l10n_es_aeat_mod123_report_form
+#, fuzzy
 msgid "[03] Totales"
-msgstr ""
+msgstr "[03] Totais"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_04_2024
+#, fuzzy
 msgid ""
 "[04] Base de retenciones e ingresos a cuenta. Dividendos y otras rentas."
-msgstr ""
+msgstr "[04] Base de retencións e ingresos a conta. Dividendos e outras rendas."
 
 #. module: l10n_es_aeat_mod123
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod123.view_l10n_es_aeat_mod123_report_form
+#, fuzzy
 msgid ""
 "[04] Dividendos y otras rentas de participación en fondos propios de "
 "entidades"
 msgstr ""
+"[04] Dividendos e outras rendas de participación en fondos propios de "
+"entidades"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_04
+#, fuzzy
 msgid "[04] Ingresos ejercicios anteriores"
-msgstr ""
+msgstr "[04] Ingresos de exercicios anteriores"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_05_2024
+#, fuzzy
 msgid "[05] Base de retenciones e ingresos a cuenta. Resto de rentas"
-msgstr ""
+msgstr "[05] Base de retencións e ingresos a conta. Resto de rendas"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_05
+#, fuzzy
 msgid "[05] Regularización"
-msgstr ""
+msgstr "[05] Regularización"
 
 #. module: l10n_es_aeat_mod123
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod123.view_l10n_es_aeat_mod123_report_form
+#, fuzzy
 msgid "[05] Resto de rentas"
-msgstr ""
+msgstr "[05] Resto de rendas"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_06_2024
+#, fuzzy
 msgid "[06] Base de Retenciones e ingresos a cuenta. Totales"
-msgstr ""
+msgstr "[06] Base de retencións e ingresos a conta. Totais"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_06
+#, fuzzy
 msgid "[06] Total retenciones"
-msgstr ""
+msgstr "[06] Total de retencións"
 
 #. module: l10n_es_aeat_mod123
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod123.view_l10n_es_aeat_mod123_report_form
+#, fuzzy
 msgid "[06] Totales"
-msgstr ""
+msgstr "[06] Totais"
 
 #. module: l10n_es_aeat_mod123
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod123.view_l10n_es_aeat_mod123_report_form
+#, fuzzy
 msgid ""
 "[07] Dividendos y otras rentas de participación en fondos propios de "
 "entidades"
 msgstr ""
+"[07] Dividendos e outras rendas de participación en fondos propios de "
+"entidades"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_07
+#, fuzzy
 msgid "[07] Ingresos ejercicios anteriores"
-msgstr ""
+msgstr "[07] Ingresos de exercicios anteriores"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_07_2024
+#, fuzzy
 msgid "[07] Retenciones e ingresos a cuenta. Dividendos y otras rentas."
-msgstr ""
+msgstr "[07] Retencións e ingresos a conta. Dividendos e outras rendas."
 
 #. module: l10n_es_aeat_mod123
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod123.view_l10n_es_aeat_mod123_report_form
+#, fuzzy
 msgid "[08] Resto de rentas"
-msgstr ""
+msgstr "[08] Resto de rendas"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_08
+#, fuzzy
 msgid "[08] Resultado a ingresar"
-msgstr ""
+msgstr "[08] Resultado a ingresar"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_08_2024
+#, fuzzy
 msgid "[08] Retenciones e ingresos a cuenta. Resto de rentas"
-msgstr ""
+msgstr "[08] Retencións e ingresos a conta. Resto de rendas"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_09_2024
+#, fuzzy
 msgid "[09] Retenciones e ingresos a cuenta. Totales"
-msgstr ""
+msgstr "[09] Retencións e ingresos a conta. Totais"
 
 #. module: l10n_es_aeat_mod123
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod123.view_l10n_es_aeat_mod123_report_form
+#, fuzzy
 msgid "[09] Totales"
-msgstr ""
+msgstr "[09] Totais"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_10_2024
+#, fuzzy
 msgid "[10] Ingresos ejercicios anteriores"
-msgstr ""
+msgstr "[10] Ingresos de exercicios anteriores"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_11_2024
+#, fuzzy
 msgid "[11] Regularización"
-msgstr ""
+msgstr "[11] Regularización"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_12_2024
+#, fuzzy
 msgid "[12] Total retenciones"
-msgstr ""
+msgstr "[12] Total de retencións"
 
 #. module: l10n_es_aeat_mod123
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod123.view_l10n_es_aeat_mod123_report_form
+#, fuzzy
 msgid "[12] Total retenciones ([09] + [11])"
-msgstr ""
+msgstr "[12] Total de retencións ([09] + [11])"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_13_2024
+#, fuzzy
 msgid "[13] Ingresos ejercicios anteriores"
-msgstr ""
+msgstr "[13] Ingresos de exercicios anteriores"
 
 #. module: l10n_es_aeat_mod123
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod123.field_l10n_es_aeat_mod123_report__casilla_14_2024
+#, fuzzy
 msgid "[14] Resultado a ingresar"
-msgstr ""
+msgstr "[14] Resultado a ingresar"
 
 #. module: l10n_es_aeat_mod123
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod123.view_l10n_es_aeat_mod123_report_form
+#, fuzzy
 msgid "[14] Resultado a ingresar ([12] - [13])"
-msgstr ""
+msgstr "[14] Resultado a ingresar ([12] - [13])"
 
 #~ msgid "Last Modified on"
 #~ msgstr "Modificado por última vez o"
