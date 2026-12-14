@@ -9,41 +9,46 @@ msgstr ""
 "Project-Id-Version: Odoo Server 11.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2018-02-10 03:41+0000\n"
-"PO-Revision-Date: 2019-02-05 14:50+0000\n"
-"Last-Translator: Marta Vázquez Rodríguez <vazrodmar@gmail.com>\n"
+"PO-Revision-Date: 2026-12-14 17:46+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 3.4\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_es_aeat
 #. odoo-python
 #: code:addons/l10n_es_aeat/wizard/export_to_boe.py:0
+#, fuzzy
 msgid "%(number)s_report_%(date)s.txt"
-msgstr ""
+msgstr "%(number)s_report_%(date)s.txt"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__l10n_es_aeat_real_estate__real_estate_situation__1
+#, fuzzy
 msgid "01 - Spain except Basque Country and Navarre, with reference"
-msgstr ""
+msgstr "01 - España excepto o País Vasco e Navarra, con referencia"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__l10n_es_aeat_real_estate__real_estate_situation__2
+#, fuzzy
 msgid "02 - Basque Country, with cadastral reference"
-msgstr ""
+msgstr "02 - País Vasco, con referencia catastral"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__l10n_es_aeat_real_estate__real_estate_situation__3
+#, fuzzy
 msgid "03 - Navarre, with cadastral reference"
-msgstr ""
+msgstr "03 - Navarra, con referencia catastral"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__l10n_es_aeat_real_estate__real_estate_situation__4
+#, fuzzy
 msgid "04 - Without cadastral reference"
-msgstr ""
+msgstr "04 - Sen referencia catastral"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_real_estate_form
@@ -52,8 +57,9 @@ msgstr ""
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_real_estate_form
+#, fuzzy
 msgid "<b>Errors</b>:"
-msgstr ""
+msgstr "<b>Erros</b>:"
 
 #. module: l10n_es_aeat
 #. odoo-python
@@ -78,24 +84,28 @@ msgstr "AEAT"
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_res_partner__aeat_anonymous_cash_customer
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_res_users__aeat_anonymous_cash_customer
+#, fuzzy
 msgid "AEAT - Anonymous customer"
-msgstr ""
+msgstr "AEAT - Cliente anónimo"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_account_fiscal_position__aeat_active
+#, fuzzy
 msgid "AEAT Active"
-msgstr ""
+msgstr "Activo AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_l10n_es_aeat_certificate
+#, fuzzy
 msgid "AEAT Certificate"
-msgstr ""
+msgstr "Certificados AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_res_partner__aeat_identification_type
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_res_users__aeat_identification_type
+#, fuzzy
 msgid "AEAT Identification type"
-msgstr ""
+msgstr "Tipo de identificación con AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_map_tax__model
@@ -104,8 +114,9 @@ msgstr "Declaración AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.actions.act_window,name:l10n_es_aeat.l10n_es_aeat_real_estate_action
+#, fuzzy
 msgid "AEAT Real Estates"
-msgstr ""
+msgstr "Inmobles AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_l10n_es_aeat_soap
@@ -115,8 +126,9 @@ msgstr "AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_mixin__aeat_send_error
+#, fuzzy
 msgid "AEAT Send Error"
-msgstr ""
+msgstr "Erro de envío AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_aeat_model_export_config
@@ -131,13 +143,15 @@ msgstr "Liña de configuración de exportación da AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_mixin__aeat_content_sent
+#, fuzzy
 msgid "AEAT last content sent"
-msgstr ""
+msgstr "Último contido enviado AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_mixin__aeat_header_sent
+#, fuzzy
 msgid "AEAT last header sent"
-msgstr ""
+msgstr "Última cabeceira enviada AEAT"
 
 #. module: l10n_es_aeat
 #: model:res.groups,name:l10n_es_aeat.group_account_aeat
@@ -192,8 +206,9 @@ msgstr "O identificador da declaración AEAT debe ser único"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_mixin__aeat_state
+#, fuzzy
 msgid "AEAT send state"
-msgstr ""
+msgstr "Estado de envío AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_l10n_es_aeat_tax_line
@@ -212,13 +227,15 @@ msgstr "Liña de mapeo de impostos da AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_l10n_es_aeat_map_tax_line_account
+#, fuzzy
 msgid "AEAT tax mapping line - Account"
-msgstr ""
+msgstr "Liña de mapeo de impostos AEAT - Conta"
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_l10n_es_aeat_map_tax_line_tax
+#, fuzzy
 msgid "AEAT tax mapping line - Tax"
-msgstr ""
+msgstr "Liña de mapeo de impostos AEAT - Imposto"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__account_move__aeat_state__sent_w_errors
@@ -226,8 +243,9 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__pos_order__aeat_state__sent_w_errors
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__sii_mixin__aeat_state__sent_w_errors
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__verifactu_mixin__aeat_state__sent_w_errors
+#, fuzzy
 msgid "Accepted with errors"
-msgstr ""
+msgstr "Aceptado con erros"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_map_tax_line__account_xmlid_ids
@@ -245,8 +263,9 @@ msgstr "Asento contable"
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__message_needaction
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__message_needaction
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__message_needaction
+#, fuzzy
 msgid "Action Needed"
-msgstr ""
+msgstr "Acción necesaria"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_model_export_config__active
@@ -267,8 +286,9 @@ msgstr "Activo"
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__activity_exception_decoration
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__activity_exception_decoration
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__activity_exception_decoration
+#, fuzzy
 msgid "Activity Exception Decoration"
-msgstr ""
+msgstr "Indicador de excepción de actividade"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__activity_state
@@ -282,19 +302,22 @@ msgstr "Activo"
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__activity_type_icon
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__activity_type_icon
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__activity_type_icon
+#, fuzzy
 msgid "Activity Type Icon"
-msgstr ""
+msgstr "Icona do tipo de actividade"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__address
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_real_estate_form
+#, fuzzy
 msgid "Address"
-msgstr ""
+msgstr "Enderezo"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__address_type
+#, fuzzy
 msgid "Address Type"
-msgstr ""
+msgstr "Tipo de enderezo"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.aeat_model_export_config_line_form
@@ -304,24 +327,28 @@ msgstr "Configuración avanzada"
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_res_partner__aeat_identification
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_res_users__aeat_identification
+#, fuzzy
 msgid "Aeat Identification"
-msgstr ""
+msgstr "Identificación AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_aeat_mixin
+#, fuzzy
 msgid "Aeat Mixin"
-msgstr ""
+msgstr "AEAT Mixin"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_res_partner__aeat_sending_enabled
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_res_users__aeat_sending_enabled
+#, fuzzy
 msgid "Aeat Sending Enabled"
-msgstr ""
+msgstr "Envío AEAT activado"
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_aeat_tax_agency
+#, fuzzy
 msgid "Aeat Tax Agency"
-msgstr ""
+msgstr "Axencia Tributaria AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_model_export_config_line__alignment
@@ -358,18 +385,21 @@ msgstr "Importe"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__res_partner__aeat_identification_type__06
+#, fuzzy
 msgid "Another document"
-msgstr ""
+msgstr "Outro documento"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__l10n_es_aeat_real_estate__number_calification__ant
+#, fuzzy
 msgid "Ant"
-msgstr ""
+msgstr "Ant"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_model_export_config_line__apply_sign
+#, fuzzy
 msgid "Apply Sign"
-msgstr ""
+msgstr "Aplicar signo"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.wizard_aeat_export
@@ -378,15 +408,17 @@ msgstr "Aquí está o arquivo BOE da AEAT exportado:"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_real_estate_form
+#, fuzzy
 msgid "Archived"
-msgstr ""
+msgstr "Arquivado"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__message_attachment_count
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__message_attachment_count
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__message_attachment_count
+#, fuzzy
 msgid "Attachment Count"
-msgstr ""
+msgstr "Número de ficheiros adxuntos"
 
 #. module: l10n_es_aeat
 #: model:ir.ui.menu,name:l10n_es_aeat.menu_aeat_export_config
@@ -408,9 +440,11 @@ msgstr "Conta bancaria"
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_account_setup_bank_manual_config__acc_type
 #: model:ir.model.fields,help:l10n_es_aeat.field_res_partner_bank__acc_type
+#, fuzzy
 msgid ""
 "Bank account type: Normal or IBAN. Inferred from the bank account number."
 msgstr ""
+"Tipo de conta bancaria: Normal ou IBAN. Infírese do número de conta bancaria."
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__l10n_es_aeat_map_tax_line__field_type__base
@@ -424,14 +458,16 @@ msgstr "Configuración básica"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__l10n_es_aeat_real_estate__number_calification__bis
+#, fuzzy
 msgid "Bis"
-msgstr ""
+msgstr "Bis"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__block
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_real_estate_form
+#, fuzzy
 msgid "Block"
-msgstr ""
+msgstr "Bloquear"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__aeat_model_export_config_line__export_type__boolean
@@ -440,8 +476,9 @@ msgstr "Booleano"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__l10n_es_aeat_map_tax_line__field_type__both
+#, fuzzy
 msgid "Both"
-msgstr ""
+msgstr "Ambos"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__l10n_es_aeat_map_tax_line__sum_type__both
@@ -461,8 +498,9 @@ msgstr "Calcular"
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__calculation_date
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__calculation_date
+#, fuzzy
 msgid "Calculation Date"
-msgstr ""
+msgstr "Data de cálculo"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_certificate_password_wizard_view
@@ -507,39 +545,47 @@ msgstr "Declaracións canceladas"
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__reference
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_real_estate_form
+#, fuzzy
 msgid "Catastral Reference"
-msgstr ""
+msgstr "Referencia catastral"
 
 #. module: l10n_es_aeat
 #: model:ir.actions.act_window,name:l10n_es_aeat.l10n_es_certificate_action
 #: model:ir.ui.menu,name:l10n_es_aeat.l10n_es_aeat_certificate_menu
+#, fuzzy
 msgid "Certificates AEAT"
-msgstr ""
+msgstr "Certificados AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_res_partner__aeat_anonymous_cash_customer
 #: model:ir.model.fields,help:l10n_es_aeat.field_res_users__aeat_anonymous_cash_customer
+#, fuzzy
 msgid "Check this for anonymous cash customer. AEAT communication"
-msgstr ""
+msgstr "Marque isto para clientes de caixa anónimos. Comunicación coa AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_real_estate__check_ok
+#, fuzzy
 msgid "Checked if this record is OK"
-msgstr ""
+msgstr "Marcado se o rexistro está correcto"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_res_partner__aeat_simplified_invoice
 #: model:ir.model.fields,help:l10n_es_aeat.field_res_users__aeat_simplified_invoice
+#, fuzzy
 msgid ""
 "Checking this mark, invoices done to this partner will be sent to AEAT as "
 "simplified invoices."
 msgstr ""
+"Se marca esta caixa, as facturas realizadas a este contacto enviaranse á "
+"AEAT como simplificadas."
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__city
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_real_estate_form
+#, fuzzy
 msgid "City"
-msgstr ""
+msgstr "Cidade"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.wizard_aeat_export
@@ -549,11 +595,15 @@ msgstr "Pechar"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_real_estate__municipality_code
+#, fuzzy
 msgid ""
 "Code of the municipality given by the Spanish National Statistics Institute "
 "(INE), as the models 180 and 347 ask: the two digits of the province and the "
 "three of the municipality."
 msgstr ""
+"Código do municipio dado polo Instituto Nacional de Estatística (INE), tal e "
+"como piden os modelos 180 e 347: os dous díxitos da provincia e os tres do "
+"municipio."
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_res_company
@@ -600,13 +650,15 @@ msgstr "Comparar arquivo"
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__complement
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_real_estate_form
+#, fuzzy
 msgid "Complement"
-msgstr ""
+msgstr "Complemento"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_real_estate__complement
+#, fuzzy
 msgid "Complement (urbanization, industrial park...)"
-msgstr ""
+msgstr "Complemento (urbanización, parque industrial...)"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__l10n_es_aeat_mod111_report__statement_type__c
@@ -641,8 +693,9 @@ msgstr "Condicional"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_model_export_config_line__conditional_expression
+#, fuzzy
 msgid "Conditional Expression"
-msgstr ""
+msgstr "Expresión condicional"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_model_export_config_line__export_config_id
@@ -673,8 +726,9 @@ msgstr "Datos de contacto"
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__contact_email
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__contact_email
+#, fuzzy
 msgid "Contact Email"
-msgstr ""
+msgstr "Correo electrónico de contacto"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.view_l10n_es_aeat_report_form
@@ -694,8 +748,9 @@ msgstr "Conta Contrapartida"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__country_id
+#, fuzzy
 msgid "Country"
-msgstr ""
+msgstr "País"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.view_l10n_es_aeat_report_form
@@ -779,13 +834,15 @@ msgstr "DVD"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_map_tax__date_from_search
+#, fuzzy
 msgid "Date From Search"
-msgstr ""
+msgstr "Data de inicio para buscas"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_map_tax__date_to_search
+#, fuzzy
 msgid "Date To Search"
-msgstr ""
+msgstr "Data de fin para buscas"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.view_l10n_es_aeat_report_form
@@ -851,13 +908,15 @@ msgstr "Realizada"
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__door
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_real_estate_form
+#, fuzzy
 msgid "Door"
-msgstr ""
+msgstr "Porta"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_certificate_form_view
+#, fuzzy
 msgid "Download Public Key"
-msgstr ""
+msgstr "Descargar clave pública"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__l10n_es_aeat_certificate__state__draft
@@ -895,13 +954,15 @@ msgstr "Declaracións borrador"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__l10n_es_aeat_real_estate__number_calification__dup
+#, fuzzy
 msgid "Dup"
-msgstr ""
+msgstr "Dup"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_account_fiscal_position__aeat_active
+#, fuzzy
 msgid "Enable AEAT communication for this fiscal position?"
-msgstr ""
+msgstr "Activar a comunicación coa AEAT para esta posición fiscal?"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_certificate__date_end
@@ -918,14 +979,16 @@ msgstr "Fecha final"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_account_tax__aeat_equivalent_tax_id
+#, fuzzy
 msgid "Equivalent Tax (for AEAT mapping purposes)"
-msgstr ""
+msgstr "Imposto equivalente (a efectos de correspondencia coa AEAT)"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__error_count
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__error_count
+#, fuzzy
 msgid "Error Count"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: l10n_es_aeat
 #. odoo-python
@@ -936,13 +999,15 @@ msgstr "¡Erro! As datas dos rexistros solápanse cun rexistro existente."
 #. module: l10n_es_aeat
 #. odoo-python
 #: code:addons/l10n_es_aeat/models/aeat_certificate.py:0
+#, fuzzy
 msgid "Error! There aren't certificates."
-msgstr ""
+msgstr "Erro! Non se atopa ningún certificado."
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__error_text
+#, fuzzy
 msgid "Errors"
-msgstr ""
+msgstr "Erros"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.wizard_compare_boe_file
@@ -1016,13 +1081,15 @@ msgstr "Expresión: "
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_map_tax_line__field_number
+#, fuzzy
 msgid "Field Number"
-msgstr ""
+msgstr "Nº de caixa"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_map_tax_line__field_type
+#, fuzzy
 msgid "Field Type"
-msgstr ""
+msgstr "Tipo de campo"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.aeat_model_export_config_line_form
@@ -1053,8 +1120,9 @@ msgstr "Nome do ficheiro"
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_account_fiscal_position
+#, fuzzy
 msgid "Fiscal Position"
-msgstr ""
+msgstr "Posición fiscal"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.view_l10n_es_aeat_report_search
@@ -1063,8 +1131,9 @@ msgstr "Exercicio fiscal"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_model_export_config_line__fixed_value
+#, fuzzy
 msgid "Fixed Value"
-msgstr ""
+msgstr "Valor fixo"
 
 #. module: l10n_es_aeat
 #. odoo-python
@@ -1075,8 +1144,9 @@ msgstr "Fixo: {}"
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__floor
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_real_estate_form
+#, fuzzy
 msgid "Floor"
-msgstr ""
+msgstr "Sala"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_certificate__folder
@@ -1088,22 +1158,25 @@ msgstr "Nome completo"
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__message_follower_ids
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__message_follower_ids
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__message_follower_ids
+#, fuzzy
 msgid "Followers"
-msgstr ""
+msgstr "Seguidores"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__message_partner_ids
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__message_partner_ids
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__message_partner_ids
+#, fuzzy
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguidores (Contactos)"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_real_estate__activity_type_icon
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_report__activity_type_icon
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__activity_type_icon
+#, fuzzy
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Icona de Font Awesome p. ex. fa-tasks"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_map_tax__date_from
@@ -1120,8 +1193,9 @@ msgstr "Nome completo"
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__has_message
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__has_message
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__has_message
+#, fuzzy
 msgid "Has Message"
-msgstr ""
+msgstr "Ten unha mensaxe"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_model_export_config__id
@@ -1144,42 +1218,48 @@ msgstr "ID"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__municipality_code
+#, fuzzy
 msgid "INE Municipality Code"
-msgstr ""
+msgstr "Código de municipio do INE"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__activity_exception_icon
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__activity_exception_icon
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__activity_exception_icon
+#, fuzzy
 msgid "Icon"
-msgstr ""
+msgstr "Icona"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_real_estate__activity_exception_icon
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_report__activity_exception_icon
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__activity_exception_icon
+#, fuzzy
 msgid "Icon to indicate an exception activity."
-msgstr ""
+msgstr "Icona para indicar unha actividade de excepción."
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_res_partner__aeat_identification
 #: model:ir.model.fields,help:l10n_es_aeat.field_res_users__aeat_identification
+#, fuzzy
 msgid "Identification for AEAT purposes"
-msgstr ""
+msgstr "Identificación a efectos da AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_real_estate__message_needaction
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_report__message_needaction
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__message_needaction
+#, fuzzy
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_real_estate__message_has_error
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_report__message_has_error
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__message_has_error
+#, fuzzy
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_aeat_model_export_config_line__repeat_expression
@@ -1220,17 +1300,21 @@ msgstr "Declaracións en proceso"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_aeat_mixin__aeat_send_failed
+#, fuzzy
 msgid ""
 "Indicates that the last attempt to communicate this document to the SII has "
 "failed. See SII return for details"
 msgstr ""
+"Indica que fallou o último intento de comunicar este documento ao SII. "
+"Véxase a resposta do SII para máis detalles"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_aeat_mixin__aeat_state
+#, fuzzy
 msgid ""
 "Indicates the state of this document in relation with the presentation at "
 "the AEAT"
-msgstr ""
+msgstr "Indica o estado deste documento en relación coa presentación á AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_l10n_es_aeat_report_tax_mapping
@@ -1244,8 +1328,9 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_es_aeat/models/aeat_certificate.py:0
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_certificate_password_wizard_view
+#, fuzzy
 msgid "Insert Password"
-msgstr ""
+msgstr "Introduza o seu contrasinal"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_map_tax_line__inverse
@@ -1254,15 +1339,17 @@ msgstr "Invertir el signo de la suma"
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_account_invoice_report
+#, fuzzy
 msgid "Invoices Statistics"
-msgstr ""
+msgstr "Estatísticas de facturas"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__message_is_follower
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__message_is_follower
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__message_is_follower
+#, fuzzy
 msgid "Is Follower"
-msgstr ""
+msgstr "É seguidor"
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_account_journal
@@ -1273,13 +1360,15 @@ msgstr "Diario"
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_account_move_line
+#, fuzzy
 msgid "Journal Item"
-msgstr ""
+msgstr "Apunte contable"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_report__journal_id
@@ -1294,8 +1383,9 @@ msgstr "Apuntes contables"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__l10n_es_aeat_real_estate__number_type__km_
+#, fuzzy
 msgid "Kilometer"
-msgstr ""
+msgstr "Quilómetro"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__representative_vat
@@ -1350,19 +1440,23 @@ msgstr "Esquerda"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_real_estate_form
+#, fuzzy
 msgid "Legal Representative"
-msgstr ""
+msgstr "Representante legal"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_res_company__representative_vat
+#, fuzzy
 msgid ""
 "Legal Representative VAT number for all the AEAT reports of this company."
 msgstr ""
+"NIF do representante legal para todos os informes da AEAT desta empresa."
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_real_estate__representative_vat
+#, fuzzy
 msgid "Legal Representative VAT number of the real estate"
-msgstr ""
+msgstr "NIF do representante legal para o inmoble"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_report__representative_vat
@@ -1378,13 +1472,15 @@ msgstr "Liñas"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_certificate_form_view
+#, fuzzy
 msgid "Load Certificate"
-msgstr ""
+msgstr "Cargar certificado"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.view_account_journal_form
+#, fuzzy
 msgid "Localization Settings"
-msgstr ""
+msgstr "Axustes da localización"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_map_tax_line__map_parent_id
@@ -1410,25 +1506,29 @@ msgstr "Liñas de mapeo"
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__message_has_error
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__message_has_error
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__message_has_error
+#, fuzzy
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Erro de envío de mensaxe"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__message_ids
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__message_ids
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__message_ids
+#, fuzzy
 msgid "Messages"
-msgstr ""
+msgstr "Mensaxes"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__l10n_es_aeat_real_estate__number_calification__mod
+#, fuzzy
 msgid "Mod"
-msgstr ""
+msgstr "Mod"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_model_export_config__model_number
+#, fuzzy
 msgid "Model Number"
-msgstr ""
+msgstr "Número de modelo"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_tax_line__model
@@ -1450,8 +1550,9 @@ msgstr "Modelo non válido: %s. Debe declarar unha variable '_aeat_number'"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__municipality
+#, fuzzy
 msgid "Municipality"
-msgstr ""
+msgstr "Municipio"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_report__contact_name
@@ -1463,8 +1564,9 @@ msgstr "Debe conter nome e apelidos."
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__my_activity_date_deadline
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__my_activity_date_deadline
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__my_activity_date_deadline
+#, fuzzy
 msgid "My Activity Deadline"
-msgstr ""
+msgstr "Data límite da miña actividade"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_model_export_config__name
@@ -1482,13 +1584,15 @@ msgstr "Nome"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_real_estate__municipality
+#, fuzzy
 msgid "Name of the municipality, when the city is a locality of another one."
-msgstr ""
+msgstr "Nome do municipio, cando a cidade é unha localidade doutra."
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_real_estate_form
+#, fuzzy
 msgid "Name of the street"
-msgstr ""
+msgstr "Nome da rúa"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_model_export_config_line__negative_sign
@@ -1499,22 +1603,25 @@ msgstr "Carácter do sinal negativo"
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__activity_date_deadline
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__activity_date_deadline
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__activity_date_deadline
+#, fuzzy
 msgid "Next Activity Deadline"
-msgstr ""
+msgstr "Data límite da seguinte actividade"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__activity_summary
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__activity_summary
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__activity_summary
+#, fuzzy
 msgid "Next Activity Summary"
-msgstr ""
+msgstr "Resumo da seguinte actividade"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__activity_type_id
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__activity_type_id
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__activity_type_id
+#, fuzzy
 msgid "Next Activity Type"
-msgstr ""
+msgstr "Tipo da seguinte actividade"
 
 #. module: l10n_es_aeat
 #. odoo-python
@@ -1554,24 +1661,28 @@ msgstr "Normal"
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__pos_order__aeat_state__not_sent
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__sii_mixin__aeat_state__not_sent
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__verifactu_mixin__aeat_state__not_sent
+#, fuzzy
 msgid "Not sent"
-msgstr ""
+msgstr "Non enviada"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__number
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__l10n_es_aeat_real_estate__number_type__num
+#, fuzzy
 msgid "Number"
-msgstr ""
+msgstr "Número"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__number_calification
+#, fuzzy
 msgid "Number Calification"
-msgstr ""
+msgstr "Cualificación numérica"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__number_type
+#, fuzzy
 msgid "Number Type"
-msgstr ""
+msgstr "Tipo de número"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__message_needaction_counter
@@ -1598,15 +1709,17 @@ msgstr "Número de caracteres para os decimais"
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_real_estate__message_needaction_counter
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_report__message_needaction_counter
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__message_needaction_counter
+#, fuzzy
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensaxes que requiren unha acción"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_real_estate__message_has_error_counter
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_report__message_has_error_counter
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__message_has_error_counter
+#, fuzzy
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Número de mensaxes con erro de envío"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__aeat_model_export_config_line__export_type__float
@@ -1621,14 +1734,16 @@ msgstr "Número sen decimais"
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_account_bank_statement_line__thirdparty_number
 #: model:ir.model.fields,help:l10n_es_aeat.field_account_move__thirdparty_number
+#, fuzzy
 msgid "Número de la factura emitida por un tercero."
-msgstr ""
+msgstr "Número da factura emitida por un terceiro."
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_certificate_form_view
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_certificate_password_wizard_view
+#, fuzzy
 msgid "Obtain Keys"
-msgstr ""
+msgstr "Obter claves"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_model_export_config__model_id
@@ -1664,18 +1779,21 @@ msgstr "Outros parámetros"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__owned_by_company
+#, fuzzy
 msgid "Owned By Company"
-msgstr ""
+msgstr "Propiedade da empresa"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_real_estate_search
+#, fuzzy
 msgid "Owned by others"
-msgstr ""
+msgstr "Propiedade doutros"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_real_estate_search
+#, fuzzy
 msgid "Owned by the company"
-msgstr ""
+msgstr "Propiedade da empresa"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__partner_id
@@ -1686,29 +1804,34 @@ msgstr "Empresa"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_real_estate__partner_id
+#, fuzzy
 msgid "Partner that owns this real estate"
-msgstr ""
+msgstr "Empresa propietaria deste inmoble"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_real_estate_search
+#, fuzzy
 msgid "Partners"
-msgstr ""
+msgstr "Contactos"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__res_partner__aeat_identification_type__03
+#, fuzzy
 msgid "Passport"
-msgstr ""
+msgstr "Pasaporte"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_certificate_password__password
+#, fuzzy
 msgid "Password"
-msgstr ""
+msgstr "Contrasinal"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__period_type
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__period_type
+#, fuzzy
 msgid "Period Type"
-msgstr ""
+msgstr "Tipo de período"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__contact_phone
@@ -1731,8 +1854,9 @@ msgstr ""
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__portal
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_real_estate_form
+#, fuzzy
 msgid "Portal"
-msgstr ""
+msgstr "Portal"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_model_export_config_line__position
@@ -1746,8 +1870,9 @@ msgstr "Carácter do signo positivo"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_real_estate_search
+#, fuzzy
 msgid "Postal Codes"
-msgstr ""
+msgstr "Código postal"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__l10n_es_aeat_mod111_report__state__posted
@@ -1783,8 +1908,9 @@ msgstr "Nº da declaración anterior"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_certificate__private_key
+#, fuzzy
 msgid "Private Key"
-msgstr ""
+msgstr "Clave privada"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__l10n_es_aeat_mod111_report__state__calculated
@@ -1814,23 +1940,27 @@ msgstr "Procesada"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_certificate__public_key
+#, fuzzy
 msgid "Public Key"
-msgstr ""
+msgstr "Clave pública"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_certificate__public_key_data
+#, fuzzy
 msgid "Public Key Data"
-msgstr ""
+msgstr "Datos de clave pública"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_certificate__public_key_file
+#, fuzzy
 msgid "Public Key File"
-msgstr ""
+msgstr "Ficheiro de clave pública"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_certificate__public_key_filename
+#, fuzzy
 msgid "Public Key Filename"
-msgstr ""
+msgstr "Nome do ficheiro de clave pública"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.wizard_aeat_export
@@ -1845,8 +1975,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__rating_ids
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__rating_ids
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__rating_ids
+#, fuzzy
 msgid "Ratings"
-msgstr ""
+msgstr "Valoracións"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_account_invoice_report__l10n_es_aeat_real_estate_id
@@ -1854,29 +1985,34 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_res_partner__real_estate_ids
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_res_users__real_estate_ids
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.view_move_form
+#, fuzzy
 msgid "Real Estate"
-msgstr ""
+msgstr "Inmobiliaria"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__real_estate_situation
+#, fuzzy
 msgid "Real Estate Situation"
-msgstr ""
+msgstr "Situación do inmoble"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_account_move_line__l10n_es_aeat_real_estate_id
+#, fuzzy
 msgid "Real Estate related to this move line"
-msgstr ""
+msgstr "Inmoble vinculado a esta liña de factura"
 
 #. module: l10n_es_aeat
 #: model:ir.ui.menu,name:l10n_es_aeat.l10n_es_aeat_real_estate_menu
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.view_partner_form
+#, fuzzy
 msgid "Real Estates"
-msgstr ""
+msgstr "Inmobles"
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_l10n_es_aeat_real_estate
+#, fuzzy
 msgid "Real Estates for AEAT"
-msgstr ""
+msgstr "Inmobles AEAT"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.view_l10n_es_aeat_report_form
@@ -1885,8 +2021,9 @@ msgstr "Recalcular"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__check_ok
+#, fuzzy
 msgid "Record is OK"
-msgstr ""
+msgstr "Rexistro correcto"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__l10n_es_aeat_map_tax_line__move_type__refund
@@ -1911,8 +2048,9 @@ msgstr "Repetir"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_model_export_config_line__repeat_expression
+#, fuzzy
 msgid "Repeat Expression"
-msgstr ""
+msgstr "Repetir expresión"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.view_l10n_es_aeat_report_form
@@ -1927,13 +2065,15 @@ msgstr "Identificador do informe"
 
 #. module: l10n_es_aeat
 #: model:ir.ui.menu,name:l10n_es_aeat.menu_root_aeat
+#, fuzzy
 msgid "Reports"
-msgstr ""
+msgstr "Informes"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__res_partner__aeat_identification_type__05
+#, fuzzy
 msgid "Residential certificate"
-msgstr ""
+msgstr "Certificado de residencia"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_tax_line__res_id
@@ -1944,8 +2084,9 @@ msgstr "ID recurso"
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__activity_user_id
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__activity_user_id
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__activity_user_id
+#, fuzzy
 msgid "Responsible User"
-msgstr ""
+msgstr "Usuario responsable"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__aeat_model_export_config_line__alignment__right
@@ -1954,8 +2095,9 @@ msgstr "Dereita"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_mixin__aeat_send_failed
+#, fuzzy
 msgid "SII send failed"
-msgstr ""
+msgstr "Envío SII fallido"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__account_move__aeat_state__sent
@@ -1963,8 +2105,9 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__pos_order__aeat_state__sent
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__sii_mixin__aeat_state__sent
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__verifactu_mixin__aeat_state__sent
+#, fuzzy
 msgid "Sent"
-msgstr ""
+msgstr "Enviado"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_model_export_config_line__sequence
@@ -1974,8 +2117,9 @@ msgstr "Secuencia"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_certificate__show_public_key
+#, fuzzy
 msgid "Show Public Key"
-msgstr ""
+msgstr "Mostrar clave pública"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.view_l10n_es_aeat_tax_line_tree
@@ -1990,19 +2134,22 @@ msgstr "Ver o asento"
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_res_partner__aeat_simplified_invoice
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_res_users__aeat_simplified_invoice
+#, fuzzy
 msgid "Simplified invoices in AEAT?"
-msgstr ""
+msgstr "Facturas simplificadas na AEAT?"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_real_estate__real_estate_situation
+#, fuzzy
 msgid "Situation of the real estate in the list of the model 180."
-msgstr ""
+msgstr "Situación do inmoble na lista do modelo 180."
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__stairway
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_real_estate_form
+#, fuzzy
 msgid "Stairway"
-msgstr ""
+msgstr "Escada"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_certificate__date_start
@@ -2038,12 +2185,17 @@ msgstr "Tipo de declaración"
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_real_estate__activity_state
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_report__activity_state
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__activity_state
+#, fuzzy
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
+"Estado baseado en actividades\n"
+"Vencida: a data límite xa pasou\n"
+"Hoxe: a data límite é hoxe\n"
+"Planificada: actividades futuras."
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_model_export_config_line__subconfig_id
@@ -2090,8 +2242,9 @@ msgstr "Tipo de soporte"
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_account_tax
+#, fuzzy
 msgid "Tax"
-msgstr ""
+msgstr "Imposto"
 
 #. module: l10n_es_aeat
 #: model:ir.actions.act_window,name:l10n_es_aeat.aeat_tax_agency_action
@@ -2101,8 +2254,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_res_company__tax_agency_id
 #: model:ir.ui.menu,name:l10n_es_aeat.aeat_tax_agency_menu
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.aeat_tax_agency_form_view
+#, fuzzy
 msgid "Tax Agency"
-msgstr ""
+msgstr "Axencia Tributaria"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_map_tax_line_form
@@ -2166,22 +2320,27 @@ msgstr "Telemática"
 #. module: l10n_es_aeat
 #. odoo-python
 #: code:addons/l10n_es_aeat/models/l10n_es_aeat_real_estate.py:0
+#, fuzzy
 msgid ""
 "The INE municipality code '%(code)s' does not belong to the province of the "
 "zip %(zip)s."
 msgstr ""
+"O código de concello INE '%(code)s' non pertence á provincia do código "
+"postal %(zip)s."
 
 #. module: l10n_es_aeat
 #. odoo-python
 #: code:addons/l10n_es_aeat/models/l10n_es_aeat_real_estate.py:0
+#, fuzzy
 msgid "The INE municipality code '%s' must have 5 digits."
-msgstr ""
+msgstr "O código de concello INE '%s' debe ter 5 díxitos."
 
 #. module: l10n_es_aeat
 #. odoo-python
 #: code:addons/l10n_es_aeat/models/l10n_es_aeat_real_estate.py:0
+#, fuzzy
 msgid "The cadastral reference '%s' is not valid."
-msgstr ""
+msgstr "A referencia catastral '%s' non é válida."
 
 #. module: l10n_es_aeat
 #. odoo-python
@@ -2192,37 +2351,46 @@ msgstr "A cadea formateada debe satisface-lo tamaño dado"
 #. module: l10n_es_aeat
 #. odoo-python
 #: code:addons/l10n_es_aeat/wizard/compare_boe_file.py:0
+#, fuzzy
 msgid ""
 "The length of the file is different from the expected one, or there are "
 "conditional parts in the export configuration that can't be evaled "
 "statically."
 msgstr ""
+"A lonxitude do ficheiro é diferente da esperada, ou hai partes condicionais "
+"na configuración de exportación que non se poden avaliar estaticamente."
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_real_estate__owned_by_company
+#, fuzzy
 msgid ""
 "The owner of the real estate is its company, as the premises it leases to "
 "the partner of an invoice."
 msgstr ""
+"O propietario do inmoble é a súa empresa, como os locais que arrenda ao "
+"cliente dunha factura."
 
 #. module: l10n_es_aeat
 #. odoo-python
 #: code:addons/l10n_es_aeat/models/aeat_mixin.py:0
+#, fuzzy
 msgid "The partner has not a VAT configured."
-msgstr ""
+msgstr "O cliente non ten un CIF/NIF configurado."
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_account_bank_statement_line__thirdparty_invoice
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_account_journal__thirdparty_invoice
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_account_move__thirdparty_invoice
+#, fuzzy
 msgid "Third-party invoice"
-msgstr ""
+msgstr "Facturación de terceiros"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_account_bank_statement_line__thirdparty_number
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_account_move__thirdparty_number
+#, fuzzy
 msgid "Third-party number"
-msgstr ""
+msgstr "Número de terceiros"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_report__counterpart_account_id
@@ -2242,10 +2410,13 @@ msgstr ""
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_account_tax__aeat_equivalent_tax_id
+#, fuzzy
 msgid ""
 "This field is for manually created taxes in order to allow to map them for "
 "AEAT reports"
 msgstr ""
+"Este campo é para impostos creados manualmente, co fin de permitir asocialos "
+"aos informes da AEAT"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_certificate_form_view
@@ -2261,8 +2432,9 @@ msgstr "Ata a data"
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_map_tax_line__to_regularize
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_tax_line__to_regularize
+#, fuzzy
 msgid "To Regularize"
-msgstr ""
+msgstr "A regularizar"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.view_move_line_tree
@@ -2276,8 +2448,9 @@ msgstr "Total impuestos (Cuota)"
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_ir_cron_trigger
+#, fuzzy
 msgid "Triggered actions"
-msgstr ""
+msgstr "Accións desencadeadas"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_account_setup_bank_manual_config__acc_type
@@ -2290,17 +2463,20 @@ msgstr "Tipo Conta Bancaria"
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_real_estate__activity_exception_decoration
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_report__activity_exception_decoration
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__activity_exception_decoration
+#, fuzzy
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "Tipo de actividade de excepción no rexistro."
 
 #. module: l10n_es_aeat
 #: model:res.groups,name:l10n_es_aeat.group_use_aeat_real_estates
+#, fuzzy
 msgid "Use AEAT Real Estates"
-msgstr ""
+msgstr "Usar inmobles da AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_res_partner__aeat_identification_type
 #: model:ir.model.fields,help:l10n_es_aeat.field_res_users__aeat_identification_type
+#, fuzzy
 msgid ""
 "Used to specify an identification type to send to AEAT. Normally for sending "
 "national and export invoices to AEAT where the customer country is not "
@@ -2310,6 +2486,13 @@ msgid ""
 "instead with their passport or residential certificate. If there is no value "
 "it will work as before."
 msgstr ""
+"Úsase para especificar un tipo de identificación que enviar á AEAT. "
+"Normalmente, para enviar facturas nacionais e de exportación á AEAT cando o "
+"país do cliente non é España, calcularíase un tipo de identificación 04 se o "
+"campo NIF está cuberto e 06 se non o está. Este campo permite especificar os "
+"tipos do 03 ao 05 no caso de que o cliente non se identifique cun NIF "
+"estranxeiro senón co seu pasaporte ou certificado de residencia. Se non se "
+"indica ningún valor funcionará como antes."
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__company_vat
@@ -2319,8 +2502,9 @@ msgstr "NIF"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_real_estate__address_type
+#, fuzzy
 msgid "Valid AEAT Address type"
-msgstr ""
+msgstr "Tipo de enderezo válido para a AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_model_export_config_line__value
@@ -2340,33 +2524,38 @@ msgstr "Valor para o si"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__valued_tax_line_ids
+#, fuzzy
 msgid "Valued tax lines"
-msgstr ""
+msgstr "Liñas de impostos con valores"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__website_message_ids
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__website_message_ids
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__website_message_ids
+#, fuzzy
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensaxes do sitio web"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_real_estate__website_message_ids
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_report__website_message_ids
 #: model:ir.model.fields,help:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__website_message_ids
+#, fuzzy
 msgid "Website communication history"
-msgstr ""
+msgstr "Historial de comunicación do sitio web"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__l10n_es_aeat_real_estate__number_type__s/n
+#, fuzzy
 msgid "Without number"
-msgstr ""
+msgstr "Sen número"
 
 #. module: l10n_es_aeat
 #. odoo-python
 #: code:addons/l10n_es_aeat/models/l10n_es_aeat_real_estate.py:0
+#, fuzzy
 msgid "Without state"
-msgstr ""
+msgstr "Sen provincia"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report_compare_boe_file_line__wizard_id
@@ -2375,8 +2564,9 @@ msgstr "Asistente"
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_l10n_es_aeat_certificate_password
+#, fuzzy
 msgid "Wizard to Load AEAT Certificate"
-msgstr ""
+msgstr "Asistente para cargar o certificado AEAT"
 
 #. module: l10n_es_aeat
 #. odoo-python
@@ -2392,21 +2582,26 @@ msgstr "Año"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_account_journal__tax_agency_id
+#, fuzzy
 msgid ""
 "You can select a tax agency other than the one defined in the company,so you "
 "can pay taxes at different agencies."
 msgstr ""
+"Pode seleccionar unha axencia tributaria distinta da definida na empresa, "
+"para poder pagar impostos en diferentes administracións."
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.view_l10n_es_aeat_report_form
+#, fuzzy
 msgid "You have"
-msgstr ""
+msgstr "Ten"
 
 #. module: l10n_es_aeat
 #. odoo-python
 #: code:addons/l10n_es_aeat/models/aeat_mixin.py:0
+#, fuzzy
 msgid "You have to select what account chart template use this company."
-msgstr ""
+msgstr "Debe seleccionar que plan de contas utiliza esta empresa"
 
 #. module: l10n_es_aeat
 #. odoo-python
@@ -2416,8 +2611,9 @@ msgstr "Debe rellenar tanto el diario como la cuenta de contrapartida."
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_real_estate__zip
+#, fuzzy
 msgid "Zip"
-msgstr ""
+msgstr "C.P."
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__l10n_es_aeat_report_compare_boe_file__state__compare
@@ -2426,8 +2622,9 @@ msgstr "Comparar"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.view_l10n_es_aeat_report_form
+#, fuzzy
 msgid "errors"
-msgstr ""
+msgstr "erros"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__l10n_es_aeat_report_export_to_boe__state__get
@@ -2436,11 +2633,15 @@ msgstr "obter"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.view_l10n_es_aeat_report_form
+#, fuzzy
 msgid ""
 "in this report.\n"
 "                        You will not be able to <strong>confirm and submit "
 "it</strong> until they are resolved."
 msgstr ""
+"neste informe.\n"
+"                        Non poderá <strong>confirmar a declaración</strong> "
+"ata que se resolvan."
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__l10n_es_aeat_report_compare_boe_file__state__open
