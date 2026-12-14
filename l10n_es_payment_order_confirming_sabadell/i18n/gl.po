@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 16:30+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,18 +14,21 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_es_payment_order_confirming_sabadell
 #: model:ir.model.fields.selection,name:l10n_es_payment_order_confirming_sabadell.selection__account_payment_mode__conf_sabadell_type__57
+#, fuzzy
 msgid "Cheque"
-msgstr ""
+msgstr "Cheque"
 
 #. module: l10n_es_payment_order_confirming_sabadell
 #: model:ir.model.fields,field_description:l10n_es_payment_order_confirming_sabadell.field_account_payment_mode__codigo_estadistico
+#, fuzzy
 msgid ""
 "Codigo Estadístico para         Transferencia Internacional (6 caracteres)"
 msgstr ""
+"Código estatístico para         Transferencia internacional (6 caracteres)"
 
 #. module: l10n_es_payment_order_confirming_sabadell
 #: model:account.payment.method,name:l10n_es_payment_order_confirming_sabadell.confirming_sabadell
@@ -113,8 +116,9 @@ msgstr ""
 
 #. module: l10n_es_payment_order_confirming_sabadell
 #: model:ir.model,name:l10n_es_payment_order_confirming_sabadell.model_account_payment_method
+#, fuzzy
 msgid "Payment Methods"
-msgstr ""
+msgstr "Métodos de pagamento"
 
 #. module: l10n_es_payment_order_confirming_sabadell
 #: model:ir.model,name:l10n_es_payment_order_confirming_sabadell.model_account_payment_mode
@@ -129,9 +133,9 @@ msgstr "Orde de pago"
 #. module: l10n_es_payment_order_confirming_sabadell
 #. odoo-python
 #: code:addons/l10n_es_payment_order_confirming_sabadell/models/confirming_sabadell.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Propietario de la cuenta %s no tiene un NIF establecido."
-msgstr ""
+msgstr "O propietario da conta %s non ten un NIF establecido."
 
 #. module: l10n_es_payment_order_confirming_sabadell
 #. odoo-python
@@ -162,5 +166,6 @@ msgstr "Transferencia"
 
 #. module: l10n_es_payment_order_confirming_sabadell
 #: model:ir.model.fields.selection,name:l10n_es_payment_order_confirming_sabadell.selection__account_payment_mode__conf_sabadell_type__58
+#, fuzzy
 msgid "Transferencia al extranjero"
-msgstr ""
+msgstr "Transferencia ao estranxeiro"
