@@ -6,184 +6,227 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 21:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,help:delivery_mrw.field_delivery_carrier__mrw_api_information_type
+#, fuzzy
 msgid "0 for Basic Information; 1 for Detailed"
-msgstr ""
+msgstr "0 para información básica, 1 para detallado"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,help:delivery_mrw.field_delivery_carrier__mrw_api_filter_type
+#, fuzzy
 msgid "0 for tracking number; 1 for reference; 2 package reference"
 msgstr ""
+"0 para número de seguimento; 1 para referencia; 2 para referencia do paquete"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,help:delivery_mrw.field_delivery_carrier__mrw_api_language
+#, fuzzy
 msgid "3082 for Spanish; 2070 for Portuguese"
-msgstr ""
+msgstr "3082 para español; 2070 para portugués"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0220
+#, fuzzy
 msgid "48 Horas Portugal"
-msgstr ""
+msgstr "48 horas Portugal"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_manifest_report_view
+#, fuzzy
 msgid "<br/>(Kg.)"
-msgstr ""
+msgstr "<br/>(Kg.)"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_manifest_report_view
+#, fuzzy
 msgid "<br/>(Packages)"
-msgstr ""
+msgstr "<br/>(Bultos)"
 
 #. module: delivery_mrw
 #. odoo-python
 #: code:addons/delivery_mrw/models/delivery_carrier.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "<br> MRW Shipping Label:"
-msgstr ""
+msgstr "<br> Etiqueta de envío MRW:"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_manifest_report_view
+#, fuzzy
 msgid ""
 "<span>\n"
 "                                        <strong>Carrier Signature / Stamp</strong>\n"
 "                                    </span>"
 msgstr ""
+"<span>\n"
+"                                        <strong>Selo / Sinatura do "
+"transportista</strong>\n"
+"                                    </span>"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_manifest_report_view
+#, fuzzy
 msgid "<span>TOTAL EXPEDITIONS: </span>"
-msgstr ""
+msgstr "<span>TOTAL EXPEDICIÓNS: </span>"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_manifest_report_view
+#, fuzzy
 msgid "<strong>Company:</strong>"
-msgstr ""
+msgstr "<strong>Compañía:</strong>"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_manifest_report_view
+#, fuzzy
 msgid "<strong>Date of printing</strong>"
-msgstr ""
+msgstr "<strong>Data de impresión</strong>"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_manifest_report_view
+#, fuzzy
 msgid "<strong>MRW MANIFEST</strong>"
-msgstr ""
+msgstr "<strong>MANIFESTO MRW</strong>"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_manifest_report_view
+#, fuzzy
 msgid "<strong>Manifest Date:</strong>"
-msgstr ""
+msgstr "<strong>Data de manifesto:</strong>"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_manifest_report_view
+#, fuzzy
 msgid "<strong>Printed by</strong>"
-msgstr ""
+msgstr "<strong>Impreso por</strong>"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_manifest_report_view
+#, fuzzy
 msgid "<strong>TOTAL</strong>"
-msgstr ""
+msgstr "<strong>TOTAL</strong>"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_manifest_report_view
+#, fuzzy
 msgid "Address"
-msgstr ""
+msgstr "Enderezo"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_stock_immediate_transfer__mrw_to_address
+#, fuzzy
 msgid "Address sent to MRW"
-msgstr ""
+msgstr "Enderezo enviado a MRW"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_notification_type__3
+#, fuzzy
 msgid "Aviso de entrega en franquicia"
-msgstr ""
+msgstr "Aviso de entrega en franquía"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0235
+#, fuzzy
 msgid "Bag 14"
-msgstr ""
+msgstr "Bolsa 14"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0230
+#, fuzzy
 msgid "Bag 19"
-msgstr ""
+msgstr "Bolsa 19"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0480
+#, fuzzy
 msgid "Caja Express 3 Kilos"
-msgstr ""
+msgstr "Caixa Express 3 quilos"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.delivery_mrw_manifest_wizard_form
+#, fuzzy
 msgid "Cancelar"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_view_immediate_transfer
+#, fuzzy
 msgid ""
 "Check that the address sent to MRW is correct, otherwise you should\n"
 "                    change it in the partner form. Try to put street and number in the\n"
 "                    first address line, and floor and door number in the second one."
 msgstr ""
+"Comprobe que o enderezo enviado a MRW é correcto; se non, debería\n"
+"                    cambialo no formulario de contacto. Probe a poñer rúa e "
+"número\n"
+"                    na primeira liña do enderezo, e piso e porta na segunda."
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_manifest_report_view
+#, fuzzy
 msgid "City"
-msgstr ""
+msgstr "Cidade"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_delivery_carrier__mrw_client_code
+#, fuzzy
 msgid "Client Code"
-msgstr ""
+msgstr "Código de aboado"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_manifest_report_view
+#, fuzzy
 msgid "Comments"
-msgstr ""
+msgstr "Comentarios"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_en_franquicia__e
+#, fuzzy
 msgid "Con entrega en franquicia."
-msgstr ""
+msgstr "Con entrega en franquía."
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_en_franquicia__r
+#, fuzzy
 msgid "Con recogida en franquicia."
-msgstr ""
+msgstr "Con recollida en franquía."
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_en_franquicia__a
+#, fuzzy
 msgid "Con recogida y entrega en franquicia"
-msgstr ""
+msgstr "Con recollida e entrega en franquía"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_reembolso__d
+#, fuzzy
 msgid "Con reembolso comisión en destino"
-msgstr ""
+msgstr "Con reembolso de comisión en destino"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_reembolso__o
+#, fuzzy
 msgid "Con reembolso comisión en origen"
-msgstr ""
+msgstr "Con reembolso de comisión en orixe"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_notification_type__1
+#, fuzzy
 msgid "Confirmación de entrega (solo SMS)"
-msgstr ""
+msgstr "Confirmación de entrega (só SMS)"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,help:delivery_mrw.field_delivery_carrier__mrw_notification_type
+#, fuzzy
 msgid ""
 "Confirmación de entrega: informa de la entrega del envío en destino.Nota: Solo para SMS.\n"
 "Seguimiento de envío: informa los diferentes estados de tránsitodel envío.\n"
@@ -191,262 +234,327 @@ msgid ""
 "Preaviso de entrega: informa al destinatario del envío de la fechade entrega de la mercancía. Solo tendrá sentido cuando NO seaentrega en franquicia.\n"
 "Confirmación de recogida: informa al destinatario que el envío hasido recogido en origen. Solo tendrá sentido cuando NO seaentrega en franquicia. Nota: Solo para SMS.\n"
 msgstr ""
+"Confirmación de entrega: informa da entrega do envío en destino. Nota: só "
+"para SMS.\n"
+"Seguimento de envío: informa dos diferentes estados de tránsito do envío.\n"
+"Aviso de entrega en franquía: informa o destinatario do envío de que a "
+"mercadoría está dispoñible na franquía de destino. Só terá sentido para "
+"entrega en franquía, e será obrigatorio.\n"
+"Preaviso de entrega: informa o destinatario do envío da data de entrega da "
+"mercadoría. Só terá sentido cando NON sexa entrega en franquía.\n"
+"Confirmación de recollida: informa o destinatario de que o envío foi "
+"recollido en orixe. Só terá sentido cando NON sexa entrega en franquía. "
+"Nota: só para SMS.\n"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_notification_type__5
+#, fuzzy
 msgid "Confirmación de recogida (solo SMS)"
-msgstr ""
+msgstr "Confirmación de recollida (só SMS)"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_view_delivery_carrier_form
+#, fuzzy
 msgid "Connection"
-msgstr ""
+msgstr "Conexión"
 
 #. module: delivery_mrw
 #. odoo-python
 #: code:addons/delivery_mrw/models/delivery_carrier.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Couldn't find partner %s street"
-msgstr ""
+msgstr "Non se atopou a rúa do cliente %s"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_mrw_manifest_wizard__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_mrw_manifest_wizard__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_manifest_report_view
+#, fuzzy
 msgid "Customer"
-msgstr ""
+msgstr "Cliente"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_international_service__doc
+#, fuzzy
 msgid "DOCUMENTOS"
-msgstr ""
+msgstr "DOCUMENTOS"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_manifest_report_view
+#, fuzzy
 msgid "Date"
-msgstr ""
+msgstr "Data"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_mrw_manifest_wizard__date_from
+#, fuzzy
 msgid "Date From"
-msgstr ""
+msgstr "Data desde"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_delivery_carrier__mrw_department_code
+#, fuzzy
 msgid "Department Code"
-msgstr ""
+msgstr "Código de departamento"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_mrw_manifest_wizard__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0490
+#, fuzzy
 msgid "Documentos 14"
-msgstr ""
+msgstr "Documentos 14"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_international_service__box25
+#, fuzzy
 msgid "ECOBOX25"
-msgstr ""
+msgstr "ECOBOX25"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_international_service__ecomm
+#, fuzzy
 msgid "ECOMMERCE"
-msgstr ""
+msgstr "ECOMMERCE"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_international_service__euro2
+#, fuzzy
 msgid "EURO 2KG"
-msgstr ""
+msgstr "EURO 2KG"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_international_service__europ
+#, fuzzy
 msgid "EUROPAQ"
-msgstr ""
+msgstr "EUROPAQ"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0800
+#, fuzzy
 msgid "Ecommerce"
-msgstr ""
+msgstr "Comercio electrónico"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0300
+#, fuzzy
 msgid "Economico"
-msgstr ""
+msgstr "Económico"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0350
+#, fuzzy
 msgid "Economico Interinsular"
-msgstr ""
+msgstr "Económico Interinsular"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0310
+#, fuzzy
 msgid "Economico Mas 40 Kilos"
-msgstr ""
+msgstr "Económico Mas 40 Kilos"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_notification_channel__1
+#, fuzzy
 msgid "Email"
-msgstr ""
+msgstr "Correo electrónico"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_view_delivery_carrier_form
+#, fuzzy
 msgid "En Franquicia"
-msgstr ""
+msgstr "En franquía"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0450
+#, fuzzy
 msgid "Express 2 Kilos"
-msgstr ""
+msgstr "Exprés 2 Kilos"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0400
+#, fuzzy
 msgid "Express Documentos"
-msgstr ""
+msgstr "Documentos Exprés"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_delivery_carrier__mrw_api_filter_type
+#, fuzzy
 msgid "Filter Type"
-msgstr ""
+msgstr "Tipo de filtro"
 
 #. module: delivery_mrw
 #. odoo-python
 #: code:addons/delivery_mrw/models/delivery_carrier.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "For the moment MRW only supports:\n"
 "- Sin recogida ni entrega en franquicia.\n"
 "- Con entrega en franquicia. "
 msgstr ""
+"Polo de agora MRW só admite:\n"
+"- Sen recollida nin entrega en franquía.\n"
+"- Con entrega en franquía. "
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_delivery_carrier__mrw_franquicia_code
+#, fuzzy
 msgid "Franquicia Code"
-msgstr ""
+msgstr "Código de franquía"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.delivery_mrw_manifest_wizard_form
+#, fuzzy
 msgid "Get Manifest"
-msgstr ""
+msgstr "Obter manifesto"
 
 #. module: delivery_mrw
 #: model:ir.model,name:delivery_mrw.model_mrw_manifest_wizard
+#, fuzzy
 msgid "Get the MRW Manifest for the given date"
-msgstr ""
+msgstr "Manifesto de MRW para a data seleccionada"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_mrw_manifest_wizard__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,help:delivery_mrw.field_mrw_manifest_wizard__carrier_id
+#, fuzzy
 msgid ""
 "If no service is selected, all MRW type shippment methods will be printed"
-msgstr ""
+msgstr "Se non se selecciona un servizo, imprimiranse todos os envíos de MRW"
 
 #. module: delivery_mrw
 #: model:ir.model,name:delivery_mrw.model_stock_immediate_transfer
+#, fuzzy
 msgid "Immediate Transfer"
-msgstr ""
+msgstr "Traslado inmediato"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,help:delivery_mrw.field_delivery_carrier__mrw_en_franquicia
+#, fuzzy
 msgid "Indicador de entrega en franquicia."
-msgstr ""
+msgstr "Indicador de entrega en franquía."
 
 #. module: delivery_mrw
 #: model:ir.model.fields,help:delivery_mrw.field_delivery_carrier__mrw_reembolso
+#, fuzzy
 msgid ""
 "Indicador de reembolso. El importe del reembolso será cogido del pedido de "
 "venta."
 msgstr ""
+"Indicador de reembolso. A contía do reembolso tomarase do pedido de venda."
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_delivery_carrier__mrw_api_information_type
+#, fuzzy
 msgid "Information Type"
-msgstr ""
+msgstr "Tipo de información"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_delivery_carrier__international_shipping
+#, fuzzy
 msgid "International Shipping"
-msgstr ""
+msgstr "Envío internacional"
 
 #. module: delivery_mrw
 #. odoo-python
 #: code:addons/delivery_mrw/wizard/mrw_manifest_wizard.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "It wasn't possible to get the manifest. Maybe there aren'tdeliveries for the"
 " selected date."
 msgstr ""
+"Non foi posible obter o manifesto. Quizais non haxa expedicións para a data "
+"seleccionada."
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_delivery_carrier__mrw_api_language
+#, fuzzy
 msgid "Language Code"
-msgstr ""
+msgstr "Código de lingua"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_mrw_manifest_wizard____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_mrw_manifest_wizard__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_mrw_manifest_wizard__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__delivery_type__mrw
+#, fuzzy
 msgid "MRW"
-msgstr ""
+msgstr "MRW"
 
 #. module: delivery_mrw
 #. odoo-python
 #: code:addons/delivery_mrw/models/delivery_carrier.py:0
 #: code:addons/delivery_mrw/models/delivery_carrier.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "MRW API doesn't provide methods to compute delivery rates so you should rely on another price method instead or override this one in your custom code.\n"
 " Zero price can also be set in order to invoice it later to the customer: check the field 'Free if order amount is above' and put Import=0."
 msgstr ""
+"A API de MRW non fornece métodos para calcular as tarifas de entrega, polo "
+"que debe utilizar outro método de prezo ou anulalo no seu código "
+"personalizado.\n"
+" O prezo cero tamén se pode establecer co fin de facturalo máis tarde ao "
+"cliente: marque o campo 'Gratis se a contía do pedido é superior' e poña "
+"Import=0."
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_view_delivery_carrier_form
+#, fuzzy
 msgid "MRW Configuration"
-msgstr ""
+msgstr "Configuración de MRW"
 
 #. module: delivery_mrw
 #: model:ir.ui.menu,name:delivery_mrw.menu_mrw_manifest
+#, fuzzy
 msgid "MRW Deliveries Manifest"
-msgstr ""
+msgstr "Manifesto de envíos MRW"
 
 #. module: delivery_mrw
 #. odoo-python
 #: code:addons/delivery_mrw/models/delivery_carrier.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "MRW Error: %s)Mensaje"
-msgstr ""
+msgstr "Erro de MRW: %s)Mensaxe"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.view_picking_withcarrier_out_form
+#, fuzzy
 msgid "MRW Label"
-msgstr ""
+msgstr "Etiqueta MRW"
 
 #. module: delivery_mrw
 #. odoo-python
@@ -454,313 +562,370 @@ msgstr ""
 #: model:ir.actions.act_window,name:delivery_mrw.action_delivery_mrw_manifest_wizard
 #: model:ir.actions.report,name:delivery_mrw.mrw_manifest_report
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.delivery_mrw_manifest_wizard_form
-#, python-format
+#, fuzzy, python-format
 msgid "MRW Manifest"
-msgstr ""
+msgstr "Manifesto MRW"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_delivery_carrier__mrw_international_service
 #: model:ir.model.fields,field_description:delivery_mrw.field_delivery_carrier__mrw_national_service
 #: model:ir.model.fields,field_description:delivery_mrw.field_mrw_manifest_wizard__carrier_id
+#, fuzzy
 msgid "MRW Service"
-msgstr ""
+msgstr "Servizo"
 
 #. module: delivery_mrw
 #. odoo-python
 #: code:addons/delivery_mrw/models/stock_picking.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "MRW Shipping Label:"
-msgstr ""
+msgstr "Etiqueta de envío de MRW:"
 
 #. module: delivery_mrw
 #: model:delivery.carrier,name:delivery_mrw.mrw_carrier_test
+#, fuzzy
 msgid "MRW Test"
-msgstr ""
+msgstr "MRW de proba"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_view_delivery_carrier_form
+#, fuzzy
 msgid "Manifest"
-msgstr ""
+msgstr "Manifesto"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0370
+#, fuzzy
 msgid "Marítimo Baleares"
-msgstr ""
+msgstr "Marítimo Baleares"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0385
+#, fuzzy
 msgid "Marítimo Canarias"
-msgstr ""
+msgstr "Marítimo Canarias"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0390
+#, fuzzy
 msgid "Marítimo Interinsular"
-msgstr ""
+msgstr "Marítimo Interinsular"
 
 #. module: delivery_mrw
 #. odoo-python
 #: code:addons/delivery_mrw/models/delivery_carrier.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "MensajeSeguimiento"
-msgstr ""
+msgstr "MensaxeSeguimento"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_delivery_carrier__mrw_en_franquicia
+#, fuzzy
 msgid "Mrw En Franquicia"
-msgstr ""
+msgstr "En franquía"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_delivery_carrier__mrw_horario_from
+#, fuzzy
 msgid "Mrw Horario From"
-msgstr ""
+msgstr "Horario desde"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_delivery_carrier__mrw_horario_to
+#, fuzzy
 msgid "Mrw Horario To"
-msgstr ""
+msgstr "Horario ata"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_delivery_carrier__mrw_label_left_margin
+#, fuzzy
 msgid "Mrw Label Left Margin"
-msgstr ""
+msgstr "Marxe esquerdo da etiqueta"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_delivery_carrier__mrw_label_top_margin
+#, fuzzy
 msgid "Mrw Label Top Margin"
-msgstr ""
+msgstr "Marxe superior da etiqueta"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_delivery_carrier__mrw_reembolso
+#, fuzzy
 msgid "Mrw Reembolso"
-msgstr ""
+msgstr "Reembolso de MRW"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_delivery_carrier__mrw_retorno
+#, fuzzy
 msgid "Mrw Retorno"
-msgstr ""
+msgstr "Retorno de MRW"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_delivery_carrier__mrw_service
+#, fuzzy
 msgid "Mrw Service"
-msgstr ""
+msgstr "Servizo de MRW"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_delivery_carrier__mrw_notification_channel
+#, fuzzy
 msgid "Notification Channel"
-msgstr ""
+msgstr "Canle de notificación"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_delivery_carrier__mrw_notification_type
+#, fuzzy
 msgid "Notification Type"
-msgstr ""
+msgstr "Tipo de notificación"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_view_delivery_carrier_form
+#, fuzzy
 msgid "Notifications"
-msgstr ""
+msgstr "Notificacións"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_international_service__pac
+#, fuzzy
 msgid "PAQUETES"
-msgstr ""
+msgstr "PAQUETES"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_manifest_report_view
+#, fuzzy
 msgid "Packages"
-msgstr ""
+msgstr "Paquetes"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_delivery_carrier__mrw_password
+#, fuzzy
 msgid "Password"
-msgstr ""
+msgstr "Contrasinal"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_notification_type__4
+#, fuzzy
 msgid "Preaviso de entrega"
-msgstr ""
+msgstr "Preaviso de entrega"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0010
+#, fuzzy
 msgid "Promociones"
-msgstr ""
+msgstr "Promocións"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_delivery_carrier__delivery_type
+#, fuzzy
 msgid "Provider"
-msgstr ""
+msgstr "Provedor"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_view_delivery_carrier_form
+#, fuzzy
 msgid "Reembolso"
-msgstr ""
+msgstr "Reembolso"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_manifest_report_view
+#, fuzzy
 msgid "Ref."
-msgstr ""
+msgstr "Ref."
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_manifest_report_view
+#, fuzzy
 msgid "Refund"
-msgstr ""
+msgstr "Reembolso"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_view_delivery_carrier_form
+#, fuzzy
 msgid "Retorno"
-msgstr ""
+msgstr "Retorno"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_retorno__d
+#, fuzzy
 msgid "Retorno de albarán cobro en destino"
-msgstr ""
+msgstr "Retorno de albará con cobro no destino"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_retorno__s
+#, fuzzy
 msgid "Retorno de mercancia"
-msgstr ""
+msgstr "Retorno de mercadoría"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_notification_channel__2
+#, fuzzy
 msgid "SMS"
-msgstr ""
+msgstr "SMS"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_international_service__sc
+#, fuzzy
 msgid "SUPERCITY"
-msgstr ""
+msgstr "SUPERCIDADE"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_notification_type__2
+#, fuzzy
 msgid "Seguimiento de envío"
-msgstr ""
+msgstr "Seguimento do envío"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_manifest_report_view
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_view_delivery_carrier_form
+#, fuzzy
 msgid "Service"
-msgstr ""
+msgstr "Servizo"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,help:delivery_mrw.field_delivery_carrier__mrw_international_service
 #: model:ir.model.fields,help:delivery_mrw.field_delivery_carrier__mrw_national_service
+#, fuzzy
 msgid "Set the MRW Service"
-msgstr ""
+msgstr "Seleccionar o servizo de MRW"
 
 #. module: delivery_mrw
 #: model:ir.model,name:delivery_mrw.model_delivery_carrier
+#, fuzzy
 msgid "Shipping Methods"
-msgstr ""
+msgstr "Métodos de envío"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_manifest_report_view
+#, fuzzy
 msgid "Shipping Num."
-msgstr ""
+msgstr "Núm. envío."
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_en_franquicia__n
+#, fuzzy
 msgid "Sin recogida ni entrega en franquicia."
-msgstr ""
+msgstr "Sen recollida nin entrega en franquía."
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_reembolso__n
+#, fuzzy
 msgid "Sin reembolso"
-msgstr ""
+msgstr "Sen reembolso"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_retorno__n
+#, fuzzy
 msgid "Sin retorno"
-msgstr ""
+msgstr "Sen retorno"
 
 #. module: delivery_mrw
 #. odoo-python
 #: code:addons/delivery_mrw/models/delivery_carrier.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Solamente se permiten caracteres numéricos en el campo número de la "
 "dirección. Número: %s"
 msgstr ""
+"Só se permiten caracteres numéricos no campo número do enderezo. Número: %s"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_manifest_report_view
+#, fuzzy
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_view_delivery_carrier_form
+#, fuzzy
 msgid "Time Frame"
-msgstr ""
+msgstr "Franxa horaria"
 
 #. module: delivery_mrw
 #: model:ir.model,name:delivery_mrw.model_stock_picking
+#, fuzzy
 msgid "Transfer"
-msgstr ""
+msgstr "Traslado"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0000
+#, fuzzy
 msgid "Urgente 10"
-msgstr ""
+msgstr "Urxente 10"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0015
+#, fuzzy
 msgid "Urgente 10 Expedición"
-msgstr ""
+msgstr "Urxente 10 Expedición"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0100
+#, fuzzy
 msgid "Urgente 12"
-msgstr ""
+msgstr "Urxente 12"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0105
+#, fuzzy
 msgid "Urgente 12 Expedición"
-msgstr ""
+msgstr "Urxente 12 Expedición"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0110
+#, fuzzy
 msgid "Urgente 14"
-msgstr ""
+msgstr "Urxente 14"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0115
+#, fuzzy
 msgid "Urgente 14 Expedición"
-msgstr ""
+msgstr "Urxente 14 Expedición"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0200
+#, fuzzy
 msgid "Urgente 19"
-msgstr ""
+msgstr "Urxente 19"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0205
+#, fuzzy
 msgid "Urgente 19 Expediciones"
-msgstr ""
+msgstr "Urxente 19 Expedicións"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0210
+#, fuzzy
 msgid "Urgente 19 Mas 40 Kilos"
-msgstr ""
+msgstr "Urxente 19 Máis 40 quilos"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0120
+#, fuzzy
 msgid "Urgente 22"
-msgstr ""
+msgstr "Urxente 22"
 
 #. module: delivery_mrw
 #: model:ir.model.fields.selection,name:delivery_mrw.selection__delivery_carrier__mrw_national_service__0005
+#, fuzzy
 msgid "Urgente Hoy"
-msgstr ""
+msgstr "Urxente hoxe"
 
 #. module: delivery_mrw
 #: model:ir.model.fields,field_description:delivery_mrw.field_delivery_carrier__mrw_username
+#, fuzzy
 msgid "Username"
-msgstr ""
+msgstr "Nome de usuario"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_manifest_report_view
+#, fuzzy
 msgid "Weight"
-msgstr ""
+msgstr "Peso"
 
 #. module: delivery_mrw
 #: model_terms:ir.ui.view,arch_db:delivery_mrw.mrw_manifest_report_view
+#, fuzzy
 msgid "ZIP Code"
-msgstr ""
+msgstr "C.P."
