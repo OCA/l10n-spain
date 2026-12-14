@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 11.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2018-02-10 03:41+0000\n"
-"PO-Revision-Date: 2026-05-23 04:26+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_es_aeat
 #. odoo-python
@@ -54,8 +54,9 @@ msgstr "AEAT - Cliente anónimo"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_account_fiscal_position__aeat_active
+#, fuzzy
 msgid "AEAT Active"
-msgstr ""
+msgstr "Activo AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_l10n_es_aeat_certificate
@@ -80,8 +81,9 @@ msgstr "AEAT SOAP"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_mixin__aeat_send_error
+#, fuzzy
 msgid "AEAT Send Error"
-msgstr ""
+msgstr "Erro de envío AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_aeat_model_export_config
@@ -96,13 +98,15 @@ msgstr "Liña de configuración de exportación da AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_mixin__aeat_content_sent
+#, fuzzy
 msgid "AEAT last content sent"
-msgstr ""
+msgstr "Último contido enviado AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_mixin__aeat_header_sent
+#, fuzzy
 msgid "AEAT last header sent"
-msgstr ""
+msgstr "Última cabeceira enviada AEAT"
 
 #. module: l10n_es_aeat
 #: model:res.groups,name:l10n_es_aeat.group_account_aeat
@@ -159,8 +163,9 @@ msgstr "Declaracións AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_mixin__aeat_state
+#, fuzzy
 msgid "AEAT send state"
-msgstr ""
+msgstr "Estado de envío AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_l10n_es_aeat_tax_line
@@ -183,8 +188,9 @@ msgstr "Liña de mapeo de impostos da AEAT"
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__pos_order__aeat_state__sent_w_errors
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__sii_mixin__aeat_state__sent_w_errors
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__verifactu_mixin__aeat_state__sent_w_errors
+#, fuzzy
 msgid "Accepted with errors"
-msgstr ""
+msgstr "Aceptado con erros"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_map_tax_line__account_id
@@ -246,14 +252,16 @@ msgstr "Identificación AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_aeat_mixin
+#, fuzzy
 msgid "Aeat Mixin"
-msgstr ""
+msgstr "AEAT Mixin"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_res_partner__aeat_sending_enabled
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_res_users__aeat_sending_enabled
+#, fuzzy
 msgid "Aeat Sending Enabled"
-msgstr ""
+msgstr "Envío AEAT activado"
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_aeat_tax_agency
@@ -431,10 +439,13 @@ msgstr "Marque isto para clientes de caixa anónimos. Comunicación con AEAT"
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_res_partner__aeat_simplified_invoice
 #: model:ir.model.fields,help:l10n_es_aeat.field_res_users__aeat_simplified_invoice
+#, fuzzy
 msgid ""
 "Checking this mark, invoices done to this partner will be sent to AEAT as "
 "simplified invoices."
 msgstr ""
+"Se marca esta caixa, as facturas realizadas a este contacto enviaranse á "
+"AEAT como simplificadas."
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.wizard_aeat_export
@@ -697,8 +708,9 @@ msgstr "Realizada"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_certificate_form_view
+#, fuzzy
 msgid "Download Public Key"
-msgstr ""
+msgstr "Descargar clave pública"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__l10n_es_aeat_certificate__state__draft
@@ -732,8 +744,9 @@ msgstr "Declaracións borrador"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_account_fiscal_position__aeat_active
+#, fuzzy
 msgid "Enable AEAT communication for this fiscal position?"
-msgstr ""
+msgstr "Activar a comunicación coa AEAT para esta posición fiscal?"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_certificate__date_end
@@ -749,8 +762,9 @@ msgstr "Fecha final"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_account_tax__aeat_equivalent_tax_id
+#, fuzzy
 msgid "Equivalent Tax (for AEAT mapping purposes)"
-msgstr ""
+msgstr "Imposto equivalente (a efectos de correspondencia coa AEAT)"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__error_count
@@ -882,8 +896,9 @@ msgstr "Nome do ficheiro"
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_account_fiscal_position
+#, fuzzy
 msgid "Fiscal Position"
-msgstr ""
+msgstr "Posición fiscal"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.view_l10n_es_aeat_report_search
@@ -1028,17 +1043,21 @@ msgstr "Declaracións en proceso"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_aeat_mixin__aeat_send_failed
+#, fuzzy
 msgid ""
 "Indicates that the last attempt to communicate this document to the SII has "
 "failed. See SII return for details"
 msgstr ""
+"Indica que fallou o último intento de comunicar este documento ao SII. "
+"Véxase a resposta do SII para máis detalles"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_aeat_mixin__aeat_state
+#, fuzzy
 msgid ""
 "Indicates the state of this document in relation with the presentation at "
 "the AEAT"
-msgstr ""
+msgstr "Indica o estado deste documento en relación coa presentación á AEAT"
 
 #. module: l10n_es_aeat
 #: model:ir.model,name:l10n_es_aeat.model_l10n_es_aeat_report_tax_mapping
@@ -1321,8 +1340,9 @@ msgstr "Normal"
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__pos_order__aeat_state__not_sent
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__sii_mixin__aeat_state__not_sent
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__verifactu_mixin__aeat_state__not_sent
+#, fuzzy
 msgid "Not sent"
-msgstr ""
+msgstr "Non enviada"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__message_needaction_counter
@@ -1526,13 +1546,15 @@ msgstr "Datos de Clave Pública"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_certificate__public_key_file
+#, fuzzy
 msgid "Public Key File"
-msgstr ""
+msgstr "Ficheiro de clave pública"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_certificate__public_key_filename
+#, fuzzy
 msgid "Public Key Filename"
-msgstr ""
+msgstr "Nome do ficheiro de clave pública"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.wizard_aeat_export
@@ -1609,8 +1631,9 @@ msgstr "Dereita"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_mixin__aeat_send_failed
+#, fuzzy
 msgid "SII send failed"
-msgstr ""
+msgstr "Envío SII fallido"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__account_move__aeat_state__sent
@@ -1618,8 +1641,9 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__pos_order__aeat_state__sent
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__sii_mixin__aeat_state__sent
 #: model:ir.model.fields.selection,name:l10n_es_aeat.selection__verifactu_mixin__aeat_state__sent
+#, fuzzy
 msgid "Sent"
-msgstr ""
+msgstr "Enviado"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_aeat_model_export_config_line__sequence
@@ -1645,8 +1669,9 @@ msgstr "Ver o asento"
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_res_partner__aeat_simplified_invoice
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_res_users__aeat_simplified_invoice
+#, fuzzy
 msgid "Simplified invoices in AEAT?"
-msgstr ""
+msgstr "Facturas simplificadas na AEAT?"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_certificate__date_start
@@ -1820,9 +1845,9 @@ msgstr ""
 #. module: l10n_es_aeat
 #. odoo-python
 #: code:addons/l10n_es_aeat/models/aeat_mixin.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "The partner has not a VAT configured."
-msgstr ""
+msgstr "O cliente non ten un CIF/NIF configurado."
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_account_bank_statement_line__thirdparty_invoice
@@ -1857,10 +1882,13 @@ msgstr ""
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_account_tax__aeat_equivalent_tax_id
+#, fuzzy
 msgid ""
 "This field is for manually created taxes in order to allow to map them for "
 "AEAT reports"
 msgstr ""
+"Este campo é para impostos creados manualmente, co fin de permitir asocialos "
+"aos informes da AEAT"
 
 #. module: l10n_es_aeat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat.l10n_es_aeat_certificate_form_view
@@ -1903,6 +1931,7 @@ msgstr "Tipo da actividade de excepción rexistrada."
 #. module: l10n_es_aeat
 #: model:ir.model.fields,help:l10n_es_aeat.field_res_partner__aeat_identification_type
 #: model:ir.model.fields,help:l10n_es_aeat.field_res_users__aeat_identification_type
+#, fuzzy
 msgid ""
 "Used to specify an identification type to send to AEAT. Normally for sending "
 "national and export invoices to AEAT where the customer country is not "
@@ -1912,6 +1941,13 @@ msgid ""
 "instead with their passport or residential certificate. If there is no value "
 "it will work as before."
 msgstr ""
+"Úsase para especificar un tipo de identificación que enviar á AEAT. "
+"Normalmente, para enviar facturas nacionais e de exportación á AEAT cando o "
+"país do cliente non é España, calcularíase un tipo de identificación 04 se o "
+"campo NIF está cuberto e 06 se non o está. Este campo permite especificar os "
+"tipos do 03 ao 05 no caso de que o cliente non se identifique cun NIF "
+"estranxeiro senón co seu pasaporte ou certificado de residencia. Se non se "
+"indica ningún valor funcionará como antes."
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__company_vat
@@ -1937,8 +1973,9 @@ msgstr "Valor para o si"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report_tax_mapping__valued_tax_line_ids
+#, fuzzy
 msgid "Valued tax lines"
-msgstr ""
+msgstr "Liñas de impostos con valores"
 
 #. module: l10n_es_aeat
 #: model:ir.model.fields,field_description:l10n_es_aeat.field_l10n_es_aeat_report__website_message_ids
@@ -1983,9 +2020,9 @@ msgstr "Ten"
 #. module: l10n_es_aeat
 #. odoo-python
 #: code:addons/l10n_es_aeat/models/aeat_mixin.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "You have to select what account chart template use this company."
-msgstr ""
+msgstr "Debe seleccionar que plan de contas utiliza esta empresa"
 
 #. module: l10n_es_aeat
 #. odoo-python
