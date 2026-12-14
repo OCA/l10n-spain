@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 11.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2018-01-25 16:07+0000\n"
-"PO-Revision-Date: 2026-05-23 04:26+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.view_company_sii_form
@@ -28,28 +28,32 @@ msgstr "Configuración AEAT SII"
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__aeat_send_error
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_sii_mixin__aeat_send_error
+#, fuzzy
 msgid "AEAT Send Error"
-msgstr ""
+msgstr "Erro de envío AEAT"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__aeat_content_sent
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_sii_mixin__aeat_content_sent
+#, fuzzy
 msgid "AEAT last content sent"
-msgstr ""
+msgstr "Último contido enviado AEAT"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__aeat_header_sent
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_sii_mixin__aeat_header_sent
+#, fuzzy
 msgid "AEAT last header sent"
-msgstr ""
+msgstr "Última cabeceira enviada AEAT"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_bank_statement_line__aeat_state
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__aeat_state
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_payment__aeat_state
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_sii_mixin__aeat_state
+#, fuzzy
 msgid "AEAT send state"
-msgstr ""
+msgstr "Estado de envío AEAT"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model,name:l10n_es_aeat_sii_oca.model_account_move_reversal
@@ -250,8 +254,9 @@ msgstr "Compañía"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_journal__company_sii_enabled
+#, fuzzy
 msgid "Company enable SII"
-msgstr ""
+msgstr "Empresa con SII habilitado"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_bank_statement_line__invoice_jobs_ids
@@ -408,10 +413,14 @@ msgstr "ID"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_res_company__sii_start_date
+#, fuzzy
 msgid ""
 "If this field is set, the sii won't be enabled on invoices with lower "
 "invoice date. If not set, the sii can be enabled on all invoice dates"
 msgstr ""
+"Se este campo está informado, o SII non se habilitará nas facturas cunha "
+"data de factura anterior. Se non está informado, o SII poderá habilitarse "
+"para facturas con calquera data"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_res_company__delay_time
@@ -448,10 +457,11 @@ msgstr ""
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_account_move__aeat_state
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_account_payment__aeat_state
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_sii_mixin__aeat_state
+#, fuzzy
 msgid ""
 "Indicates the state of this document in relation with the presentation at "
 "the AEAT"
-msgstr ""
+msgstr "Indica o estado deste documento en relación coa presentación á AEAT"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__account_fiscal_position__sii_partner_identification_type__2
@@ -485,8 +495,9 @@ msgstr "É requirido o nº de factura de provedor?"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_res_company__sii_test
+#, fuzzy
 msgid "Is it the SII test environment?"
-msgstr ""
+msgstr "É un contorno de probas do SII?"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model,name:l10n_es_aeat_sii_oca.model_account_journal
@@ -580,8 +591,9 @@ msgstr "Modelo"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__res_company__sii_period__monthly
+#, fuzzy
 msgid "Monthly"
-msgstr ""
+msgstr "Mensualmente"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_sii_map_lines__name
@@ -638,8 +650,9 @@ msgstr "Compras"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__res_company__sii_period__quarterly
+#, fuzzy
 msgid "Quarterly"
-msgstr ""
+msgstr "Trimestralmente"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model,name:l10n_es_aeat_sii_oca.model_queue_job
@@ -888,8 +901,9 @@ msgstr "SII habilitado"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_res_company__sii_period
+#, fuzzy
 msgid "Sii Period"
-msgstr ""
+msgstr "Período SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_bank_statement_line__sii_refund_specific_invoice_type
@@ -900,8 +914,9 @@ msgstr "Tipo específico de factura rectificativa SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_res_company__sii_start_date
+#, fuzzy
 msgid "Sii Start Date"
-msgstr ""
+msgstr "Data de inicio do SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.aeat_sii_tax_agency_form_view
@@ -1079,9 +1094,9 @@ msgstr "Tipo"
 #. module: l10n_es_aeat_sii_oca
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_oca/models/sii_mixin.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Unsupported search operator"
-msgstr ""
+msgstr "Operador de busca non compatible"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_res_company__use_connector
