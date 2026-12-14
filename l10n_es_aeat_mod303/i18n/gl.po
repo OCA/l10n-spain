@@ -9,14 +9,15 @@ msgstr ""
 "Project-Id-Version: Odoo Server 11.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-02-17 10:44+0000\n"
-"PO-Revision-Date: 2018-02-10 03:41+0000\n"
-"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2018\n"
+"PO-Revision-Date: 2026-12-14 17:46+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__casilla_46
@@ -25,91 +26,114 @@ msgstr "(IVE devindicado - IVE deducible)"
 
 #. module: l10n_es_aeat_mod303
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_12_0
+#, fuzzy
 msgid "0 - Sin Epígrafe"
-msgstr ""
+msgstr "0 - Sen Epígrafe"
 
 #. module: l10n_es_aeat_mod303
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_4t_0
+#, fuzzy
 msgid "0 - Sin epígrafe"
-msgstr ""
+msgstr "0 - Sen epígrafe"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod303.selection__l10n_es_aeat_mod303_report__marca_sepa__0
+#, fuzzy
 msgid "0 Vacía"
-msgstr ""
+msgstr "0 Baleira"
 
 #. module: l10n_es_aeat_mod303
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_4t_1b
+#, fuzzy
 msgid "1 - Epígrafes correspondientes a: Actividades AGP con IAE"
-msgstr ""
+msgstr "1 - Epígrafes correspondentes a: Actividades AGP con IAE"
 
 #. module: l10n_es_aeat_mod303
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_12_1
+#, fuzzy
 msgid ""
 "1 - Epígrafes correspondientes a: Actividades empresariales sujetas al IAE"
 msgstr ""
+"1 - Epígrafes correspondentes a: Actividades empresariais suxeitas ao IAE"
 
 #. module: l10n_es_aeat_mod303
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_4t_1a
+#, fuzzy
 msgid ""
 "1 - Epígrafes correspondientes a: Actividades en régimen simplificado "
 "excepto las agrícolas, ganaderas y pesqueras (AGP)"
 msgstr ""
+"1 - Epígrafes correspondentes a: Actividades en réxime simplificado excepto "
+"as agrícolas, gandeiras e pesqueiras (AGP)"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod303.selection__l10n_es_aeat_mod303_report__marca_sepa__1
+#, fuzzy
 msgid "1 Cuenta España"
-msgstr ""
+msgstr "1 Conta España"
 
 #. module: l10n_es_aeat_mod303
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_12_2b
+#, fuzzy
 msgid "2 - Epígrafes correspondientes a: Actividades artísticas sujetas al IAE"
-msgstr ""
+msgstr "2 - Epígrafes correspondentes a: Actividades artísticas suxeitas ao IAE"
 
 #. module: l10n_es_aeat_mod303
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_12_2a
+#, fuzzy
 msgid ""
 "2 - Epígrafes correspondientes a: Actividades profesionales sujetas al IAE"
 msgstr ""
+"2 - Epígrafes correspondentes a: Actividades profesionais suxeitas ao IAE"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod303.selection__l10n_es_aeat_mod303_report__marca_sepa__2
+#, fuzzy
 msgid "2 Unión Europea SEPA"
-msgstr ""
+msgstr "2 Unión Europea SEPA"
 
 #. module: l10n_es_aeat_mod303
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_12_3a
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_4t_3a
+#, fuzzy
 msgid "3 - Epígrafe 861.1 correspondiente a: Alquiler de viviendas"
-msgstr ""
+msgstr "3 - Epígrafe 861.1 correspondente a: Alugueiro de vivendas"
 
 #. module: l10n_es_aeat_mod303
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_12_3b
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_4t_3b
+#, fuzzy
 msgid "3 - Epígrafe 861.2 correspondiente a: Alquiler de locales industriales"
-msgstr ""
+msgstr "3 - Epígrafe 861.2 correspondente a: Alugueiro de locais industriais"
 
 #. module: l10n_es_aeat_mod303
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_12_3c
+#, fuzzy
 msgid "3 - Epígrafe 862 correspondiente a: Alquiler de inmuebles rústicos"
-msgstr ""
+msgstr "3 - Epígrafe 862 correspondente a: Alugueiro de inmobles rústicos"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod303.selection__l10n_es_aeat_mod303_report__marca_sepa__3
+#, fuzzy
 msgid "3 Resto Países"
-msgstr ""
+msgstr "3 Resto de países"
 
 #. module: l10n_es_aeat_mod303
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_4t_4
+#, fuzzy
 msgid "4 - Sin epígrafe, correspondiente a: Actividades AGP, no sujetas al IAE"
 msgstr ""
+"4 - Sen epígrafe, correspondente a: Actividades AGP, non suxeitas ao IAE"
 
 #. module: l10n_es_aeat_mod303
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_12_4
+#, fuzzy
 msgid ""
 "4 - Sin epígrafe, correspondiente a: Actividades agrícolas, ganaderas, "
 "forestales o pesqueras, no sujetas al IAE"
 msgstr ""
+"4 - Sen epígrafe, correspondente a: Actividades agrícolas, gandeiras, "
+"forestais ou pesqueiras, non suxeitas ao IAE"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod303.selection__l10n_es_aeat_mod303_report_activity_code__period_type__4t
@@ -118,41 +142,51 @@ msgstr ""
 
 #. module: l10n_es_aeat_mod303
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_12_5
+#, fuzzy
 msgid "5 - Sin epígrafe, correspondiente a: Sujetos pasivos sin actividad"
-msgstr ""
+msgstr "5 - Sen epígrafe, correspondente a: Suxeitos pasivos sen actividade"
 
 #. module: l10n_es_aeat_mod303
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_12_6
+#, fuzzy
 msgid ""
 "6 - Sin epígrafe, correspondiente a: Otras actividades no sujetas al IAE"
 msgstr ""
+"6 - Sen epígrafe, correspondente a: Outras actividades non suxeitas ao IAE"
 
 #. module: l10n_es_aeat_mod303
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_A01
+#, fuzzy
 msgid "A01 - Arrendadores de bienes inmuebles"
-msgstr ""
+msgstr "A01 - Arrendadores de bens inmobles"
 
 #. module: l10n_es_aeat_mod303
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_A02
+#, fuzzy
 msgid "A02 - Ganadería independiente"
-msgstr ""
+msgstr "A02 - Gandaría independente"
 
 #. module: l10n_es_aeat_mod303
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_A03
+#, fuzzy
 msgid ""
 "A03 - Resto de actividades empresariales no incluidas en los dos subtipos "
 "anteriores"
 msgstr ""
+"A03 - Resto de actividades empresariais non incluídas nos dous subtipos "
+"anteriores"
 
 #. module: l10n_es_aeat_mod303
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_A04
+#, fuzzy
 msgid "A04 - Actividades profesionales de carácter artístico o deportivo"
-msgstr ""
+msgstr "A04 - Actividades profesionais de carácter artístico ou deportivo"
 
 #. module: l10n_es_aeat_mod303
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_A05
+#, fuzzy
 msgid "A05 - Resto de actividades profesionales"
-msgstr ""
+msgstr "A05 - Resto de actividades profesionais"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model,name:l10n_es_aeat_mod303.model_l10n_es_aeat_mod303_report
@@ -189,126 +223,152 @@ msgstr "Modelo AEAT 303"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__move_id
+#, fuzzy
 msgid "Account entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__message_needaction
+#, fuzzy
 msgid "Action Needed"
-msgstr ""
+msgstr "Acción necesaria"
 
 #. module: l10n_es_aeat_mod303
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod303.view_l10n_es_aeat_mod303_report_form
+#, fuzzy
 msgid "Actividad principal"
-msgstr ""
+msgstr "Actividade principal"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__activity_ids
+#, fuzzy
 msgid "Activities"
-msgstr ""
+msgstr "Actividades"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__activity_exception_decoration
+#, fuzzy
 msgid "Activity Exception Decoration"
-msgstr ""
+msgstr "Indicador de excepción de actividade"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__activity_state
+#, fuzzy
 msgid "Activity State"
-msgstr ""
+msgstr "Estado da actividade"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__activity_type_icon
+#, fuzzy
 msgid "Activity Type Icon"
-msgstr ""
+msgstr "Icona do tipo de actividade"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report_activity_code__code
+#, fuzzy
 msgid "Activity code"
-msgstr ""
+msgstr "Código da actividade"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report_activity_code__name
+#, fuzzy
 msgid "Activity name"
-msgstr ""
+msgstr "Nome da actividade"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__allow_posting
+#, fuzzy
 msgid "Allow Posting"
-msgstr ""
+msgstr "Permitir publicación"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__message_attachment_count
+#, fuzzy
 msgid "Attachment Count"
-msgstr ""
+msgstr "Número de ficheiros adxuntos"
 
 #. module: l10n_es_aeat_mod303
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_B01
+#, fuzzy
 msgid "B01 - Actividad agrícola"
-msgstr ""
+msgstr "B01 - Actividade agrícola"
 
 #. module: l10n_es_aeat_mod303
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_B02
+#, fuzzy
 msgid "B02 - Actividad ganadera dependiente"
-msgstr ""
+msgstr "B02 - Actividade gandeira dependente"
 
 #. module: l10n_es_aeat_mod303
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_B03
+#, fuzzy
 msgid "B03 - Actividad forestal"
-msgstr ""
+msgstr "B03 - Actividade forestal"
 
 #. module: l10n_es_aeat_mod303
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_B04
+#, fuzzy
 msgid "B04 - Producción del mejillón en batea"
-msgstr ""
+msgstr "B04 - Produción do mexillón en batea"
 
 #. module: l10n_es_aeat_mod303
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_B05
+#, fuzzy
 msgid ""
 "B05 - Actividad pesquera, excepto la actividad de producción de mejillón en "
 "batea"
 msgstr ""
+"B05 - Actividade pesqueira, excepto a actividade de produción de mexillón en "
+"batea"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__partner_bank_id
+#, fuzzy
 msgid "Bank account"
-msgstr ""
+msgstr "Conta bancaria"
 
 #. module: l10n_es_aeat_mod303
 #: model:l10n.es.aeat.mod303.report.activity.code,name:l10n_es_aeat_mod303.aeat_mod303_activity_code_C
+#, fuzzy
 msgid "C - Actividades no iniciadas"
-msgstr ""
+msgstr "C - Actividades non iniciadas"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__calculation_date
+#, fuzzy
 msgid "Calculation Date"
-msgstr ""
+msgstr "Data de cálculo"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__return_last_period
+#, fuzzy
 msgid "Check if you are submitting the last period return"
-msgstr ""
+msgstr "Marcar se desexa enviar a devolución no último período"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__partner_bank_id
+#, fuzzy
 msgid "Company bank account used for the presentation"
-msgstr ""
+msgstr "Conta bancaria da empresa usada para a presentación"
 
 #. module: l10n_es_aeat_mod303
 #. odoo-python
 #: code:addons/l10n_es_aeat_mod303/models/mod303.py:0
+#, fuzzy
 msgid "Compensation from previous periods"
-msgstr ""
+msgstr "Compensación de períodos previos"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__contact_email
+#, fuzzy
 msgid "Contact Email"
-msgstr ""
+msgstr "Correo electrónico de contacto"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__casilla_77
@@ -326,8 +386,9 @@ msgstr ""
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__counterpart_account_id
+#, fuzzy
 msgid "Counterpart account"
-msgstr ""
+msgstr "Conta de contrapartida"
 
 #. module: l10n_es_aeat_mod303
 #: model_terms:ir.actions.act_window,help:l10n_es_aeat_mod303.action_l10n_es_aeat_mod303_report
@@ -348,53 +409,65 @@ msgstr "Creado o"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__currency_id
+#, fuzzy
 msgid "Currency"
-msgstr ""
+msgstr "Moeda"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__other_first_activity_code
+#, fuzzy
 msgid "Código 1ª actividad"
-msgstr ""
+msgstr "Código 1ª actividade"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__other_second_activity_code
+#, fuzzy
 msgid "Código 2ª actividad"
-msgstr ""
+msgstr "Código 2ª actividade"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__other_third_activity_code
+#, fuzzy
 msgid "Código 3ª actividad"
-msgstr ""
+msgstr "Código 3ª actividade"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__other_fourth_activity_code
+#, fuzzy
 msgid "Código 4ª actividad"
-msgstr ""
+msgstr "Código 4ª actividade"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__other_fifth_activity_code
+#, fuzzy
 msgid "Código 5ª actividad"
-msgstr ""
+msgstr "Código 5ª actividade"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__main_activity_code
+#, fuzzy
 msgid "Código actividad principal"
-msgstr ""
+msgstr "Código actividade principal"
 
 #. module: l10n_es_aeat_mod303
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod303.view_l10n_es_aeat_mod303_report_form
+#, fuzzy
 msgid "Datos extra exonerados modelo 390"
-msgstr ""
+msgstr "Datos extra exonerados modelo 390"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod303.selection__l10n_es_aeat_mod303_report_activity_code__period_type__12
+#, fuzzy
 msgid "December"
-msgstr ""
+msgstr "Decembro"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__deduct_payment_petrol_delivery
+#, fuzzy
 msgid "Deduct Payment Petrol Delivery"
 msgstr ""
+"Suxeito pasivo con dereito a deducir pagamento a conta de entregas de "
+"gasolinas, gasóleos e biocarburantes"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__display_name
@@ -405,65 +478,79 @@ msgstr "Display Name"
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__date_end
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report_activity_code__date_end
+#, fuzzy
 msgid "Ending date"
-msgstr ""
+msgstr "Data de finalización"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__other_first_activity_iae
+#, fuzzy
 msgid "Epígrafe I.A.E. 1ª actividad"
-msgstr ""
+msgstr "Epígrafe I.A.E. 1ª actividade"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__other_second_activity_iae
+#, fuzzy
 msgid "Epígrafe I.A.E. 2ª actividad"
-msgstr ""
+msgstr "Epígrafe I.A.E. 2ª actividade"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__other_third_activity_iae
+#, fuzzy
 msgid "Epígrafe I.A.E. 3ª actividad"
-msgstr ""
+msgstr "Epígrafe I.A.E. 3ª actividade"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__other_fourth_activity_iae
+#, fuzzy
 msgid "Epígrafe I.A.E. 4ª actividad"
-msgstr ""
+msgstr "Epígrafe I.A.E. 4ª actividade"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__other_fifth_activity_iae
+#, fuzzy
 msgid "Epígrafe I.A.E. 5ª actividad"
-msgstr ""
+msgstr "Epígrafe I.A.E. 5ª actividade"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__main_activity_iae
+#, fuzzy
 msgid "Epígrafe I.A.E. actividad principal"
-msgstr ""
+msgstr "Epígrafe I.A.E. actividade principal"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__error_count
+#, fuzzy
 msgid "Error Count"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod303.selection__l10n_es_aeat_mod303_report__exonerated_390__1
+#, fuzzy
 msgid "Exonerado"
-msgstr ""
+msgstr "Exonerado"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__exonerated_390
+#, fuzzy
 msgid ""
 "Exonerado de la Declaración-resumen anual del IVA, modelo 390: Volumen de "
 "operaciones (art. 121 LIVA)"
 msgstr ""
+"Exonerado da Declaración-resumo anual do IVE, modelo 390: Volume de "
+"operacións (art. 121 LIVA)"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__exonerated_390
+#, fuzzy
 msgid "Exonerado mod. 390"
-msgstr ""
+msgstr "Exonerado modelo 390"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__export_config_id
+#, fuzzy
 msgid "Export config"
-msgstr ""
+msgstr "Exportar configuración"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__cuota_compensar
@@ -476,28 +563,33 @@ msgstr ""
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__message_follower_ids
+#, fuzzy
 msgid "Followers"
-msgstr ""
+msgstr "Seguidores"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__message_partner_ids
+#, fuzzy
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguidores (Contactos)"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__activity_type_icon
+#, fuzzy
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Icona de Font Awesome p. ex. fa-tasks"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__contact_name
+#, fuzzy
 msgid "Full Name"
-msgstr ""
+msgstr "Nome completo"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__has_message
+#, fuzzy
 msgid "Has Message"
-msgstr ""
+msgstr "Ten unha mensaxe"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__id
@@ -507,32 +599,40 @@ msgstr "ID"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__activity_exception_icon
+#, fuzzy
 msgid "Icon"
-msgstr ""
+msgstr "Icona"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__activity_exception_icon
+#, fuzzy
 msgid "Icon to indicate an exception activity."
-msgstr ""
+msgstr "Icona para indicar unha actividade de excepción."
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__message_needaction
+#, fuzzy
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__message_has_error
+#, fuzzy
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
 
 #. module: l10n_es_aeat_mod303
 #. odoo-python
 #: code:addons/l10n_es_aeat_mod303/models/mod303.py:0
+#, fuzzy
 msgid ""
 "In previous declarations this year you reported a Result Type 'To "
 "Compensate'. You might need to fill field '[67] Fees to compensate' in this "
 "declaration."
 msgstr ""
+"En declaracións anteriores deste ano, informou un Tipo de Resultado 'Para "
+"compensar'. É posible que deba completar o campo '[67] Tarifas para "
+"compensar' nesta declaración."
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__regularizacion_anual
@@ -551,37 +651,47 @@ msgstr ""
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__casilla_88
+#, fuzzy
 msgid ""
 "Información adicional - Operaciones realizadas en el ejercicio - Total "
 "volumen de operaciones "
 "([80]+[81]+[93]+[94]+[83]+[84]+[125]+[126]+[127]+[128]+[86]+[95]+[96]+[97]+[98]-"
 "[79]-[99])"
 msgstr ""
+"Información adicional - Operacións realizadas no exercicio - Volume total de "
+"operacións "
+"([80]+[81]+[93]+[94]+[83]+[84]+[125]+[126]+[127]+[128]+[86]+[95]+[96]+[97]+[98]-"
+"[79]-[99])"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__message_is_follower
+#, fuzzy
 msgid "Is Follower"
-msgstr ""
+msgstr "É seguidor"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__journal_id
+#, fuzzy
 msgid "Journal"
-msgstr ""
+msgstr "Diario"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__journal_id
+#, fuzzy
 msgid "Journal in which post the move."
-msgstr ""
+msgstr "Diario no que se publica o movemento."
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__representative_vat
+#, fuzzy
 msgid "L.R. VAT number"
-msgstr ""
+msgstr "NIF do representante legal"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__return_last_period
+#, fuzzy
 msgid "Last Period Return"
-msgstr ""
+msgstr "Devolución último período"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__write_uid
@@ -597,36 +707,45 @@ msgstr "Actualizado por derradeira vez o"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__representative_vat
+#, fuzzy
 msgid "Legal Representative VAT number."
-msgstr ""
+msgstr "NIF do representante legal."
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__marca_sepa
+#, fuzzy
 msgid "Marca Sepa"
-msgstr ""
+msgstr "Marca Sepa"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__has_347
+#, fuzzy
 msgid ""
 "Marque la casilla si el sujeto pasivo ha efectuado con alguna persona o "
 "entidad operaciones por las que tenga obligación de presentar la declaración "
 "anual de operaciones con terceras personas (modelo 347)."
 msgstr ""
+"Marque a casilla se o suxeito pasivo efectuou con algunha persoa ou entidade "
+"operacións polas que teña obrigación de presentar a declaración anual de "
+"operacións con terceiras persoas (modelo 347)."
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__message_has_error
+#, fuzzy
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Erro de envío de mensaxe"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__message_ids
+#, fuzzy
 msgid "Messages"
-msgstr ""
+msgstr "Mensaxes"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__number
+#, fuzzy
 msgid "Model number"
-msgstr ""
+msgstr "Número de modelo"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__devolucion_mensual
@@ -635,28 +754,33 @@ msgstr "Devolución mensual"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__contact_name
+#, fuzzy
 msgid "Must have name and surname."
-msgstr ""
+msgstr "Debe ter nome e apelidos."
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__my_activity_date_deadline
+#, fuzzy
 msgid "My Activity Deadline"
-msgstr ""
+msgstr "Data límite da miña actividade"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__activity_date_deadline
+#, fuzzy
 msgid "Next Activity Deadline"
-msgstr ""
+msgstr "Data límite da seguinte actividade"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__activity_summary
+#, fuzzy
 msgid "Next Activity Summary"
-msgstr ""
+msgstr "Resumo da seguinte actividade"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__activity_type_id
+#, fuzzy
 msgid "Next Activity Type"
-msgstr ""
+msgstr "Tipo da seguinte actividade"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod303.selection__l10n_es_aeat_mod303_report__result_type__n
@@ -665,92 +789,112 @@ msgstr "Sin actividad/Resultado cero"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod303.selection__l10n_es_aeat_mod303_report__exonerated_390__2
+#, fuzzy
 msgid "No exonerado"
-msgstr ""
+msgstr "Non exonerado"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__message_needaction_counter
+#, fuzzy
 msgid "Number of Actions"
-msgstr ""
+msgstr "Número de accións"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__message_has_error_counter
+#, fuzzy
 msgid "Number of errors"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__message_needaction_counter
+#, fuzzy
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensaxes que requiren unha acción"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__message_has_error_counter
+#, fuzzy
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Número de mensaxes con erro de envío"
 
 #. module: l10n_es_aeat_mod303
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod303.view_l10n_es_aeat_mod303_report_form
+#, fuzzy
 msgid "Otras - 1ª actividad"
-msgstr ""
+msgstr "Outras - 1ª actividade"
 
 #. module: l10n_es_aeat_mod303
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod303.view_l10n_es_aeat_mod303_report_form
+#, fuzzy
 msgid "Otras - 2ª actividad"
-msgstr ""
+msgstr "Outras - 2ª actividade"
 
 #. module: l10n_es_aeat_mod303
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod303.view_l10n_es_aeat_mod303_report_form
+#, fuzzy
 msgid "Otras - 3ª actividad"
-msgstr ""
+msgstr "Outras - 3ª actividade"
 
 #. module: l10n_es_aeat_mod303
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod303.view_l10n_es_aeat_mod303_report_form
+#, fuzzy
 msgid "Otras - 4ª actividad"
-msgstr ""
+msgstr "Outras - 4ª actividade"
 
 #. module: l10n_es_aeat_mod303
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod303.view_l10n_es_aeat_mod303_report_form
+#, fuzzy
 msgid "Otras - 5ª actividad"
-msgstr ""
+msgstr "Outras - 5ª actividade"
 
 #. module: l10n_es_aeat_mod303
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod303.view_l10n_es_aeat_mod303_report_form
+#, fuzzy
 msgid "Otros"
-msgstr ""
+msgstr "Outros"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__partner_id
+#, fuzzy
 msgid "Partner"
-msgstr ""
+msgstr "Contacto"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__period_type
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report_activity_code__period_type
+#, fuzzy
 msgid "Period Type"
-msgstr ""
+msgstr "Tipo de período"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__contact_phone
+#, fuzzy
 msgid "Phone"
-msgstr ""
+msgstr "Teléfono"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__previous_number
+#, fuzzy
 msgid "Previous declaration number"
-msgstr ""
+msgstr "Número de declaración anterior"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__rating_ids
+#, fuzzy
 msgid "Ratings"
-msgstr ""
+msgstr "Valoracións"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__casilla_108
+#, fuzzy
 msgid ""
 "Rectificativa - Exclusivamente para determinados supuestos de "
 "autoliquidación rectificativa por discrepancia de criterio administrativo "
 "que no deban incluirse en otras casillas. Otros ajustes"
 msgstr ""
+"Rectificativa - Exclusivamente para determinados supostos de autoliquidación "
+"rectificativa por discrepancia de criterio administrativo que non deban "
+"incluírse noutras casillas. Outros axustes"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__devolucion_mensual
@@ -759,27 +903,36 @@ msgstr "Inscrito no Rexistro de Devolución Mensual"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__name
+#, fuzzy
 msgid "Report identifier"
-msgstr ""
+msgstr "Identificador do informe"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__activity_user_id
+#, fuzzy
 msgid "Responsible User"
-msgstr ""
+msgstr "Usuario responsable"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__casilla_112
+#, fuzzy
 msgid ""
 "Result - Payment on account for deliveries of petrol, diesel and biofuels "
 "after completion of the non-customs warehouse regime attributable to the "
 "State Administration (Sum of box 36 of all forms 319 corresponding to "
 "deliveries included in this self-assessment)"
 msgstr ""
+"Resultado - Pagamento a conta de entregas de gasolinas, gasóleos e "
+"biocombustibles posteriores á finalización do réxime de depósito distinto do "
+"aduaneiro atribuíble á Administración do Estado (suma da casilla 36 de todos "
+"os modelos 319 correspondentes a entregas incluídas nesta autoliquidación)  "
+"[112]"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__result_type
+#, fuzzy
 msgid "Result Type"
-msgstr ""
+msgstr "Tipo de resultado"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__previous_result
@@ -797,11 +950,15 @@ msgstr "Resultado"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__casilla_109
+#, fuzzy
 msgid ""
 "Resultado - Devoluciones acordadas por la Agencia Tributaria como "
 "consecuencia de la tramitación de anteriores autoliquidaciones "
 "correspondientes al ejercicio y período objeto de la autoliquidación"
 msgstr ""
+"Resultado - Devolucións acordadas pola Axencia Tributaria como consecuencia "
+"da tramitación de anteriores autoliquidacións correspondentes ao exercicio e "
+"período obxecto da autoliquidación"
 
 #. module: l10n_es_aeat_mod303
 #. odoo-python
@@ -811,45 +968,58 @@ msgstr "Seleccione unha conta bancaria para recibi-lo diñeiro"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__use_aeat_account
+#, fuzzy
 msgid ""
 "Si está suscrito a la cuenta corriente en materia tributaria, active esta "
 "opción para usarla en el ingreso o devolución."
 msgstr ""
+"Se está suscrito á conta corrente en materia tributaria, active esta opción "
+"para usala no ingreso ou na devolución."
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__date_start
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report_activity_code__date_start
+#, fuzzy
 msgid "Starting date"
-msgstr ""
+msgstr "Data de inicio"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__state
+#, fuzzy
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__statement_type
+#, fuzzy
 msgid "Statement Type"
-msgstr ""
+msgstr "Tipo de declaración"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__activity_state
+#, fuzzy
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
+"Estado baseado en actividades\n"
+"Vencida: a data límite xa pasou\n"
+"Hoxe: a data límite é hoxe\n"
+"Planificada: actividades futuras."
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__support_type
+#, fuzzy
 msgid "Support Type"
-msgstr ""
+msgstr "Tipo de soporte"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__tax_agency_ids
+#, fuzzy
 msgid "Tax Agency"
-msgstr ""
+msgstr "Axencia Tributaria"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__tax_line_ids
@@ -873,8 +1043,9 @@ msgstr ""
 #. module: l10n_es_aeat_mod303
 #. odoo-python
 #: code:addons/l10n_es_aeat_mod303/models/mod303.py:0
+#, fuzzy
 msgid "The fee to compensate must be indicated as a positive number."
-msgstr ""
+msgstr "A cota a compensar debe indicarse como unha cantidade positiva."
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__counterpart_account_id
@@ -887,8 +1058,9 @@ msgstr ""
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod303.selection__l10n_es_aeat_mod303_report__result_type__c
+#, fuzzy
 msgid "To compensate"
-msgstr ""
+msgstr "Solicitude de compensación"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod303.selection__l10n_es_aeat_mod303_report__result_type__i
@@ -897,13 +1069,15 @@ msgstr "A ingresar"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod303.selection__l10n_es_aeat_mod303_report__result_type__g
+#, fuzzy
 msgid "To enter - AEAT account"
-msgstr ""
+msgstr "A ingresar - Conta tributaria"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod303.selection__l10n_es_aeat_mod303_report__result_type__u
+#, fuzzy
 msgid "To enter - Bank account debit"
-msgstr ""
+msgstr "A ingresar - Domiciliación bancaria"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod303.selection__l10n_es_aeat_mod303_report__result_type__d
@@ -912,69 +1086,83 @@ msgstr "A devolver"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod303.selection__l10n_es_aeat_mod303_report__result_type__v
+#, fuzzy
 msgid "To return - AEAT account"
-msgstr ""
+msgstr "Devolución - Conta tributaria"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod303.selection__l10n_es_aeat_mod303_report__result_type__x
+#, fuzzy
 msgid "To return - Foreign bank account"
-msgstr ""
+msgstr "Devolución - Conta estranxeira"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__activity_exception_decoration
+#, fuzzy
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "Tipo de actividade de excepción no rexistro."
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__use_aeat_account
+#, fuzzy
 msgid "Usar cuenta corriente tributaria"
-msgstr ""
+msgstr "Usar conta corrente tributaria"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__company_vat
+#, fuzzy
 msgid "VAT number"
-msgstr ""
+msgstr "NIF"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__valued_tax_line_ids
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod303.view_l10n_es_aeat_mod303_report_form
+#, fuzzy
 msgid "Valued tax lines"
-msgstr ""
+msgstr "Liñas de impostos con valores"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__website_message_ids
+#, fuzzy
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensaxes do sitio web"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__website_message_ids
+#, fuzzy
 msgid "Website communication history"
-msgstr ""
+msgstr "Historial de comunicación do sitio web"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__year
+#, fuzzy
 msgid "Year"
-msgstr ""
+msgstr "Ano"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__casilla_108
+#, fuzzy
 msgid "[108] Devoluciones acordadas por la Agencia Tributaria"
-msgstr ""
+msgstr "[108] Devolucións acordadas pola Axencia Tributaria"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__casilla_109
+#, fuzzy
 msgid "[109] Devoluciones acordadas por la Agencia Tributaria"
-msgstr ""
+msgstr "[109] Devolucións acordadas pola Axencia Tributaria"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__potential_cuota_compensar
+#, fuzzy
 msgid "[110] Pending fees to compensate"
-msgstr ""
+msgstr "[110] A compensar pendente"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__casilla_112
+#, fuzzy
 msgid "[112] Pago a cuenta de entregas de gasolinas, gasóleos y biocarburantes"
 msgstr ""
+"[112] Pagamento a conta de entregas de gasolinas, gasóleos e biocombustibles"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__total_devengado
@@ -1037,45 +1225,55 @@ msgstr "[77] Iva Diferido (Liquidado por aduana)"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__cuota_compensar
+#, fuzzy
 msgid "[78] Applied fees to compensate (old [67])"
-msgstr ""
+msgstr "[78] A compensar aplicado (antiga [67])"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__remaining_cuota_compensar
+#, fuzzy
 msgid "[87] Remaining fees to compensate"
-msgstr ""
+msgstr "[87] A compensar remanente"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__casilla_88
+#, fuzzy
 msgid "[88] Total volumen operaciones"
-msgstr ""
+msgstr "[88] Volume total de operacións"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__has_operation_volume
+#, fuzzy
 msgid "¿Existe volumen de operaciones (art. 121 LIVA)?"
-msgstr ""
+msgstr "Existe volume de operacións (art. 121 LIVA)?"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,help:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__is_voluntary_sii
+#, fuzzy
 msgid ""
 "¿Ha llevado voluntariamente los Libros registro del IVA a través de la Sede "
 "electrónica de la AEAT durante el ejercicio?"
 msgstr ""
+"Levou voluntariamente os Libros rexistro do IVE a través da Sede electrónica "
+"da AEAT durante o exercicio?"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__has_347
+#, fuzzy
 msgid "¿Obligación del 347?"
-msgstr ""
+msgstr "Obrigación do 347?"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__is_voluntary_sii
+#, fuzzy
 msgid "¿SII voluntario?"
-msgstr ""
+msgstr "SII voluntario?"
 
 #. module: l10n_es_aeat_mod303
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303.field_l10n_es_aeat_mod303_report__has_operation_volume
+#, fuzzy
 msgid "¿Volumen de operaciones?"
-msgstr ""
+msgstr "Volume de operacións?"
 
 #~ msgid "Last Modified on"
 #~ msgstr "Modificado por última vez o"
