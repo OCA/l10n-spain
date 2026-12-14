@@ -6,452 +6,538 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 21:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_es_verifactu_pos_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_pos_oca/models/pos_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "%s tax is not mapped to VERI*FACTU."
-msgstr ""
+msgstr "O imposto %s non está mapeado para VERI*FACTU."
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_order__aeat_send_error
+#, fuzzy
 msgid "AEAT Send Error"
-msgstr ""
+msgstr "Erro de envío AEAT"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_order__aeat_content_sent
+#, fuzzy
 msgid "AEAT last content sent"
-msgstr ""
+msgstr "Último contido enviado AEAT"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_order__aeat_header_sent
+#, fuzzy
 msgid "AEAT last header sent"
-msgstr ""
+msgstr "Última cabeceira enviada AEAT"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_order__aeat_state
+#, fuzzy
 msgid "AEAT send state"
-msgstr ""
+msgstr "Estado de envío AEAT"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.poz_order_verifactu_search
+#, fuzzy
 msgid "Already sent but with local changes not sent yet"
-msgstr ""
+msgstr "Enviada previamente ao SII pero con cambios locais non enviados"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.poz_order_verifactu_search
+#, fuzzy
 msgid "Already sent to VERI*FACTU."
-msgstr ""
+msgstr "Xa enviado a VERI*FACTU."
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_pos_oca.field_pos_config__verifactu_base_url
+#, fuzzy
 msgid "Base URL for Verifactu QR code generation. Needed on PoS."
-msgstr ""
+msgstr "URL base para a xeración do código QR de Verifactu. Necesario no TPV."
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.view_pos_order_verifactu_form
+#, fuzzy
 msgid "CSV"
-msgstr ""
+msgstr "CSV"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_pos_oca.field_pos_order__verifactu_macrodata
+#, fuzzy
 msgid ""
 "Check to confirm that the document has an absolute amount greater o equal to"
 " 100 000 000,00 euros."
 msgstr ""
+"Comprobe que o documento ten un importe absoluto superior ou igual a 100 000 "
+"000,00 euros."
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.view_pos_order_verifactu_form
+#, fuzzy
 msgid "Configuration"
-msgstr ""
+msgstr "Configuración"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.view_pos_order_verifactu_form
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Descrición"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.view_pos_order_verifactu_form
+#, fuzzy
 msgid "Failed?"
-msgstr ""
+msgstr "Fallido?"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.view_pos_order_verifactu_form
+#, fuzzy
 msgid "General"
-msgstr ""
+msgstr "Xeral"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.view_pos_order_verifactu_form
+#, fuzzy
 msgid "Hash"
-msgstr ""
+msgstr "Pegada dixital"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.view_pos_order_verifactu_form
+#, fuzzy
 msgid "Hash string"
-msgstr ""
+msgstr "Cadea da pegada dixital"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_pos_oca.field_pos_order__aeat_send_failed
+#, fuzzy
 msgid ""
 "Indicates that the last attempt to communicate this document to the SII has "
 "failed. See SII return for details"
 msgstr ""
+"Indica que fallou o último intento de comunicar este documento ao SII. "
+"Véxase a resposta do SII para máis detalles"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_pos_oca.field_pos_order__aeat_state
+#, fuzzy
 msgid ""
 "Indicates the state of this document in relation with the presentation at "
 "the AEAT"
-msgstr ""
+msgstr "Indica o estado deste documento en relación coa presentación á AEAT"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.view_pos_order_verifactu_form
+#, fuzzy
 msgid "Information"
-msgstr ""
+msgstr "Información"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.view_pos_order_verifactu_form
+#, fuzzy
 msgid "Invoice entries"
-msgstr ""
+msgstr "Entradas de facturas"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.poz_order_verifactu_search
+#, fuzzy
 msgid "Never sent to VERI*FACTU"
-msgstr ""
+msgstr "Nunca enviada a VERI*FACTU"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_pos_oca.field_pos_order__verifactu_cancel_reason
+#, fuzzy
 msgid ""
 "Optional internal reason to cancel this invoicein VERI*FACTU. This reason is"
 " not sent to VERI*FACTU"
 msgstr ""
+"Motivo opcional para cancelar esta factura en VERI*FACTU. O motivo non se "
+"envía a VERI*FACTU"
 
 #. module: l10n_es_verifactu_pos_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_pos_oca/models/pos_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "POS reference"
-msgstr ""
+msgstr "Referencia TPV"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model,name:l10n_es_verifactu_pos_oca.model_pos_config
+#, fuzzy
 msgid "Point of Sale Configuration"
-msgstr ""
+msgstr "Configuración do TPV"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model,name:l10n_es_verifactu_pos_oca.model_pos_order
+#, fuzzy
 msgid "Point of Sale Orders"
-msgstr ""
+msgstr "Pedidos do punto de venda"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model,name:l10n_es_verifactu_pos_oca.model_pos_session
+#, fuzzy
 msgid "Point of Sale Session"
-msgstr ""
+msgstr "Sesión do punto de venda"
 
 #. module: l10n_es_verifactu_pos_oca
 #. odoo-javascript
 #: code:addons/l10n_es_verifactu_pos_oca/static/src/xml/OrderReceipt.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "QR Tributario:"
-msgstr ""
+msgstr "QR tributario:"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.view_pos_order_verifactu_form
+#, fuzzy
 msgid "Re-send to Verifactu"
-msgstr ""
+msgstr "Reenviar a Verifactu"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.view_pos_order_verifactu_form
+#, fuzzy
 msgid "Registration date"
-msgstr ""
+msgstr "Data de rexistro"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.view_pos_order_verifactu_form
+#, fuzzy
 msgid "Registration key"
-msgstr ""
+msgstr "Clave de rexistro"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.view_pos_order_verifactu_form
+#, fuzzy
 msgid "Responses"
-msgstr ""
+msgstr "Respostas"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.view_pos_order_verifactu_form
+#, fuzzy
 msgid "Result"
-msgstr ""
+msgstr "Resultado"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_order__aeat_send_failed
+#, fuzzy
 msgid "SII send failed"
-msgstr ""
+msgstr "Envío SII fallido"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.view_pos_order_verifactu_form
+#, fuzzy
 msgid "Send State"
-msgstr ""
+msgstr "Estado de envío"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.view_pos_order_verifactu_form
+#, fuzzy
 msgid "Send error"
-msgstr ""
+msgstr "Erro de envío"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.view_pos_order_verifactu_form
+#, fuzzy
 msgid "Sent content"
-msgstr ""
+msgstr "Contido enviado"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.view_pos_order_verifactu_form
+#, fuzzy
 msgid "Sent header"
-msgstr ""
+msgstr "Cabeceira enviada"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.view_pos_order_verifactu_form
+#, fuzzy
 msgid "Tax key"
-msgstr ""
+msgstr "Clave de imposto"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.view_pos_order_verifactu_form
+#, fuzzy
 msgid "Technical"
-msgstr ""
+msgstr "Técnico"
 
 #. module: l10n_es_verifactu_pos_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_pos_oca/models/pos_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "The POS order %s cannot be sent to Verifactu becauseit does not have any "
 "taxes."
 msgstr ""
+"O pedido de TPV %s non se pode enviar a Verifactu porque non ten impostos."
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.poz_order_verifactu_search
+#, fuzzy
 msgid "The last attemp to sent to VERI*FACTU has failed"
-msgstr ""
+msgstr "O último intento de envío a VERI*FACTU fallou"
 
 #. module: l10n_es_verifactu_pos_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_pos_oca/models/pos_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "There's a mismatch in taxes for RE. Check them."
-msgstr ""
+msgstr "Hai un cruzamento erróneo nas taxas en RE. Compróbeas."
 
 #. module: l10n_es_verifactu_pos_oca
 #. odoo-javascript
 #: code:addons/l10n_es_verifactu_pos_oca/static/src/xml/OrderReceipt.xml:0
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.view_pos_order_verifactu_form
-#, python-format
+#, fuzzy, python-format
 msgid "VERI*FACTU"
-msgstr ""
+msgstr "VERI*FACTU"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_order__verifactu_csv
+#, fuzzy
 msgid "VERI*FACTU CSV"
-msgstr ""
+msgstr "VERI*FACTU CSV"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_order__verifactu_qr
+#, fuzzy
 msgid "VERI*FACTU QR"
-msgstr ""
+msgstr "VERI*FACTU QR"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_order__verifactu_qr_url
+#, fuzzy
 msgid "VERI*FACTU URL"
-msgstr ""
+msgstr "URL de VERI*FACTU"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_order__verifactu_cancel_reason
+#, fuzzy
 msgid "VERI*FACTU cancel reason"
-msgstr ""
+msgstr "Motivo de cancelación de VERI*FACTU"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_order__verifactu_description
+#, fuzzy
 msgid "VERI*FACTU description"
-msgstr ""
+msgstr "Descrición de VERI*FACTU"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_order__verifactu_enabled
+#, fuzzy
 msgid "VERI*FACTU enabled"
-msgstr ""
+msgstr "Activado de VERI*FACTU"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.poz_order_verifactu_search
+#, fuzzy
 msgid "VERI*FACTU error"
-msgstr ""
+msgstr "Erro de VERI*FACTU"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.poz_order_verifactu_search
+#, fuzzy
 msgid "VERI*FACTU failed"
-msgstr ""
+msgstr "Fallado en VERI*FACTU"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.poz_order_verifactu_search
+#, fuzzy
 msgid "VERI*FACTU filters"
-msgstr ""
+msgstr "Filtros de VERI*FACTU"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_order__verifactu_hash
+#, fuzzy
 msgid "VERI*FACTU hash"
-msgstr ""
+msgstr "Pegada dixital de VERI*FACTU"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_order__verifactu_hash_string
+#, fuzzy
 msgid "VERI*FACTU hash string"
-msgstr ""
+msgstr "Cadea de pegada dixital de VERI*FACTU"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_order__verifactu_invoice_entry_ids
+#, fuzzy
 msgid "VERI*FACTU invoice entries"
-msgstr ""
+msgstr "Entradas de factura de VERI*FACTU"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_order__verifactu_registration_key_code
+#, fuzzy
 msgid "VERI*FACTU key code"
-msgstr ""
+msgstr "Código clave de VERI*FACTU"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_order__last_verifactu_invoice_entry_id
+#, fuzzy
 msgid "VERI*FACTU last invoice entry"
-msgstr ""
+msgstr "Última entrada de factura de VERI*FACTU"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_order__verifactu_macrodata
+#, fuzzy
 msgid "VERI*FACTU macrodata?"
-msgstr ""
+msgstr "Macrodata de VERI*FACTU?"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.poz_order_verifactu_search
+#, fuzzy
 msgid "VERI*FACTU not sent"
-msgstr ""
+msgstr "Non enviado en VERI*FACTU"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_order__verifactu_refund_type
+#, fuzzy
 msgid "VERI*FACTU refund type"
-msgstr ""
+msgstr "Tipo de rectificación de VERI*FACTU"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_order__verifactu_registration_date
+#, fuzzy
 msgid "VERI*FACTU registration date"
-msgstr ""
+msgstr "Data de rexistro de VERI*FACTU"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_order__verifactu_registration_key
+#, fuzzy
 msgid "VERI*FACTU registration key"
-msgstr ""
+msgstr "Clave de rexistro de VERI*FACTU"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_order__last_verifactu_response_line_id
+#, fuzzy
 msgid "VERI*FACTU response line"
-msgstr ""
+msgstr "Liña de resposta de VERI*FACTU"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_order__verifactu_response_line_ids
+#, fuzzy
 msgid "VERI*FACTU response lines"
-msgstr ""
+msgstr "VERI*FACTU liñas de resposta"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_order__verifactu_return
+#, fuzzy
 msgid "VERI*FACTU return"
-msgstr ""
+msgstr "VERI*FACTU retorno"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_order__verifactu_send_date
+#, fuzzy
 msgid "VERI*FACTU send date"
-msgstr ""
+msgstr "VERI*FACTU data de envío"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.poz_order_verifactu_search
+#, fuzzy
 msgid "VERI*FACTU sent"
-msgstr ""
+msgstr "VERI*FACTU enviado"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_order__verifactu_tax_key
+#, fuzzy
 msgid "VERI*FACTU tax key"
-msgstr ""
+msgstr "VERI*FACTU clave de imposto"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_pos_oca.field_pos_config__verifactu_base_url
+#, fuzzy
 msgid "Verifactu Base URL"
-msgstr ""
+msgstr "URL base de Verifactu"
 
 #. module: l10n_es_verifactu_pos_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_pos_oca.poz_order_verifactu_search
+#, fuzzy
 msgid "With modifications not sent to VERI*FACTU"
-msgstr ""
+msgstr "Con modificacións non enviadas a VERI*FACTU"
 
 #. module: l10n_es_verifactu_pos_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_pos_oca/models/pos_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "[ID: %(id)d, REF: %(ref)s, INV: %(inv)s] The POS order cannot be sent to "
 "Verifactu because it does not have a fiscal position."
 msgstr ""
+"[ID: %(id)d, REF: %(ref)s, INV: %(inv)s] O pedido de TPV non se pode enviar "
+"a Verifactu porque non ten unha posición fiscal."
 
 #. module: l10n_es_verifactu_pos_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_pos_oca/models/pos_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "[ID: %(id)d, REF: %(ref)s, INV: %(inv)s] The POS order cannot be sent to "
 "Verifactu because it does not have a registration key."
 msgstr ""
+"[ID: %(id)d, REF: %(ref)s, INV: %(inv)s] O pedido de TPV non se pode enviar "
+"a Verifactu porque non ten unha clave de rexistro."
 
 #. module: l10n_es_verifactu_pos_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_pos_oca/models/pos_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "[ID: %(id)d, REF: %(ref)s, INV: %(inv)s] The POS order cannot be sent to "
 "Verifactu because it does not have a tax key."
 msgstr ""
+"[ID: %(id)d, REF: %(ref)s, INV: %(inv)s] O pedido de TPV non se pode enviar "
+"a Verifactu porque non ten unha clave de imposto."
 
 #. module: l10n_es_verifactu_pos_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_pos_oca/models/pos_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "[ID: %(id)d, REF: %(ref)s, INV: %(inv)s] The POS order cannot be sent to "
 "Verifactu because it does not have all taxes mapped."
 msgstr ""
+"[ID: %(id)d, REF: %(ref)s, INV: %(inv)s] O pedido de TPV non se pode enviar "
+"a Verifactu porque non ten todos os impostos asignados."
 
 #. module: l10n_es_verifactu_pos_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_pos_oca/models/pos_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "[ID: %(id)d, REF: %(ref)s, INV: %(inv)s] The POS order cannot be sent to "
 "Verifactu because there are some inconsistent taxes on lines."
 msgstr ""
+"[ID: %(id)d, REF: %(ref)s, INV: %(inv)s] O pedido de TPV non se pode enviar "
+"a Verifactu porque hai algúns impostos inconsistentes nas liñas."
 
 #. module: l10n_es_verifactu_pos_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_pos_oca/models/pos_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "[ID: %(id)d, REF: %(ref)s, INV: %(inv)s] You cannot change the %(fields)s of"
 " document already registered at VERI*FACTU. You must cancel the document and"
 " create a new one with the correct value."
 msgstr ""
+"[ID: %(id)d, REF: %(ref)s, INV: %(inv)s] Non pode cambiar %(fields)s dun "
+"documento xa rexistrado en VERI*FACTU. Debe cancelar o documento e crear un "
+"novo co valor correcto."
 
 #. module: l10n_es_verifactu_pos_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_pos_oca/models/pos_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "order date"
-msgstr ""
+msgstr "data do pedido"
 
 #. module: l10n_es_verifactu_pos_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_pos_oca/models/pos_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "simplified invoice number"
-msgstr ""
+msgstr "número de factura simplificada"
