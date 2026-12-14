@@ -59,7 +59,7 @@ msgstr ""
 
 #. module: l10n_es_account_statement_import_n43
 #: model:ir.model.fields,field_description:l10n_es_account_statement_import_n43.field_account_journal__n43_exclude_pattern
-msgid "Exclude pattern for N43 Import"
+msgid "Exclude pattern for N43 import"
 msgstr "Patrón de exclusion para importación N43"
 
 #. module: l10n_es_account_statement_import_n43
@@ -150,18 +150,3 @@ msgstr "Santander"
 #: model:ir.model.fields.selection,name:l10n_es_account_statement_import_n43.selection__account_journal__n43_date_type__fecha_valor
 msgid "Value Date"
 msgstr "Fecha valor"
-
-#~ msgid "Display Name"
-#~ msgstr "Nombre mostrado"
-
-#~ msgid "ID"
-#~ msgstr "ID"
-
-#~ msgid "Last Modified on"
-#~ msgstr "Última modificación el"
-
-#, python-format
-#~ msgid ""
-#~ "The bank account number of the file does not match with the one in the "
-#~ "journal."
-#~ msgstr "El número de cuenta bancaria no coincide con la del diario."
