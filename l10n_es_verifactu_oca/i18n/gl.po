@@ -6,357 +6,409 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 21:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/account_move.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "%s tax is not mapped to VERI*FACTU."
-msgstr ""
+msgstr "O imposto %s non está mapeado para VERI*FACTU."
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/account_move.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "- It does not have a registration key."
-msgstr ""
+msgstr "- Non ten unha clave de rexistro."
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/account_move.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "- It does not have a tax key."
-msgstr ""
+msgstr "- Non ten unha clave de imposto."
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/account_move.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "- It does not have all taxes mapped."
-msgstr ""
+msgstr "- Non ten todos os impostos mapeados."
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/account_move.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "- There are some inconsistent taxes on lines."
-msgstr ""
+msgstr "- Hai algúns impostos inconsistentes nas liñas."
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/verifactu_mixin.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "- Your company does not have a VERI*FACTU chaining configured."
-msgstr ""
+msgstr "- A súa empresa non ten configurado un encadeamento de VERI*FACTU."
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/verifactu_mixin.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "- Your company does not have a VERI*FACTU developer configured."
-msgstr ""
+msgstr "- A súa empresa non ten configurado un desenvolvedor de VERI*FACTU."
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/verifactu_mixin.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "- Your company does not have a tax agency configured."
-msgstr ""
+msgstr "- A súa empresa non ten unha axencia fiscal configurada."
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/verifactu_mixin.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "- Your company's tax agency is not supported."
-msgstr ""
+msgstr "- A axencia fiscal da súa empresa non está soportada."
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.verifactu_invoice_entry_response_view_kanban
+#, fuzzy
 msgid "<i class=\"fa fa-clock-o\" aria-label=\"Date\" role=\"img\" title=\"Date\"/>"
 msgstr ""
+"<i class=\"fa fa-clock-o\" aria-label=\"Data\" role=\"img\" title=\"Data\"/>"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.verifactu_invoice_entry_response_view_form
+#, fuzzy
 msgid "<span>Other details</span>"
-msgstr ""
+msgstr "<span>Outros detalles</span>"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.constraint,message:l10n_es_verifactu_oca.constraint_verifactu_chaining_verifactu_chaining_name_uniq
+#, fuzzy
 msgid "A chaining with the same name already exists!"
-msgstr ""
+msgstr "Xa existe un encadeamento co mesmo nome!"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.view_verifactu_invoice_entry_form
+#, fuzzy
 msgid "AEAT DATA"
-msgstr ""
+msgstr "Datos AEAT"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry__aeat_json_data
+#, fuzzy
 msgid "AEAT JSON Data"
-msgstr ""
+msgstr "Datos JSON AEAT"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_move__aeat_send_error
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_mixin__aeat_send_error
+#, fuzzy
 msgid "AEAT Send Error"
-msgstr ""
+msgstr "Erro de envío AEAT"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_move__aeat_content_sent
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_mixin__aeat_content_sent
+#, fuzzy
 msgid "AEAT last content sent"
-msgstr ""
+msgstr "Último contido enviado AEAT"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_move__aeat_header_sent
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_mixin__aeat_header_sent
+#, fuzzy
 msgid "AEAT last header sent"
-msgstr ""
+msgstr "Última cabeceira enviada AEAT"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_bank_statement_line__aeat_state
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_move__aeat_state
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_payment__aeat_state
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_mixin__aeat_state
+#, fuzzy
 msgid "AEAT send state"
-msgstr ""
+msgstr "Estado de envío AEAT"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model,name:l10n_es_verifactu_oca.model_account_move_reversal
+#, fuzzy
 msgid "Account Move Reversal"
-msgstr ""
+msgstr "Reversión de movemento de conta"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_chaining__message_needaction
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_developer__message_needaction
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__message_needaction
+#, fuzzy
 msgid "Action Needed"
-msgstr ""
+msgstr "Acción necesaria"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.view_account_position_form
+#, fuzzy
 msgid "Active?"
-msgstr ""
+msgstr "Activo?"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__activity_ids
+#, fuzzy
 msgid "Activities"
-msgstr ""
+msgstr "Actividades"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__activity_exception_decoration
+#, fuzzy
 msgid "Activity Exception Decoration"
-msgstr ""
+msgstr "Indicador de excepción de actividade"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__activity_state
+#, fuzzy
 msgid "Activity State"
-msgstr ""
+msgstr "Estado da actividade"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__activity_type_id
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.verifactu_invoice_entry_response_view_search
+#, fuzzy
 msgid "Activity Type"
-msgstr ""
+msgstr "Tipo de actividade"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__activity_type_icon
+#, fuzzy
 msgid "Activity Type Icon"
-msgstr ""
+msgstr "Icona do tipo de actividade"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model,name:l10n_es_verifactu_oca.model_aeat_tax_agency
+#, fuzzy
 msgid "Aeat Tax Agency"
-msgstr ""
+msgstr "Axencia Tributaria AEAT"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_search
+#, fuzzy
 msgid "Already sent but with corrections not sent yet"
-msgstr ""
+msgstr "Enviada previamente pero con subsanacións non enviadas"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_search
+#, fuzzy
 msgid "Already sent to VERI*FACTU. It includes cancelled invoices"
-msgstr ""
+msgstr "Xa enviadas a VERI*FACTU. Inclúe facturas canceladas"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__account_move__verifactu_refund_specific_type__r1
+#, fuzzy
 msgid "Art. 80.1 y 80.2 y error fundado en derecho"
-msgstr ""
+msgstr "Art. 80.1 e 80.2 e erro fundado en dereito"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__account_move__verifactu_refund_specific_type__r2
+#, fuzzy
 msgid "Art. 80.3"
-msgstr ""
+msgstr "Art. 80.3"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__account_move__verifactu_refund_specific_type__r3
+#, fuzzy
 msgid "Art. 80.4"
-msgstr ""
+msgstr "Art. 80.4"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_chaining__message_attachment_count
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_developer__message_attachment_count
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__message_attachment_count
+#, fuzzy
 msgid "Attachment Count"
-msgstr ""
+msgstr "Número de ficheiros adxuntos"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.verifactu_tax_agency_form_view
+#, fuzzy
 msgid "Base URL"
-msgstr ""
+msgstr "URL base"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__account_move__verifactu_refund_type__i
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__pos_order__verifactu_refund_type__i
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__verifactu_mixin__verifactu_refund_type__i
+#, fuzzy
 msgid "By differences"
-msgstr ""
+msgstr "Por diferenzas"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_form
+#, fuzzy
 msgid "CSV"
-msgstr ""
+msgstr "CSV"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__verifactu_invoice_entry__entry_type__cancel
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.verifactu_cancel_invoice_wizard_form_view
+#, fuzzy
 msgid "Cancel Invoice"
-msgstr ""
+msgstr "Cancelar factura"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_form
+#, fuzzy
 msgid "Cancel in VERI*FACTU"
-msgstr ""
+msgstr "Cancelar en VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_cancel_invoice_wizard__cancel_reason
+#, fuzzy
 msgid "Cancellation reason"
-msgstr ""
+msgstr "Motivo de cancelación"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__verifactu_invoice_entry__send_state__cancel
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__verifactu_invoice_entry_response_line__send_state__cancel
+#, fuzzy
 msgid "Cancelled "
-msgstr ""
+msgstr "Anulada "
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__account_move__aeat_state__cancel
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__pos_order__aeat_state__cancel
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__verifactu_mixin__aeat_state__cancel
+#, fuzzy
 msgid "Cancelled in VERI*FACTU"
-msgstr ""
+msgstr "Cancelada en VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__account_move__aeat_state__cancel_w_errors
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__pos_order__aeat_state__cancel_w_errors
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__verifactu_mixin__aeat_state__cancel_w_errors
+#, fuzzy
 msgid "Cancelled in VERI*FACTU with Errors"
-msgstr ""
+msgstr "Cancelada en VERI*FACTU con erros"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_search
+#, fuzzy
 msgid "Cancelled invoices at VERI*FACTU"
-msgstr ""
+msgstr "Facturas canceladas en VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__verifactu_invoice_entry__send_state__cancel_w_errors
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__verifactu_invoice_entry_response_line__send_state__cancel_w_errors
+#, fuzzy
 msgid "Cancelled with Errors"
-msgstr ""
+msgstr "Cancelada con erros"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry__verifactu_chaining_id
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.view_verifactu_invoice_entry_search
+#, fuzzy
 msgid "Chaining"
-msgstr ""
+msgstr "Encadeamento"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.view_company_verifactu_form
+#, fuzzy
 msgid "Chaining reference"
-msgstr ""
+msgstr "Referencia de encadeamento"
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/verifactu_invoice_entry_response.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Check connection error with VERI*FACTU"
-msgstr ""
+msgstr "Comprobar erro de conexión con VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/verifactu_invoice_entry_response.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Check incorrect invoices from VERI*FACTU"
-msgstr ""
+msgstr "Comprobar facturas incorrectas de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_account_bank_statement_line__verifactu_macrodata
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_account_move__verifactu_macrodata
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_account_payment__verifactu_macrodata
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_mixin__verifactu_macrodata
+#, fuzzy
 msgid ""
 "Check to confirm that the document has an absolute amount greater o equal to"
 " 100 000 000,00 euros."
 msgstr ""
+"Comprobe que o documento ten un importe absoluto superior ou igual a 100 000 "
+"000,00 euros."
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.verifactu_cancel_invoice_wizard_form_view
+#, fuzzy
 msgid "Close"
-msgstr ""
+msgstr "Pechar"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_map_line__code
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_registration_key__code
+#, fuzzy
 msgid "Code"
-msgstr ""
+msgstr "Código"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model,name:l10n_es_verifactu_oca.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry__company_id
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.view_verifactu_invoice_entry_search
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_form
+#, fuzzy
 msgid "Configuration"
-msgstr ""
+msgstr "Configuración"
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/verifactu_invoice_entry.py:0
 #: model:mail.activity.type,summary:l10n_es_verifactu_oca.mail_activity_data_exception
-#, python-format
+#, fuzzy, python-format
 msgid "Connection error with VERI*FACTU"
-msgstr ""
+msgstr "Erro de conexión con VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model,name:l10n_es_verifactu_oca.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/verifactu_mixin.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Could not obtain last document sent to VERI*FACTU for chaining %s."
 msgstr ""
+"Non se pode obter o último documento enviado a VERI*FACTU para o "
+"encadeamento %s."
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_cancel_invoice_wizard__create_uid
@@ -368,8 +420,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_map__create_uid
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_map_line__create_uid
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_registration_key__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_cancel_invoice_wizard__create_date
@@ -381,64 +434,76 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_map__create_date
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_map_line__create_date
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_registration_key__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.verifactu_invoice_entry_response_view_form
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.view_verifactu_invoice_entry_search
+#, fuzzy
 msgid "Date"
-msgstr ""
+msgstr "Data"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_map__date_from
+#, fuzzy
 msgid "Date From"
-msgstr ""
+msgstr "Data desde"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__date_response
+#, fuzzy
 msgid "Date Response"
-msgstr ""
+msgstr "Data de resposta"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_map__date_to
+#, fuzzy
 msgid "Date To"
-msgstr ""
+msgstr "Data ata"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__account_move__verifactu_refund_specific_type__r5
+#, fuzzy
 msgid "De factura simplificada"
-msgstr ""
+msgstr "De factura simplificada"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.view_company_verifactu_form
+#, fuzzy
 msgid "Default description"
-msgstr ""
+msgstr "Descrición predeterminada"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_form
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Descrición"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.verifactu_invoice_entry_response_view_form
+#, fuzzy
 msgid "Details"
-msgstr ""
+msgstr "Detalles"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_developer__name
+#, fuzzy
 msgid "Developer Name"
-msgstr ""
+msgstr "Nome do desenvolvedor"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_developer__vat
+#, fuzzy
 msgid "Developer VAT"
-msgstr ""
+msgstr "NIF do desenvolvedor"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.view_company_verifactu_form
+#, fuzzy
 msgid "Developer reference"
-msgstr ""
+msgstr "Referencia do desenvolvedor"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_cancel_invoice_wizard__display_name
@@ -450,138 +515,164 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_map__display_name
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_map_line__display_name
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_registration_key__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry__document_id
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response_line__document_id
+#, fuzzy
 msgid "Document"
-msgstr ""
+msgstr "Documento"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry__document_hash
+#, fuzzy
 msgid "Document Hash"
-msgstr ""
+msgstr "Pegada dixital do documento"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry__document_name
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response_line__document_name
+#, fuzzy
 msgid "Document Name"
-msgstr ""
+msgstr "Nome do documento"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.view_company_verifactu_form
+#, fuzzy
 msgid "Enabled?"
-msgstr ""
+msgstr "Activado?"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response_line__entry_id
+#, fuzzy
 msgid "Entry"
-msgstr ""
+msgstr "Asento"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response_line__entry_response_id
+#, fuzzy
 msgid "Entry Response"
-msgstr ""
+msgstr "Resposta da entrada"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry__entry_type
+#, fuzzy
 msgid "Entry Type"
-msgstr ""
+msgstr "Tipo de entrada"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response_line__error_code
+#, fuzzy
 msgid "Error Code"
-msgstr ""
+msgstr "Código de erro"
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/verifactu_map.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Error! The dates of the record overlap with an existing record."
-msgstr ""
+msgstr "Erro! As datas dos rexistros solápanse cun rexistro existente."
 
 #. module: l10n_es_verifactu_oca
 #: model:mail.activity.type,name:l10n_es_verifactu_oca.mail_activity_data_exception
+#, fuzzy
 msgid "Exception"
-msgstr ""
+msgstr "Excepción"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_form
+#, fuzzy
 msgid "Failed?"
-msgstr ""
+msgstr "Fallido?"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_account_bank_statement_line__verifactu_refund_specific_type
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_account_move__verifactu_refund_specific_type
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_account_payment__verifactu_refund_specific_type
+#, fuzzy
 msgid ""
 "Fill this field when the refund are one of the specific cases of article 80 "
 "of LIVA for notifying to VERI*FACTU with the proper invoice type."
 msgstr ""
+"Encha este campo cando a rectificación sexa un dos casos específicos do "
+"artigo 80 da lei de IVE para notificar a VERI*FACTU co tipo axeitado de "
+"factura."
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model,name:l10n_es_verifactu_oca.model_account_fiscal_position
+#, fuzzy
 msgid "Fiscal Position"
-msgstr ""
+msgstr "Posición fiscal"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_chaining__message_follower_ids
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_developer__message_follower_ids
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__message_follower_ids
+#, fuzzy
 msgid "Followers"
-msgstr ""
+msgstr "Seguidores"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_chaining__message_partner_ids
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_developer__message_partner_ids
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__message_partner_ids
+#, fuzzy
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguidores (Contactos)"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__activity_type_icon
+#, fuzzy
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Icona de Font Awesome p. ex. fa-tasks"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_form
+#, fuzzy
 msgid "General"
-msgstr ""
+msgstr "Xeral"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_invoice_entry__aeat_json_data
+#, fuzzy
 msgid "Generated JSON data to send to AEAT"
-msgstr ""
+msgstr "Datos JSON xerados para enviar á AEAT"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.verifactu_invoice_entry_response_view_search
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.verifactu_registration_keys_view_search
+#, fuzzy
 msgid "Group By"
-msgstr ""
+msgstr "Agrupar por"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_chaining__has_message
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_developer__has_message
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__has_message
+#, fuzzy
 msgid "Has Message"
-msgstr ""
+msgstr "Ten unha mensaxe"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_form
+#, fuzzy
 msgid "Hash"
-msgstr ""
+msgstr "Pegada dixital"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_form
+#, fuzzy
 msgid "Hash string"
-msgstr ""
+msgstr "Cadea da pegada dixital"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__header
+#, fuzzy
 msgid "Header"
-msgstr ""
+msgstr "Cabeceira"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_cancel_invoice_wizard__id
@@ -593,176 +684,214 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_map__id
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_map_line__id
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_registration_key__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__activity_exception_icon
+#, fuzzy
 msgid "Icon"
-msgstr ""
+msgstr "Icona"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__activity_exception_icon
+#, fuzzy
 msgid "Icon to indicate an exception activity."
-msgstr ""
+msgstr "Icona para indicar unha actividade de excepción."
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_chaining__sif_id
+#, fuzzy
 msgid ""
 "Identifier of the billing software (SIF). Must be exactly 2 alphanumeric "
 "characters (A,Z, 0,9)."
 msgstr ""
+"Identificador do software de facturación (SIF). Debe ter exactamente 2 "
+"caracteres alfanuméricos (A,Z, 0,9)."
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_chaining__message_needaction
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_developer__message_needaction
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__message_needaction
+#, fuzzy
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_chaining__message_has_error
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_developer__message_has_error
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__message_has_error
+#, fuzzy
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_res_company__verifactu_start_date
+#, fuzzy
 msgid ""
 "If this field is set, the VERI*FACTU won't be enabled on invoices with lower"
 " invoice date. If not set, it can be enabled on all invoice dates"
 msgstr ""
+"Se está establecido, VERI*FACTU non estará activado para facturas cunha data "
+"anterior á establecida. Se non, estará activado para todas as facturas"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_account_journal__restrict_mode_hash_table
+#, fuzzy
 msgid ""
 "If ticked, the accounting entry or invoice receives a hash as soon as it is "
 "posted and cannot be modified anymore."
 msgstr ""
+"Se se selecciona, o asento contable ou a factura recibe unha cifra de "
+"control tan pronto como se contabiliza e xa non se pode modificar."
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__account_move__aeat_state__incorrect
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__pos_order__aeat_state__incorrect
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__verifactu_mixin__aeat_state__incorrect
+#, fuzzy
 msgid "Incorrect"
-msgstr ""
+msgstr "Incorrecto"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__verifactu_invoice_entry__send_state__cancel_incorrect
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__verifactu_invoice_entry_response_line__send_state__cancel_incorrect
+#, fuzzy
 msgid "Incorrect cancellation"
-msgstr ""
+msgstr "Cancelación incorrecta"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__account_move__aeat_state__cancel_incorrect
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__pos_order__aeat_state__cancel_incorrect
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__verifactu_mixin__aeat_state__cancel_incorrect
+#, fuzzy
 msgid "Incorrect cancellation in VERI*FACTU"
-msgstr ""
+msgstr "Cancelación incorrecta en VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/verifactu_invoice_entry.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Incorrect invoices sent to VERI*FACTU"
-msgstr ""
+msgstr "Facturas incorrectamente enviadas a VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_search
+#, fuzzy
 msgid "Incorrect send to VERI*FACTU"
-msgstr ""
+msgstr "Envío incorrecto a VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_account_move__aeat_send_failed
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_mixin__aeat_send_failed
+#, fuzzy
 msgid ""
 "Indicates that the last attempt to communicate this document to the SII has "
 "failed. See SII return for details"
 msgstr ""
+"Indica que fallou o último intento de comunicar este documento ao SII. "
+"Véxase a resposta do SII para máis detalles"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_account_bank_statement_line__aeat_state
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_account_move__aeat_state
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_account_payment__aeat_state
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_mixin__aeat_state
+#, fuzzy
 msgid ""
 "Indicates the state of this document in relation with the presentation at "
 "the AEAT"
-msgstr ""
+msgstr "Indica o estado deste documento en relación coa presentación á AEAT"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_invoice_entry__send_state
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response_line__send_state
+#, fuzzy
 msgid ""
 "Indicates the state of this document in relation with the presentation to "
 "VERI*FACTU."
 msgstr ""
+"Indica o estado deste documento en relación coa presentación a VERI*FACTU."
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response_line__is_cancellation
+#, fuzzy
 msgid ""
 "Indicates whether this response line is related to a cancellation request."
-msgstr ""
+msgstr "Indica se a resposta está relacionada cunha cancelación"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_form
+#, fuzzy
 msgid "Information"
-msgstr ""
+msgstr "Información"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_chaining__installation_number
+#, fuzzy
 msgid "Installation Number"
-msgstr ""
+msgstr "Nº de instalación"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_cancel_invoice_wizard__invoice_id
+#, fuzzy
 msgid "Invoice"
-msgstr ""
+msgstr "Factura"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__invoice_data
+#, fuzzy
 msgid "Invoice Data"
-msgstr ""
+msgstr "Datos de factura"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_form
+#, fuzzy
 msgid "Invoice entries"
-msgstr ""
+msgstr "Entradas de facturas"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.actions.act_window,help:l10n_es_verifactu_oca.action_verifactu_invoice_entry
+#, fuzzy
 msgid ""
 "Invoice entries are automatically created when invoices are validated\n"
 "                with VERI*FACTU enabled."
 msgstr ""
+"As entradas de factura créanse automaticamente cando as facturas se validan\n"
+"                con VERI*FACTU activado."
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_chaining__message_is_follower
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_developer__message_is_follower
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__message_is_follower
+#, fuzzy
 msgid "Is Follower"
-msgstr ""
+msgstr "É seguidor"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response_line__is_cancellation
+#, fuzzy
 msgid "Is cancellation"
-msgstr ""
+msgstr "É unha cancelación"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model,name:l10n_es_verifactu_oca.model_account_journal
+#, fuzzy
 msgid "Journal"
-msgstr ""
+msgstr "Diario"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model,name:l10n_es_verifactu_oca.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry__last_error_code
+#, fuzzy
 msgid "Last Error Code"
-msgstr ""
+msgstr "Último código de erro"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_cancel_invoice_wizard____last_update
@@ -774,13 +903,15 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_map____last_update
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_map_line____last_update
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_registration_key____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry__last_response_line_id
+#, fuzzy
 msgid "Last Response Line"
-msgstr ""
+msgstr "Última liña de resposta"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_cancel_invoice_wizard__write_uid
@@ -792,8 +923,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_map__write_uid
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_map_line__write_uid
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_registration_key__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_cancel_invoice_wizard__write_date
@@ -805,66 +937,77 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_map__write_date
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_map_line__write_date
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_registration_key__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_chaining__last_verifactu_invoice_entry_id
+#, fuzzy
 msgid "Last invoice entry"
-msgstr ""
+msgstr "Última entrada de factura"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_map__map_lines
+#, fuzzy
 msgid "Lines"
-msgstr ""
+msgstr "Liñas"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_journal__restrict_mode_hash_table
+#, fuzzy
 msgid "Lock Posted Entries with Hash"
-msgstr ""
+msgstr "Bloquear os asentos publicados cun hash"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_chaining__message_main_attachment_id
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_developer__message_main_attachment_id
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__message_main_attachment_id
+#, fuzzy
 msgid "Main Attachment"
-msgstr ""
+msgstr "Anexos principais"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.verifactu_map_view_form
+#, fuzzy
 msgid "Mapping Lines"
-msgstr ""
+msgstr "Liñas de mapeo"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_chaining__message_has_error
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_developer__message_has_error
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__message_has_error
+#, fuzzy
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Erro de envío de mensaxe"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_chaining__message_ids
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_developer__message_ids
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__message_ids
+#, fuzzy
 msgid "Messages"
-msgstr ""
+msgstr "Mensaxes"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry__model
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response_line__model
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_map__name
+#, fuzzy
 msgid "Model"
-msgstr ""
+msgstr "Modelo"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__verifactu_invoice_entry__entry_type__modify
+#, fuzzy
 msgid "Modify"
-msgstr ""
+msgstr "Modificar"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__my_activity_date_deadline
+#, fuzzy
 msgid "My Activity Deadline"
-msgstr ""
+msgstr "Data límite da miña actividade"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_chaining__name
@@ -872,408 +1015,477 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_map_line__name
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_registration_key__name
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.verifactu_invoice_entry_response_view_form
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_search
+#, fuzzy
 msgid "Never sent to VERI*FACTU"
-msgstr ""
+msgstr "Nunca enviada a VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__activity_date_deadline
+#, fuzzy
 msgid "Next Activity Deadline"
-msgstr ""
+msgstr "Data límite da seguinte actividade"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__activity_summary
+#, fuzzy
 msgid "Next Activity Summary"
-msgstr ""
+msgstr "Resumo da seguinte actividade"
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/verifactu_invoice_entry.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "No VAT configured for the company '{}'"
-msgstr ""
+msgstr "O IVE da empresa '{}' non está configurado"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.actions.act_window,help:l10n_es_verifactu_oca.action_verifactu_invoice_entry
+#, fuzzy
 msgid "No VERI*FACTU invoice entries found!"
-msgstr ""
+msgstr "Non se atoparon entradas de factura VERI*FACTU!"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.actions.act_window,help:l10n_es_verifactu_oca.action_verifactu_invoice_entry_response
+#, fuzzy
 msgid "No VERI*FACTU responses found!"
-msgstr ""
+msgstr "Non se atoparon respostas VERI*FACTU!"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__verifactu_invoice_entry__send_state__not_sent
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__verifactu_invoice_entry_response_line__send_state__not_sent
+#, fuzzy
 msgid "Not sent"
-msgstr ""
+msgstr "Non enviada"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_chaining__message_needaction_counter
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_developer__message_needaction_counter
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__message_needaction_counter
+#, fuzzy
 msgid "Number of Actions"
-msgstr ""
+msgstr "Número de accións"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_invoice_entry__send_attempt
+#, fuzzy
 msgid "Number of attempts to send this document."
-msgstr ""
+msgstr "Nº de intentos para enviar este documento."
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_chaining__message_has_error_counter
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_developer__message_has_error_counter
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__message_has_error_counter
+#, fuzzy
 msgid "Number of errors"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_chaining__message_needaction_counter
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_developer__message_needaction_counter
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__message_needaction_counter
+#, fuzzy
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensaxes que requiren unha acción"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_chaining__message_has_error_counter
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_developer__message_has_error_counter
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__message_has_error_counter
+#, fuzzy
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Número de mensaxes con erro de envío"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_account_bank_statement_line__verifactu_cancel_reason
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_account_move__verifactu_cancel_reason
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_account_payment__verifactu_cancel_reason
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_mixin__verifactu_cancel_reason
+#, fuzzy
 msgid ""
 "Optional internal reason to cancel this invoicein VERI*FACTU. This reason is"
 " not sent to VERI*FACTU"
 msgstr ""
+"Motivo opcional para cancelar esta factura en VERI*FACTU. O motivo non se "
+"envía a VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_map_line__verifactu_map_id
+#, fuzzy
 msgid "Parent mapping"
-msgstr ""
+msgstr "Mapeo pai"
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/verifactu_invoice_entry.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Please, configure the VERI*FACTU certificates for your company"
-msgstr ""
+msgstr "Por favor, configure os certificados VERI*FACTU para a súa empresa"
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/verifactu_mixin.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Please, configure the VERI*FACTU developer in your company"
-msgstr ""
+msgstr "Por favor, configure o desenvolvedor VERI*FACTU na súa empresa"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry__previous_hash
+#, fuzzy
 msgid "Previous Hash"
-msgstr ""
+msgstr "Pegada anterior"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry__previous_invoice_entry_id
+#, fuzzy
 msgid "Previous Invoice Entry"
-msgstr ""
+msgstr "Entrada de factura previa"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.address_layout
+#, fuzzy
 msgid "QR Tributario"
-msgstr ""
+msgstr "QR tributario"
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/verifactu_mixin.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "QR URL value '{}' is not ASCII"
-msgstr ""
+msgstr "O valor da URL do QR '{}' non é ASCII"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_form
+#, fuzzy
 msgid "Re-send to VERI*FACTU"
-msgstr ""
+msgstr "Reenviar a VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_chaining__last_verifactu_invoice_entry_id
+#, fuzzy
 msgid ""
 "Reference to the last VERI*FACTU invoice entry for this company. Used for "
 "atomic chaining."
 msgstr ""
+"Referencia á última entrada de factura VERI*FACTU para esta empresa. Usada "
+"para o encadeamento atómico."
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_form
+#, fuzzy
 msgid "Refund specific type"
-msgstr ""
+msgstr "Tipo específico de rectificación"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_form
+#, fuzzy
 msgid "Refund type"
-msgstr ""
+msgstr "Tipo de rectificación"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__verifactu_invoice_entry__entry_type__register
+#, fuzzy
 msgid "Register"
-msgstr ""
+msgstr "Inscribirse"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_form
+#, fuzzy
 msgid "Registration date"
-msgstr ""
+msgstr "Data de rexistro"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_form
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.view_account_position_form
+#, fuzzy
 msgid "Registration key"
-msgstr ""
+msgstr "Clave de rexistro"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__response
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response_line__response
+#, fuzzy
 msgid "Response"
-msgstr ""
+msgstr "Resposta"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__response_line_ids
+#, fuzzy
 msgid "Response lines"
-msgstr ""
+msgstr "Liñas de resposta"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry__response_line_ids
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_form
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.view_verifactu_invoice_entry_form
+#, fuzzy
 msgid "Responses"
-msgstr ""
+msgstr "Respostas"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_invoice_entry__response_line_ids
+#, fuzzy
 msgid "Responses from VERI*FACTU after sending the documents."
-msgstr ""
+msgstr "Respostas de VERI*FACTU despois de enviar os documentos."
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_developer__responsibility_declaration
+#, fuzzy
 msgid "Responsibility Declaration"
-msgstr ""
+msgstr "Declaración responsable"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__activity_user_id
+#, fuzzy
 msgid "Responsible User"
-msgstr ""
+msgstr "Usuario responsable"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__account_move__verifactu_refund_specific_type__r4
+#, fuzzy
 msgid "Resto"
-msgstr ""
+msgstr "Resto"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_journal__restrict_mode_hash_table_readonly
+#, fuzzy
 msgid "Restrict Mode Hash Table Readonly"
-msgstr ""
+msgstr "Só lectura para o modo de restrición da pegada dixital"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_form
+#, fuzzy
 msgid "Result"
-msgstr ""
+msgstr "Resultado"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_chaining__sif_id
+#, fuzzy
 msgid "SIF ID"
-msgstr ""
+msgstr "ID do SIF"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_developer__sif_name
+#, fuzzy
 msgid "SIF Name"
-msgstr ""
+msgstr "Nome do SIF"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_move__aeat_send_failed
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_mixin__aeat_send_failed
+#, fuzzy
 msgid "SII send failed"
-msgstr ""
+msgstr "Envío SII fallido"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry__send_attempt
+#, fuzzy
 msgid "Send Attempt"
-msgstr ""
+msgstr "Intento de envío"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry__send_state
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_form
+#, fuzzy
 msgid "Send State"
-msgstr ""
+msgstr "Estado de envío"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_form
+#, fuzzy
 msgid "Send error"
-msgstr ""
+msgstr "Erro de envío"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.actions.server,name:l10n_es_verifactu_oca.invoice_entry_send_to_verifactu_ir_actions_server
 #: model:ir.cron,cron_name:l10n_es_verifactu_oca.invoice_entry_send_to_verifactu
+#, fuzzy
 msgid "Send invoices to VERI*FACTU"
-msgstr ""
+msgstr "Enviar facturas a VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__verifactu_invoice_entry__send_state__sent
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__verifactu_invoice_entry_response_line__send_state__sent
+#, fuzzy
 msgid "Sent and Correct"
-msgstr ""
+msgstr "Enviada e correcta"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__verifactu_invoice_entry__send_state__incorrect
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__verifactu_invoice_entry_response_line__send_state__incorrect
+#, fuzzy
 msgid "Sent and Incorrect"
-msgstr ""
+msgstr "Enviada e incorrecta"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__verifactu_invoice_entry__send_state__sent_w_errors
 #: model:ir.model.fields.selection,name:l10n_es_verifactu_oca.selection__verifactu_invoice_entry_response_line__send_state__sent_w_errors
+#, fuzzy
 msgid "Sent and accepted with errors"
-msgstr ""
+msgstr "Enviada e aceptada con erros"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_form
+#, fuzzy
 msgid "Sent content"
-msgstr ""
+msgstr "Contido enviado"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_form
+#, fuzzy
 msgid "Sent header"
-msgstr ""
+msgstr "Cabeceira enviada"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.view_company_verifactu_form
+#, fuzzy
 msgid "Start date"
-msgstr ""
+msgstr "Data de inicio"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__activity_state
+#, fuzzy
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
+"Estado baseado en actividades\n"
+"Vencida: a data límite xa pasou\n"
+"Hoxe: a data límite é hoxe\n"
+"Planificada: actividades futuras."
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.verifactu_tax_agency_form_view
+#, fuzzy
 msgid "Suministro Facturas Emitidas"
-msgstr ""
+msgstr "Subministración de facturas emitidas"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.verifactu_registration_keys_view_search
+#, fuzzy
 msgid "Tax Type"
-msgstr ""
+msgstr "Tipo de imposto"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_form
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.view_account_position_form
+#, fuzzy
 msgid "Tax key"
-msgstr ""
+msgstr "Clave de imposto"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_map_line__taxes
+#, fuzzy
 msgid "Taxes"
-msgstr ""
+msgstr "Impostos"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_form
+#, fuzzy
 msgid "Technical"
-msgstr ""
+msgstr "Técnico"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model,name:l10n_es_verifactu_oca.model_account_fiscal_position_template
+#, fuzzy
 msgid "Template for Fiscal Position"
-msgstr ""
+msgstr "Modelo de posición fiscal"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.verifactu_tax_agency_form_view
+#, fuzzy
 msgid "Test Address"
-msgstr ""
+msgstr "Enderezo de probas"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.verifactu_tax_agency_form_view
+#, fuzzy
 msgid "Test Base URL"
-msgstr ""
+msgstr "URL base de probas"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.view_company_verifactu_form
+#, fuzzy
 msgid "Test environment?"
-msgstr ""
+msgstr "É un contorno de probas?"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_res_company__verifactu_description
+#, fuzzy
 msgid "The description for VERI*FACTU invoices if not set"
-msgstr ""
+msgstr "A descrición para as facturas VERI*FACTU non está establecida"
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/verifactu_mixin.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "The invoice %s cannot be sent to VERI*FACTU because:"
-msgstr ""
+msgstr "A factura %s non pode ser enviada a VERI*FACTU debido a:"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_search
+#, fuzzy
 msgid "The last attemp to sent to VERI*FACTU has failed"
-msgstr ""
+msgstr "O último intento de envío a VERI*FACTU fallou"
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/verifactu_mixin.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "The value in l10n_es_verifactu_oca.verifactu_batch system parameter must be "
 "an integer. Please, check the value of the parameter."
 msgstr ""
+"O valor no parámetro do sistema l10n_es_verifactu_oca.verifactu_batch debe "
+"ser un enteiro. Por favor, revise o valor do parámetro."
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/verifactu_invoice_entry_response.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "There has been an error when trying to connect to VERI*FACTU"
-msgstr ""
+msgstr "Houbo un erro ao conectar con VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/verifactu_invoice_entry_response.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "There is an error with one or more invoices"
-msgstr ""
+msgstr "Hai un erro con unha ou máis facturas"
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/account_move.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "There's a mismatch in taxes for RE. Check them."
-msgstr ""
+msgstr "Hai un cruzamento erróneo nas taxas en RE. Compróbeas."
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/verifactu_mixin.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "This invoice is not VERI*FACTU enabled."
-msgstr ""
+msgstr "Esta factura non ten habilitado VERI*FACTU."
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__activity_exception_decoration
+#, fuzzy
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "Tipo de actividade de excepción no rexistro."
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/verifactu_mixin.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Unsupported search operator"
-msgstr ""
+msgstr "Operador de busca non compatible"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.address_layout
@@ -1281,8 +1493,9 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.verifactu_tax_agency_form_view
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.view_account_position_form
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.view_company_verifactu_form
+#, fuzzy
 msgid "VERI*FACTU"
-msgstr ""
+msgstr "VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_bank_statement_line__verifactu_csv
@@ -1291,99 +1504,116 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__verifactu_csv
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response_line__verifactu_csv
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_mixin__verifactu_csv
+#, fuzzy
 msgid "VERI*FACTU CSV"
-msgstr ""
+msgstr "VERI*FACTU CSV"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.actions.act_window,name:l10n_es_verifactu_oca.verifactu_cancel_invoice_wizard_action
+#, fuzzy
 msgid "VERI*FACTU Cancel Invoice"
-msgstr ""
+msgstr "VERI*FACTU Cancelar factura"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_bank_statement_line__verifactu_qr
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_move__verifactu_qr
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_payment__verifactu_qr
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_mixin__verifactu_qr
+#, fuzzy
 msgid "VERI*FACTU QR"
-msgstr ""
+msgstr "VERI*FACTU QR"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_aeat_tax_agency__verifactu_qr_base_url
+#, fuzzy
 msgid "VERI*FACTU QR Base URL"
-msgstr ""
+msgstr "URL base do QR de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_aeat_tax_agency__verifactu_qr_base_url_test_address
+#, fuzzy
 msgid "VERI*FACTU QR Base URL Test"
-msgstr ""
+msgstr "URL base do QR de probas de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.verifactu_invoice_entry_response_view_form
+#, fuzzy
 msgid "VERI*FACTU Response"
-msgstr ""
+msgstr "Resposta de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:res.groups,name:l10n_es_verifactu_oca.group_verifactu_responsible
+#, fuzzy
 msgid "VERI*FACTU Responsible"
-msgstr ""
+msgstr "Responsable de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model,name:l10n_es_verifactu_oca.model_verifactu_invoice_entry_response
+#, fuzzy
 msgid "VERI*FACTU Send Response"
-msgstr ""
+msgstr "Resposta de envío de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_aeat_tax_agency__verifactu_wsdl_out_test_address
+#, fuzzy
 msgid "VERI*FACTU Test Address"
-msgstr ""
+msgstr "Enderezo de probas de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_bank_statement_line__verifactu_qr_url
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_move__verifactu_qr_url
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_payment__verifactu_qr_url
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_mixin__verifactu_qr_url
+#, fuzzy
 msgid "VERI*FACTU URL"
-msgstr ""
+msgstr "URL de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_aeat_tax_agency__verifactu_wsdl_out
+#, fuzzy
 msgid "VERI*FACTU WSDL"
-msgstr ""
+msgstr "WSDL de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model,name:l10n_es_verifactu_oca.model_verifactu_cancel_invoice_wizard
+#, fuzzy
 msgid "VERI*FACTU cancel invoice wizard"
-msgstr ""
+msgstr "Asistente para cancelar factura VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_bank_statement_line__verifactu_cancel_reason
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_move__verifactu_cancel_reason
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_payment__verifactu_cancel_reason
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_mixin__verifactu_cancel_reason
+#, fuzzy
 msgid "VERI*FACTU cancel reason"
-msgstr ""
+msgstr "Motivo de cancelación de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_search
+#, fuzzy
 msgid "VERI*FACTU cancelled"
-msgstr ""
+msgstr "Anulado en VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model,name:l10n_es_verifactu_oca.model_verifactu_chaining
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_res_company__verifactu_chaining_id
+#, fuzzy
 msgid "VERI*FACTU chaining"
-msgstr ""
+msgstr "Encadeamentos de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.actions.act_window,name:l10n_es_verifactu_oca.verifactu_chaining_action
 #: model:ir.ui.menu,name:l10n_es_verifactu_oca.verifactu_chaining_menu
+#, fuzzy
 msgid "VERI*FACTU chainings"
-msgstr ""
+msgstr "Encadeamentos de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_journal__company_verifactu_enabled
+#, fuzzy
 msgid "VERI*FACTU company enabled"
-msgstr ""
+msgstr "VERI*FACTU activado na empresa"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_bank_statement_line__verifactu_description
@@ -1391,20 +1621,23 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_payment__verifactu_description
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_res_company__verifactu_description
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_mixin__verifactu_description
+#, fuzzy
 msgid "VERI*FACTU description"
-msgstr ""
+msgstr "Descrición de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model,name:l10n_es_verifactu_oca.model_verifactu_developer
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_res_company__verifactu_developer_id
+#, fuzzy
 msgid "VERI*FACTU developer"
-msgstr ""
+msgstr "Desenvolvedor de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.actions.act_window,name:l10n_es_verifactu_oca.verifactu_developer_action
 #: model:ir.ui.menu,name:l10n_es_verifactu_oca.verifactu_developer_menu
+#, fuzzy
 msgid "VERI*FACTU developers"
-msgstr ""
+msgstr "Desenvolvedores de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_bank_statement_line__verifactu_enabled
@@ -1416,135 +1649,156 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_res_partner__verifactu_enabled
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_res_users__verifactu_enabled
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_mixin__verifactu_enabled
+#, fuzzy
 msgid "VERI*FACTU enabled"
-msgstr ""
+msgstr "Activado de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_search
+#, fuzzy
 msgid "VERI*FACTU error"
-msgstr ""
+msgstr "Erro de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_search
+#, fuzzy
 msgid "VERI*FACTU failed"
-msgstr ""
+msgstr "Fallado en VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_search
+#, fuzzy
 msgid "VERI*FACTU filters"
-msgstr ""
+msgstr "Filtros de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_bank_statement_line__verifactu_hash
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_move__verifactu_hash
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_payment__verifactu_hash
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_mixin__verifactu_hash
+#, fuzzy
 msgid "VERI*FACTU hash"
-msgstr ""
+msgstr "Pegada dixital de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_bank_statement_line__verifactu_hash_string
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_move__verifactu_hash_string
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_payment__verifactu_hash_string
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_mixin__verifactu_hash_string
+#, fuzzy
 msgid "VERI*FACTU hash string"
-msgstr ""
+msgstr "Cadea de pegada dixital de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_bank_statement_line__verifactu_invoice_entry_ids
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_move__verifactu_invoice_entry_ids
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_payment__verifactu_invoice_entry_ids
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_mixin__verifactu_invoice_entry_ids
+#, fuzzy
 msgid "VERI*FACTU invoice entries"
-msgstr ""
+msgstr "Entradas de factura de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model,name:l10n_es_verifactu_oca.model_verifactu_invoice_entry
+#, fuzzy
 msgid "VERI*FACTU invoice entry"
-msgstr ""
+msgstr "Entrada de factura de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.actions.act_window,name:l10n_es_verifactu_oca.action_verifactu_invoice_entry
+#, fuzzy
 msgid "VERI*FACTU invoices"
-msgstr ""
+msgstr "Facturas de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_bank_statement_line__verifactu_registration_key_code
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_move__verifactu_registration_key_code
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_payment__verifactu_registration_key_code
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_mixin__verifactu_registration_key_code
+#, fuzzy
 msgid "VERI*FACTU key code"
-msgstr ""
+msgstr "Código clave de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_bank_statement_line__last_verifactu_invoice_entry_id
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_move__last_verifactu_invoice_entry_id
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_payment__last_verifactu_invoice_entry_id
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_mixin__last_verifactu_invoice_entry_id
+#, fuzzy
 msgid "VERI*FACTU last invoice entry"
-msgstr ""
+msgstr "Última entrada de factura de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_bank_statement_line__verifactu_macrodata
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_move__verifactu_macrodata
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_payment__verifactu_macrodata
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_mixin__verifactu_macrodata
+#, fuzzy
 msgid "VERI*FACTU macrodata?"
-msgstr ""
+msgstr "Macrodata de VERI*FACTU?"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model,name:l10n_es_verifactu_oca.model_verifactu_map
+#, fuzzy
 msgid "VERI*FACTU mapping"
-msgstr ""
+msgstr "Mapeo de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model,name:l10n_es_verifactu_oca.model_verifactu_map_line
+#, fuzzy
 msgid "VERI*FACTU mapping line"
-msgstr ""
+msgstr "Liña de mapeo de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.actions.act_window,name:l10n_es_verifactu_oca.action_verifactu_mapping
 #: model:ir.ui.menu,name:l10n_es_verifactu_oca.menu_verifactu_map
+#, fuzzy
 msgid "VERI*FACTU mappings"
-msgstr ""
+msgstr "Mapeos de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model,name:l10n_es_verifactu_oca.model_verifactu_mixin
+#, fuzzy
 msgid "VERI*FACTU mixin"
-msgstr ""
+msgstr "Mixin VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_search
+#, fuzzy
 msgid "VERI*FACTU not sent"
-msgstr ""
+msgstr "Non enviado en VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_search
+#, fuzzy
 msgid "VERI*FACTU pending corrections"
-msgstr ""
+msgstr "Subsanacións pendentes de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_bank_statement_line__verifactu_refund_specific_type
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_move__verifactu_refund_specific_type
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_payment__verifactu_refund_specific_type
+#, fuzzy
 msgid "VERI*FACTU refund specific type"
-msgstr ""
+msgstr "Tipo específico de rectificación de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_bank_statement_line__verifactu_refund_type
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_move__verifactu_refund_type
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_payment__verifactu_refund_type
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_mixin__verifactu_refund_type
+#, fuzzy
 msgid "VERI*FACTU refund type"
-msgstr ""
+msgstr "Tipo de rectificación de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_bank_statement_line__verifactu_registration_date
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_move__verifactu_registration_date
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_payment__verifactu_registration_date
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_mixin__verifactu_registration_date
+#, fuzzy
 msgid "VERI*FACTU registration date"
-msgstr ""
+msgstr "Data de rexistro de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model,name:l10n_es_verifactu_oca.model_verifactu_registration_key
@@ -1554,79 +1808,90 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_move__verifactu_registration_key
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_payment__verifactu_registration_key
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_mixin__verifactu_registration_key
+#, fuzzy
 msgid "VERI*FACTU registration key"
-msgstr ""
+msgstr "Clave de rexistro de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.actions.act_window,name:l10n_es_verifactu_oca.action_verifactu_registration_keys
 #: model:ir.ui.menu,name:l10n_es_verifactu_oca.menu_verifactu_registration_keys
+#, fuzzy
 msgid "VERI*FACTU registration keys"
-msgstr ""
+msgstr "Claves de rexistro de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_bank_statement_line__last_verifactu_response_line_id
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_move__last_verifactu_response_line_id
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_payment__last_verifactu_response_line_id
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_mixin__last_verifactu_response_line_id
+#, fuzzy
 msgid "VERI*FACTU response line"
-msgstr ""
+msgstr "Liña de resposta de VERI*FACTU"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_bank_statement_line__verifactu_response_line_ids
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_move__verifactu_response_line_ids
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_payment__verifactu_response_line_ids
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_mixin__verifactu_response_line_ids
+#, fuzzy
 msgid "VERI*FACTU response lines"
-msgstr ""
+msgstr "VERI*FACTU liñas de resposta"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.actions.act_window,name:l10n_es_verifactu_oca.action_verifactu_invoice_entry_response
 #: model:ir.ui.menu,name:l10n_es_verifactu_oca.menu_verifactu_invoice_entry_response
+#, fuzzy
 msgid "VERI*FACTU responses"
-msgstr ""
+msgstr "VERI*FACTU respostas"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_bank_statement_line__verifactu_return
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_move__verifactu_return
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_payment__verifactu_return
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_mixin__verifactu_return
+#, fuzzy
 msgid "VERI*FACTU return"
-msgstr ""
+msgstr "VERI*FACTU retorno"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_bank_statement_line__verifactu_send_date
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_move__verifactu_send_date
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_payment__verifactu_send_date
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_mixin__verifactu_send_date
+#, fuzzy
 msgid "VERI*FACTU send date"
-msgstr ""
+msgstr "VERI*FACTU data de envío"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model,name:l10n_es_verifactu_oca.model_verifactu_invoice_entry_response_line
+#, fuzzy
 msgid "VERI*FACTU send log"
-msgstr ""
+msgstr "VERI*FACTU rexistro de envío"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response_line__send_state
+#, fuzzy
 msgid "VERI*FACTU send state"
-msgstr ""
+msgstr "VERI*FACTU estado de envío"
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/verifactu_invoice_entry.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "VERI*FACTU sending"
-msgstr ""
+msgstr "VERI*FACTU enviando"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.invoice_verifactu_search
+#, fuzzy
 msgid "VERI*FACTU sent"
-msgstr ""
+msgstr "VERI*FACTU enviado"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_res_company__verifactu_start_date
+#, fuzzy
 msgid "VERI*FACTU start date"
-msgstr ""
+msgstr "VERI*FACTU data de inicio"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_bank_statement_line__verifactu_tax_key
@@ -1636,99 +1901,110 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_account_payment__verifactu_tax_key
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_mixin__verifactu_tax_key
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_registration_key__verifactu_tax_key
+#, fuzzy
 msgid "VERI*FACTU tax key"
-msgstr ""
+msgstr "VERI*FACTU clave de imposto"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_res_company__verifactu_test
+#, fuzzy
 msgid "VERI*FACTU test environment?"
-msgstr ""
+msgstr "VERI*FACTU contorno de probas?"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.verifactu_tax_agency_form_view
+#, fuzzy
 msgid "Validar QR"
-msgstr ""
+msgstr "Validar QR"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_developer__version
+#, fuzzy
 msgid "Version"
-msgstr ""
+msgstr "Versión"
 
 #. module: l10n_es_verifactu_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_verifactu_oca.verifactu_tax_agency_form_view
+#, fuzzy
 msgid "WSDL"
-msgstr ""
+msgstr "WSDL"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_chaining__website_message_ids
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_developer__website_message_ids
 #: model:ir.model.fields,field_description:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__website_message_ids
+#, fuzzy
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensaxes do sitio web"
 
 #. module: l10n_es_verifactu_oca
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_chaining__website_message_ids
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_developer__website_message_ids
 #: model:ir.model.fields,help:l10n_es_verifactu_oca.field_verifactu_invoice_entry_response__website_message_ids
+#, fuzzy
 msgid "Website communication history"
-msgstr ""
+msgstr "Historial de comunicación do sitio web"
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/account_move.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "You can not cancel invoices sent to VERI*FACTU."
-msgstr ""
+msgstr "Non pode cancelar facturas enviadas a VERI*FACTU."
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/account_move.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "You can not set to draft invoices sent to VERI*FACTU."
-msgstr ""
+msgstr "Non pode pór en borrador facturas enviadas a VERI*FACTU."
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/account_journal.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "You can't have a sale journal with VERI*FACTU enabled and not restricted "
 "hash modification."
 msgstr ""
+"Non pode ter un diario de vendas co VERI*FACTU activado e sen restrinxir a "
+"modificación da pegada dixital."
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/verifactu_mixin.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "You cannot change the %s of document already registered at VERI*FACTU. You "
 "must cancel the document and create a new one with the correct value."
 msgstr ""
+"Non pode cambiar o %s do documento xa rexistrado en VERI*FACTU. Debe "
+"cancelar o documento e crear un novo co valor correcto."
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/verifactu_mixin.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Your company is not registered in Spain."
-msgstr ""
+msgstr "A súa empresa non está rexistrada en España."
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/account_move.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "invoice date"
-msgstr ""
+msgstr "data da factura"
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/account_move.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "invoice number"
-msgstr ""
+msgstr "número da factura"
 
 #. module: l10n_es_verifactu_oca
 #. odoo-python
 #: code:addons/l10n_es_verifactu_oca/models/account_move.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "third-party number"
-msgstr ""
+msgstr "número de factura de terceiros"
