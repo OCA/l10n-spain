@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 16:31+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,17 +14,19 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model,name:l10n_es_atc_mod420.model_l10n_es_atc_mod420_report
+#, fuzzy
 msgid "ATC 420 Report"
-msgstr ""
+msgstr "Informe ATC 420"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__move_id
+#, fuzzy
 msgid "Account entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__message_needaction
@@ -53,15 +55,19 @@ msgstr "Ícono de tipo de actividade"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__allow_posting
+#, fuzzy
 msgid "Allow posting"
-msgstr ""
+msgstr "Permitir publicar"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,help:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__regularizacion_cuotas
+#, fuzzy
 msgid ""
 "Amount corresponding to the quotas supported that could not be deducted and "
 "from which it is a debtor to the Treasury Public"
 msgstr ""
+"Importe correspondente ás cotas soportadas que non puideron ser deducidas e "
+"das que é debedeor coa Facenda Pública"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__message_attachment_count
@@ -76,18 +82,21 @@ msgstr "Conta Bancaria"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,help:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__casilla_23
+#, fuzzy
 msgid "Basis of the fee in the passenger regime made by the subject passive"
-msgstr ""
+msgstr "Base da taxa en réxime de pasaxeiros realizada polo suxeito pasivo"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__calculation_date
+#, fuzzy
 msgid "Calculation Date"
-msgstr ""
+msgstr "Data de cálculo"
 
 #. module: l10n_es_atc_mod420
 #: model_terms:ir.ui.view,arch_db:l10n_es_atc_mod420.view_l10n_es_atc_mod420_report_form
+#, fuzzy
 msgid "Carátula Sobre"
-msgstr ""
+msgstr "Cuberta do sobre"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__company_id
@@ -96,23 +105,27 @@ msgstr "Empresa"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,help:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__partner_bank_id
+#, fuzzy
 msgid "Company bank account used for the presentation"
-msgstr ""
+msgstr "Conta bancaria da empresa usada para a presentación"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__contact_email
+#, fuzzy
 msgid "Contact Email"
-msgstr ""
+msgstr "Correo electrónico de contacto"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__counterpart_account_id
+#, fuzzy
 msgid "Counterpart account"
-msgstr ""
+msgstr "Conta de contrapartida"
 
 #. module: l10n_es_atc_mod420
 #: model_terms:ir.actions.act_window,help:l10n_es_atc_mod420.action_l10n_es_atc_mod420_report
+#, fuzzy
 msgid "Crear y consultar declaraciones del modelo ATC 420"
-msgstr ""
+msgstr "Crear e consultar declaracións do modelo ATC 420"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__create_uid
@@ -131,10 +144,13 @@ msgstr "Moeda"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,help:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__diferencia
+#, fuzzy
 msgid ""
 "Difference between the amounts of boxes 25-40, either its import positive or"
 " negative"
 msgstr ""
+"Diferenza entre os importes das casillas 25 a 40, xa sexa a súa importación "
+"positiva ou negativa"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__display_name
@@ -148,18 +164,21 @@ msgstr "Data de finalización"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__error_count
+#, fuzzy
 msgid "Error Count"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__export_config_id
+#, fuzzy
 msgid "Export config"
-msgstr ""
+msgstr "Exportar configuración"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,help:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__casilla_24
+#, fuzzy
 msgid "Fee in the passenger regime made by the taxpayer"
-msgstr ""
+msgstr "Taxa en réxime de pasaxeiros efectuada polo contribuínte"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__message_follower_ids
@@ -183,8 +202,9 @@ msgstr "Nome completo"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__has_message
+#, fuzzy
 msgid "Has Message"
-msgstr ""
+msgstr "Ten unha mensaxe"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__id
@@ -223,13 +243,15 @@ msgstr "Diario"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,help:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__journal_id
+#, fuzzy
 msgid "Journal in which post the move."
-msgstr ""
+msgstr "Diario no que se publica o movemento."
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__representative_vat
+#, fuzzy
 msgid "L.R. VAT number"
-msgstr ""
+msgstr "NIF do representante legal"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report____last_update
@@ -248,8 +270,9 @@ msgstr "Actualizado o"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,help:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__representative_vat
+#, fuzzy
 msgid "Legal Representative VAT number."
-msgstr ""
+msgstr "NIF do representante legal."
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__message_main_attachment_id
@@ -268,24 +291,28 @@ msgstr "Mensaxes"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__number
+#, fuzzy
 msgid "Model number"
-msgstr ""
+msgstr "Número de modelo"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.ui.menu,name:l10n_es_atc_mod420.menu_atc_mod420_report
+#, fuzzy
 msgid "Modelo 420"
-msgstr ""
+msgstr "Modelo 420"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.actions.act_window,name:l10n_es_atc_mod420.action_l10n_es_atc_mod420_report
 #: model_terms:ir.ui.view,arch_db:l10n_es_atc_mod420.view_l10n_es_atc_mod420_report_tree
+#, fuzzy
 msgid "Modelo ATC 420"
-msgstr ""
+msgstr "Modelo ATC 420"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,help:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__contact_name
+#, fuzzy
 msgid "Must have name and surname."
-msgstr ""
+msgstr "Debe ter nome e apelidos."
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__my_activity_date_deadline
@@ -311,9 +338,9 @@ msgstr "Seguinte tipo de actividade"
 #. odoo-python
 #: code:addons/l10n_es_atc_mod420/models/mod420.py:0
 #: model:ir.model.fields.selection,name:l10n_es_atc_mod420.selection__l10n_es_atc_mod420_report__result_type__n
-#, python-format
+#, fuzzy, python-format
 msgid "No activity/Zero result"
-msgstr ""
+msgstr "Sen actividade/Resultado cero"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__message_needaction_counter
@@ -327,8 +354,9 @@ msgstr "Número de erros"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,help:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__message_needaction_counter
+#, fuzzy
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensaxes que requiren unha acción"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,help:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__message_has_error_counter
@@ -343,8 +371,9 @@ msgstr "Socio"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__period_type
+#, fuzzy
 msgid "Period Type"
-msgstr ""
+msgstr "Tipo de período"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__contact_phone
@@ -353,39 +382,51 @@ msgstr "Teléfono"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__previous_number
+#, fuzzy
 msgid "Previous declaration number"
-msgstr ""
+msgstr "Número de declaración anterior"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,help:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__casilla_36
+#, fuzzy
 msgid ""
 "Quota of taxpayers covered by the special regime of the agriculture, "
 "Livestock and fishing"
 msgstr ""
+"Cota de contribuíntes acollidos ao réxime especial da Agricultura, Gandería "
+"e Pesca"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,help:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__casilla_37
+#, fuzzy
 msgid ""
 "Quota with positive or negative sign, of the regularization of the quotas "
 "supported by the acquisition or import of goods of investment"
 msgstr ""
+"Cota con signo positivo ou negativo, da regularización das cotas soportadas "
+"pola adquisición ou importación de bens de investimento"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,help:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__casilla_39
+#, fuzzy
 msgid "Quotas for application of the final percentage of pro rata"
-msgstr ""
+msgstr "Continxentes para a aplicación da porcentaxe final de rateo"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,help:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__casilla_38
+#, fuzzy
 msgid ""
 "Quotas supported by the acquisition or importation of goods or services "
 "before the start of business activities or professionals"
 msgstr ""
+"Continxentes soportados pola adquisición ou importación de bens ou servizos "
+"antes do inicio de actividades empresariais ou profesionais"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__name
+#, fuzzy
 msgid "Report identifier"
-msgstr ""
+msgstr "Identificador do informe"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__activity_user_id
@@ -394,8 +435,9 @@ msgstr "Usuario responsable"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__result_type
+#, fuzzy
 msgid "Result type"
-msgstr ""
+msgstr "Tipo de resultado"
 
 #. module: l10n_es_atc_mod420
 #: model_terms:ir.ui.view,arch_db:l10n_es_atc_mod420.view_l10n_es_atc_mod420_report_form
@@ -405,16 +447,16 @@ msgstr "Resultado"
 #. module: l10n_es_atc_mod420
 #. odoo-python
 #: code:addons/l10n_es_atc_mod420/models/mod420.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Select an account for making the charge"
-msgstr ""
+msgstr "Seleccione unha conta bancaria para realizar o cargo"
 
 #. module: l10n_es_atc_mod420
 #. odoo-python
 #: code:addons/l10n_es_atc_mod420/models/mod420.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Select an account for receiving the money"
-msgstr ""
+msgstr "Seleccione unha conta bancaria para recibir o diñeiro"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__date_start
@@ -428,8 +470,9 @@ msgstr "Estado"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__statement_type
+#, fuzzy
 msgid "Statement Type"
-msgstr ""
+msgstr "Tipo de declaración"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,help:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__activity_state
@@ -451,58 +494,67 @@ msgstr "Tipo Soporte"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__tax_agency_ids
+#, fuzzy
 msgid "Tax Agency"
-msgstr ""
+msgstr "Axencia Tributaria"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__tax_line_ids
+#, fuzzy
 msgid "Tax lines"
-msgstr ""
+msgstr "Liñas de impostos"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,help:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__cuotas_compensar
+#, fuzzy
 msgid ""
 "The installments in favor of the taxpayer from previous periods pending "
 "compensation "
 msgstr ""
+"As cotas a favor do contribuínte de períodos anteriores pendentes de "
+"indemnización "
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,help:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__counterpart_account_id
+#, fuzzy
 msgid ""
 "This account will be the counterpart for all the journal items that are "
 "regularized when posting the report."
 msgstr ""
+"Esta conta será a contrapartida de todos os apuntes do diario que se "
+"regularizan ao publicar o informe."
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,help:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__a_deducir
+#, fuzzy
 msgid ""
 "This box will only be completed in the event of complementary self-"
 "assessment"
-msgstr ""
+msgstr "Esta casilla só se completará en caso de autoliquidación complementaria"
 
 #. module: l10n_es_atc_mod420
 #. odoo-python
 #: code:addons/l10n_es_atc_mod420/models/mod420.py:0
 #: model:ir.model.fields.selection,name:l10n_es_atc_mod420.selection__l10n_es_atc_mod420_report__result_type__c
-#, python-format
+#, fuzzy, python-format
 msgid "To compensate"
-msgstr ""
+msgstr "Solicitude de compensación"
 
 #. module: l10n_es_atc_mod420
 #. odoo-python
 #: code:addons/l10n_es_atc_mod420/models/mod420.py:0
 #: model:ir.model.fields.selection,name:l10n_es_atc_mod420.selection__l10n_es_atc_mod420_report__result_type__i
-#, python-format
+#, fuzzy, python-format
 msgid "To enter"
-msgstr ""
+msgstr "A ingresar"
 
 #. module: l10n_es_atc_mod420
 #. odoo-python
 #: code:addons/l10n_es_atc_mod420/models/mod420.py:0
 #: model:ir.model.fields.selection,name:l10n_es_atc_mod420.selection__l10n_es_atc_mod420_report__result_type__d
-#, python-format
+#, fuzzy, python-format
 msgid "To return"
-msgstr ""
+msgstr "Negativa"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,help:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__activity_exception_decoration
@@ -516,8 +568,9 @@ msgstr "Número de IVE"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__valued_tax_line_ids
+#, fuzzy
 msgid "Valued tax lines"
-msgstr ""
+msgstr "Liñas de impostos con valores"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__website_message_ids
@@ -536,65 +589,78 @@ msgstr "Ano"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__casilla_23
+#, fuzzy
 msgid "[23] Traveler Base"
-msgstr ""
+msgstr "[23] Base de viaxeiros"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__casilla_24
+#, fuzzy
 msgid "[24] Traveler Fees"
-msgstr ""
+msgstr "[24] Tarifas de viaxeiro"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__total_devengado
+#, fuzzy
 msgid "[25] Total accrued installments"
-msgstr ""
+msgstr "[25] Total de cotas acumuladas"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__casilla_36
+#, fuzzy
 msgid "[36] Livestock and fishing quotas"
-msgstr ""
+msgstr "[36] Cotas gandeiras e pesqueiras."
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__casilla_37
+#, fuzzy
 msgid "[37] Quotas Investment goods"
-msgstr ""
+msgstr "[37] Continxentes de bens de investimento"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__casilla_38
+#, fuzzy
 msgid "[38] Fee Before activity start"
-msgstr ""
+msgstr "[38] Tarifa antes do inicio da actividade"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__casilla_39
+#, fuzzy
 msgid "[39] Pro rata fee"
-msgstr ""
+msgstr "[39] Taxa rateada."
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__total_deducir
+#, fuzzy
 msgid "[40] Total deductible installments"
-msgstr ""
+msgstr "[40] Total de cotas deducibles"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__diferencia
+#, fuzzy
 msgid "[41] Difference"
-msgstr ""
+msgstr "[41] Diferenza"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__regularizacion_cuotas
+#, fuzzy
 msgid "[42] Regularization of quotas"
-msgstr ""
+msgstr "[42] Regularización das cotas."
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__cuotas_compensar
+#, fuzzy
 msgid "[43] quotas to compensate"
-msgstr ""
+msgstr "[43] Cotas de compensación"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__a_deducir
+#, fuzzy
 msgid "[44] To deduct"
-msgstr ""
+msgstr "[44] Para deducir"
 
 #. module: l10n_es_atc_mod420
 #: model:ir.model.fields,field_description:l10n_es_atc_mod420.field_l10n_es_atc_mod420_report__resultado_autoliquidacion
+#, fuzzy
 msgid "[45] Self-assessment result"
-msgstr ""
+msgstr "[45] Resultado da autoavaliación"
