@@ -9,44 +9,50 @@ msgstr ""
 "Project-Id-Version: l10n-spain (8.0)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2016-08-26 16:03+0000\n"
-"PO-Revision-Date: 2016-08-21 12:03+0000\n"
-"Last-Translator: OCA Transbot <transbot@odoo-community.org>\n"
+"PO-Revision-Date: 2026-12-14 17:47+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (http://www.transifex.com/oca/OCA-l10n-spain-8-0/"
 "language/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: payment_redsys
 #. odoo-python
 #: code:addons/payment_redsys/models/payment_transaction.py:0
+#, fuzzy
 msgid "; multiple order found"
-msgstr ""
+msgstr "; atopado pedido múltiple"
 
 #. module: payment_redsys
 #. odoo-python
 #: code:addons/payment_redsys/models/payment_transaction.py:0
+#, fuzzy
 msgid "; no order found"
-msgstr ""
+msgstr "; pedido non atopado"
 
 #. module: payment_redsys
 #: model:ir.model.fields.selection,name:payment_redsys.selection__payment_provider__redsys_merchant_lang__005
+#, fuzzy
 msgid "Alemán"
-msgstr ""
+msgstr "Alemán"
 
 #. module: payment_redsys
 #. odoo-python
 #: code:addons/payment_redsys/models/payment_transaction.py:0
+#, fuzzy
 msgid "Bank Error: %(status_code)s (%(error_code)s)"
-msgstr ""
+msgstr "Erro bancario: %(status_code)s (%(error_code)s)"
 
 #. module: payment_redsys
 #: model:ir.model.fields.selection,name:payment_redsys.selection__payment_provider__redsys_pay_method__z
 #: model:payment.method,name:payment_redsys.payment_method_cc_bizum
+#, fuzzy
 msgid "Bizum"
-msgstr ""
+msgstr "Bizum"
 
 #. module: payment_redsys
 #: model:ir.model.fields.selection,name:payment_redsys.selection__payment_provider__redsys_merchant_lang__001
@@ -55,13 +61,15 @@ msgstr "Castelán"
 
 #. module: payment_redsys
 #: model:ir.model.fields.selection,name:payment_redsys.selection__payment_provider__redsys_merchant_lang__003
+#, fuzzy
 msgid "Catalán"
-msgstr ""
+msgstr "Catalán"
 
 #. module: payment_redsys
 #: model:ir.model.fields,field_description:payment_redsys.field_payment_provider__code
+#, fuzzy
 msgid "Code"
-msgstr ""
+msgstr "Código"
 
 #. module: payment_redsys
 #: model:ir.model.fields.selection,name:payment_redsys.selection__payment_provider__redsys_pay_method__d
@@ -71,43 +79,51 @@ msgstr "Domiciliación"
 #. module: payment_redsys
 #. odoo-python
 #: code:addons/payment_redsys/models/payment_transaction.py:0
+#, fuzzy
 msgid "Error: %(status_code)s (%(error_code)s)"
-msgstr ""
+msgstr "Erro: %(status_code)s (%(error_code)s)"
 
 #. module: payment_redsys
 #: model:ir.model.fields.selection,name:payment_redsys.selection__payment_provider__redsys_merchant_lang__013
+#, fuzzy
 msgid "Euskera"
-msgstr ""
+msgstr "Éuscaro"
 
 #. module: payment_redsys
 #: model:ir.model.fields.selection,name:payment_redsys.selection__payment_provider__redsys_merchant_lang__004
+#, fuzzy
 msgid "Francés"
-msgstr ""
+msgstr "Francés"
 
 #. module: payment_redsys
 #: model:ir.model.fields.selection,name:payment_redsys.selection__payment_provider__redsys_merchant_lang__012
+#, fuzzy
 msgid "Gallego"
-msgstr ""
+msgstr "Galego"
 
 #. module: payment_redsys
 #: model:ir.model.fields.selection,name:payment_redsys.selection__payment_provider__redsys_signature_version__hmac_sha256_v1
+#, fuzzy
 msgid "HMAC SHA256 V1"
-msgstr ""
+msgstr "HMAC SHA256 V1"
 
 #. module: payment_redsys
 #: model:ir.model.fields.selection,name:payment_redsys.selection__payment_provider__redsys_merchant_lang__006
+#, fuzzy
 msgid "Holandés"
-msgstr ""
+msgstr "Holandés"
 
 #. module: payment_redsys
 #: model:ir.model.fields.selection,name:payment_redsys.selection__payment_provider__redsys_merchant_lang__002
+#, fuzzy
 msgid "Inglés"
-msgstr ""
+msgstr "Inglés"
 
 #. module: payment_redsys
 #: model:ir.model.fields.selection,name:payment_redsys.selection__payment_provider__redsys_merchant_lang__007
+#, fuzzy
 msgid "Italiano"
-msgstr ""
+msgstr "Italiano"
 
 #. module: payment_redsys
 #: model:ir.model.fields,field_description:payment_redsys.field_payment_provider__redsys_merchant_lang
@@ -152,8 +168,9 @@ msgstr "Método de pagamento"
 
 #. module: payment_redsys
 #: model:ir.model,name:payment_redsys.model_payment_provider
+#, fuzzy
 msgid "Payment Provider"
-msgstr ""
+msgstr "Provedor de pagamento"
 
 #. module: payment_redsys
 #: model:ir.model,name:payment_redsys.model_payment_transaction
@@ -162,13 +179,15 @@ msgstr "Transación de pagamento"
 
 #. module: payment_redsys
 #: model:ir.model.fields.selection,name:payment_redsys.selection__payment_provider__redsys_merchant_lang__011
+#, fuzzy
 msgid "Polaco"
-msgstr ""
+msgstr "Polaco"
 
 #. module: payment_redsys
 #: model:ir.model.fields.selection,name:payment_redsys.selection__payment_provider__redsys_merchant_lang__009
+#, fuzzy
 msgid "Portugués"
-msgstr ""
+msgstr "Portugués"
 
 #. module: payment_redsys
 #: model:ir.model.fields,field_description:payment_redsys.field_payment_provider__redsys_merchant_description
@@ -178,51 +197,63 @@ msgstr "Descrición do produto"
 #. module: payment_redsys
 #: model:ir.model.fields.selection,name:payment_redsys.selection__payment_provider__code__redsys
 #: model:payment.provider,name:payment_redsys.payment_provider_redsys
+#, fuzzy
 msgid "Redsys"
-msgstr ""
+msgstr "Redsys"
 
 #. module: payment_redsys
 #: model:ir.model.fields,field_description:payment_redsys.field_payment_provider__redsys_currency
+#, fuzzy
 msgid "Redsys Currency"
-msgstr ""
+msgstr "Moeda - Redsys"
 
 #. module: payment_redsys
 #: model:ir.model.fields,field_description:payment_redsys.field_payment_provider__redsys_secret_key
+#, fuzzy
 msgid "Redsys Secret Key"
-msgstr ""
+msgstr "Clave secreta - Redsys"
 
 #. module: payment_redsys
 #: model:ir.model.fields,field_description:payment_redsys.field_payment_provider__redsys_signature_version
+#, fuzzy
 msgid "Redsys Signature Version"
-msgstr ""
+msgstr "Versión de Redsys da sinatura"
 
 #. module: payment_redsys
 #. odoo-python
 #: code:addons/payment_redsys/models/payment_transaction.py:0
+#, fuzzy
 msgid "Redsys: feedback error: %(status_code)s (%(error_code)s)"
-msgstr ""
+msgstr "Redsys: erro de resposta: %(status_code)s (%(error_code)s)"
 
 #. module: payment_redsys
 #. odoo-python
 #: code:addons/payment_redsys/models/payment_transaction.py:0
+#, fuzzy
 msgid ""
 "Redsys: invalid shasign, received %(shasign)s, computed,\n"
 "for data %(data)s"
 msgstr ""
+"Redsys: sinatura SHA non válida, recibida %(shasign)s, calculada,\n"
+"para os datos %(data)s"
 
 #. module: payment_redsys
 #. odoo-python
 #: code:addons/payment_redsys/models/payment_transaction.py:0
+#, fuzzy
 msgid "Redsys: received data for reference %(reference)s"
-msgstr ""
+msgstr "Redsys: datos recibidos para a referencia %(reference)s"
 
 #. module: payment_redsys
 #. odoo-python
 #: code:addons/payment_redsys/models/payment_transaction.py:0
+#, fuzzy
 msgid ""
 "Redsys: received data with missing reference %(reference)s or pay_id "
 "%(pay_id)s or shashign %(shasign)s"
 msgstr ""
+"Redsys: recibíronse datos aos que lles falta a referencia %(reference)s, o "
+"pay_id %(pay_id)s ou a sinatura SHA %(shasign)s"
 
 #. module: payment_redsys
 #: model_terms:ir.ui.view,arch_db:payment_redsys.provider_form_redsys
@@ -231,8 +262,9 @@ msgstr "Chave secreta"
 
 #. module: payment_redsys
 #: model:ir.model.fields.selection,name:payment_redsys.selection__payment_provider__redsys_merchant_lang__008
+#, fuzzy
 msgid "Sueco"
-msgstr ""
+msgstr "Sueco"
 
 #. module: payment_redsys
 #: model:ir.model.fields,field_description:payment_redsys.field_payment_provider__redsys_terminal
@@ -241,8 +273,9 @@ msgstr "Terminal"
 
 #. module: payment_redsys
 #: model:ir.model.fields,help:payment_redsys.field_payment_provider__code
+#, fuzzy
 msgid "The technical code of this payment provider."
-msgstr ""
+msgstr "O código técnico deste provedor de pagamento."
 
 #. module: payment_redsys
 #: model:ir.model.fields,field_description:payment_redsys.field_payment_transaction__redsys_txnid
@@ -256,36 +289,45 @@ msgstr "Tipo de transacción"
 
 #. module: payment_redsys
 #: model:ir.model.fields.selection,name:payment_redsys.selection__payment_provider__redsys_merchant_lang__010
+#, fuzzy
 msgid "Valenciano"
-msgstr ""
+msgstr "Valenciano"
 
 #. module: payment_redsys
 #: model_terms:payment.provider,pre_msg:payment_redsys.payment_provider_redsys
+#, fuzzy
 msgid ""
 "You will be redirected to the Redsys payment gateway after clicking on the "
 "payment button."
 msgstr ""
+"Despois de facer clic no botón de pagamento será redirixido á pasarela de "
+"pagamento de Redsys."
 
 #. module: payment_redsys
 #: model_terms:payment.provider,auth_msg:payment_redsys.payment_provider_redsys
+#, fuzzy
 msgid "Your payment has been authorized."
-msgstr ""
+msgstr "O seu pagamento foi autorizado."
 
 #. module: payment_redsys
 #: model_terms:payment.provider,cancel_msg:payment_redsys.payment_provider_redsys
+#, fuzzy
 msgid "Your payment has been cancelled."
-msgstr ""
+msgstr "O seu pagamento foi cancelado."
 
 #. module: payment_redsys
 #: model_terms:payment.provider,pending_msg:payment_redsys.payment_provider_redsys
+#, fuzzy
 msgid ""
 "Your payment has been successfully processed but is waiting for approval."
 msgstr ""
+"O seu pagamento foi procesado con éxito pero está á espera da súa aprobación."
 
 #. module: payment_redsys
 #: model_terms:payment.provider,done_msg:payment_redsys.payment_provider_redsys
+#, fuzzy
 msgid "Your payment has been successfully processed."
-msgstr ""
+msgstr "O seu pagamento foi procesado con éxito."
 
 #~ msgid "Currency"
 #~ msgstr "Moeda"
