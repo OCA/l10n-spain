@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 16:30+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_es_aeat_mod303_vat_prorate
 #: model:ir.model,name:l10n_es_aeat_mod303_vat_prorate.model_l10n_es_aeat_mod303_report
@@ -28,13 +28,17 @@ msgstr "Porcentaxe definitiva de prorrata"
 
 #. module: l10n_es_aeat_mod303_vat_prorate
 #: model:ir.model.fields,help:l10n_es_aeat_mod303_vat_prorate.field_l10n_es_aeat_mod303_report__with_vat_prorate
+#, fuzzy
 msgid "If this option is enabled, all invoice lines with VAT will be prorated"
 msgstr ""
+"Se esta opción está activada, aplicarase a prorrata ás liñas de facturas con "
+"IVE"
 
 #. module: l10n_es_aeat_mod303_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303_vat_prorate.field_l10n_es_aeat_mod303_report__prorate_id
+#, fuzzy
 msgid "Prorate"
-msgstr ""
+msgstr "Prorrata"
 
 #. module: l10n_es_aeat_mod303_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303_vat_prorate.field_l10n_es_aeat_mod303_report__prorate_account_id
@@ -72,9 +76,9 @@ msgstr ""
 #. module: l10n_es_aeat_mod303_vat_prorate
 #. odoo-python
 #: code:addons/l10n_es_aeat_mod303_vat_prorate/models/mod303.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "VAT prorate percent must be between 0.00 and 100"
-msgstr ""
+msgstr "A porcentaxe de prorrata do IVE debe estar entre 0,00 e 100"
 
 #. module: l10n_es_aeat_mod303_vat_prorate
 #. odoo-python
@@ -85,13 +89,15 @@ msgstr "Regularización de prorrata de IVE"
 
 #. module: l10n_es_aeat_mod303_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303_vat_prorate.field_l10n_es_aeat_mod303_report__with_special_vat_prorate
+#, fuzzy
 msgid "With Special Vat Prorate"
-msgstr ""
+msgstr "Con prorrata especial de IVE"
 
 #. module: l10n_es_aeat_mod303_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303_vat_prorate.field_l10n_es_aeat_mod303_report__with_vat_prorate
+#, fuzzy
 msgid "With VAT Prorate"
-msgstr ""
+msgstr "Con prorrata de IVE"
 
 #. module: l10n_es_aeat_mod303_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod303_vat_prorate.field_l10n_es_aeat_mod303_report__casilla_44
