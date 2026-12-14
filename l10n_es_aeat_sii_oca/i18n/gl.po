@@ -10,86 +10,100 @@ msgstr ""
 "Project-Id-Version: Odoo Server 11.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2018-01-25 16:07+0000\n"
-"PO-Revision-Date: 2018-01-25 16:07+0000\n"
-"Last-Translator: Alberte Moço, 2018\n"
+"PO-Revision-Date: 2026-12-14 17:47+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.view_company_sii_form
+#, fuzzy
 msgid "AEAT SII Configuration"
-msgstr ""
+msgstr "Configuración AEAT SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__aeat_send_error
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_sii_mixin__aeat_send_error
+#, fuzzy
 msgid "AEAT Send Error"
-msgstr ""
+msgstr "Erro de envío AEAT"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__aeat_content_sent
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_sii_mixin__aeat_content_sent
+#, fuzzy
 msgid "AEAT last content sent"
-msgstr ""
+msgstr "Último contido enviado AEAT"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__aeat_header_sent
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_sii_mixin__aeat_header_sent
+#, fuzzy
 msgid "AEAT last header sent"
-msgstr ""
+msgstr "Última cabeceira enviada AEAT"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_bank_statement_line__aeat_state
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__aeat_state
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_sii_mixin__aeat_state
+#, fuzzy
 msgid "AEAT send state"
-msgstr ""
+msgstr "Estado de envío AEAT"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model,name:l10n_es_aeat_sii_oca.model_account_chart_template
+#, fuzzy
 msgid "Account Chart Template"
-msgstr ""
+msgstr "Modelo de plan de contas"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model,name:l10n_es_aeat_sii_oca.model_account_move_reversal
+#, fuzzy
 msgid "Account Move Reversal"
-msgstr ""
+msgstr "Reversión de movemento de conta"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.invoice_sii_form
+#, fuzzy
 msgid "Account registration date"
-msgstr ""
+msgstr "Data de rexistro contable"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_bank_statement_line__sii_registration_key_additional2
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__sii_registration_key_additional2
+#, fuzzy
 msgid "Additional 2 SII registration key"
-msgstr ""
+msgstr "Clave de rexistro adicional 2 SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_bank_statement_line__sii_registration_key_additional1
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__sii_registration_key_additional1
+#, fuzzy
 msgid "Additional SII registration key"
-msgstr ""
+msgstr "Clave de rexistro adicional SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.invoice_sii_form
+#, fuzzy
 msgid "Additional registration key 1"
-msgstr ""
+msgstr "Clave de rexistro adicional 1"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.invoice_sii_form
+#, fuzzy
 msgid "Additional registration key 2"
-msgstr ""
+msgstr "Clave de rexistro adicional 2"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model,name:l10n_es_aeat_sii_oca.model_aeat_sii_mapping_registration_keys
+#, fuzzy
 msgid "Aeat SII Invoice Registration Keys"
-msgstr ""
+msgstr "Claves de rexistro de facturas AEAT SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.actions.act_window,name:l10n_es_aeat_sii_oca.action_aeat_sii_mapping
@@ -97,89 +111,110 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_sii_map_lines__sii_map_id
 #: model:ir.ui.menu,name:l10n_es_aeat_sii_oca.menu_aeat_sii_map
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.aeat_sii_map_view_form
+#, fuzzy
 msgid "Aeat SII Map"
-msgstr ""
+msgstr "SII - Mapeamento de impostos"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model,name:l10n_es_aeat_sii_oca.model_aeat_sii_map_lines
+#, fuzzy
 msgid "Aeat SII Map Lines"
-msgstr ""
+msgstr "SII - Liñas de mapeamento"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.actions.act_window,name:l10n_es_aeat_sii_oca.action_aeat_sii_mapping_registration_keys
 #: model:ir.ui.menu,name:l10n_es_aeat_sii_oca.menu_aeat_sii_mapping_registration_keys
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.aeat_sii_mapping_registration_keys_view_search
+#, fuzzy
 msgid "Aeat SII Registration Keys"
-msgstr ""
+msgstr "SII - Táboa de claves"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model,name:l10n_es_aeat_sii_oca.model_aeat_tax_agency
+#, fuzzy
 msgid "Aeat Tax Agency"
-msgstr ""
+msgstr "Axencia Tributaria AEAT"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.view_account_invoice_sii_filter
+#, fuzzy
 msgid "Already sent but with local changes not sent yet"
-msgstr ""
+msgstr "Enviada previamente ao SII pero con cambios locais non enviados"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.view_account_invoice_sii_filter
+#, fuzzy
 msgid "Already sent to SII. It includes cancelled invoices"
-msgstr ""
+msgstr "Xa enviadas ao SII. Inclúe facturas anuladas"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_res_company__sii_header_customer
+#, fuzzy
 msgid ""
 "An optional header description for customer invoices. Applied on all the SII "
 "description methods"
 msgstr ""
+"Cabeceira de descrición opcional para facturas de cliente. Aplícase a todos "
+"os métodos de descrición do SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_res_company__sii_header_supplier
+#, fuzzy
 msgid ""
 "An optional header description for supplier invoices. Applied on all the SII "
 "description methods"
 msgstr ""
+"Cabeceira de descrición opcional para facturas de provedor. Aplícase a todos "
+"os métodos de descrición do SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__account_move__sii_refund_specific_invoice_type__r3
+#, fuzzy
 msgid "Art. 80 Four LIVA - Bad debt (R3)"
-msgstr ""
+msgstr "Art. 80 Catro LIVA - Débeda incobrable (R3)"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__account_move__sii_refund_specific_invoice_type__r2
+#, fuzzy
 msgid "Art. 80 Three LIVA - Bankruptcy (R2)"
-msgstr ""
+msgstr "Art. 80 Tres LIVA - Concurso de acredores (R2)"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__res_company__send_mode__fixed
+#, fuzzy
 msgid "At fixed time"
-msgstr ""
+msgstr "A unha hora fixa"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__res_company__sii_description_method__auto
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__res_company__sii_method__auto
+#, fuzzy
 msgid "Automatic"
-msgstr ""
+msgstr "Automático"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_res_company__sii_method
+#, fuzzy
 msgid ""
 "By default, the invoice is sent/queued in validation process. With manual "
 "method, there's a button to send the invoice."
 msgstr ""
+"De forma predeterminada, a factura envíase/pón na cola durante o proceso de "
+"validación. Co método manual, disponse dun botón para enviar a factura."
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__account_move__sii_refund_type__i
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__pos_order__sii_refund_type__i
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__sii_mixin__sii_refund_type__i
+#, fuzzy
 msgid "By differences"
-msgstr ""
+msgstr "Por diferenzas"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.invoice_sii_form
+#, fuzzy
 msgid "CSV"
-msgstr ""
+msgstr "CSV"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.view_wizard_send_sii
@@ -197,31 +232,40 @@ msgstr "Cancelada"
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__account_move__aeat_state__cancelled_modified
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__pos_order__aeat_state__cancelled_modified
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__sii_mixin__aeat_state__cancelled_modified
+#, fuzzy
 msgid "Cancelled in SII but last modifications not sent"
-msgstr ""
+msgstr "Anulada no SII con modificacións pendentes de comunicar"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.view_account_invoice_sii_filter
+#, fuzzy
 msgid "Cancelled invoices at SII"
-msgstr ""
+msgstr "Facturas anuladas no SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_account_bank_statement_line__sii_lc_operation
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_account_move__sii_lc_operation
+#, fuzzy
 msgid ""
 "Check this mark if this invoice represents a complementary settlement for "
 "customs.\n"
 "The invoice number should start with LC, QZC, QRC, A01 or A02."
 msgstr ""
+"Marque esta casilla se esta factura representa unha liquidación "
+"complementaria para a aduana.\n"
+"O número de factura debe comezar por LC, QZC, QRC, A01 ou A02."
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_account_bank_statement_line__sii_macrodata
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_account_move__sii_macrodata
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_sii_mixin__sii_macrodata
+#, fuzzy
 msgid ""
 "Check to confirm that the document has an absolute amount greater o equal to "
 "100 000 000,00 euros."
 msgstr ""
+"Comprobe que o documento ten un importe absoluto superior ou igual a 100 000 "
+"000,00 euros."
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_sii_map_lines__code
@@ -231,8 +275,9 @@ msgstr "Código"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model,name:l10n_es_aeat_sii_oca.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_bank_statement_line__company_id
@@ -243,18 +288,21 @@ msgstr "Compañía"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_journal__company_sii_enabled
+#, fuzzy
 msgid "Company enable SII"
-msgstr ""
+msgstr "Empresa con SII habilitado"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model,name:l10n_es_aeat_sii_oca.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.invoice_sii_form
+#, fuzzy
 msgid "Content sent"
-msgstr ""
+msgstr "Contido enviado"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_sii_map__create_uid
@@ -274,55 +322,65 @@ msgstr "Creado o"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.view_company_sii_form
+#, fuzzy
 msgid "Cron Config"
-msgstr ""
+msgstr "Configurar Cron"
 
 #. module: l10n_es_aeat_sii_oca
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_oca/models/sii_mixin.py:0
+#, fuzzy
 msgid "Currently there's no support for multiple exempt causes."
-msgstr ""
+msgstr "Actualmente non hai soporte para múltiples causas de exención."
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_bank_statement_line__sii_lc_operation
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__sii_lc_operation
+#, fuzzy
 msgid "Customs - Complementary settlement"
-msgstr ""
+msgstr "Aduanas - Liquidación complementaria"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_sii_map__date_from
+#, fuzzy
 msgid "Date From"
-msgstr ""
+msgstr "Data desde"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_sii_map__date_to
+#, fuzzy
 msgid "Date To"
-msgstr ""
+msgstr "Data ata"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_fiscal_position__sii_registration_key_purchase
+#, fuzzy
 msgid "Default SII Registration Key for Purchases"
-msgstr ""
+msgstr "Clave de rexistro SII predeterminada para compras"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_fiscal_position__sii_registration_key_sale
+#, fuzzy
 msgid "Default SII Registration Key for Sales"
-msgstr ""
+msgstr "Clave de rexistro SII predeterminada para vendas"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_res_company__delay_time
+#, fuzzy
 msgid "Delay Time"
-msgstr ""
+msgstr "Tempo de retardo"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.invoice_sii_form
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Descrición"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.view_company_sii_form
+#, fuzzy
 msgid "Description config"
-msgstr ""
+msgstr "Configuración de descrición"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_sii_map__display_name
@@ -339,13 +397,15 @@ msgstr "Display Name"
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__sii_enabled
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_res_company__sii_enabled
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_sii_mixin__sii_enabled
+#, fuzzy
 msgid "Enable SII"
-msgstr ""
+msgstr "Activar SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__account_move__sii_refund_specific_invoice_type__r1
+#, fuzzy
 msgid "Error based on law and Art. 80 One and Two LIVA (R1)"
-msgstr ""
+msgstr "Erro fundado en dereito e Art. 80 Un e Dous LIVA (R1)"
 
 #. module: l10n_es_aeat_sii_oca
 #. odoo-python
@@ -361,35 +421,43 @@ msgstr "Exportar"
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_account_bank_statement_line__sii_refund_specific_invoice_type
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_account_move__sii_refund_specific_invoice_type
+#, fuzzy
 msgid ""
 "Fill this field when the refund are one of the specific cases of article 80 "
 "of LIVA for notifying to SII with the proper invoice type."
 msgstr ""
+"Encha este campo cando a rectificativa sexa un deses casos específicos do "
+"artigo 80 da LIVA para notificar ao SII co tipo de factura correcto."
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model,name:l10n_es_aeat_sii_oca.model_account_fiscal_position
+#, fuzzy
 msgid "Fiscal Position"
-msgstr ""
+msgstr "Posición fiscal"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__res_company__sii_description_method__fixed
+#, fuzzy
 msgid "Fixed"
-msgstr ""
+msgstr "Fixo"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.invoice_sii_form
+#, fuzzy
 msgid "General"
-msgstr ""
+msgstr "Xeral"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.aeat_sii_mapping_registration_keys_view_search
+#, fuzzy
 msgid "Group By..."
-msgstr ""
+msgstr "Agrupar por..."
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.invoice_sii_form
+#, fuzzy
 msgid "Header sent"
-msgstr ""
+msgstr "Cabeceira enviada"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_sii_map__id
@@ -401,93 +469,116 @@ msgstr "ID"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_res_company__sii_start_date
+#, fuzzy
 msgid ""
 "If this field is set, the sii won't be enabled on invoices with lower "
 "invoice date. If not set, the sii can be enabled on all invoice dates"
 msgstr ""
+"Se este campo está informado, o SII non se habilitará nas facturas cunha "
+"data de factura anterior. Se non está informado, o SII poderá habilitarse "
+"para facturas con calquera data"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_account_move__aeat_send_failed
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_sii_mixin__aeat_send_failed
+#, fuzzy
 msgid ""
 "Indicates that the last attempt to communicate this document to the SII has "
 "failed. See SII return for details"
 msgstr ""
+"Indica que fallou o último intento de comunicar este documento ao SII. "
+"Véxase a resposta do SII para máis detalles"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_account_bank_statement_line__sii_account_registration_date
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_account_move__sii_account_registration_date
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_sii_mixin__sii_account_registration_date
+#, fuzzy
 msgid ""
 "Indicates the account registration date set at the SII, which must be the "
 "date when the document is recorded in the system and is independent of the "
 "date of the accounting entry of the document"
 msgstr ""
+"Indica a data de rexistro contable fixada no SII, que debe ser a data en que "
+"o documento se rexistra no sistema e é independente da data do asento "
+"contable do documento"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_account_bank_statement_line__aeat_state
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_account_move__aeat_state
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_sii_mixin__aeat_state
+#, fuzzy
 msgid ""
 "Indicates the state of this document in relation with the presentation at "
 "the AEAT"
-msgstr ""
+msgstr "Indica o estado deste documento en relación coa presentación á AEAT"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.invoice_sii_form
+#, fuzzy
 msgid "Information"
-msgstr ""
+msgstr "Información"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__account_fiscal_position__sii_partner_identification_type__2
+#, fuzzy
 msgid "Intracom"
-msgstr ""
+msgstr "Intracomunitario"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_wizard_send_sii__account_move_ids
+#, fuzzy
 msgid "Invoices"
-msgstr ""
+msgstr "Facturas"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.account_journal_dashboard_kanban_view
+#, fuzzy
 msgid "Invoices not sent to SII"
-msgstr ""
+msgstr "Facturas non enviadas ao SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.account_journal_dashboard_kanban_view
+#, fuzzy
 msgid "Invoices with SII error"
-msgstr ""
+msgstr "Facturas con erros do SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move_reversal__sii_refund_type_required
+#, fuzzy
 msgid "Is SII Refund Type required?"
-msgstr ""
+msgstr "É necesario o tipo de rectificativa do SII?"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move_reversal__supplier_invoice_number_refund_required
+#, fuzzy
 msgid "Is Supplier Invoice Number Required?"
-msgstr ""
+msgstr "É necesario o nº de factura de provedor?"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_bank_statement_line__sii_is_accounting_receipt
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__sii_is_accounting_receipt
+#, fuzzy
 msgid "Is accounting receipt?"
-msgstr ""
+msgstr "É xustificante contable?"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_res_company__sii_test
+#, fuzzy
 msgid "Is it the SII test environment?"
-msgstr ""
+msgstr "É un contorno de probas do SII?"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model,name:l10n_es_aeat_sii_oca.model_account_journal
+#, fuzzy
 msgid "Journal"
-msgstr ""
+msgstr "Diario"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model,name:l10n_es_aeat_sii_oca.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_sii_map__write_uid
@@ -514,14 +605,16 @@ msgstr "Liñas"
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_bank_statement_line__sii_macrodata
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__sii_macrodata
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_sii_mixin__sii_macrodata
+#, fuzzy
 msgid "MacroData"
-msgstr ""
+msgstr "Macrodatos"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__res_company__sii_description_method__manual
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__res_company__sii_method__manual
+#, fuzzy
 msgid "Manual"
-msgstr ""
+msgstr "Manual"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.aeat_sii_map_view_form
@@ -530,11 +623,13 @@ msgstr "Liñas de mapeo"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_res_company__sii_method
+#, fuzzy
 msgid "Method"
-msgstr ""
+msgstr "Método"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_res_company__sii_description_method
+#, fuzzy
 msgid ""
 "Method for the SII invoices description, can be one of these:\n"
 "- Automatic: the description will be the join of the invoice   lines "
@@ -546,6 +641,14 @@ msgid ""
 "For all the options you can append a header text using the below fields 'SII "
 "Sale header' and 'SII Purchase header'"
 msgstr ""
+"Método para a descrición das facturas para o SII. Pode ser un destes:\n"
+"- Automático: a descrición será a unión da descrición das liñas da factura\n"
+"- Fixo: a descrición escrita no campo de abaixo 'Descrición SII'\n"
+"- Manual (predeterminado): será necesario introducir manualmente a "
+"descrición en cada factura\n"
+"\n"
+"Para todas as opcións pode engadir un texto de cabeceira usando os campos de "
+"abaixo 'Cabeceira de cliente para SII' e 'Cabeceira de provedor para SII'"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_sii_map__name
@@ -554,18 +657,21 @@ msgstr "Modelo"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_wizard_send_sii__modified_number
+#, fuzzy
 msgid "Modified Number"
-msgstr ""
+msgstr "Número modificado"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__res_company__sii_period__monthly
+#, fuzzy
 msgid "Monthly"
-msgstr ""
+msgstr "Mensualmente"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_wizard_send_sii__moves_to_send
+#, fuzzy
 msgid "Moves To Send"
-msgstr ""
+msgstr "Asentos a enviar"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_sii_map_lines__name
@@ -575,124 +681,147 @@ msgstr "Nome"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__account_fiscal_position__sii_partner_identification_type__1
+#, fuzzy
 msgid "National"
-msgstr ""
+msgstr "Nacional"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.invoice_sii_form
+#, fuzzy
 msgid "Needs cancellation"
-msgstr ""
+msgstr "Necesita cancelación"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.view_account_invoice_sii_filter
+#, fuzzy
 msgid "Never sent to SII"
-msgstr ""
+msgstr "Nunca enviadas ao SII"
 
 #. module: l10n_es_aeat_sii_oca
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_oca/models/sii_mixin.py:0
+#, fuzzy
 msgid "No VAT configured for the company '{}'"
-msgstr ""
+msgstr "O IVE da empresa '{}' non está configurado"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__account_fiscal_position__sii_no_taxable_cause__importeporarticulos7_14_otros
+#, fuzzy
 msgid "No sujeta - No sujeción artículo 7, 14, otros"
-msgstr ""
+msgstr "Non suxeita - Non suxeición artigo 7, 14, outros"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__product_template__sii_exempt_cause__none
+#, fuzzy
 msgid "None"
-msgstr ""
+msgstr "Ningún"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_wizard_send_sii__not_send_without_errors_number
+#, fuzzy
 msgid "Not Send Without Errors Number"
-msgstr ""
+msgstr "Número de non enviados sen erros"
 
 #. module: l10n_es_aeat_sii_oca
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_oca/models/sii_mixin.py:0
+#, fuzzy
 msgid "Not found in the SII response"
-msgstr ""
+msgstr "Non atopado na resposta do SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.account_journal_dashboard_kanban_view
+#, fuzzy
 msgid "Not sent to SII"
-msgstr ""
+msgstr "Non enviado ao SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__res_company__send_mode__auto
+#, fuzzy
 msgid "On validate"
-msgstr ""
+msgstr "Ao validar"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__account_fiscal_position__sii_no_taxable_cause__importetaireglaslocalizacion
+#, fuzzy
 msgid "Operaciones no sujetas en el TAI por reglas de localización"
-msgstr ""
+msgstr "Operacións non suxeitas no TAI por regras de localización"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model,name:l10n_es_aeat_sii_oca.model_product_template
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__aeat_sii_mapping_registration_keys__type__purchase
+#, fuzzy
 msgid "Purchase"
-msgstr ""
+msgstr "Compra"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__res_company__sii_period__quarterly
+#, fuzzy
 msgid "Quarterly"
-msgstr ""
+msgstr "Trimestralmente"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_bank_statement_line__sii_property_cadastrial_code
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__sii_property_cadastrial_code
+#, fuzzy
 msgid "Real property cadastrial code"
-msgstr ""
+msgstr "Referencia catastral"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_bank_statement_line__sii_property_location
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__sii_property_location
+#, fuzzy
 msgid "Real property location"
-msgstr ""
+msgstr "Situación do inmoble"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.invoice_sii_form
+#, fuzzy
 msgid "Refund type"
-msgstr ""
+msgstr "Tipo de rectificación"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__account_move__aeat_state__sent_modified
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__pos_order__aeat_state__sent_modified
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__sii_mixin__aeat_state__sent_modified
+#, fuzzy
 msgid "Registered in SII but last modifications not sent"
-msgstr ""
+msgstr "Rexistro correcto no SII con modificacións pendentes de comunicar"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.invoice_sii_form
+#, fuzzy
 msgid "Registration date"
-msgstr ""
+msgstr "Data de rexistro"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.invoice_sii_form
+#, fuzzy
 msgid "Registration key"
-msgstr ""
+msgstr "Clave de rexistro"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__account_move__sii_refund_specific_invoice_type__r4
+#, fuzzy
 msgid "Rest of causes (R4)"
-msgstr ""
+msgstr "Resto de causas (R4)"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.invoice_sii_form
+#, fuzzy
 msgid "Result"
-msgstr ""
+msgstr "Resultado"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.invoice_sii_form
+#, fuzzy
 msgid "Return"
-msgstr ""
+msgstr "Devolver"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.aeat_sii_tax_agency_form_view
@@ -700,432 +829,514 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.product_template_form_sii_view
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.view_account_position_form
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.view_company_sii_form
+#, fuzzy
 msgid "SII"
-msgstr ""
+msgstr "SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_bank_statement_line__sii_csv
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__sii_csv
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_sii_mixin__sii_csv
+#, fuzzy
 msgid "SII CSV"
-msgstr ""
+msgstr "CSV do SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_bank_statement_line__sii_registration_key_code
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__sii_registration_key_code
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_sii_mixin__sii_registration_key_code
+#, fuzzy
 msgid "SII Code"
-msgstr ""
+msgstr "Código SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_res_company__sii_header_customer
+#, fuzzy
 msgid "SII Customer header"
-msgstr ""
+msgstr "Cabeceira de cliente para SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_res_company__sii_description
+#, fuzzy
 msgid "SII Description"
-msgstr ""
+msgstr "Descrición SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_res_company__sii_description_method
+#, fuzzy
 msgid "SII Description Method"
-msgstr ""
+msgstr "Método de descrición do SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_fiscal_position__sii_exempt_cause
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_product_product__sii_exempt_cause
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_product_template__sii_exempt_cause
+#, fuzzy
 msgid "SII Exempt Cause"
-msgstr ""
+msgstr "Causa de exención SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model,name:l10n_es_aeat_sii_oca.model_sii_mixin
+#, fuzzy
 msgid "SII Mixin"
-msgstr ""
+msgstr "Mixin SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_fiscal_position__sii_no_taxable_cause
+#, fuzzy
 msgid "SII No taxable cause"
-msgstr ""
+msgstr "Causa de non suxeición SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_bank_statement_line__sii_refund_type
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__sii_refund_type
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move_reversal__sii_refund_type
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_sii_mixin__sii_refund_type
+#, fuzzy
 msgid "SII Refund Type"
-msgstr ""
+msgstr "Tipo rectificativa SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_bank_statement_line__sii_return
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__sii_return
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_sii_mixin__sii_return
+#, fuzzy
 msgid "SII Return"
-msgstr ""
+msgstr "Retorno SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_bank_statement_line__sii_send_date
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__sii_send_date
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_sii_mixin__sii_send_date
+#, fuzzy
 msgid "SII Send Date"
-msgstr ""
+msgstr "Data de envío SIII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_res_company__sii_header_supplier
+#, fuzzy
 msgid "SII Supplier header"
-msgstr ""
+msgstr "Cabeceira de provedor para SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_bank_statement_line__sii_account_registration_date
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__sii_account_registration_date
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_sii_mixin__sii_account_registration_date
+#, fuzzy
 msgid "SII account registration date"
-msgstr ""
+msgstr "Data de rexistro contable SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.view_account_invoice_sii_filter
+#, fuzzy
 msgid "SII cancelled"
-msgstr ""
+msgstr "Anuladas SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_bank_statement_line__sii_description
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__sii_description
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_sii_mixin__sii_description
+#, fuzzy
 msgid "SII computed description"
-msgstr ""
+msgstr "Descrición calculada SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.view_account_invoice_sii_filter
+#, fuzzy
 msgid "SII error"
-msgstr ""
+msgstr "Erro SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.view_account_invoice_sii_filter
+#, fuzzy
 msgid "SII failed"
-msgstr ""
+msgstr "Fallo do SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.view_account_invoice_sii_filter
+#, fuzzy
 msgid "SII filters"
-msgstr ""
+msgstr "Filtros SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.view_account_invoice_sii_filter
+#, fuzzy
 msgid "SII not sent"
-msgstr ""
+msgstr "Non enviadas SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_fiscal_position__sii_partner_identification_type
+#, fuzzy
 msgid "SII partner Identification Type"
-msgstr ""
+msgstr "SII Tipo de identificación do cliente"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_bank_statement_line__sii_registration_key
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__sii_registration_key
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_sii_mixin__sii_registration_key
+#, fuzzy
 msgid "SII registration key"
-msgstr ""
+msgstr "Clave de rexistro SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_bank_statement_line__sii_registration_key_domain
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__sii_registration_key_domain
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_sii_mixin__sii_registration_key_domain
+#, fuzzy
 msgid "SII registration key domain"
-msgstr ""
+msgstr "Clave de rexistro SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__aeat_send_failed
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_sii_mixin__aeat_send_failed
+#, fuzzy
 msgid "SII send failed"
-msgstr ""
+msgstr "Envío SII fallido"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.view_account_invoice_sii_filter
+#, fuzzy
 msgid "SII sent"
-msgstr ""
+msgstr "Enviadas SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__aeat_sii_mapping_registration_keys__type__sale
+#, fuzzy
 msgid "Sale"
-msgstr ""
+msgstr "Venda"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.actions.server,name:l10n_es_aeat_sii_oca.action_send_sii_invoices
 #: model:ir.actions.server,name:l10n_es_aeat_sii_oca.invoice_send_to_sii_ir_actions_server
+#, fuzzy
 msgid "Send Invoices to SII"
-msgstr ""
+msgstr "Enviar facturas ao SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_res_company__send_mode
+#, fuzzy
 msgid "Send Mode"
-msgstr ""
+msgstr "Modo de envío"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model,name:l10n_es_aeat_sii_oca.model_wizard_send_sii
+#, fuzzy
 msgid "Send SII Wizard"
-msgstr ""
+msgstr "Asistente de envío ao SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.invoice_sii_form
+#, fuzzy
 msgid "Send cancellation to SII"
-msgstr ""
+msgstr "Enviar anulación ao SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.invoice_sii_form
+#, fuzzy
 msgid "Send date"
-msgstr ""
+msgstr "Data de envío"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.invoice_sii_form
+#, fuzzy
 msgid "Send error"
-msgstr ""
+msgstr "Erro de envío"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.invoice_sii_form
+#, fuzzy
 msgid "Send failed"
-msgstr ""
+msgstr "Envío fallido"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.invoice_sii_form
+#, fuzzy
 msgid "Send now"
-msgstr ""
+msgstr "Enviar agora"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.invoice_sii_form
+#, fuzzy
 msgid "Send state"
-msgstr ""
+msgstr "Estado de envío"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.invoice_sii_form
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.view_wizard_send_sii
+#, fuzzy
 msgid "Send to SII"
-msgstr ""
+msgstr "Enviar ao SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_res_company__sent_time
+#, fuzzy
 msgid "Sent Time"
-msgstr ""
+msgstr "Hora de envío"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_bank_statement_line__sii_dua_invoice
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__sii_dua_invoice
+#, fuzzy
 msgid "Sii Dua Invoice"
-msgstr ""
+msgstr "Factura DUA SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_res_partner__sii_enabled
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_res_users__sii_enabled
+#, fuzzy
 msgid "Sii Enabled"
-msgstr ""
+msgstr "SII activado"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_bank_statement_line__sii_needs_cancel
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__sii_needs_cancel
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_sii_mixin__sii_needs_cancel
+#, fuzzy
 msgid "Sii Needs Cancel"
-msgstr ""
+msgstr "SII necesita cancelación"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_res_company__sii_period
+#, fuzzy
 msgid "Sii Period"
-msgstr ""
+msgstr "Período SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_bank_statement_line__sii_refund_specific_invoice_type
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__sii_refund_specific_invoice_type
+#, fuzzy
 msgid "Sii Refund Specific Invoice Type"
-msgstr ""
+msgstr "Tipo específico de factura rectificativa SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_bank_statement_line__sii_send_date_visible
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move__sii_send_date_visible
+#, fuzzy
 msgid "Sii Send Date Visible"
-msgstr ""
+msgstr "Data de envío do SII visible"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_res_company__sii_start_date
+#, fuzzy
 msgid "Sii Start Date"
-msgstr ""
+msgstr "Data de inicio do SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.invoice_sii_form
+#, fuzzy
 msgid "Specific refund type"
-msgstr ""
+msgstr "Tipo específico de rectificativa"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.aeat_sii_tax_agency_form_view
+#, fuzzy
 msgid "Suministro Bienes de Inversión"
-msgstr ""
+msgstr "Subministración de bens de investimento"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.aeat_sii_tax_agency_form_view
+#, fuzzy
 msgid "Suministro Cobros Emitidas"
-msgstr ""
+msgstr "Subministración de cobros emitidos"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.aeat_sii_tax_agency_form_view
+#, fuzzy
 msgid "Suministro Factura Recibidas"
-msgstr ""
+msgstr "Subministración de facturas recibidas"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.aeat_sii_tax_agency_form_view
+#, fuzzy
 msgid "Suministro Facturas Emitidas"
-msgstr ""
+msgstr "Subministración de facturas emitidas"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.aeat_sii_tax_agency_form_view
+#, fuzzy
 msgid "Suministro Operaciones Intracomunitarias"
-msgstr ""
+msgstr "Subministración de operacións intracomunitarias"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.aeat_sii_tax_agency_form_view
+#, fuzzy
 msgid "Suministro Operaciones con Trascendencia Tributaria"
-msgstr ""
+msgstr "Subministración de operacións con transcendencia tributaria"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.aeat_sii_tax_agency_form_view
+#, fuzzy
 msgid "Suministro Pagos Recibidas"
-msgstr ""
+msgstr "Subministración de pagamentos recibidos"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_tax_agency__sii_wsdl_pi_test_address
+#, fuzzy
 msgid "SuministroBienesInversion Test Address"
-msgstr ""
+msgstr "Enderezo de probas SuministroBienesInversion"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_tax_agency__sii_wsdl_pi
+#, fuzzy
 msgid "SuministroBienesInversion WSDL"
-msgstr ""
+msgstr "WSDL SuministroBienesInversion"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_tax_agency__sii_wsdl_pr_test_address
+#, fuzzy
 msgid "SuministroCobrosEmitidas Test Address"
-msgstr ""
+msgstr "Enderezo de probas SuministroCobrosEmitidas"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_tax_agency__sii_wsdl_pr
+#, fuzzy
 msgid "SuministroCobrosEmitidas WSDL"
-msgstr ""
+msgstr "WSDL SuministroCobrosEmitidas"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_tax_agency__sii_wsdl_out_test_address
+#, fuzzy
 msgid "SuministroFactEmitidas Test Address"
-msgstr ""
+msgstr "Enderezo de probas SuministroFactEmitidas"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_tax_agency__sii_wsdl_out
+#, fuzzy
 msgid "SuministroFactEmitidas WSDL"
-msgstr ""
+msgstr "WSDL SuministroFactEmitidas"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_tax_agency__sii_wsdl_in_test_address
+#, fuzzy
 msgid "SuministroFactRecibidas Test Address"
-msgstr ""
+msgstr "Enderezo de probas SuministroFactRecibidas"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_tax_agency__sii_wsdl_in
+#, fuzzy
 msgid "SuministroFactRecibidas WSDL"
-msgstr ""
+msgstr "WSDL SuministroFactRecibidas"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_tax_agency__sii_wsdl_ic_test_address
+#, fuzzy
 msgid "SuministroOpIntracomunitarias Test Address"
-msgstr ""
+msgstr "Enderezo de probas SuministroOpIntracomunitarias"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_tax_agency__sii_wsdl_ic
+#, fuzzy
 msgid "SuministroOpIntracomunitarias WSDL"
-msgstr ""
+msgstr "WSDL SuministroOpIntracomunitarias"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_tax_agency__sii_wsdl_ott_test_address
+#, fuzzy
 msgid "SuministroOpTrascendTribu Test Address"
-msgstr ""
+msgstr "Enderezo de probas SuministroOpTrascendTribu"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_tax_agency__sii_wsdl_ott
+#, fuzzy
 msgid "SuministroOpTrascendTribu WSDL"
-msgstr ""
+msgstr "WSDL SuministroOpTrascendTribu"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_tax_agency__sii_wsdl_ps_test_address
+#, fuzzy
 msgid "SuministroPagosRecibidas Test Address"
-msgstr ""
+msgstr "Enderezo de probas SuministroPagosRecibidas"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_tax_agency__sii_wsdl_ps
+#, fuzzy
 msgid "SuministroPagosRecibidas WSDL"
-msgstr ""
+msgstr "WSDL SuministroPagosRecibidas"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_account_move_reversal__supplier_invoice_number_refund
+#, fuzzy
 msgid "Supplier Invoice Number"
-msgstr ""
+msgstr "Nº de factura do provedor"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_sii_map__tax_agency_id
+#, fuzzy
 msgid "Tax Agency"
-msgstr ""
+msgstr "Axencia Tributaria"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_sii_map_lines__tax_xmlid_ids
+#, fuzzy
 msgid "Taxes templates"
-msgstr ""
+msgstr "Modelos de impostos"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.invoice_sii_form
+#, fuzzy
 msgid "Technical"
-msgstr ""
+msgstr "Técnico"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.aeat_sii_tax_agency_form_view
+#, fuzzy
 msgid "Test Address"
-msgstr ""
+msgstr "Enderezo de probas"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,help:l10n_es_aeat_sii_oca.field_res_company__sii_description
+#, fuzzy
 msgid ""
 "The description for invoices. Only used when the field SII Description "
 "Method is 'Fixed'."
 msgstr ""
+"A descrición para as facturas. Emprégase só cando o campo 'Método de "
+"descrición do SII' é 'Fixo'."
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.view_account_invoice_sii_filter
+#, fuzzy
 msgid "The last attemp to sent to SII has failed"
-msgstr ""
+msgstr "O último intento de envío ao SII fallou"
 
 #. module: l10n_es_aeat_sii_oca
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_oca/models/sii_mixin.py:0
+#, fuzzy
 msgid "The partner has not a VAT configured."
-msgstr ""
+msgstr "O cliente non ten un CIF/NIF configurado."
 
 #. module: l10n_es_aeat_sii_oca
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_oca/models/account_move.py:0
+#, fuzzy
 msgid "The supplier number invoice is required"
-msgstr ""
+msgstr "O nº de factura do provedor é obrigatorio"
 
 #. module: l10n_es_aeat_sii_oca
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_oca/models/sii_mixin.py:0
+#, fuzzy
 msgid ""
 "The value in l10n_es_aeat_sii_oca.sii_batch system parameter must be an "
 "integer. Please, check the value of the parameter."
 msgstr ""
+"O valor do parámetro do sistema l10n_es_aeat_sii_oca.sii_batch debe ser un "
+"número enteiro. Comprobe o valor do parámetro."
 
 #. module: l10n_es_aeat_sii_oca
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_oca/models/account_move.py:0
+#, fuzzy
 msgid "There's a mismatch in taxes for RE. Check them."
-msgstr ""
+msgstr "Hai un cruzamento erróneo nas taxas en RE. Compróbeas."
 
 #. module: l10n_es_aeat_sii_oca
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_oca/models/sii_mixin.py:0
+#, fuzzy
 msgid "This invoice is not SII enabled."
-msgstr ""
+msgstr "Esta factura non está habilitada para o SII."
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_aeat_sii_mapping_registration_keys__type
@@ -1136,199 +1347,254 @@ msgstr "Tipo"
 #. module: l10n_es_aeat_sii_oca
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_oca/models/sii_mixin.py:0
+#, fuzzy
 msgid "Unsupported search operator"
-msgstr ""
+msgstr "Operador de busca non compatible"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.aeat_sii_tax_agency_form_view
+#, fuzzy
 msgid "WSDL"
-msgstr ""
+msgstr "WSDL"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_oca.field_wizard_send_sii__with_errors_number
+#, fuzzy
 msgid "With Errors Number"
-msgstr ""
+msgstr "Número con erros"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__res_company__send_mode__delayed
+#, fuzzy
 msgid "With delay"
-msgstr ""
+msgstr "Con retardo"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.account_journal_dashboard_kanban_view
+#, fuzzy
 msgid "With error in SII"
-msgstr ""
+msgstr "Con erro no SII"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.view_account_invoice_sii_filter
+#, fuzzy
 msgid "With modifications not sent to SII"
-msgstr ""
+msgstr "Modificacións non enviadas ao SII"
 
 #. module: l10n_es_aeat_sii_oca
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_oca/models/account_move.py:0
+#, fuzzy
 msgid ""
 "You can not communicate the cancellation of this invoice at this moment. "
 "Please, try again later."
 msgstr ""
+"Non pode comunicar a anulación desta factura neste momento. Por favor, "
+"inténteo de novo máis tarde."
 
 #. module: l10n_es_aeat_sii_oca
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_oca/models/sii_mixin.py:0
+#, fuzzy
 msgid ""
 "You can not communicate this document at this moment. Please, try again "
 "later."
 msgstr ""
+"Non se pode comunicar este documento neste momento. Por favor, inténteo de "
+"novo máis tarde."
 
 #. module: l10n_es_aeat_sii_oca
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_oca/models/account_move.py:0
+#, fuzzy
 msgid ""
 "You can not set to draft this invoice because the SII trigger could not be "
 "cancelled."
 msgstr ""
+"Non se pode restablecer esta factura a borrador porque non se puido cancelar "
+"o disparador do SII."
 
 #. module: l10n_es_aeat_sii_oca
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_oca/models/account_move.py:0
+#, fuzzy
 msgid "You can't make a supplier simplified invoice."
-msgstr ""
+msgstr "Non pode realizar unha factura simplificada a un provedor."
 
 #. module: l10n_es_aeat_sii_oca
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_oca/models/account_move.py:0
+#, fuzzy
 msgid "You cannot cancel this invoice. Please, try again later."
 msgstr ""
+"Non se pode cancelar esta factura. Por favor, inténteo de novo máis tarde."
 
 #. module: l10n_es_aeat_sii_oca
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_oca/models/account_move.py:0
+#, fuzzy
 msgid ""
 "You cannot change the %s of an invoice already registered at the SII. You "
 "must cancel the invoice and create a new one with the correct value"
 msgstr ""
+"Non pode cambiar o %s dunha factura enviada ao SII. Debe cancelar a factura "
+"e crear unha nova co valor correcto"
 
 #. module: l10n_es_aeat_sii_oca
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_oca/models/sii_mixin.py:0
+#, fuzzy
 msgid "You cannot delete an invoice already registered at the SII."
-msgstr ""
+msgstr "Non pode eliminar unha factura enviada ao SII."
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__account_move__sii_property_location__1
+#, fuzzy
 msgid ""
 "[1]-Real property with cadastral code located within the Spanish territory "
 "except Basque Country or Navarra"
 msgstr ""
+"[1]-Inmoble con referencia catastral situado dentro do territorio español "
+"agás o País Vasco e Navarra"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__account_move__sii_property_location__2
+#, fuzzy
 msgid "[2]-Real property located in the Basque Country or Navarra"
-msgstr ""
+msgstr "[2]-Inmoble situado no País Vasco ou Navarra"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__account_move__sii_property_location__3
+#, fuzzy
 msgid ""
 "[3]-Real property in any of the above situations but without cadastral code"
 msgstr ""
+"[3]-Inmoble situado en calquera das localizacións anteriores pero sen "
+"referencia catastral"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__account_move__sii_property_location__4
+#, fuzzy
 msgid "[4]-Real property located in a foreign country"
-msgstr ""
+msgstr "[4]-Inmoble situado nun país estranxeiro"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__product_template__sii_exempt_cause__e1
+#, fuzzy
 msgid "[E1] Art. 20: Operaciones interiores exentas"
-msgstr ""
+msgstr "[E1] Art. 20: Operacións interiores exentas"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__product_template__sii_exempt_cause__e2
+#, fuzzy
 msgid "[E2] Art. 21: Exenciones en las exportaciones de bienes"
-msgstr ""
+msgstr "[E2] Art. 21: Exencións nas exportacións de bens"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__product_template__sii_exempt_cause__e3
+#, fuzzy
 msgid ""
 "[E3] Art. 22: Exenciones en las operaciones asimiladas a las exportaciones"
-msgstr ""
+msgstr "[E3] Art. 22: Exencións nas operacións asimiladas ás exportacións"
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__product_template__sii_exempt_cause__e4
+#, fuzzy
 msgid ""
 "[E4] Art. 23 y 24: Exenciones relativas a regímenes aduaneros y fiscales. "
 "Exenciones zonas francas, depósitos francos y otros depósitos."
 msgstr ""
+"[E4] Art. 23 e 24: Exencións relativas a réximes aduaneiros e fiscais. "
+"Exencións zonas francas, depósitos francos e outros depósitos."
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__product_template__sii_exempt_cause__e5
+#, fuzzy
 msgid ""
 "[E5] Art. 25: Exenciones en las entregas de bienes destinados a otro estado "
 "miembro."
 msgstr ""
+"[E5] Art. 25: Exencións nas entregas de bens destinados a outro estado "
+"membro."
 
 #. module: l10n_es_aeat_sii_oca
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_oca.selection__product_template__sii_exempt_cause__e6
+#, fuzzy
 msgid "[E6] Otros"
-msgstr ""
+msgstr "[E6] Outros"
 
 #. module: l10n_es_aeat_sii_oca
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_oca/models/account_move.py:0
+#, fuzzy
 msgid "invoice date"
-msgstr ""
+msgstr "data da factura"
 
 #. module: l10n_es_aeat_sii_oca
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_oca/models/account_move.py:0
+#, fuzzy
 msgid "invoice number"
-msgstr ""
+msgstr "número da factura"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.view_wizard_send_sii
+#, fuzzy
 msgid ""
 "of the selected invoices are being processed to be sent to the SII. If you "
 "confirm, they will be sent."
 msgstr ""
+"das facturas seleccionadas están a procesarse para enviarse ao SII. Se "
+"confirma, enviaranse."
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.view_wizard_send_sii
+#, fuzzy
 msgid ""
 "of the selected invoices failed when trying to send them to the SII. If "
 "confirm, they will be resent"
 msgstr ""
+"das facturas seleccionadas fallaron ao tentar envialas ao SII. Se confirma, "
+"reenviaranse"
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.view_wizard_send_sii
+#, fuzzy
 msgid ""
 "of the selected invoices have changed but changes have not been sent to the "
 "SII yet. If you confirm, they will be sent to sii."
 msgstr ""
+"das facturas seleccionadas cambiaron, pero os cambios aínda non se enviaron "
+"ao SII. Se confirma, enviaranse ao SII."
 
 #. module: l10n_es_aeat_sii_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_oca.view_wizard_send_sii
+#, fuzzy
 msgid ""
 "of the selected invoices have not been sent to to the SII yet and will be "
 "sent."
-msgstr ""
+msgstr "das facturas seleccionadas aínda non se enviaron ao SII e enviaranse."
 
 #. module: l10n_es_aeat_sii_oca
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_oca/models/account_move.py:0
+#, fuzzy
 msgid "supplier"
-msgstr ""
+msgstr "provedor"
 
 #. module: l10n_es_aeat_sii_oca
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_oca/models/account_move.py:0
+#, fuzzy
 msgid "supplier invoice number"
-msgstr ""
+msgstr "número de factura do provedor"
 
 #. module: l10n_es_aeat_sii_oca
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_oca/models/account_move.py:0
+#, fuzzy
 msgid "third-party number"
-msgstr ""
+msgstr "número de factura de terceiros"
 
 #~ msgid "Last Modified on"
 #~ msgstr "Modificado por última vez o"
