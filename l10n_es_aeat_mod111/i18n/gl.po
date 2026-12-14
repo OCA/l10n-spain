@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 10.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-06-29 22:48+0000\n"
-"PO-Revision-Date: 2026-05-23 04:26+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_es_aeat_mod111
 #: model:ir.ui.menu,name:l10n_es_aeat_mod111.menu_aeat_mod111_report
@@ -497,8 +497,9 @@ msgstr "Data límite da miña actividade"
 
 #. module: l10n_es_aeat_mod111
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod111.selection__l10n_es_aeat_mod111_report__tipo_declaracion__n
+#, fuzzy
 msgid "Negative"
-msgstr ""
+msgstr "Negativo"
 
 #. module: l10n_es_aeat_mod111
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod111.field_l10n_es_aeat_mod111_report__activity_date_deadline
@@ -582,10 +583,13 @@ msgstr "Resultado a ingresar: ([28] - [29])"
 
 #. module: l10n_es_aeat_mod111
 #: model:ir.model.fields,help:l10n_es_aeat_mod111.field_l10n_es_aeat_mod111_report__use_aeat_account
+#, fuzzy
 msgid ""
 "Si está suscrito a la cuenta corriente en materia tributaria, active esta "
 "opción para usarla en el ingreso o devolución."
 msgstr ""
+"Se está suscrito á conta corrente en materia tributaria, active esta opción "
+"para usala no ingreso ou na devolución."
 
 #. module: l10n_es_aeat_mod111
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod111.field_l10n_es_aeat_mod111_report__date_start
@@ -634,9 +638,9 @@ msgstr "Liñas de impostos"
 #. module: l10n_es_aeat_mod111
 #. odoo-python
 #: code:addons/l10n_es_aeat_mod111/models/mod111.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "The box [30] Result cannot be negative"
-msgstr ""
+msgstr "A casilla [30] Resultado non pode ser negativa"
 
 #. module: l10n_es_aeat_mod111
 #: model:ir.model.fields,help:l10n_es_aeat_mod111.field_l10n_es_aeat_mod111_report__counterpart_account_id
@@ -669,8 +673,9 @@ msgstr "Tipo da actividade de excepción rexistrada."
 
 #. module: l10n_es_aeat_mod111
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod111.field_l10n_es_aeat_mod111_report__use_aeat_account
+#, fuzzy
 msgid "Usar cuenta corriente tributaria"
-msgstr ""
+msgstr "Usar conta corrente tributaria"
 
 #. module: l10n_es_aeat_mod111
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod111.field_l10n_es_aeat_mod111_report__company_vat
@@ -679,8 +684,9 @@ msgstr "NIF"
 
 #. module: l10n_es_aeat_mod111
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod111.field_l10n_es_aeat_mod111_report__valued_tax_line_ids
+#, fuzzy
 msgid "Valued tax lines"
-msgstr ""
+msgstr "Liñas de impostos con valores"
 
 #. module: l10n_es_aeat_mod111
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod111.field_l10n_es_aeat_mod111_report__website_message_ids
