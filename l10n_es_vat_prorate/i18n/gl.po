@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 16:30+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,12 +14,13 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_es_vat_prorate
 #: model:ir.model,name:l10n_es_vat_prorate.model_account_update_vat_prorate
+#, fuzzy
 msgid "Account Update Vat Prorate"
-msgstr ""
+msgstr "Actualizar a prorrata de IVE na conta"
 
 #. module: l10n_es_vat_prorate
 #: model:ir.model.fields,help:l10n_es_vat_prorate.field_account_tax__prorate_account_ids
@@ -28,8 +29,9 @@ msgstr "Contas para aplicar o recálculo"
 
 #. module: l10n_es_vat_prorate
 #: model_terms:ir.ui.view,arch_db:l10n_es_vat_prorate.account_update_vat_prorate_form_view
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: l10n_es_vat_prorate
 #: model:ir.model,name:l10n_es_vat_prorate.model_res_company
@@ -78,8 +80,9 @@ msgstr "Mostrar Nome"
 #. module: l10n_es_vat_prorate
 #: model:ir.model.fields.selection,name:l10n_es_vat_prorate.selection__res_company_vat_prorate__type__general
 #: model:ir.model.fields.selection,name:l10n_es_vat_prorate.selection__res_company_vat_prorate_wizard__type__general
+#, fuzzy
 msgid "General"
-msgstr ""
+msgstr "Xeral"
 
 #. module: l10n_es_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_vat_prorate.field_account_update_vat_prorate__id
@@ -91,40 +94,52 @@ msgstr "ID (identificación)"
 #. module: l10n_es_vat_prorate
 #: model:ir.model.fields,help:l10n_es_vat_prorate.field_res_company_vat_prorate__special_vat_prorate_default
 #: model:ir.model.fields,help:l10n_es_vat_prorate.field_res_company_vat_prorate_wizard__special_vat_prorate_default
+#, fuzzy
 msgid ""
 "If the Special VAT Prorate is enabled, this value indicates whether all the "
 "invoice lines will be prorated by default"
 msgstr ""
+"Se se activa a prorrata especial de IVE, este valor indica se as liñas de "
+"factura terán a prorrata activada de forma predeterminada"
 
 #. module: l10n_es_vat_prorate
 #: model:ir.model.fields,help:l10n_es_vat_prorate.field_res_company_vat_prorate__type
 #: model:ir.model.fields,help:l10n_es_vat_prorate.field_res_company_vat_prorate_wizard__type
+#, fuzzy
 msgid ""
 "If the special prorate is enabled, you will be able to select which invoice "
 "lines will be prorated."
 msgstr ""
+"Se a prorrata especial está activada, poderá seleccionar que liñas de "
+"factura se prorratearán."
 
 #. module: l10n_es_vat_prorate
 #: model:ir.model.fields,help:l10n_es_vat_prorate.field_account_tax__company_with_vat_prorate
 #: model:ir.model.fields,help:l10n_es_vat_prorate.field_account_update_vat_prorate__with_vat_prorate
 #: model:ir.model.fields,help:l10n_es_vat_prorate.field_res_company__with_vat_prorate
+#, fuzzy
 msgid "If this option is enabled, all invoice lines with VAT will be prorated"
 msgstr ""
+"Se esta opción está activada, aplicarase a prorrata ás liñas de facturas con "
+"IVE"
 
 #. module: l10n_es_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_vat_prorate.field_account_move_line__vat_prorate
+#, fuzzy
 msgid "Is vat prorate"
-msgstr ""
+msgstr "É unha prorrata de IVE"
 
 #. module: l10n_es_vat_prorate
 #: model:ir.model,name:l10n_es_vat_prorate.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: l10n_es_vat_prorate
 #: model:ir.model,name:l10n_es_vat_prorate.model_account_move_line
+#, fuzzy
 msgid "Journal Item"
-msgstr "Artigo Diario"
+msgstr "Apunte contable"
 
 #. module: l10n_es_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_vat_prorate.field_account_update_vat_prorate____last_update
@@ -149,15 +164,17 @@ msgstr "Última Actualización o"
 
 #. module: l10n_es_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_vat_prorate.field_res_company_vat_prorate_wizard__origin_vat_prorate_id
+#, fuzzy
 msgid "Origin Vat Prorate"
-msgstr ""
+msgstr "Prorrata de IVE de orixe"
 
 #. module: l10n_es_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_vat_prorate.field_account_bank_statement_line__prorate_id
 #: model:ir.model.fields,field_description:l10n_es_vat_prorate.field_account_move__prorate_id
 #: model:ir.model.fields,field_description:l10n_es_vat_prorate.field_account_payment__prorate_id
+#, fuzzy
 msgid "Prorate"
-msgstr ""
+msgstr "Prorrata"
 
 #. module: l10n_es_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_vat_prorate.field_account_tax__prorate_account_ids
@@ -172,31 +189,36 @@ msgstr "Modelo de conta prorrateada"
 #. module: l10n_es_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_vat_prorate.field_account_update_vat_prorate__prorrate_asset_account_id
 #: model:ir.model.fields,field_description:l10n_es_vat_prorate.field_res_company__prorrate_asset_account_id
+#, fuzzy
 msgid "Prorrate Asset Account"
-msgstr ""
+msgstr "Conta de activo de prorrata"
 
 #. module: l10n_es_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_vat_prorate.field_account_update_vat_prorate__prorrate_investment_account_id
 #: model:ir.model.fields,field_description:l10n_es_vat_prorate.field_res_company__prorrate_investment_account_id
+#, fuzzy
 msgid "Prorrate Investment Account"
-msgstr ""
+msgstr "Conta de investimento de prorrata"
 
 #. module: l10n_es_vat_prorate
 #: model:ir.model,name:l10n_es_vat_prorate.model_res_company_vat_prorate_wizard
+#, fuzzy
 msgid "Res Company Vat Prorate Wizard"
-msgstr ""
+msgstr "Asistente de prorrata de IVE da empresa"
 
 #. module: l10n_es_vat_prorate
 #: model:ir.model.fields.selection,name:l10n_es_vat_prorate.selection__res_company_vat_prorate__type__special
 #: model:ir.model.fields.selection,name:l10n_es_vat_prorate.selection__res_company_vat_prorate_wizard__type__special
+#, fuzzy
 msgid "Special"
-msgstr ""
+msgstr "Especial"
 
 #. module: l10n_es_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_vat_prorate.field_res_company_vat_prorate__special_vat_prorate_default
 #: model:ir.model.fields,field_description:l10n_es_vat_prorate.field_res_company_vat_prorate_wizard__special_vat_prorate_default
+#, fuzzy
 msgid "Special VAT Prorate Default"
-msgstr ""
+msgstr "Prorrata especial de IVE predeterminada"
 
 #. module: l10n_es_vat_prorate
 #: model:ir.model,name:l10n_es_vat_prorate.model_account_tax
@@ -215,30 +237,35 @@ msgstr "Modelos para impostos"
 
 #. module: l10n_es_vat_prorate
 #: model:ir.model.fields,help:l10n_es_vat_prorate.field_account_move_line__vat_prorate
+#, fuzzy
 msgid "The line is a vat prorate"
-msgstr ""
+msgstr "A liña é unha prorrata de IVE"
 
 #. module: l10n_es_vat_prorate
 #: model:ir.model.fields,help:l10n_es_vat_prorate.field_account_move_line__with_vat_prorate
+#, fuzzy
 msgid "The line will create a vat prorate"
-msgstr ""
+msgstr "A liña creará unha prorrata de IVE"
 
 #. module: l10n_es_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_vat_prorate.field_res_company_vat_prorate__type
 #: model:ir.model.fields,field_description:l10n_es_vat_prorate.field_res_company_vat_prorate_wizard__type
+#, fuzzy
 msgid "Type"
-msgstr ""
+msgstr "Tipo"
 
 #. module: l10n_es_vat_prorate
 #: model_terms:ir.ui.view,arch_db:l10n_es_vat_prorate.account_update_vat_prorate_form_view
+#, fuzzy
 msgid "Update"
-msgstr ""
+msgstr "Actualizar"
 
 #. module: l10n_es_vat_prorate
 #: model:ir.actions.act_window,name:l10n_es_vat_prorate.account_update_vat_prorate_act_window
 #: model:ir.ui.menu,name:l10n_es_vat_prorate.account_update_vat_prorate_menu
+#, fuzzy
 msgid "Update VAT prorate"
-msgstr ""
+msgstr "Actualizar prorrata do IVE"
 
 #. module: l10n_es_vat_prorate
 #: model_terms:ir.ui.view,arch_db:l10n_es_vat_prorate.res_company_form_view
@@ -258,8 +285,9 @@ msgstr "A prorrata do IVE debe estar comprendida entre 0,01 e 100!"
 
 #. module: l10n_es_vat_prorate
 #: model_terms:ir.ui.view,arch_db:l10n_es_vat_prorate.account_move_form_view
+#, fuzzy
 msgid "VAT prorate?"
-msgstr ""
+msgstr "Prorrata de IVE?"
 
 #. module: l10n_es_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_vat_prorate.field_account_update_vat_prorate__vat_prorate_ids
@@ -273,28 +301,31 @@ msgstr "Prorrata do IVE"
 #: model:ir.model.fields,field_description:l10n_es_vat_prorate.field_account_bank_statement_line__with_special_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_vat_prorate.field_account_move__with_special_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_vat_prorate.field_account_payment__with_special_vat_prorate
+#, fuzzy
 msgid "With Special Vat Prorate"
-msgstr ""
+msgstr "Con prorrata especial de IVE"
 
 #. module: l10n_es_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_vat_prorate.field_account_move_line__with_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_vat_prorate.field_account_tax__with_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_vat_prorate.field_account_update_vat_prorate__with_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_vat_prorate.field_res_company__with_vat_prorate
+#, fuzzy
 msgid "With VAT Prorate"
-msgstr ""
+msgstr "Con prorrata de IVE"
 
 #. module: l10n_es_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_vat_prorate.field_res_company_vat_prorate_wizard__wizard_id
+#, fuzzy
 msgid "Wizard"
-msgstr ""
+msgstr "Asistente"
 
 #. module: l10n_es_vat_prorate
 #. odoo-python
 #: code:addons/l10n_es_vat_prorate/models/res_company.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "You can't have a special VAT prorrate of 100%"
-msgstr ""
+msgstr "Non pode ter unha prorrata especial de IVE do 100%"
 
 #. module: l10n_es_vat_prorate
 #. odoo-python
