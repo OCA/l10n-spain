@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 16:31+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_es_facturae_face
 #: model:ir.model.fields.selection,name:l10n_es_facturae_face.selection__account_move__l10n_es_facturae_status__face-2400
@@ -83,9 +83,9 @@ msgstr "A conexión con FACe devolveu erro %(code)s-%(description)s"
 #: code:addons/l10n_es_facturae_face/components/webservice_face.py:0
 #: code:addons/l10n_es_facturae_face/components/webservice_face.py:0
 #: code:addons/l10n_es_facturae_face/components/webservice_face.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Connection with FACe returned error: %(error)s"
-msgstr ""
+msgstr "A conexión con FACe devolveu un erro: %(error)s"
 
 #. module: l10n_es_facturae_face
 #: model:ir.model,name:l10n_es_facturae_face.model_res_partner
@@ -248,9 +248,9 @@ msgstr "Aceptar"
 #. module: l10n_es_facturae_face
 #. odoo-python
 #: code:addons/l10n_es_facturae_face/models/account_move.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Oficina Contable not provided"
-msgstr ""
+msgstr "Oficina Contable non especificada"
 
 #. module: l10n_es_facturae_face
 #. odoo-python
@@ -296,9 +296,9 @@ msgstr ""
 #. module: l10n_es_facturae_face
 #. odoo-python
 #: code:addons/l10n_es_facturae_face/models/account_move.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Unidad Tramitadora not provided"
-msgstr ""
+msgstr "A Unidad Tramitadora é obrigatoria"
 
 #. module: l10n_es_facturae_face
 #. odoo-python
