@@ -6,328 +6,393 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 19:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: delivery_seur_atlas
 #: model_terms:ir.ui.view,arch_db:delivery_seur_atlas.view_delivery_carrier_form
+#, fuzzy
 msgid "API credentials"
-msgstr ""
+msgstr "Credenciais da API"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields,field_description:delivery_seur_atlas.field_delivery_carrier__seur_atlas_vat
+#, fuzzy
 msgid "Account VAT"
-msgstr ""
+msgstr "NIF da conta"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields,field_description:delivery_seur_atlas.field_delivery_carrier__seur_atlas_account_code
+#, fuzzy
 msgid "Account code (CCC)"
-msgstr ""
+msgstr "Código de conta (CCC)"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_label_template__custom_reference
+#, fuzzy
 msgid "CUSTOM_REFERENCE"
-msgstr ""
+msgstr "CUSTOM_REFERENCE"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_product_code__76
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_service_code__77
+#, fuzzy
 msgid "Classic"
-msgstr ""
+msgstr "Clásico"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_product_code__116
+#, fuzzy
 msgid "Classic Multiparcel"
-msgstr ""
+msgstr "Classic Multiparcel"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_service_code__7
+#, fuzzy
 msgid "Courier"
-msgstr ""
+msgstr "Courier"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_product_code__108
+#, fuzzy
 msgid "Courier Muestras"
-msgstr ""
+msgstr "Courier Mostras"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_product_code__104
+#, fuzzy
 msgid "Crossborder Netexpres Internacional"
-msgstr ""
+msgstr "Crossborder Netexpres Internacional"
 
 #. module: delivery_seur_atlas
 #: model_terms:ir.ui.view,arch_db:delivery_seur_atlas.view_delivery_carrier_form
+#, fuzzy
 msgid "Customer data"
-msgstr ""
+msgstr "Datos do cliente"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_label_format__a4_3
+#, fuzzy
 msgid "Die-cut A4"
-msgstr ""
+msgstr "A4 troquelado"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_product_code__54
+#, fuzzy
 msgid "Documentos"
-msgstr ""
+msgstr "Documentos"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_product_code__86
+#, fuzzy
 msgid "Ecommerce Return 2home"
-msgstr ""
+msgstr "Ecommerce Return 2home"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_product_code__88
+#, fuzzy
 msgid "Ecommerce Return 2shop"
-msgstr ""
+msgstr "Ecommerce Return 2shop"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_service_code__31
+#, fuzzy
 msgid "Entrega particular"
-msgstr ""
+msgstr "Entrega particular"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_product_code__2
+#, fuzzy
 msgid "Estandar"
-msgstr ""
+msgstr "Estándar"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_product_code__18
+#, fuzzy
 msgid "Frio"
-msgstr ""
+msgstr "Frío"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_label_template__geolabel
+#, fuzzy
 msgid "GEOLABEL"
-msgstr ""
+msgstr "GEOLABEL"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields,help:delivery_seur_atlas.field_delivery_carrier__seur_atlas_qr
+#, fuzzy
 msgid "Generate an AZTEC QR code. Only valid for ECB pickups"
-msgstr ""
+msgstr "Xerar QR AZTEC. Só válido para recollidas con ECB"
 
 #. module: delivery_seur_atlas
 #: model_terms:ir.ui.view,arch_db:delivery_seur_atlas.view_delivery_carrier_form
+#, fuzzy
 msgid "Integration"
-msgstr ""
+msgstr "Integración"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_product_code__72
+#, fuzzy
 msgid "Internacional A"
-msgstr ""
+msgstr "Internacional A"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_product_code__70
+#, fuzzy
 msgid "Internacional T"
-msgstr ""
+msgstr "Internacional T"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_label_output_type__label
 #: model_terms:ir.ui.view,arch_db:delivery_seur_atlas.view_delivery_carrier_form
+#, fuzzy
 msgid "Label"
-msgstr ""
+msgstr "Etiqueta"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_label_output_type__label_and_link
+#, fuzzy
 msgid "Label and link"
-msgstr ""
+msgstr "Etiqueta e ligazón"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_label_output_type__link
+#, fuzzy
 msgid "Link"
-msgstr ""
+msgstr "Ligazón"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_service_code__17
+#, fuzzy
 msgid "Marítimo"
-msgstr ""
+msgstr "Marítimo"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_service_code__5
+#, fuzzy
 msgid "Mismo día"
-msgstr ""
+msgstr "Mesmo día"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_product_code__6
+#, fuzzy
 msgid "Multi Box"
-msgstr ""
+msgstr "Multi Box"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_product_code__52
+#, fuzzy
 msgid "Multi Doc"
-msgstr ""
+msgstr "Multi Doc"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_product_code__4
+#, fuzzy
 msgid "Multipack"
-msgstr ""
+msgstr "Multipack"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_service_code__19
+#, fuzzy
 msgid "NETEXPRESS"
-msgstr ""
+msgstr "NETEXPRESS"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_label_template__normal
+#, fuzzy
 msgid "NORMAL"
-msgstr ""
+msgstr "NORMAL"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_product_code__122
+#, fuzzy
 msgid "Neumaticos B2B"
-msgstr ""
+msgstr "Neumáticos B2B"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_product_code__124
+#, fuzzy
 msgid "Neumaticos B2C"
-msgstr ""
+msgstr "Neumáticos B2C"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_label_format__pdf
+#, fuzzy
 msgid "PDF"
-msgstr ""
+msgstr "PDF"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields,field_description:delivery_seur_atlas.field_delivery_carrier__seur_atlas_product_code
+#, fuzzy
 msgid "Product code"
-msgstr ""
+msgstr "Código de produto"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields,field_description:delivery_seur_atlas.field_delivery_carrier__delivery_type
+#, fuzzy
 msgid "Provider"
-msgstr ""
+msgstr "Provedor"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields,help:delivery_seur_atlas.field_delivery_carrier__seur_atlas_label_output_type
+#, fuzzy
 msgid "Return the file, a link to download the file or both"
-msgstr ""
+msgstr "Devolver o ficheiro, unha ligazón para descargar o ficheiro ou ambos"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_service_code__3
+#, fuzzy
 msgid "SEUR 10"
-msgstr ""
+msgstr "SEUR 10"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_service_code__9
+#, fuzzy
 msgid "SEUR 13:30"
-msgstr ""
+msgstr "SEUR 13:30"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_service_code__1
+#, fuzzy
 msgid "SEUR 24"
-msgstr ""
+msgstr "SEUR 24"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_service_code__15
+#, fuzzy
 msgid "SEUR 48"
-msgstr ""
+msgstr "SEUR 48"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_service_code__13
+#, fuzzy
 msgid "SEUR 72"
-msgstr ""
+msgstr "SEUR 72"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_service_code__83
+#, fuzzy
 msgid "SEUR 8:30"
-msgstr ""
+msgstr "SEUR 8:30"
 
 #. module: delivery_seur_atlas
 #: model_terms:ir.ui.view,arch_db:delivery_seur_atlas.view_delivery_carrier_form
+#, fuzzy
 msgid "Service"
-msgstr ""
+msgstr "Servizo"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields,field_description:delivery_seur_atlas.field_delivery_carrier__seur_atlas_service_code
+#, fuzzy
 msgid "Service code"
-msgstr ""
+msgstr "Código de servizo"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_product_code__48
+#, fuzzy
 msgid "Seur 24 Pickup"
-msgstr ""
+msgstr "Seur 24 Pickup"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__delivery_type__seur_atlas
+#, fuzzy
 msgid "Seur Atlas"
-msgstr ""
+msgstr "Seur Atlas"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields,field_description:delivery_seur_atlas.field_delivery_carrier__seur_atlas_client
+#, fuzzy
 msgid "Seur Atlas Client"
-msgstr ""
+msgstr "Cliente de Seur Atlas"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields,field_description:delivery_seur_atlas.field_delivery_carrier__seur_atlas_label_format
+#, fuzzy
 msgid "Seur Atlas Label Format"
-msgstr ""
+msgstr "Formato de etiqueta de Seur Atlas"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields,field_description:delivery_seur_atlas.field_delivery_carrier__seur_atlas_label_output_type
+#, fuzzy
 msgid "Seur Atlas Label Output Type"
-msgstr ""
+msgstr "Tipo de etiqueta de Seur Atlas"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields,field_description:delivery_seur_atlas.field_delivery_carrier__seur_atlas_label_template
+#, fuzzy
 msgid "Seur Atlas Label Template"
-msgstr ""
+msgstr "Modelo de etiqueta de Seur Atlas"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields,field_description:delivery_seur_atlas.field_delivery_carrier__seur_atlas_password
+#, fuzzy
 msgid "Seur Atlas Password"
-msgstr ""
+msgstr "Contrasinal de Seur Atlas"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields,field_description:delivery_seur_atlas.field_delivery_carrier__seur_atlas_qr
+#, fuzzy
 msgid "Seur Atlas Qr"
-msgstr ""
+msgstr "QR de Seur Atlas"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields,field_description:delivery_seur_atlas.field_delivery_carrier__seur_atlas_secret
+#, fuzzy
 msgid "Seur Atlas Secret"
-msgstr ""
+msgstr "Segredo de Seur Atlas"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields,field_description:delivery_seur_atlas.field_delivery_carrier__seur_atlas_username
+#, fuzzy
 msgid "Seur Atlas Username"
-msgstr ""
+msgstr "Nome de usuario de Seur Atlas"
 
 #. module: delivery_seur_atlas
 #: model:ir.model,name:delivery_seur_atlas.model_delivery_carrier
+#, fuzzy
 msgid "Shipping Methods"
-msgstr ""
+msgstr "Métodos de envío"
 
 #. module: delivery_seur_atlas
 #. odoo-python
 #: code:addons/delivery_seur_atlas/models/delivery_carrier.py:0
+#, fuzzy
 msgid "To be implemented"
-msgstr ""
+msgstr "Por implementar"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields,help:delivery_seur_atlas.field_delivery_carrier__seur_atlas_label_template
+#, fuzzy
 msgid "Type of generated label"
-msgstr ""
+msgstr "Tipo de etiqueta xerada"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_product_code__118
+#, fuzzy
 msgid "Vino"
-msgstr ""
+msgstr "Viño"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_label_template__z4_one_body
+#, fuzzy
 msgid "Z4_ONE_BODY"
-msgstr ""
+msgstr "Z4_ONE_BODY"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_label_template__z4_two_bodies
+#, fuzzy
 msgid "Z4_TWO_BODIES"
-msgstr ""
+msgstr "Z4_TWO_BODIES"
 
 #. module: delivery_seur_atlas
 #: model:ir.model.fields.selection,name:delivery_seur_atlas.selection__delivery_carrier__seur_atlas_label_format__zpl
+#, fuzzy
 msgid "ZPL"
-msgstr ""
+msgstr "ZPL"
