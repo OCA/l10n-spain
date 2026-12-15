@@ -6,203 +6,243 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 19:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__first_dev_activity_prorate_percent
+#, fuzzy
 msgid "1 - % de prorrata [118]"
-msgstr ""
+msgstr "1 - % de prorrata [118]"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__first_dev_activity
+#, fuzzy
 msgid "1 - Actividad desarrollada"
-msgstr ""
+msgstr "1 - Actividade desenvolvida"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__first_dev_activity_cnae_code
+#, fuzzy
 msgid "1 - Código CNAE [114]"
-msgstr ""
+msgstr "1 - Código CNAE [114]"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__first_dev_activity_operation_amount_deductible
+#, fuzzy
 msgid "1 - Importe de operaciones con derecho a deducción [116]"
-msgstr ""
+msgstr "1 - Importe de operacións con dereito a dedución [116]"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__first_dev_activity_operation_amount
+#, fuzzy
 msgid "1 - Importe operaciones [115]"
-msgstr ""
+msgstr "1 - Importe de operacións [115]"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__first_dev_activity_prorate_type
+#, fuzzy
 msgid "1 - Tipo de prorrata [117]"
-msgstr ""
+msgstr "1 - Tipo de prorrata [117]"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod390_vat_prorate.view_l10n_es_aeat_mod390_report_form_inherit_prorate
+#, fuzzy
 msgid "12. Prorrata"
-msgstr ""
+msgstr "12. Prorrata"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__second_dev_activity_prorate_percent
+#, fuzzy
 msgid "2 - % de prorrata [118]"
-msgstr ""
+msgstr "2 - % de prorrata [118]"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__second_dev_activity
+#, fuzzy
 msgid "2 - Actividad desarrollada"
-msgstr ""
+msgstr "2 - Actividade desenvolvida"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__second_dev_activity_cnae_code
+#, fuzzy
 msgid "2 - Código CNAE [114]"
-msgstr ""
+msgstr "2 - Código CNAE [114]"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__second_dev_activity_operation_amount_deductible
+#, fuzzy
 msgid "2 - Importe de operaciones con derecho a deducción [116]"
-msgstr ""
+msgstr "2 - Importe de operacións con dereito a dedución [116]"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__second_dev_activity_operation_amount
+#, fuzzy
 msgid "2 - Importe operaciones [115]"
-msgstr ""
+msgstr "2 - Importe de operacións [115]"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__second_dev_activity_prorate_type
+#, fuzzy
 msgid "2 - Tipo de prorrata [117]"
-msgstr ""
+msgstr "2 - Tipo de prorrata [117]"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__third_dev_activity_prorate_percent
+#, fuzzy
 msgid "3 - % de prorrata [118]"
-msgstr ""
+msgstr "3 - % de prorrata [118]"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__third_dev_activity
+#, fuzzy
 msgid "3 - Actividad desarrollada"
-msgstr ""
+msgstr "3 - Actividade desenvolvida"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__third_dev_activity_cnae_code
+#, fuzzy
 msgid "3 - Código CNAE [114]"
-msgstr ""
+msgstr "3 - Código CNAE [114]"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__third_dev_activity_operation_amount_deductible
+#, fuzzy
 msgid "3 - Importe de operaciones con derecho a deducción [116]"
-msgstr ""
+msgstr "3 - Importe de operacións con dereito a dedución [116]"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__third_dev_activity_operation_amount
+#, fuzzy
 msgid "3 - Importe operaciones [115]"
-msgstr ""
+msgstr "3 - Importe de operacións [115]"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__third_dev_activity_prorate_type
+#, fuzzy
 msgid "3 - Tipo de prorrata [117]"
-msgstr ""
+msgstr "3 - Tipo de prorrata [117]"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__fourth_dev_activity_prorate_percent
+#, fuzzy
 msgid "4 - % de prorrata [118]"
-msgstr ""
+msgstr "4 - % de prorrata [118]"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__fourth_dev_activity
+#, fuzzy
 msgid "4 - Actividad desarrollada"
-msgstr ""
+msgstr "4 - Actividade desenvolvida"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__fourth_dev_activity_cnae_code
+#, fuzzy
 msgid "4 - Código CNAE [114]"
-msgstr ""
+msgstr "4 - Código CNAE [114]"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__fourth_dev_activity_operation_amount_deductible
+#, fuzzy
 msgid "4 - Importe de operaciones con derecho a deducción [116]"
-msgstr ""
+msgstr "4 - Importe de operacións con dereito a dedución [116]"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__fourth_dev_activity_operation_amount
+#, fuzzy
 msgid "4 - Importe operaciones [115]"
-msgstr ""
+msgstr "4 - Importe de operacións [115]"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__fourth_dev_activity_prorate_type
+#, fuzzy
 msgid "4 - Tipo de prorrata [117]"
-msgstr ""
+msgstr "4 - Tipo de prorrata [117]"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__fifth_dev_activity_prorate_percent
+#, fuzzy
 msgid "5 - % de prorrata [118]"
-msgstr ""
+msgstr "5 - % de prorrata [118]"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__fifth_dev_activity
+#, fuzzy
 msgid "5 - Actividad desarrollada"
-msgstr ""
+msgstr "5 - Actividade desenvolvida"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__fifth_dev_activity_cnae_code
+#, fuzzy
 msgid "5 - Código CNAE [114]"
-msgstr ""
+msgstr "5 - Código CNAE [114]"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__fifth_dev_activity_operation_amount_deductible
+#, fuzzy
 msgid "5 - Importe de operaciones con derecho a deducción [116]"
-msgstr ""
+msgstr "5 - Importe de operacións con dereito a dedución [116]"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__fifth_dev_activity_operation_amount
+#, fuzzy
 msgid "5 - Importe operaciones [115]"
-msgstr ""
+msgstr "5 - Importe de operacións [115]"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__fifth_dev_activity_prorate_type
+#, fuzzy
 msgid "5 - Tipo de prorrata [117]"
-msgstr ""
+msgstr "5 - Tipo de prorrata [117]"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model,name:l10n_es_aeat_mod390_vat_prorate.model_l10n_es_aeat_mod390_report
+#, fuzzy
 msgid "AEAT 390 report"
-msgstr ""
+msgstr "Declaración AEAT 390"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__vat_prorate_percent
+#, fuzzy
 msgid "Definitive VAT prorate percentage"
-msgstr ""
+msgstr "Porcentaxe definitiva de prorrata"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod390_vat_prorate.view_l10n_es_aeat_mod390_report_form_inherit_prorate
+#, fuzzy
 msgid "Desarrollo - 1ª Actividad"
-msgstr ""
+msgstr "Desenvolvemento - 1ª Actividade"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod390_vat_prorate.view_l10n_es_aeat_mod390_report_form_inherit_prorate
+#, fuzzy
 msgid "Desarrollo - 2ª Actividad"
-msgstr ""
+msgstr "Desenvolvemento - 2ª Actividade"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod390_vat_prorate.view_l10n_es_aeat_mod390_report_form_inherit_prorate
+#, fuzzy
 msgid "Desarrollo - 3ª Actividad"
-msgstr ""
+msgstr "Desenvolvemento - 3ª Actividade"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod390_vat_prorate.view_l10n_es_aeat_mod390_report_form_inherit_prorate
+#, fuzzy
 msgid "Desarrollo - 4ª Actividad"
-msgstr ""
+msgstr "Desenvolvemento - 4ª Actividade"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod390_vat_prorate.view_l10n_es_aeat_mod390_report_form_inherit_prorate
+#, fuzzy
 msgid "Desarrollo - 5ª Actividad"
-msgstr ""
+msgstr "Desenvolvemento - 5ª Actividade"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390_vat_prorate.selection__l10n_es_aeat_mod390_report__fifth_dev_activity_prorate_type__e
@@ -210,8 +250,9 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390_vat_prorate.selection__l10n_es_aeat_mod390_report__fourth_dev_activity_prorate_type__e
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390_vat_prorate.selection__l10n_es_aeat_mod390_report__second_dev_activity_prorate_type__e
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390_vat_prorate.selection__l10n_es_aeat_mod390_report__third_dev_activity_prorate_type__e
+#, fuzzy
 msgid "Especial"
-msgstr ""
+msgstr "Especial"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390_vat_prorate.selection__l10n_es_aeat_mod390_report__fifth_dev_activity_prorate_type__g
@@ -219,31 +260,40 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390_vat_prorate.selection__l10n_es_aeat_mod390_report__fourth_dev_activity_prorate_type__g
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390_vat_prorate.selection__l10n_es_aeat_mod390_report__second_dev_activity_prorate_type__g
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390_vat_prorate.selection__l10n_es_aeat_mod390_report__third_dev_activity_prorate_type__g
+#, fuzzy
 msgid "General"
-msgstr ""
+msgstr "Xeral"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,help:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__with_vat_prorate
+#, fuzzy
 msgid "If this option is enabled, all invoice lines with VAT will be prorated"
 msgstr ""
+"Se esta opción está activada, aplicarase a prorrata ás liñas de facturas con "
+"IVE"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,help:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__casilla_522
+#, fuzzy
 msgid "Regularización por aplicación porcentaje definitivo de prorrata."
-msgstr ""
+msgstr "Regularización por aplicación da porcentaxe definitiva de prorrata."
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #. odoo-python
 #: code:addons/l10n_es_aeat_mod390_vat_prorate/models/mod390.py:0
+#, fuzzy
 msgid "VAT prorate percent must be between 0.00 and 100"
-msgstr ""
+msgstr "A porcentaxe de prorrata do IVE debe estar entre 0,00 e 100"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__with_vat_prorate
+#, fuzzy
 msgid "With VAT Prorate"
-msgstr ""
+msgstr "Con prorrata de IVE"
 
 #. module: l10n_es_aeat_mod390_vat_prorate
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390_vat_prorate.field_l10n_es_aeat_mod390_report__casilla_522
+#, fuzzy
 msgid "[522] Prorate regularization"
 msgstr ""
+"[522] Regularización por aplicación da porcentaxe definitiva de prorrata"
