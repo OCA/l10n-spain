@@ -6,483 +6,591 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 19:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__27
+#, fuzzy
 msgid "14H SOBRES"
-msgstr ""
+msgstr "14H SOBRES"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__28
+#, fuzzy
 msgid "24H SOBRES"
-msgstr ""
+msgstr "24H SOBRES"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__29
+#, fuzzy
 msgid "72H SOBRES"
-msgstr ""
+msgstr "72H SOBRES"
 
 #. module: delivery_gls_asm
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.gls_asm_manifest_report_view
+#, fuzzy
 msgid "<br/>(Kg.)"
-msgstr ""
+msgstr "<br/>(Kg.)"
 
 #. module: delivery_gls_asm
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.gls_asm_manifest_report_view
+#, fuzzy
 msgid "<br/>(Packages)"
-msgstr ""
+msgstr "<br/>(Bultos)"
 
 #. module: delivery_gls_asm
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.gls_asm_manifest_report_view
+#, fuzzy
 msgid ""
 "<span>\n"
 "                                        <strong>Carrier Signature / Stamp</strong>\n"
 "                                    </span>"
 msgstr ""
+"<span>\n"
+"                                        <strong>Selo / Sinatura do "
+"transportista</strong>\n"
+"                                    </span>"
 
 #. module: delivery_gls_asm
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.gls_asm_manifest_report_view
+#, fuzzy
 msgid "<span>TOTAL EXPEDITIONS: </span>"
-msgstr ""
+msgstr "<span>TOTAL EXPEDICIÓNS: </span>"
 
 #. module: delivery_gls_asm
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.gls_asm_manifest_report_view
+#, fuzzy
 msgid "<strong>Company:</strong>"
-msgstr ""
+msgstr "<strong>Compañía:</strong>"
 
 #. module: delivery_gls_asm
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.gls_asm_manifest_report_view
+#, fuzzy
 msgid "<strong>Date of printing</strong>"
-msgstr ""
+msgstr "<strong>Data de impresión</strong>"
 
 #. module: delivery_gls_asm
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.gls_asm_manifest_report_view
+#, fuzzy
 msgid "<strong>GLS MANIFEST</strong>"
-msgstr ""
+msgstr "<strong>MANIFESTO GLS</strong>"
 
 #. module: delivery_gls_asm
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.gls_asm_manifest_report_view
+#, fuzzy
 msgid "<strong>Manifest Date:</strong>"
-msgstr ""
+msgstr "<strong>Data de manifesto:</strong>"
 
 #. module: delivery_gls_asm
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.gls_asm_manifest_report_view
+#, fuzzy
 msgid "<strong>Printed by</strong>"
-msgstr ""
+msgstr "<strong>Impreso por</strong>"
 
 #. module: delivery_gls_asm
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.gls_asm_manifest_report_view
+#, fuzzy
 msgid "<strong>TOTAL</strong>"
-msgstr ""
+msgstr "<strong>TOTAL</strong>"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_pickup_state__preconfirm
+#, fuzzy
 msgid "A preconfirmar"
-msgstr ""
+msgstr "A preconfirmar"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__59
+#, fuzzy
 msgid "ASM BUROFAX"
-msgstr ""
+msgstr "ASM BUROFAX"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__60
+#, fuzzy
 msgid "ASM GO"
-msgstr ""
+msgstr "ASM GO"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__parcelshop_confirm
+#, fuzzy
 msgid "ASM PARCELSHOP CONFIRMA RECEPCIÓN"
-msgstr ""
+msgstr "ASM PARCELSHOP CONFIRMA RECEPCIÓN"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__30
+#, fuzzy
 msgid "ASM0830"
-msgstr ""
+msgstr "ASM0830"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__66
+#, fuzzy
 msgid "ASMTRAVELLERS"
-msgstr ""
+msgstr "ASMTRAVELLERS"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__warehouse
+#, fuzzy
 msgid "Almacenado"
-msgstr ""
+msgstr "Almacenado"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__cancel
+#, fuzzy
 msgid "Anualada"
-msgstr ""
+msgstr "Anulada"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_pickup_state__cancel
+#, fuzzy
 msgid "Anulada"
-msgstr ""
+msgstr "Anulada"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_pickup_state__assigned
+#, fuzzy
 msgid "Asignada"
-msgstr ""
+msgstr "Asignada"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__5
+#, fuzzy
 msgid "BICI"
-msgstr ""
+msgstr "BICI"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__96
+#, fuzzy
 msgid "BUSINESS PARCEL"
-msgstr ""
+msgstr "BUSINESS PARCEL"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__31
+#, fuzzy
 msgid "CAN MUESTRAS"
-msgstr ""
+msgstr "CAN MOSTRAS"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__6
+#, fuzzy
 msgid "CARGA"
-msgstr ""
+msgstr "CARGA"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__20
+#, fuzzy
 msgid "CARGA MARITIMA"
-msgstr ""
+msgstr "CARGA MARÍTIMA"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__52
+#, fuzzy
 msgid "COMPRAS"
-msgstr ""
+msgstr "COMPRAS"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__26
+#, fuzzy
 msgid "CORREO INTERNO"
-msgstr ""
+msgstr "CORREO INTERNO"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__1
+#, fuzzy
 msgid "COURIER"
-msgstr ""
+msgstr "COURIER"
 
 #. module: delivery_gls_asm
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.view_picking_form
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: delivery_gls_asm
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.delivery_manifest_wizard_form
+#, fuzzy
 msgid "Cancelar"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_postage_type__d
+#, fuzzy
 msgid "Cash On Delivery"
-msgstr ""
+msgstr "Portes debidos"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,field_description:delivery_gls_asm.field_delivery_carrier__gls_asm_cash_on_delivery
+#, fuzzy
 msgid "Cash on delivery"
-msgstr ""
+msgstr "Pagamento contra reembolso"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_pickup_state__closed
+#, fuzzy
 msgid "Cerrado"
-msgstr ""
+msgstr "Pechado"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_pickup_state__closed_final
+#, fuzzy
 msgid "Cerrado Definitivo"
-msgstr ""
+msgstr "Pechado definitivo"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__closed_final
+#, fuzzy
 msgid "Cerrado definitivo"
-msgstr ""
+msgstr "Pechado definitivo"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__closed
+#, fuzzy
 msgid "Cerrado por siniestro"
-msgstr ""
+msgstr "Pechado por sinistro"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,help:delivery_gls_asm.field_delivery_carrier__gls_asm_with_return
+#, fuzzy
 msgid ""
 "Check this field to mark the delivery as 'With return'. This means that the "
 "customer receiving the delivery also has a package to return."
 msgstr ""
+"Marque este campo para indicar que a entrega é 'Con recollida'. Isto "
+"significa que o cliente que recibe a entrega tamén ten un paquete para "
+"devolver."
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,help:delivery_gls_asm.field_delivery_carrier__gls_is_pickup_service
 #: model:ir.model.fields,help:delivery_gls_asm.field_stock_picking__gls_carrier_is_pickup_service
+#, fuzzy
 msgid "Checked if this service is used for pickups"
-msgstr ""
+msgstr "Marcado se este servizo se usa para recollidas"
 
 #. module: delivery_gls_asm
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.gls_asm_manifest_report_view
+#, fuzzy
 msgid "City"
-msgstr ""
+msgstr "Cidade"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__incidence
+#, fuzzy
 msgid "Con incidencia"
-msgstr ""
+msgstr "Con incidencia"
 
 #. module: delivery_gls_asm
 #. odoo-python
 #: code:addons/delivery_gls_asm/models/delivery_carrier.py:0
+#, fuzzy
 msgid "Couldn't find the consignee street"
-msgstr ""
+msgstr "Non se puido atopar a rúa do consignatario"
 
 #. module: delivery_gls_asm
 #. odoo-python
 #: code:addons/delivery_gls_asm/models/delivery_carrier.py:0
+#, fuzzy
 msgid "Couldn't find the sender street"
-msgstr ""
+msgstr "Non se puido atopar a rúa do remitente"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,field_description:delivery_gls_asm.field_gls_asm_minifest_wizard__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,field_description:delivery_gls_asm.field_gls_asm_minifest_wizard__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: delivery_gls_asm
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.gls_asm_manifest_report_view
+#, fuzzy
 msgid "Customer"
-msgstr ""
+msgstr "Cliente"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__9
+#, fuzzy
 msgid "DEVOLUCION"
-msgstr ""
+msgstr "DEVOLUCIÓN"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__14
+#, fuzzy
 msgid "DISTRIBUCION PROPIA"
-msgstr ""
+msgstr "DISTRIBUCIÓN PROPIA"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__18
+#, fuzzy
 msgid "DISTRIBUCION  RED"
-msgstr ""
+msgstr "DISTRIBUCIÓN  REDE"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,field_description:delivery_gls_asm.field_gls_asm_minifest_wizard__date_from
+#, fuzzy
 msgid "Date From"
-msgstr ""
+msgstr "Data desde"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__destroyed
+#, fuzzy
 msgid "Destruido por orden del cliente"
-msgstr ""
+msgstr "Destruído por orde do cliente"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__return_agency
+#, fuzzy
 msgid "Devuelta"
-msgstr ""
+msgstr "Devolta"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__return_customer
+#, fuzzy
 msgid "Devuelta al cliente"
-msgstr ""
+msgstr "Devolta ao cliente"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,field_description:delivery_gls_asm.field_gls_asm_minifest_wizard__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__25
+#, fuzzy
 msgid "EASYBAG"
-msgstr ""
+msgstr "EASYBAG"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__37
+#, fuzzy
 msgid "ECONOMY"
-msgstr ""
+msgstr "ECONOMY"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__54
+#, fuzzy
 msgid "EURO ESTANDAR"
-msgstr ""
+msgstr "EURO ESTÁNDAR"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__22
+#, fuzzy
 msgid "EURO SMALL"
-msgstr ""
+msgstr "EURO SMALL"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__74
+#, fuzzy
 msgid "EUROBUSINESS PARCEL"
-msgstr ""
+msgstr "EUROBUSINESS PARCEL"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__76
+#, fuzzy
 msgid "EUROBUSINESS SMALL PARCEL"
-msgstr ""
+msgstr "EUROBUSINESS SMALL PARCEL"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_shiptime__16
+#, fuzzy
 msgid "Economy"
-msgstr ""
+msgstr "Economy"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__agency_transit
+#, fuzzy
 msgid "En delegación destino"
-msgstr ""
+msgstr "En delegación destino"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__origin
+#, fuzzy
 msgid "En delegación origen"
-msgstr ""
+msgstr "En delegación orixe"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__returning
+#, fuzzy
 msgid "En devolución"
-msgstr ""
+msgstr "En devolución"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__in_platform
+#, fuzzy
 msgid "En plataforma de destino"
-msgstr ""
+msgstr "En plataforma de destino"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__shipping
+#, fuzzy
 msgid "En reparto"
-msgstr ""
+msgstr "En reparto"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__transit
+#, fuzzy
 msgid "En tránsito al destino"
-msgstr ""
+msgstr "En tránsito ao destino"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_shiptime__13
+#, fuzzy
 msgid "Ent. Pto. ASM"
-msgstr ""
+msgstr "Ent. Pto. ASM"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_shiptime__18
+#, fuzzy
 msgid "Entrega 24-48h (serv. 96) o 48h (serv. 37)"
-msgstr ""
+msgstr "Entrega 24-48h (serv. 96) o 48h (serv. 37)"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__cancel_returned
+#, fuzzy
 msgid "Entrega anulada (devuelta)"
-msgstr ""
+msgstr "Entrega anulada (devolta)"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__partially_delivered
+#, fuzzy
 msgid "Entrega parcial"
-msgstr ""
+msgstr "Entrega parcial"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__delivered
+#, fuzzy
 msgid "Entregado"
-msgstr ""
+msgstr "Entregado"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__parcelshop
+#, fuzzy
 msgid "Entregado en ASM PARCELSHOP"
-msgstr ""
+msgstr "Entregado en ASM PARCELSHOP"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,field_description:delivery_gls_asm.field_stock_picking__gls_shipment_state
+#, fuzzy
 msgid "Estado envío GLS"
-msgstr ""
+msgstr "Estado do envío GLS"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,field_description:delivery_gls_asm.field_stock_picking__gls_pickup_state
+#, fuzzy
 msgid "Estado recogida GLS"
-msgstr ""
+msgstr "Estado da recollida GLS"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_shiptime__17
+#, fuzzy
 msgid "Express"
-msgstr ""
+msgstr "Exprés"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_shiptime__0
+#, fuzzy
 msgid "Express 10:00"
-msgstr ""
+msgstr "Express 10:00"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_shiptime__2
+#, fuzzy
 msgid "Express 14:00"
-msgstr ""
+msgstr "Express 14:00"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_shiptime__3
+#, fuzzy
 msgid "Express 19:00"
-msgstr ""
+msgstr "Express 19:00"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_shiptime__9
+#, fuzzy
 msgid "Franja Horaria"
-msgstr ""
+msgstr "Franxa horaria"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__21
+#, fuzzy
 msgid "GLASS"
-msgstr ""
+msgstr "GLASS"
 
 #. module: delivery_gls_asm
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.delivery_manifest_wizard_form
+#, fuzzy
 msgid ""
 "GLS API does no longer support the manifest creation, so keep in mind that the\n"
 "                    data will be retrieved from Odoo."
 msgstr ""
+"A API GLS xa non admite a creación de manifestos, así que teña en conta que "
+"os\n"
+"                    datos se obterán de Odoo."
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__delivery_type__gls_asm
+#, fuzzy
 msgid "GLS ASM"
-msgstr ""
+msgstr "GLS ASM"
 
 #. module: delivery_gls_asm
 #. odoo-python
 #: code:addons/delivery_gls_asm/models/delivery_carrier.py:0
+#, fuzzy
 msgid ""
 "GLS ASM API doesn't provide methods to compute delivery rates, so\n"
 "                you should relay on another price method instead or override this\n"
 "                one in your custom code."
 msgstr ""
+"A API ASM de GLS non proporciona métodos para calcular as tarifas de "
+"entrega, así que\n"
+"                debe utilizar outro método de prezos ou substituír este "
+"método no seu código personalizado.\n"
+"                no seu código personalizado."
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,field_description:delivery_gls_asm.field_stock_picking__gls_asm_public_tracking_ref
+#, fuzzy
 msgid "GLS Barcode"
-msgstr ""
+msgstr "Código de barras GLS"
 
 #. module: delivery_gls_asm
 #. odoo-python
 #: code:addons/delivery_gls_asm/models/delivery_carrier.py:0
+#, fuzzy
 msgid "GLS Cancellation failed with reason: %s"
-msgstr ""
+msgstr "A cancelación de GLS fallou por este motivo: %s"
 
 #. module: delivery_gls_asm
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.view_delivery_carrier_form
+#, fuzzy
 msgid "GLS Configuration"
-msgstr ""
+msgstr "Configuración GLS"
 
 #. module: delivery_gls_asm
 #: model:ir.ui.menu,name:delivery_gls_asm.menu_gls_asm_manifest
+#, fuzzy
 msgid "GLS Deliveries Manifest"
-msgstr ""
+msgstr "Manifesto de envíos GLS"
 
 #. module: delivery_gls_asm
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.view_picking_form
+#, fuzzy
 msgid "GLS Label"
-msgstr ""
+msgstr "Etiqueta GLS"
 
 #. module: delivery_gls_asm
 #. odoo-python
@@ -490,59 +598,75 @@ msgstr ""
 #: model:ir.actions.act_window,name:delivery_gls_asm.action_delivery_gls_asm_manifest_wizard
 #: model:ir.actions.report,name:delivery_gls_asm.gls_asm_manifest_report
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.delivery_manifest_wizard_form
+#, fuzzy
 msgid "GLS Manifest"
-msgstr ""
+msgstr "Manifesto GLS"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,field_description:delivery_gls_asm.field_stock_picking__gls_asm_picking_ref
+#, fuzzy
 msgid "GLS Picking Reference"
-msgstr ""
+msgstr "Referencia do albará GLS"
 
 #. module: delivery_gls_asm
 #. odoo-python
 #: code:addons/delivery_gls_asm/models/delivery_carrier.py:0
+#, fuzzy
 msgid ""
 "GLS Pickup extra info:<br/> Tracking number: %(codigo)s<br/> Bultos: "
 "%(bultos)s"
 msgstr ""
+"Información adicional da recollida GLS:<br/> Número de seguimento: %(codigo)"
+"s<br/> Bultos: %(bultos)s"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,field_description:delivery_gls_asm.field_delivery_carrier__gls_asm_service
 #: model:ir.model.fields,field_description:delivery_gls_asm.field_gls_asm_minifest_wizard__carrier_id
+#, fuzzy
 msgid "GLS Service"
-msgstr ""
+msgstr "Servizo GLS"
 
 #. module: delivery_gls_asm
 #. odoo-python
 #: code:addons/delivery_gls_asm/models/delivery_carrier.py:0
+#, fuzzy
 msgid ""
 "GLS Shipping extra info:\n"
 "barcode: %s"
 msgstr ""
+"Información adicional da expedición GLS:\n"
+"Código de barras: %s"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,field_description:delivery_gls_asm.field_delivery_carrier__gls_asm_uid
+#, fuzzy
 msgid "GLS UID"
-msgstr ""
+msgstr "UID GLS"
 
 #. module: delivery_gls_asm
 #. odoo-python
 #: code:addons/delivery_gls_asm/models/stock_picking.py:0
+#, fuzzy
 msgid "GLS label for %s"
-msgstr ""
+msgstr "Etiqueta GLS para %s"
 
 #. module: delivery_gls_asm
 #. odoo-python
 #: code:addons/delivery_gls_asm/models/gls_asm_request.py:0
+#, fuzzy
 msgid ""
 "GLS returned an error trying to record the shipping for %(ref)s.\n"
 "Error:\n"
 "%(error)s"
 msgstr ""
+"GLS devolveu un erro tratando de rexistrar a expedición para %(ref)s.\n"
+"Erro:\n"
+"%(error)s"
 
 #. module: delivery_gls_asm
 #. odoo-python
 #: code:addons/delivery_gls_asm/models/delivery_carrier.py:0
+#, fuzzy
 msgid ""
 "GLS-ASM API doesn't admit a reference number higher than 15 characters. In "
 "order to handle it, they trim thereference and as the reference is unique to"
@@ -550,494 +674,613 @@ msgid ""
 "prevent this, you should edit your picking sequence to a max of 15 "
 "characters."
 msgstr ""
+"A API de GLS-ASM non admite un número de referencia superior a 15 "
+"caracteres. Para manexalo, recortan a referencia e, como a referencia é "
+"única para cada cliente, pronto teriamos colisións de referencias "
+"duplicadas. Para evitar isto, debería editar a súa secuencia de albarás a un "
+"máximo de 15 caracteres."
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,field_description:delivery_gls_asm.field_delivery_carrier__gls_asm_with_return
+#, fuzzy
 msgid "GLS/ASM With return"
-msgstr ""
+msgstr "Con recollida GLS/ASM"
 
 #. module: delivery_gls_asm
 #. odoo-python
 #: code:addons/delivery_gls_asm/models/gls_asm_request.py:0
+#, fuzzy
 msgid ""
 "GLS: No response from server getting state from ref %(ref)s.\n"
 "Traceback:\n"
 "%(error)s"
 msgstr ""
+"GLS: Sen resposta do servidor ao tentar obter o estado da referencia %(ref)"
+"s.\n"
+"Traceback:\n"
+"%(error)s"
 
 #. module: delivery_gls_asm
 #. odoo-python
 #: code:addons/delivery_gls_asm/models/gls_asm_request.py:0
+#, fuzzy
 msgid ""
 "GLS: No response from server printing label with ref %(ref)s.\n"
 "Traceback:\n"
 "%(error)s"
 msgstr ""
+"GLS: Sen resposta do servidor ao tentar imprimir a etiqueta coa referencia %"
+"(ref)s..\n"
+"Traceback:\n"
+"%(error)s"
 
 #. module: delivery_gls_asm
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.delivery_manifest_wizard_form
+#, fuzzy
 msgid "Get Manifest"
-msgstr ""
+msgstr "Obter manifesto"
 
 #. module: delivery_gls_asm
 #: model:ir.model,name:delivery_gls_asm.model_gls_asm_minifest_wizard
+#, fuzzy
 msgid "Get the GLS Manifest for the given date range"
-msgstr ""
+msgstr "Obter o manifesto de GLS para o intervalo de datas indicado"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__recorded
+#, fuzzy
 msgid "Grabado"
-msgstr ""
+msgstr "Gravado"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__11
+#, fuzzy
 msgid "IBEX"
-msgstr ""
+msgstr "IBEX"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,field_description:delivery_gls_asm.field_gls_asm_minifest_wizard__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__34
+#, fuzzy
 msgid "INT PAQUET"
-msgstr ""
+msgstr "INT PAQUET"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__55
+#, fuzzy
 msgid "INTERC. EUROESTANDAR"
-msgstr ""
+msgstr "INTERC. EUROESTANDAR"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_shiptime__7
+#, fuzzy
 msgid "INTERDIA"
-msgstr ""
+msgstr "INTERDIA"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__13
+#, fuzzy
 msgid "INTERNACIONAL ECONOMY"
-msgstr ""
+msgstr "INTERNACIONAL ECONOMY"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__12
+#, fuzzy
 msgid "INTERNACIONAL EXPRESS"
-msgstr ""
+msgstr "INTERNACIONAL EXPRESS"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,help:delivery_gls_asm.field_delivery_carrier__gls_asm_cash_on_delivery
+#, fuzzy
 msgid ""
 "If checked, it means that the carrier is paid with cash. It assumes there is"
 " a sale order linked and it will use that total amount as the value to be "
 "paid"
 msgstr ""
+"Se está marcada, significa que o transportista se paga en efectivo. Supón "
+"que hai un pedido de venda vinculado e utilizará ese importe total como "
+"valor a pagar"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__36
+#, fuzzy
 msgid "Int. WEB"
-msgstr ""
+msgstr "Int. WEB"
 
 #. module: delivery_gls_asm
 #. odoo-python
 #: code:addons/delivery_gls_asm/wizard/gls_asm_manifest_wizard.py:0
+#, fuzzy
 msgid ""
 "It wasn't possible to get the manifest. Maybe there aren'tdeliveries for the"
 " selected date."
 msgstr ""
+"Non foi posible obter o manifesto. Quizais non haxa expedicións para a data "
+"seleccionada."
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,field_description:delivery_gls_asm.field_gls_asm_minifest_wizard__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,field_description:delivery_gls_asm.field_gls_asm_minifest_wizard__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__53
+#, fuzzy
 msgid "MR1"
-msgstr ""
+msgstr "MR1"
 
 #. module: delivery_gls_asm
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.view_delivery_carrier_form
+#, fuzzy
 msgid "Manifest"
-msgstr ""
+msgstr "Manifesto"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__manifested
+#, fuzzy
 msgid "Manifestada"
-msgstr ""
+msgstr "Manifestada"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_shiptime__10
+#, fuzzy
 msgid "Maritimo"
-msgstr ""
+msgstr "Marítimo"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_shiptime__4
+#, fuzzy
 msgid "Masivo"
-msgstr ""
+msgstr "Masivo"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_pickup_state__not_done
+#, fuzzy
 msgid "No Realizada"
-msgstr ""
+msgstr "Non realizada"
 
 #. module: delivery_gls_asm
 #. odoo-python
 #: code:addons/delivery_gls_asm/models/gls_asm_request.py:0
+#, fuzzy
 msgid ""
 "No response from server recording GLS delivery %(ref)s.\n"
 "Traceback:\n"
 "%(error)s"
 msgstr ""
+"Non hai resposta do servidor que rexistra a entrega de GLS %(ref)s.\n"
+"Rastrexar:\n"
+"%(error)s"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,field_description:delivery_gls_asm.field_stock_picking__gls_shipping_notes
+#, fuzzy
 msgid "Notas de envío GLS"
-msgstr ""
+msgstr "Notas de envío GLS"
 
 #. module: delivery_gls_asm
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.view_picking_gls_form
+#, fuzzy
 msgid "Notas para GLS"
-msgstr ""
+msgstr "Notas para GLS"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__19
+#, fuzzy
 msgid "OPERACIONES RED"
-msgstr ""
+msgstr "OPERACIÓNS REDE"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__24
+#, fuzzy
 msgid "OPTIPLUS"
-msgstr ""
+msgstr "OPTIPLUS"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__15
+#, fuzzy
 msgid "OTROS PUENTES"
-msgstr ""
+msgstr "OUTRAS PONTES"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__23
+#, fuzzy
 msgid "PREPAGO"
-msgstr ""
+msgstr "PREPAGO"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__16
+#, fuzzy
 msgid "PROPIO AGENTE"
-msgstr ""
+msgstr "AXENTE PROPIO"
 
 #. module: delivery_gls_asm
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.gls_asm_manifest_report_view
+#, fuzzy
 msgid "Packages"
-msgstr ""
+msgstr "Paquetes"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_shiptime__19
+#, fuzzy
 msgid "ParcelShop"
-msgstr ""
+msgstr "Tenda de paquetería"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_pickup_state__pending
+#, fuzzy
 msgid "Pendiente Gestión"
-msgstr ""
+msgstr "Pendente de xestión"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__held
+#, fuzzy
 msgid "Pendiente autorización"
-msgstr ""
+msgstr "Pendente de autorización"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__pending
+#, fuzzy
 msgid "Pendiente datos en delegación"
-msgstr ""
+msgstr "Pendente de datos na delegación"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_pickup_state__pending_auth
+#, fuzzy
 msgid "Pending Autorización"
-msgstr ""
+msgstr "Pendente de autorización"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,field_description:delivery_gls_asm.field_delivery_carrier__gls_is_pickup_service
 #: model:ir.model.fields,field_description:delivery_gls_asm.field_stock_picking__gls_carrier_is_pickup_service
+#, fuzzy
 msgid "Pick-up service"
-msgstr ""
+msgstr "Servizo de recollida"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__possible_return
+#, fuzzy
 msgid "Posible devolución"
-msgstr ""
+msgstr "Posible devolución"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,field_description:delivery_gls_asm.field_delivery_carrier__gls_asm_postage_type
+#, fuzzy
 msgid "Postage Type"
-msgstr ""
+msgstr "Tipo de envío"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,help:delivery_gls_asm.field_delivery_carrier__gls_asm_postage_type
+#, fuzzy
 msgid "Postage type, usually 'Prepaid'"
-msgstr ""
+msgstr "Tipo de envío, normalmente 'Portes pagados'"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__preconfirmed
+#, fuzzy
 msgid "Preconfirmada enrega"
-msgstr ""
+msgstr "Entrega preconfirmada"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_postage_type__p
+#, fuzzy
 msgid "Prepaid"
-msgstr ""
+msgstr "Portes pagados"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,field_description:delivery_gls_asm.field_delivery_carrier__delivery_type
+#, fuzzy
 msgid "Provider"
-msgstr ""
+msgstr "Provedor"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__58
+#, fuzzy
 msgid "RC. PARCEL SHOP"
-msgstr ""
+msgstr "RC. PARCEL SHOP"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__32
+#, fuzzy
 msgid "RC.SELLADA"
-msgstr ""
+msgstr "RC.SELADA"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__39
+#, fuzzy
 msgid "REC. INT"
-msgstr ""
+msgstr "REC. INT"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__51
+#, fuzzy
 msgid "REC. INT WW"
-msgstr ""
+msgstr "REC. INT WW"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__57
+#, fuzzy
 msgid "REC. INTERCIUDAD ECONOMY"
-msgstr ""
+msgstr "REC. ECONOMÍA INTERCIDADES"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__33
+#, fuzzy
 msgid "RECANALIZA"
-msgstr ""
+msgstr "RECANALIZA"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__7
+#, fuzzy
 msgid "RECOGIDA"
-msgstr ""
+msgstr "RECOLLIDA"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__8
+#, fuzzy
 msgid "RECOGIDA CRUZADA"
-msgstr ""
+msgstr "RECOLLIDA CRUZADA"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__56
+#, fuzzy
 msgid "RECOGIDA ECONOMY"
-msgstr ""
+msgstr "RECOLLIDA ECONÓMICA"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__48
+#, fuzzy
 msgid "RECOGIDA MEN. CAMION"
-msgstr ""
+msgstr "RECOLLIDA MEN. CAMIÓN"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__47
+#, fuzzy
 msgid "RECOGIDA MEN. F.GRANDE"
-msgstr ""
+msgstr "RECOLLIDA MEN. F.GRANDE"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__46
+#, fuzzy
 msgid "RECOGIDA MEN. FURGONETA"
-msgstr ""
+msgstr "RECOLLIDA MEN. FURGONETA"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__45
+#, fuzzy
 msgid "RECOGIDA MEN. MOTO"
-msgstr ""
+msgstr "RECOLLIDA MEN. MOTO"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__49
+#, fuzzy
 msgid "RECOGIDA MENSAJERO"
-msgstr ""
+msgstr "RECOLLIDA MENSAXEIRO"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__17
+#, fuzzy
 msgid "RECOGIDA SIN MERCANCIA"
-msgstr ""
+msgstr "RECOLLIDA SEN MERCANCÍA"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__10
+#, fuzzy
 msgid "RETORNO"
-msgstr ""
+msgstr "RETORNO"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_pickup_state__incidence
+#, fuzzy
 msgid "Realizada con Incidencia"
-msgstr ""
+msgstr "Realizada con incidencia"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_pickup_state__done
+#, fuzzy
 msgid "Realizada con éxito"
-msgstr ""
+msgstr "Realizada con éxito"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_shiptime__11
+#, fuzzy
 msgid "Rec. en agencia"
-msgstr ""
+msgstr "Recoller na Axencia"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__extinguished
+#, fuzzy
 msgid "Recanalizada (A extinguir)"
-msgstr ""
+msgstr "Recanalizada (a extinguir)"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_pickup_state__picked_up_agency
+#, fuzzy
 msgid "Recepcionada en Agencia"
-msgstr ""
+msgstr "Recibida na Axencia"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_pickup_state__received
+#, fuzzy
 msgid "Recibida"
-msgstr ""
+msgstr "Recibida"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_pickup_state__picked_up_customer
+#, fuzzy
 msgid "Recogido en Cliente"
-msgstr ""
+msgstr "Recollido no cliente"
 
 #. module: delivery_gls_asm
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.gls_asm_manifest_report_view
+#, fuzzy
 msgid "Ref."
-msgstr ""
+msgstr "Ref."
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__held_order
+#, fuzzy
 msgid "Retenido por orden de paga"
-msgstr ""
+msgstr "Retido por orde de paga"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__44
+#, fuzzy
 msgid "SERVICIO LOCAL"
-msgstr ""
+msgstr "SERVIZO LOCAL"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__43
+#, fuzzy
 msgid "SERVICIO LOCAL CAMION"
-msgstr ""
+msgstr "SERVIZO LOCAL CAMIÓN"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__42
+#, fuzzy
 msgid "SERVICIO LOCAL F. GRANDE"
-msgstr ""
+msgstr "SERVIZO LOCAL F. GRANDE"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__41
+#, fuzzy
 msgid "SERVICIO LOCAL FURGONETA"
-msgstr ""
+msgstr "SERVIZO LOCAL FURGONETA"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__40
+#, fuzzy
 msgid "SERVICIO LOCAL MOTO"
-msgstr ""
+msgstr "SERVIZO LOCAL MOTO"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__50
+#, fuzzy
 msgid "SERVICIOS ESPECIALES"
-msgstr ""
+msgstr "SERVIZOS ESPECIAIS"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__38
+#, fuzzy
 msgid "SERVICIOS RUTAS"
-msgstr ""
+msgstr "SERVIZOS RUTAS"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_shiptime__5
+#, fuzzy
 msgid "SaturdayService"
-msgstr ""
+msgstr "Servizo Sábado"
 
 #. module: delivery_gls_asm
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.view_picking_form
+#, fuzzy
 msgid "Send pick-up"
-msgstr ""
+msgstr "Enviar recollida"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,help:delivery_gls_asm.field_delivery_carrier__gls_asm_service
+#, fuzzy
 msgid "Set the contracted GLS Service"
-msgstr ""
+msgstr "Estableza o servizo GLS contratado"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,help:delivery_gls_asm.field_delivery_carrier__gls_asm_shiptime
+#, fuzzy
 msgid "Set the desired GLS shipping time for this carrier"
-msgstr ""
+msgstr "Estableza o tempo de envío das opcións de GLS"
 
 #. module: delivery_gls_asm
 #: model:ir.model,name:delivery_gls_asm.model_delivery_carrier
+#, fuzzy
 msgid "Shipping Methods"
-msgstr ""
+msgstr "Métodos de envío"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields,field_description:delivery_gls_asm.field_delivery_carrier__gls_asm_shiptime
+#, fuzzy
 msgid "Shipping Time"
-msgstr ""
+msgstr "Tempo de envío"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_pickup_state__recorded
+#, fuzzy
 msgid "Solicitada"
-msgstr ""
+msgstr "Solicitada"
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__stock_picking__gls_shipment_state__requested_return
+#, fuzzy
 msgid "Solicitud de devolución"
-msgstr ""
+msgstr "Solicitude de devolución"
 
 #. module: delivery_gls_asm
 #. odoo-python
 #: code:addons/delivery_gls_asm/models/delivery_carrier.py:0
+#, fuzzy
 msgid ""
 "The service %s is a pickup service. If you want to record a pickup, please "
 "first use the 'Send Pickup' button in the picking."
 msgstr ""
+"O servizo %s é un servizo de recollida. Se desexa rexistrar unha recollida, "
+"utilice primeiro o botón 'Enviar recollida' no albará."
 
 #. module: delivery_gls_asm
 #. odoo-python
 #: code:addons/delivery_gls_asm/models/delivery_carrier.py:0
+#, fuzzy
 msgid "The service %s is not a pickup service."
-msgstr ""
+msgstr "O servizo %s non é un servizo de recollida."
 
 #. module: delivery_gls_asm
 #: model:ir.model,name:delivery_gls_asm.model_stock_picking
+#, fuzzy
 msgid "Transfer"
-msgstr ""
+msgstr "Traslado"
 
 #. module: delivery_gls_asm
 #. odoo-python
 #: code:addons/delivery_gls_asm/models/delivery_carrier.py:0
+#, fuzzy
 msgid ""
 "Unable to cancel GLS Expedition with reference %(ref)s as it is in state %(state)s.\n"
 "Please manage the cancellation of this shipment/pickup with GLS via email."
 msgstr ""
+"Non é posible cancelar a expedición GLS coa referencia %(ref)s xa que está "
+"no estado %(state)s. \n"
+"Xestione a cancelación deste envío/recollida con GLS por correo."
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__2
+#, fuzzy
 msgid "VALIJA"
-msgstr ""
+msgstr "VALIJA"
 
 #. module: delivery_gls_asm
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.gls_asm_manifest_report_view
+#, fuzzy
 msgid "Weight"
-msgstr ""
+msgstr "Peso"
 
 #. module: delivery_gls_asm
 #: model_terms:ir.ui.view,arch_db:delivery_gls_asm.gls_asm_manifest_report_view
+#, fuzzy
 msgid "ZIP Code"
-msgstr ""
+msgstr "C.P."
 
 #. module: delivery_gls_asm
 #: model:ir.model.fields.selection,name:delivery_gls_asm.selection__delivery_carrier__gls_asm_service__35
+#, fuzzy
 msgid "dPRO"
-msgstr ""
+msgstr "dPRO"
