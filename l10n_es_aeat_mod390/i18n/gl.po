@@ -6,18 +6,21 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 19:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_es_aeat_mod390
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod390.view_l10n_es_aeat_mod390_report_form
+#, fuzzy
 msgid "10. Volumen de operaciones"
-msgstr ""
+msgstr "10. Volume de operacións"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390.selection__l10n_es_aeat_mod390_report__main_activity_code__1
@@ -26,15 +29,19 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390.selection__l10n_es_aeat_mod390_report__other_fourth_activity_code__1
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390.selection__l10n_es_aeat_mod390_report__other_second_activity_code__1
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390.selection__l10n_es_aeat_mod390_report__other_third_activity_code__1
+#, fuzzy
 msgid ""
 "1: Actividades sujetas al Impuesto sobre Actividades Económicas (Activ. "
 "Empresariales)"
 msgstr ""
+"1: Actividades suxeitas ao Imposto sobre Actividades Económicas (Activ. "
+"empresariais)"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__other_first_activity
+#, fuzzy
 msgid "1ª actividad"
-msgstr ""
+msgstr "1ª actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390.selection__l10n_es_aeat_mod390_report__main_activity_code__2
@@ -43,20 +50,25 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390.selection__l10n_es_aeat_mod390_report__other_fourth_activity_code__2
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390.selection__l10n_es_aeat_mod390_report__other_second_activity_code__2
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390.selection__l10n_es_aeat_mod390_report__other_third_activity_code__2
+#, fuzzy
 msgid ""
 "2: Actividades sujetas al Impuesto sobre Actividades Económicas (Activ. "
 "Profesionales y Artísticas)"
 msgstr ""
+"2: Actividades suxeitas ao Imposto sobre Actividades Económicas (Activ. "
+"profesionais e artísticas)"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__other_second_activity
+#, fuzzy
 msgid "2ª actividad"
-msgstr ""
+msgstr "2ª actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod390.view_l10n_es_aeat_mod390_report_form
+#, fuzzy
 msgid "3. Datos estadísticos"
-msgstr ""
+msgstr "3. Datos estatísticos"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390.selection__l10n_es_aeat_mod390_report__main_activity_code__3
@@ -65,18 +77,21 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390.selection__l10n_es_aeat_mod390_report__other_fourth_activity_code__3
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390.selection__l10n_es_aeat_mod390_report__other_second_activity_code__3
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390.selection__l10n_es_aeat_mod390_report__other_third_activity_code__3
+#, fuzzy
 msgid "3: Arrendadores de Locales de Negocios y garajes"
-msgstr ""
+msgstr "3: Arrendadores de locais de negocios e garaxes"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__other_third_activity
+#, fuzzy
 msgid "3ª actividad"
-msgstr ""
+msgstr "3ª actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod390.view_l10n_es_aeat_mod390_report_form
+#, fuzzy
 msgid "4. Representantes"
-msgstr ""
+msgstr "4. Representantes"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390.selection__l10n_es_aeat_mod390_report__main_activity_code__4
@@ -85,18 +100,21 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390.selection__l10n_es_aeat_mod390_report__other_fourth_activity_code__4
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390.selection__l10n_es_aeat_mod390_report__other_second_activity_code__4
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390.selection__l10n_es_aeat_mod390_report__other_third_activity_code__4
+#, fuzzy
 msgid "4: Actividades Agrícolas, Ganaderas o Pesqueras, no sujetas al IAE"
-msgstr ""
+msgstr "4: Actividades agrícolas, gandeiras ou pesqueiras, non suxeitas ao IAE"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__other_fourth_activity
+#, fuzzy
 msgid "4ª actividad"
-msgstr ""
+msgstr "4ª actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod390.view_l10n_es_aeat_mod390_report_form
+#, fuzzy
 msgid "5. Régimen general"
-msgstr ""
+msgstr "5. Réxime xeral"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390.selection__l10n_es_aeat_mod390_report__main_activity_code__5
@@ -105,16 +123,21 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390.selection__l10n_es_aeat_mod390_report__other_fourth_activity_code__5
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390.selection__l10n_es_aeat_mod390_report__other_second_activity_code__5
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390.selection__l10n_es_aeat_mod390_report__other_third_activity_code__5
+#, fuzzy
 msgid ""
 "5: Sujetos pasivos que no hayan iniciado la realización de entregas de "
 "bienes o prestaciones de servicios correspondientes a actividades "
 "empresariales o profesionales y no estén dados de alta en el IAE"
 msgstr ""
+"5: Suxeitos pasivos que non iniciasen a realización de entregas de bens ou "
+"prestacións de servizos correspondentes a actividades empresariais ou "
+"profesionais e non estean dados de alta no IAE"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__other_fifth_activity
+#, fuzzy
 msgid "5ª actividad"
-msgstr ""
+msgstr "5ª actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390.selection__l10n_es_aeat_mod390_report__main_activity_code__6
@@ -123,576 +146,700 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390.selection__l10n_es_aeat_mod390_report__other_fourth_activity_code__6
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390.selection__l10n_es_aeat_mod390_report__other_second_activity_code__6
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod390.selection__l10n_es_aeat_mod390_report__other_third_activity_code__6
+#, fuzzy
 msgid "6: Otras actividades no sujetas al IAE"
-msgstr ""
+msgstr "6: Outras actividades non suxeitas ao IAE"
 
 #. module: l10n_es_aeat_mod390
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod390.view_l10n_es_aeat_mod390_report_form
+#, fuzzy
 msgid "9. Resultado liquidaciones"
-msgstr ""
+msgstr "9. Resultado de liquidacións"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.ui.menu,name:l10n_es_aeat_mod390.menu_aeat_mod390_report
+#, fuzzy
 msgid "AEAT 390 model"
-msgstr ""
+msgstr "Modelo 390"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model,name:l10n_es_aeat_mod390.model_l10n_es_aeat_mod390_report
+#, fuzzy
 msgid "AEAT 390 report"
-msgstr ""
+msgstr "Declaración AEAT 390"
 
 #. module: l10n_es_aeat_mod390
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod390.view_l10n_es_aeat_mod390_report_tree
+#, fuzzy
 msgid "AEAT 390 reports"
-msgstr ""
+msgstr "Declaracións AEAT 390"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.actions.act_window,name:l10n_es_aeat_mod390.action_l10n_es_aeat_mod390_report
+#, fuzzy
 msgid "AEAT model 390"
-msgstr ""
+msgstr "Modelo 390"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model,name:l10n_es_aeat_mod390.model_l10n_es_aeat_map_tax_line
+#, fuzzy
 msgid "AEAT tax mapping line"
-msgstr ""
+msgstr "Liña de correspondencia de impostos AEAT"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__move_id
+#, fuzzy
 msgid "Account entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__message_needaction
+#, fuzzy
 msgid "Action Needed"
-msgstr ""
+msgstr "Acción necesaria"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__main_activity
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod390.view_l10n_es_aeat_mod390_report_form
+#, fuzzy
 msgid "Actividad principal"
-msgstr ""
+msgstr "Actividade principal"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__activity_ids
+#, fuzzy
 msgid "Activities"
-msgstr ""
+msgstr "Actividades"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__activity_exception_decoration
+#, fuzzy
 msgid "Activity Exception Decoration"
-msgstr ""
+msgstr "Indicador de excepción de actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__activity_state
+#, fuzzy
 msgid "Activity State"
-msgstr ""
+msgstr "Estado da actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__activity_type_icon
+#, fuzzy
 msgid "Activity Type Icon"
-msgstr ""
+msgstr "Icona do tipo de actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__allow_posting
+#, fuzzy
 msgid "Allow Posting"
-msgstr ""
+msgstr "Permitir publicación"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__message_attachment_count
+#, fuzzy
 msgid "Attachment Count"
-msgstr ""
+msgstr "Número de ficheiros adxuntos"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__partner_bank_id
+#, fuzzy
 msgid "Bank account"
-msgstr ""
+msgstr "Conta bancaria"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_account_bank_statement_line__is_bankrupcy_uncollectible_debt
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_account_move__is_bankrupcy_uncollectible_debt
+#, fuzzy
 msgid "Bankrupcy/uncollectible debt"
-msgstr ""
+msgstr "Bancarrota / Débeda incobrable"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__calculation_date
+#, fuzzy
 msgid "Calculation Date"
-msgstr ""
+msgstr "Data de cálculo"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__partner_bank_id
+#, fuzzy
 msgid "Company bank account used for the presentation"
-msgstr ""
+msgstr "Conta bancaria da empresa usada para a presentación"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__contact_email
+#, fuzzy
 msgid "Contact Email"
-msgstr ""
+msgstr "Correo electrónico de contacto"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__counterpart_account_id
+#, fuzzy
 msgid "Counterpart account"
-msgstr ""
+msgstr "Conta de contrapartida"
 
 #. module: l10n_es_aeat_mod390
 #: model_terms:ir.actions.act_window,help:l10n_es_aeat_mod390.action_l10n_es_aeat_mod390_report
+#, fuzzy
 msgid "Create and query AEAT Model 390 reports."
-msgstr ""
+msgstr "Crea e consulta declaracións 390 da AEAT."
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__currency_id
+#, fuzzy
 msgid "Currency"
-msgstr ""
+msgstr "Moeda"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__other_first_activity_code_id
+#, fuzzy
 msgid "Código 1ª actividad"
-msgstr ""
+msgstr "Código 1ª actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__other_first_activity_code
+#, fuzzy
 msgid "Código 1ª actividad (antiguo)"
-msgstr ""
+msgstr "Código 1ª actividade (antigo)"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__other_second_activity_code_id
+#, fuzzy
 msgid "Código 2ª actividad"
-msgstr ""
+msgstr "Código 2ª actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__other_second_activity_code
+#, fuzzy
 msgid "Código 2ª actividad (antiguo)"
-msgstr ""
+msgstr "Código 2ª actividade (antigo)"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__other_third_activity_code_id
+#, fuzzy
 msgid "Código 3ª actividad"
-msgstr ""
+msgstr "Código 3ª actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__other_third_activity_code
+#, fuzzy
 msgid "Código 3ª actividad (antiguo)"
-msgstr ""
+msgstr "Código 3ª actividade (antigo)"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__other_fourth_activity_code_id
+#, fuzzy
 msgid "Código 4ª actividad"
-msgstr ""
+msgstr "Código 4ª actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__other_fourth_activity_code
+#, fuzzy
 msgid "Código 4ª actividad (antiguo)"
-msgstr ""
+msgstr "Código 4ª actividade (antigo)"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__other_fifth_activity_code_id
+#, fuzzy
 msgid "Código 5ª actividad"
-msgstr ""
+msgstr "Código 5ª actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__other_fifth_activity_code
+#, fuzzy
 msgid "Código 5ª actividad (antiguo)"
-msgstr ""
+msgstr "Código 5ª actividade (antigo)"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__main_activity_code_id
+#, fuzzy
 msgid "Código actividad principal"
-msgstr ""
+msgstr "Código actividade principal"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__main_activity_code
+#, fuzzy
 msgid "Código actividad principal (antiguo)"
-msgstr ""
+msgstr "Código actividade principal (antigo)"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__first_representative_notary
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__second_representative_notary
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__third_representative_notary
+#, fuzzy
 msgid ""
 "Código de la notaría en la que se concedió el poder de representación para "
 "esta persona."
 msgstr ""
+"Código da notaría na que se concedeu o poder de representación para esta "
+"persoa."
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__date_end
+#, fuzzy
 msgid "Ending date"
-msgstr ""
+msgstr "Data de finalización"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__other_first_activity_iae
+#, fuzzy
 msgid "Epígrafe I.A.E. 1ª actividad"
-msgstr ""
+msgstr "Epígrafe I.A.E. 1ª actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__other_second_activity_iae
+#, fuzzy
 msgid "Epígrafe I.A.E. 2ª actividad"
-msgstr ""
+msgstr "Epígrafe I.A.E. 2ª actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__other_third_activity_iae
+#, fuzzy
 msgid "Epígrafe I.A.E. 3ª actividad"
-msgstr ""
+msgstr "Epígrafe I.A.E. 3ª actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__other_fourth_activity_iae
+#, fuzzy
 msgid "Epígrafe I.A.E. 4ª actividad"
-msgstr ""
+msgstr "Epígrafe I.A.E. 4ª actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__other_fifth_activity_iae
+#, fuzzy
 msgid "Epígrafe I.A.E. 5ª actividad"
-msgstr ""
+msgstr "Epígrafe I.A.E. 5ª actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__main_activity_iae
+#, fuzzy
 msgid "Epígrafe I.A.E. actividad principal"
-msgstr ""
+msgstr "Epígrafe I.A.E. actividade principal"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__error_count
+#, fuzzy
 msgid "Error Count"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__export_config_id
+#, fuzzy
 msgid "Export config"
-msgstr ""
+msgstr "Exportar configuración"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__first_representative_date
+#, fuzzy
 msgid "Fecha poder del primer representante"
-msgstr ""
+msgstr "Data do poder do primeiro representante"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__second_representative_date
+#, fuzzy
 msgid "Fecha poder del segundo representante"
-msgstr ""
+msgstr "Data do poder do segundo representante"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__third_representative_date
+#, fuzzy
 msgid "Fecha poder del tercer representante"
-msgstr ""
+msgstr "Data do poder do terceiro representante"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__message_follower_ids
+#, fuzzy
 msgid "Followers"
-msgstr ""
+msgstr "Seguidores"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__message_partner_ids
+#, fuzzy
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguidores (Contactos)"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__activity_type_icon
+#, fuzzy
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Icona de Font Awesome p. ex. fa-tasks"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__contact_name
+#, fuzzy
 msgid "Full Name"
-msgstr ""
+msgstr "Nome completo"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__has_message
+#, fuzzy
 msgid "Has Message"
-msgstr ""
+msgstr "Ten unha mensaxe"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__activity_exception_icon
+#, fuzzy
 msgid "Icon"
-msgstr ""
+msgstr "Icona"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__activity_exception_icon
+#, fuzzy
 msgid "Icon to indicate an exception activity."
-msgstr ""
+msgstr "Icona para indicar unha actividade de excepción."
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__message_needaction
+#, fuzzy
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__message_has_error
+#, fuzzy
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__use_303
+#, fuzzy
 msgid ""
 "If it's checked, this report uses 303 reports for calculate fields 85, 95, "
 "97, 98 and 662. When it's unchecked, you should fill them in. If you "
 "calculated first and then checked this option, you must calculate it again."
 msgstr ""
+"Se está marcado, este informe usará os informes do 303 para calcular as "
+"casillas 85, 95, 97, 98 e 662. Cando está desmarcado, debería enchelas. Se "
+"primeiro calculou e despois marcou a opción, deberá calculalo de novo."
 
 #. module: l10n_es_aeat_mod390
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod390.view_l10n_es_aeat_mod390_report_form
+#, fuzzy
 msgid ""
 "If you do not want to use the 303 reports for the automatic calculation,\n"
 "                        uncheck \"<b>Use 303 reports</b>\" option."
 msgstr ""
+"Se non desexa utilizar os informes do 303 para o cálculo automático,\n"
+"                        desmarque a opción \"<b>Utilizar informes 303</b>\"."
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__message_is_follower
+#, fuzzy
 msgid "Is Follower"
-msgstr ""
+msgstr "É seguidor"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__journal_id
+#, fuzzy
 msgid "Journal"
-msgstr ""
+msgstr "Diario"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model,name:l10n_es_aeat_mod390.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__journal_id
+#, fuzzy
 msgid "Journal in which post the move."
-msgstr ""
+msgstr "Diario no que se publica o movemento."
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__representative_vat
+#, fuzzy
 msgid "L.R. VAT number"
-msgstr ""
+msgstr "NIF do representante legal"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__representative_vat
+#, fuzzy
 msgid "Legal Representative VAT number."
-msgstr ""
+msgstr "NIF do representante legal."
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__has_347
+#, fuzzy
 msgid ""
 "Marque la casilla si el sujeto pasivo ha efectuado con alguna persona o "
 "entidad operaciones por las que tenga obligación de presentar la declaración"
 " anual de operaciones con terceras personas (modelo 347)."
 msgstr ""
+"Marque a casilla se o suxeito pasivo efectuou con algunha persoa ou entidade "
+"operacións polas que teña obrigación de presentar a declaración anual de "
+"operacións con terceiras persoas (modelo 347)."
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__message_has_error
+#, fuzzy
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Erro de envío de mensaxe"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__message_ids
+#, fuzzy
 msgid "Messages"
-msgstr ""
+msgstr "Mensaxes"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__number
+#, fuzzy
 msgid "Model number"
-msgstr ""
+msgstr "Número de modelo"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__contact_name
+#, fuzzy
 msgid "Must have name and surname."
-msgstr ""
+msgstr "Debe ter nome e apelidos."
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__my_activity_date_deadline
+#, fuzzy
 msgid "My Activity Deadline"
-msgstr ""
+msgstr "Data límite da miña actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__first_representative_vat
+#, fuzzy
 msgid "NIF del primer representante"
-msgstr ""
+msgstr "NIF do primeiro representante"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__second_representative_vat
+#, fuzzy
 msgid "NIF del segundo representante"
-msgstr ""
+msgstr "NIF do segundo representante"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__third_representative_vat
+#, fuzzy
 msgid "NIF del tercer representante"
-msgstr ""
+msgstr "NIF do terceiro representante"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__activity_date_deadline
+#, fuzzy
 msgid "Next Activity Deadline"
-msgstr ""
+msgstr "Data límite da seguinte actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__activity_summary
+#, fuzzy
 msgid "Next Activity Summary"
-msgstr ""
+msgstr "Resumo da seguinte actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__activity_type_id
+#, fuzzy
 msgid "Next Activity Type"
-msgstr ""
+msgstr "Tipo da seguinte actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__first_representative_name
+#, fuzzy
 msgid "Nombre del primer representante"
-msgstr ""
+msgstr "Nome do primeiro representante"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__second_representative_name
+#, fuzzy
 msgid "Nombre del segundo representante"
-msgstr ""
+msgstr "Nome do segundo representante"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__third_representative_name
+#, fuzzy
 msgid "Nombre del tercer representante"
-msgstr ""
+msgstr "Nome do terceiro representante"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__first_representative_name
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__second_representative_name
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__third_representative_name
+#, fuzzy
 msgid "Nombre y apellidos del representante"
-msgstr ""
+msgstr "Nome e apelidos do representante"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__first_representative_notary
+#, fuzzy
 msgid "Notaría del primer representante"
-msgstr ""
+msgstr "Notaría do primeiro representante"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__second_representative_notary
+#, fuzzy
 msgid "Notaría del segundo representante"
-msgstr ""
+msgstr "Notaría do segundo representante"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__third_representative_notary
+#, fuzzy
 msgid "Notaría del tercer representante"
-msgstr ""
+msgstr "Notaría do terceiro representante"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__message_needaction_counter
+#, fuzzy
 msgid "Number of Actions"
-msgstr ""
+msgstr "Número de accións"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__message_has_error_counter
+#, fuzzy
 msgid "Number of errors"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__message_needaction_counter
+#, fuzzy
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensaxes que requiren unha acción"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__message_has_error_counter
+#, fuzzy
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Número de mensaxes con erro de envío"
 
 #. module: l10n_es_aeat_mod390
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod390.view_l10n_es_aeat_mod390_report_form
+#, fuzzy
 msgid "Otras - 1ª actividad"
-msgstr ""
+msgstr "Outras - 1ª actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod390.view_l10n_es_aeat_mod390_report_form
+#, fuzzy
 msgid "Otras - 2ª actividad"
-msgstr ""
+msgstr "Outras - 2ª actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod390.view_l10n_es_aeat_mod390_report_form
+#, fuzzy
 msgid "Otras - 3ª actividad"
-msgstr ""
+msgstr "Outras - 3ª actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod390.view_l10n_es_aeat_mod390_report_form
+#, fuzzy
 msgid "Otras - 4ª actividad"
-msgstr ""
+msgstr "Outras - 4ª actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod390.view_l10n_es_aeat_mod390_report_form
+#, fuzzy
 msgid "Otras - 5ª actividad"
-msgstr ""
+msgstr "Outras - 5ª actividade"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__partner_id
+#, fuzzy
 msgid "Partner"
-msgstr ""
+msgstr "Contacto"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__period_type
+#, fuzzy
 msgid "Period Type"
-msgstr ""
+msgstr "Tipo de período"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__contact_phone
+#, fuzzy
 msgid "Phone"
-msgstr ""
+msgstr "Teléfono"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__previous_number
+#, fuzzy
 msgid "Previous declaration number"
-msgstr ""
+msgstr "Número de declaración anterior"
 
 #. module: l10n_es_aeat_mod390
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod390.view_l10n_es_aeat_mod390_report_form
+#, fuzzy
 msgid "Primer representante"
-msgstr ""
+msgstr "Primeiro representante"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__rating_ids
+#, fuzzy
 msgid "Ratings"
-msgstr ""
+msgstr "Valoracións"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__name
+#, fuzzy
 msgid "Report identifier"
-msgstr ""
+msgstr "Identificador do informe"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__activity_user_id
+#, fuzzy
 msgid "Responsible User"
-msgstr ""
+msgstr "Usuario responsable"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_85
+#, fuzzy
 msgid ""
 "Se consignará el importe de las cuotas pendientes de compensación generadas "
 "en ejercicios anteriores y aplicadas en el ejercicio (es decir, que se "
 "hubiesen consignado en la casilla 78 de alguna de las autoliquidaciones del "
 "periodo)."
 msgstr ""
+"Consignarase o importe das cotas pendentes de compensación xeradas en "
+"exercicios anteriores e aplicadas no exercicio (é dicir, que se consignasen "
+"na casilla 78 dalgunha das autoliquidacións do período)."
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_95
+#, fuzzy
 msgid ""
 "Se consignará la suma de las cantidades a ingresar por el Impuesto como "
 "resultado de las autoliquidaciones periódicas del ejercicio que no tributen "
@@ -700,296 +847,382 @@ msgid ""
 "que se hubiese solicitado aplazamiento, fraccionamiento o no se hubiese "
 "efectuado el pago."
 msgstr ""
+"Consignarase a suma das cantidades a ingresar polo Imposto como resultado "
+"das autoliquidacións periódicas do exercicio que non tributen no réxime "
+"especial do grupo de entidades, incluíndo aquelas para as que se solicitase "
+"aprazamento, fraccionamento ou non se efectuase o pagamento."
 
 #. module: l10n_es_aeat_mod390
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod390.view_l10n_es_aeat_mod390_report_form
+#, fuzzy
 msgid "Segundo representante"
-msgstr ""
+msgstr "Segundo representante"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_97
+#, fuzzy
 msgid ""
 "Si el resultado de la última autoliquidación fue a compensar, consignará en "
 "esta casilla el importe de la misma."
 msgstr ""
+"Se o resultado da última autoliquidación foi a compensar, consignará nesta "
+"casilla o importe da mesma."
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_98
+#, fuzzy
 msgid ""
 "Si el resultado de la última autoliquidación fue a devolver, consignará en "
 "esta casilla el importe de la misma."
 msgstr ""
+"Se o resultado da última autoliquidación foi a devolver, consignará nesta "
+"casilla o importe da mesma."
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__date_start
+#, fuzzy
 msgid "Starting date"
-msgstr ""
+msgstr "Data de inicio"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__state
+#, fuzzy
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__statement_type
+#, fuzzy
 msgid "Statement Type"
-msgstr ""
+msgstr "Tipo de declaración"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__activity_state
+#, fuzzy
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
+"Estado baseado en actividades\n"
+"Vencida: a data límite xa pasou\n"
+"Hoxe: a data límite é hoxe\n"
+"Planificada: actividades futuras."
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__support_type
+#, fuzzy
 msgid "Support Type"
-msgstr ""
+msgstr "Tipo de soporte"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__tax_agency_ids
+#, fuzzy
 msgid "Tax Agency"
-msgstr ""
+msgstr "Axencia Tributaria"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__tax_line_ids
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod390.view_l10n_es_aeat_mod390_report_form
+#, fuzzy
 msgid "Tax lines"
-msgstr ""
+msgstr "Liñas de impostos"
 
 #. module: l10n_es_aeat_mod390
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod390.view_l10n_es_aeat_mod390_report_form
+#, fuzzy
 msgid "Tercer representante"
-msgstr ""
+msgstr "Terceiro representante"
 
 #. module: l10n_es_aeat_mod390
 #. odoo-python
 #: code:addons/l10n_es_aeat_mod390/models/mod390.py:0
+#, fuzzy
 msgid ""
 "The result of the manual 303 summary (fields [95], [97], [98] and [662] in "
 "the page '9. Resultado liquidaciones') doesn't match the field [86]. Please "
 "check if you have filled such fields."
 msgstr ""
+"O resultado do resumo manual do 303 (casillas [95], [97] e [98] na páxina "
+"'9. Resultado liquidacións') non cadra coa casilla [86]. Comprobe por favor "
+"que as encheu."
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__counterpart_account_id
+#, fuzzy
 msgid ""
 "This account will be the counterpart for all the journal items that are "
 "regularized when posting the report."
 msgstr ""
+"Esta conta será a contrapartida de todos os apuntes do diario que se "
+"regularizan ao publicar o informe."
 
 #. module: l10n_es_aeat_mod390
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod390.view_l10n_es_aeat_mod390_report_form
+#, fuzzy
 msgid ""
 "This is using the 303 reports for automatic calculations in the <b>fields 85, 95, 97, 98 and 662</b>. The calculations\n"
 "                        may not be correct if there are duplicated or out-of-date 303 reports."
 msgstr ""
+"Está utilizando os informes do 303 para cálculos automáticos nas <b>casillas "
+"85, 95, 97, 98 e 662</b>. Os cálculos\n"
+"                        poden non ser correctos se hai modelos 303 "
+"duplicados ou desactualizados."
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__activity_exception_decoration
+#, fuzzy
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "Tipo de actividade de excepción no rexistro."
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__use_303
+#, fuzzy
 msgid "Use 303 reports"
-msgstr ""
+msgstr "Usar informes do 303"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__company_vat
+#, fuzzy
 msgid "VAT number"
-msgstr ""
+msgstr "NIF"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__valued_tax_line_ids
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod390.view_l10n_es_aeat_mod390_report_form
+#, fuzzy
 msgid "Valued tax lines"
-msgstr ""
+msgstr "Liñas de impostos con valores"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__website_message_ids
+#, fuzzy
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensaxes do sitio web"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__website_message_ids
+#, fuzzy
 msgid "Website communication history"
-msgstr ""
+msgstr "Historial de comunicación do sitio web"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_account_bank_statement_line__is_bankrupcy_uncollectible_debt
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_account_move__is_bankrupcy_uncollectible_debt
+#, fuzzy
 msgid ""
 "When this is set, the tax base and rate will be reflected in fields 31, 32, "
 "45 and 46 of the AEAT 390 model"
 msgstr ""
+"Cando se configure esta opción, a base impoñible e o tipo impositivo "
+"reflectiranse nos campos 31, 32, 45 e 46 do modelo 390."
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__year
+#, fuzzy
 msgid "Year"
-msgstr ""
+msgstr "Ano"
 
 #. module: l10n_es_aeat_mod390
 #. odoo-python
 #: code:addons/l10n_es_aeat_mod390/models/mod390.py:0
+#, fuzzy
 msgid "You cannot make complementary reports for this model."
-msgstr ""
+msgstr "Non pode realizar declaracións complementarias para este modelo."
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_108
+#, fuzzy
 msgid "[108] Total vol. oper."
-msgstr ""
+msgstr "[108] Total vol. oper."
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_33
+#, fuzzy
 msgid "[33] Total bases IVA"
-msgstr ""
+msgstr "[33] Total bases IVE"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_34
+#, fuzzy
 msgid "[34] Total cuotas IVA"
-msgstr ""
+msgstr "[34] Total cotas IVE"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_47
+#, fuzzy
 msgid "[47] Total cuotas IVA y recargo de equivalencia"
-msgstr ""
+msgstr "[47] Total cotas IVE e recarga de equivalencia"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_48
+#, fuzzy
 msgid "[48] Total base deducible operaciones corrientes"
-msgstr ""
+msgstr "[48] Total base deducible operacións correntes"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_49
+#, fuzzy
 msgid "[49] Total cuota deducible operaciones corrientes"
-msgstr ""
+msgstr "[49] Total cota deducible operacións correntes"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_50
+#, fuzzy
 msgid ""
 "[50] Total bases imponibles deducibles en operaciones interiores de bienes "
 "de inversión"
 msgstr ""
+"[50] Total bases impoñibles deducibles en operacións interiores de bens de "
+"investimento"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_51
+#, fuzzy
 msgid ""
 "[51] Total de cuotas deducibles en operaciones interiores de bienes de "
 "inversión"
 msgstr ""
+"[51] Total de cotas deducibles en operacións interiores de bens de "
+"investimento"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_52
+#, fuzzy
 msgid "[52] Total base deducible importaciones corrientes"
-msgstr ""
+msgstr "[52] Total base deducible de importacións correntes"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_53
+#, fuzzy
 msgid "[53] Total cuota deducible importaciones corrientes"
-msgstr ""
+msgstr "[53] Total cota deducible de importacións correntes"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_54
+#, fuzzy
 msgid "[54] Total base deducible importaciones bienes de inversión"
-msgstr ""
+msgstr "[54] Total base deducible de importacións de bens de investimento"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_55
+#, fuzzy
 msgid "[55] Total cuota deducible importaciones bienes de inversión"
-msgstr ""
+msgstr "[55] Total cota deducible de importacións de bens de investimento"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_56
+#, fuzzy
 msgid "[56] Total base deducible adq. intracomunitarias bienes"
-msgstr ""
+msgstr "[56] Total base deducible de adq. intracomunitarias de bens"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_57
+#, fuzzy
 msgid "[57] Total cuota deducible adq. intracomunitarias bienes"
-msgstr ""
+msgstr "[57] Total cota deducible de adq. intracomunitarias de bens"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_58
+#, fuzzy
 msgid "[58] Total base deducible adq. intracomunitarias bienes de inversión"
 msgstr ""
+"[58] Total base deducible de adq. intracomunitarias de bens de investimento"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_597
+#, fuzzy
 msgid "[597] Total base deducible adq. intracomunitarias servicios"
-msgstr ""
+msgstr "[597] Total base deducible de adq. intracomunitarias de servizos"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_598
+#, fuzzy
 msgid "[598] Total cuota deducible adq. intracomunitarias servicios"
-msgstr ""
+msgstr "[598] Total cota deducible de adq. intracomunitarias de servizos"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_59
+#, fuzzy
 msgid "[59] Total cuota deducible adq. intracomunitarias bienes de inversión"
 msgstr ""
+"[59] Total cota deducible de adq. intracomunitarias de bens de investimento"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_64
+#, fuzzy
 msgid "[64] Suma de deducciones"
-msgstr ""
+msgstr "[64] Suma de deducións"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_658
+#, fuzzy
 msgid "[658] Regularización cuotas art. 80. Cinco.5ª LIVA"
-msgstr ""
+msgstr "[658] Regularización de cotas art. 80. Cinco.5ª LIVA"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_65
+#, fuzzy
 msgid "[65] Result. rég. gral."
-msgstr ""
+msgstr "[65] Result. réx. xeral."
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_662
+#, fuzzy
 msgid "[662] Cuotas pendientes de compensación al término del ejercicio"
 msgstr ""
+"[662] Cotas pendentes de compensación xeradas no exercicio e distintas das "
+"incluídas na casilla 97"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,help:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_662
+#, fuzzy
 msgid ""
 "[662] Cuotas pendientes de compensación generadas en el ejercicio y "
 "distintas de las incluidas en la casilla 97"
 msgstr ""
+"[662] Cotas pendentes de compensación xeradas no exercicio e distintas das "
+"incluídas na casilla 97"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_84
+#, fuzzy
 msgid "[84] Suma de resultados"
-msgstr ""
+msgstr "[84] Suma de resultados"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_85
+#, fuzzy
 msgid "[85] Compens. ejercicio anterior"
-msgstr ""
+msgstr "[85] Compens. exercicio anterior"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_86
+#, fuzzy
 msgid "[86] Result. liquidación"
-msgstr ""
+msgstr "[86] Result. liquidación"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_95
+#, fuzzy
 msgid "[95] Total resultados a ingresar modelo 303"
-msgstr ""
+msgstr "[95] Total resultados a ingresar modelo 303"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_97
+#, fuzzy
 msgid "[97] Result. 303 último periodo a compensar"
-msgstr ""
+msgstr "[97] Result. 303 último período a compensar"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__casilla_98
+#, fuzzy
 msgid "[98] Result. 303 último periodo a devolver"
-msgstr ""
+msgstr "[98] Result. 303 último período a devolver"
 
 #. module: l10n_es_aeat_mod390
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod390.field_l10n_es_aeat_mod390_report__has_347
+#, fuzzy
 msgid "¿Obligación del 347?"
-msgstr ""
+msgstr "Obrigación do 347?"
