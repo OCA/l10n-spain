@@ -6,318 +6,381 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 19:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_es_digital_canon
 #: model_terms:ir.ui.view,arch_db:l10n_es_digital_canon.report_invoice_document_line_canon_manager
+#, fuzzy
 msgid "<span>Canon</span>"
-msgstr ""
+msgstr "<span>Canon</span>"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model,name:l10n_es_digital_canon.model_account_chart_template
+#, fuzzy
 msgid "Account Chart Template"
-msgstr ""
+msgstr "Modelo de plan de contas"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__res_partner__digital_canon_exempt_type__administracion
+#, fuzzy
 msgid "Administraciones Públicas"
-msgstr ""
+msgstr "Administracións Públicas"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__0_08_cd
+#, fuzzy
 msgid "CD - 0,08"
-msgstr ""
+msgstr "CD - 0,08"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model,name:l10n_es_digital_canon.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__0_21_dvd
+#, fuzzy
 msgid "DVD y Blu-ray - 0,21"
-msgstr ""
+msgstr "DVD e Blu-ray - 0,21"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields,field_description:l10n_es_digital_canon.field_product_product__l10n_es_digital_canon
 #: model:ir.model.fields,field_description:l10n_es_digital_canon.field_product_template__l10n_es_digital_canon
+#, fuzzy
 msgid "Digital Canon Category"
-msgstr ""
+msgstr "Categoría do canon dixital"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__6_45_hdd_periferico_6tb
+#, fuzzy
 msgid "Disco duro periférico HDD de más de 6,01 Tb - 6,45"
-msgstr ""
+msgstr "Disco duro periférico HDD de máis de 6,01 Tb - 6,45"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__4_hdd_periferico_6tb
+#, fuzzy
 msgid "Disco duro periférico HDD hasta 6 Tb - 4"
-msgstr ""
+msgstr "Disco duro periférico HDD ata 6 Tb - 4"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__6_45_sdd_periferico_1tb
+#, fuzzy
 msgid "Disco duro periférico SSD de más de 1,01 Tb - 6,45"
-msgstr ""
+msgstr "Disco duro periférico SSD de máis de 1,01 Tb - 6,45"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__4_sdd_periferico_1tb
+#, fuzzy
 msgid "Disco duro periférico SSD hasta 1 Tb - 4"
-msgstr ""
+msgstr "Disco duro periférico SSD ata 1 Tb - 4"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields,help:l10n_es_digital_canon.field_res_partner__is_digital_canon_exempt
 #: model:ir.model.fields,help:l10n_es_digital_canon.field_res_users__is_digital_canon_exempt
+#, fuzzy
 msgid ""
 "Enable this option if the customer or vendor is exempt from the digital "
 "canon."
 msgstr ""
+"Active esta opción se o cliente ou provedor está exento do canon dixital."
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__4_equipo_6tb
+#, fuzzy
 msgid "Equipo con disco integrado de 1,01 Tb. Hasta 6 Tb - 4"
-msgstr ""
+msgstr "Equipo con disco integrado de 1,01 Tb. Ata 6 Tb - 4"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__3_equipo_1tb
+#, fuzzy
 msgid "Equipo con disco integrado hasta 1 Tb - 3"
-msgstr ""
+msgstr "Equipo con disco integrado ata 1 Tb - 3"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__5_equipo_6tb_plus
+#, fuzzy
 msgid "Equipo con disco integrado más de 6,01 Tb - 5"
-msgstr ""
+msgstr "Equipo con disco integrado máis de 6,01 Tb - 5"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__5_25_equipo_multifunc_39
+#, fuzzy
 msgid "Equipo multifunción de reprografía de más de 39 copias - 5,25"
-msgstr ""
+msgstr "Equipo multifunción de reprografía de máis de 39 copias - 5,25"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__5_25_equipo_multifunc
+#, fuzzy
 msgid "Equipo multifunción de reprografía hasta 39 copias - 5,25"
-msgstr ""
+msgstr "Equipo multifunción de reprografía ata 39 copias - 5,25"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__3_escanner_29ppm
+#, fuzzy
 msgid "Escáner con pantalla de exposición de hasta 29 ppm - 3"
-msgstr ""
+msgstr "Escáner con pantalla de exposición de ata 29 ppm - 3"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__3_escanner_hand
+#, fuzzy
 msgid "Escáner de mano - 3"
-msgstr ""
+msgstr "Escáner de man - 3"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields,field_description:l10n_es_digital_canon.field_res_partner__is_digital_canon_exempt
 #: model:ir.model.fields,field_description:l10n_es_digital_canon.field_res_users__is_digital_canon_exempt
+#, fuzzy
 msgid "Exempt from digital canon"
-msgstr ""
+msgstr "Exento do canon dixital"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields,field_description:l10n_es_digital_canon.field_res_partner__digital_canon_exempt_type
 #: model:ir.model.fields,field_description:l10n_es_digital_canon.field_res_users__digital_canon_exempt_type
+#, fuzzy
 msgid "Exemption type"
-msgstr ""
+msgstr "Tipo de exención"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__1_grabadora_cd_dvd
+#, fuzzy
 msgid "Grabadora externa y para integrar CD/DVD - 1"
-msgstr ""
+msgstr "Gravadora externa e para integrar CD/DVD - 1"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__1_5_hdd_6tb
+#, fuzzy
 msgid "HDD Para integrar de 1,01 Tb. Hasta 6 Tb - 1,5"
-msgstr ""
+msgstr "HDD Para integrar de 1,01 Tb. Ata 6 Tb - 1,5"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__0_9_hdd_1tb
+#, fuzzy
 msgid "HDD Para integrar hasta 1 Tb - 0,9"
-msgstr ""
+msgstr "HDD Para integrar ata 1 Tb - 0,9"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__3_hdd_6tb_plus
+#, fuzzy
 msgid "HDD Para integrar más de 6,01 Tb - 3"
-msgstr ""
+msgstr "HDD Para integrar máis de 6,01 Tb - 3"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__0_impresora_39_plus
+#, fuzzy
 msgid "Impresora monofuncional de más de 39 copias - 0"
-msgstr ""
+msgstr "Impresora monofuncional de máis de 39 copias - 0"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__4_impresora_39
+#, fuzzy
 msgid "Impresora monofunción hasta 39 copias - 4"
-msgstr ""
+msgstr "Impresora monofunción ata 39 copias - 4"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model,name:l10n_es_digital_canon.model_account_move_line
+#, fuzzy
 msgid "Journal Item"
-msgstr ""
+msgstr "Apunte contable"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__2_ebook_monofunc
+#, fuzzy
 msgid "Libro electrónico monofunción - 2"
-msgstr ""
+msgstr "Libro electrónico monofunción - 2"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__3_15_ebook_multimedia
+#, fuzzy
 msgid "Libro electrónico multimedia - 3,15"
-msgstr ""
+msgstr "Libro electrónico multimedia - 3,15"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__0_24_memoria_usb_64_plus
+#, fuzzy
 msgid "Memoria USB de más de 64,01 Gb - 0,24"
-msgstr ""
+msgstr "Memoria USB de máis de 64,01 Gb - 0,24"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__0_24_memoria_usb_64
+#, fuzzy
 msgid "Memoria USB hasta 64 Gb - 0,24"
-msgstr ""
+msgstr "Memoria USB ata 64 Gb - 0,24"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__5_33_pc_6tb
+#, fuzzy
 msgid "PC sobremesa y portatil de 1,01 Tb. Hasta 6 Tb - 5,33"
-msgstr ""
+msgstr "PC de sobremesa e portátil de 1,01 Tb. Ata 6 Tb - 5,33"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__5_33_pc_6tb_plus
+#, fuzzy
 msgid "PC sobremesa y portatil de más de 6,01 Tb - 5,33"
-msgstr ""
+msgstr "PC de sobremesa e portátil de máis de 6,01 Tb - 5,33"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__5_33_pc_1tb
+#, fuzzy
 msgid "PC sobremesa y portatil hasta 1 Tb - 5,33"
-msgstr ""
+msgstr "PC de sobremesa e portátil ata 1 Tb - 5,33"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__res_partner__digital_canon_exempt_type__certificado
+#, fuzzy
 msgid "Personas jurídicas o físicas con certificado de exceptuación"
-msgstr ""
+msgstr "Persoas xurídicas ou físicas con certificado de excepción"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model,name:l10n_es_digital_canon.model_product_template
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model,name:l10n_es_digital_canon.model_product_product
+#, fuzzy
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produto"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__res_partner__digital_canon_exempt_type__productores
+#, fuzzy
 msgid "Productores audiovisuales y/o productores fonográficos"
-msgstr ""
+msgstr "Produtores audiovisuais e/ou produtores fonográficos"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__res_partner__digital_canon_exempt_type__no_desglosa
+#, fuzzy
 msgid "Proveedor nacional que no desglosa el canon"
-msgstr ""
+msgstr "Provedor nacional que non desagrega o canon"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model,name:l10n_es_digital_canon.model_purchase_order_line
+#, fuzzy
 msgid "Purchase Order Line"
-msgstr ""
+msgstr "Liña de pedido de compra"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__2_5_watch_monofunc
+#, fuzzy
 msgid "Reloj inteligente monofunción - 2,5"
-msgstr ""
+msgstr "Reloxo intelixente monofunción - 2,5"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__2_5_watch_multimedia
+#, fuzzy
 msgid "Reloj inteligente multimedia - 2,5"
-msgstr ""
+msgstr "Reloxo intelixente multimedia - 2,5"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__3_15_mp3
+#, fuzzy
 msgid "Reproductor MP3 - 3,15"
-msgstr ""
+msgstr "Reprodutor MP3 - 3,15"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__3_15_mp4
+#, fuzzy
 msgid "Reproductor MP4 - 3,15"
-msgstr ""
+msgstr "Reprodutor MP4 - 3,15"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__1_5_sdd_1tb
+#, fuzzy
 msgid "SDD Para integrar de 256,01 Gb. Hasta 1 Tb - 1,5"
-msgstr ""
+msgstr "SDD para integrar de 256,01 Gb. Ata 1 Tb - 1,5"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__3_sdd_1tb_plus
+#, fuzzy
 msgid "SDD Para integrar de más de 1,01 Tb - 3"
-msgstr ""
+msgstr "SDD para integrar de máis de 1,01 Tb - 3"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__0_9_sdd_256gb
+#, fuzzy
 msgid "SDD Para integrar hasta 256 Gb - 0,9"
-msgstr ""
+msgstr "SDD para integrar ata 256 Gb - 0,9"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model,name:l10n_es_digital_canon.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model,name:l10n_es_digital_canon.model_sale_order_line
+#, fuzzy
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__3_75_tablet_64
+#, fuzzy
 msgid "Tablet de 32,01 Gb hasta 64 Gb - 3,75"
-msgstr ""
+msgstr "Tableta de 32,01 Gb ata 64 Gb - 3,75"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__3_75_tablet_64_plus
+#, fuzzy
 msgid "Tablet de más de 64,01 Gb - 3,75"
-msgstr ""
+msgstr "Tableta de máis de 64,01 Gb - 3,75"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__3_75_tablet_32
+#, fuzzy
 msgid "Tablet hasta 32 Gb - 3,75"
-msgstr ""
+msgstr "Tableta ata 32 Gb - 3,75"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__0_24_tarjeta_memoria_64_plus
+#, fuzzy
 msgid "Tarjeta de memoria de más de 64,01 Gb - 0,24"
-msgstr ""
+msgstr "Tarxeta de memoria de máis de 64,01 Gb - 0,24"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__0_24_tarjeta_memoria_64
+#, fuzzy
 msgid "Tarjeta de memoria hasta 64 Gb - 0,24"
-msgstr ""
+msgstr "Tarxeta de memoria ata 64 Gb - 0,24"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__3_25_phone_128
+#, fuzzy
 msgid "Teléfono inteligente de 64,01 Gb. A 128 Gb - 3,25"
-msgstr ""
+msgstr "Teléfono intelixente de 64,01 Gb a 128 Gb - 3,25"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__3_25_phone_128_plus
+#, fuzzy
 msgid "Teléfono inteligente de más de 128 Gb - 3,25"
-msgstr ""
+msgstr "Teléfono intelixente de máis de 128 Gb - 3,25"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__3_25_phone_64
+#, fuzzy
 msgid "Teléfono inteligente hasta 64 Gb - 3,25"
-msgstr ""
+msgstr "Teléfono intelixente ata 64 Gb - 3,25"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields.selection,name:l10n_es_digital_canon.selection__product_product__l10n_es_digital_canon__1_1_phone_mp3
+#, fuzzy
 msgid "Teléfono móvil no inteligente con MP3 - 1,1"
-msgstr ""
+msgstr "Teléfono móbil non intelixente con MP3 - 1,1"
 
 #. module: l10n_es_digital_canon
 #: model:ir.model.fields,help:l10n_es_digital_canon.field_res_partner__digital_canon_exempt_type
 #: model:ir.model.fields,help:l10n_es_digital_canon.field_res_users__digital_canon_exempt_type
+#, fuzzy
 msgid ""
 "Type of exemption applied to the customer/vendor for the digital canon."
-msgstr ""
+msgstr "Tipo de exención aplicada ao cliente/provedor para o canon dixital."
