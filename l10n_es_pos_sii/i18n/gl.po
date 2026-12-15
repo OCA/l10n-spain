@@ -6,16 +6,19 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 19:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,help:l10n_es_pos_sii.field_pos_order__sii_match_state
+#, fuzzy
 msgid ""
 "- No testable: The counterpart is not subscribed to SII the record will not be contrasted.\n"
 "- In process of contrast: AEAT is processing the data soon will be a result.\n"
@@ -23,340 +26,425 @@ msgid ""
 "- Partially contrasted: A invoice has been found but some data is different.\n"
 "- Contrasted: The counterpart has send the invoice to SII, all is OK."
 msgstr ""
+"- Non contrastable: a contraparte non está obrigada a presentar datos no SII "
+"e o rexistro nunca se contrastará.\n"
+"- En proceso de contraste: a AEAT está procesando os datos e en breve terá o "
+"resultado.\n"
+"- Non contrastada: a contraparte aínda non rexistrou a factura no SII; a "
+"AEAT dá 4 meses para que se produza o contraste.\n"
+"- Parcialmente contrastada: atopouse a factura vinculada pero algún dato é "
+"distinto entre ambos os rexistros.\n"
+"- Contrastada: a contraparte enviou correctamente a factura, todo está "
+"correcto."
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,field_description:l10n_es_pos_sii.field_pos_order__aeat_send_error
+#, fuzzy
 msgid "AEAT Send Error"
-msgstr ""
+msgstr "Erro de envío AEAT"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,field_description:l10n_es_pos_sii.field_pos_order__sii_contrast_state
+#, fuzzy
 msgid "AEAT contrast state"
-msgstr ""
+msgstr "Estado de contraste AEAT"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,field_description:l10n_es_pos_sii.field_pos_order__aeat_content_sent
+#, fuzzy
 msgid "AEAT last content sent"
-msgstr ""
+msgstr "Último contido enviado AEAT"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,field_description:l10n_es_pos_sii.field_pos_order__aeat_header_sent
+#, fuzzy
 msgid "AEAT last header sent"
-msgstr ""
+msgstr "Última cabeceira enviada AEAT"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,field_description:l10n_es_pos_sii.field_pos_order__aeat_state
+#, fuzzy
 msgid "AEAT send state"
-msgstr ""
+msgstr "Estado de envío AEAT"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_order_filter
+#, fuzzy
 msgid "Already sent but with local changes not sent yet"
-msgstr ""
+msgstr "Enviada previamente ao SII pero con cambios locais non enviados"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_order_filter
+#, fuzzy
 msgid "Already sent to SII. It includes cancelled invoices"
-msgstr ""
+msgstr "Xa enviadas ao SII. Inclúe facturas anuladas"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_pos_form_inherit_inh_l10n_es_pos_sii
+#, fuzzy
 msgid "CSV"
-msgstr ""
+msgstr "CSV"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_order_filter
+#, fuzzy
 msgid "Cancelled invoices at SII"
-msgstr ""
+msgstr "Facturas anuladas no SII"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,help:l10n_es_pos_sii.field_pos_order__sii_macrodata
+#, fuzzy
 msgid ""
 "Check to confirm that the document has an absolute amount greater o equal to"
 " 100 000 000,00 euros."
 msgstr ""
+"Comprobe que o documento ten un importe absoluto superior ou igual a 100 000 "
+"000,00 euros."
 
 #. module: l10n_es_pos_sii
 #: model:ir.model,name:l10n_es_pos_sii.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,field_description:l10n_es_pos_sii.field_pos_order__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_pos_form_inherit_inh_l10n_es_pos_sii
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Descrición"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,field_description:l10n_es_pos_sii.field_pos_order__sii_enabled
+#, fuzzy
 msgid "Enable SII"
-msgstr ""
+msgstr "Activar SII"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_pos_form_inherit_inh_l10n_es_pos_sii
+#, fuzzy
 msgid "Failed"
-msgstr ""
+msgstr "Fallido"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_pos_form_inherit_inh_l10n_es_pos_sii
+#, fuzzy
 msgid "General"
-msgstr ""
+msgstr "Xeral"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,help:l10n_es_pos_sii.field_pos_order__aeat_send_failed
+#, fuzzy
 msgid ""
 "Indicates that the last attempt to communicate this document to the SII has "
 "failed. See SII return for details"
 msgstr ""
+"Indica que fallou o último intento de comunicar este documento ao SII. "
+"Véxase a resposta do SII para máis detalles"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,help:l10n_es_pos_sii.field_pos_order__sii_account_registration_date
+#, fuzzy
 msgid ""
 "Indicates the account registration date set at the SII, which must be the "
 "date when the document is recorded in the system and is independent of the "
 "date of the accounting entry of the document"
 msgstr ""
+"Indica a data de rexistro contable fixada no SII, que debe ser a data en que "
+"o documento se rexistra no sistema e é independente da data do asento "
+"contable do documento"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,help:l10n_es_pos_sii.field_pos_order__aeat_state
+#, fuzzy
 msgid ""
 "Indicates the state of this document in relation with the presentation at "
 "the AEAT"
-msgstr ""
+msgstr "Indica o estado deste documento en relación coa presentación á AEAT"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,field_description:l10n_es_pos_sii.field_pos_order__l10n_es_exchange_invoiced
+#, fuzzy
 msgid "L10N Es Exchange Invoiced"
-msgstr ""
+msgstr "Facturación do intercambio L10N Es"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_pos_form_inherit_inh_l10n_es_pos_sii
+#, fuzzy
 msgid "Last content sent"
-msgstr ""
+msgstr "Último contido enviado"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_pos_form_inherit_inh_l10n_es_pos_sii
+#, fuzzy
 msgid "Last header sent"
-msgstr ""
+msgstr "Última cabeceira enviada"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,field_description:l10n_es_pos_sii.field_pos_order__sii_macrodata
+#, fuzzy
 msgid "MacroData"
-msgstr ""
+msgstr "Macrodatos"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,field_description:l10n_es_pos_sii.field_pos_order__sii_match_state
+#, fuzzy
 msgid "Match state"
-msgstr ""
+msgstr "Estado de conciliación"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_order_filter
+#, fuzzy
 msgid "Never sent to SII"
-msgstr ""
+msgstr "Nunca enviadas ao SII"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model,name:l10n_es_pos_sii.model_pos_order
+#, fuzzy
 msgid "Point of Sale Orders"
-msgstr ""
+msgstr "Pedidos do punto de venda"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model,name:l10n_es_pos_sii.model_pos_session
+#, fuzzy
 msgid "Point of Sale Session"
-msgstr ""
+msgstr "Sesión do punto de venda"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_pos_form_inherit_inh_l10n_es_pos_sii
+#, fuzzy
 msgid "Refund type"
-msgstr ""
+msgstr "Tipo de rectificación"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_pos_form_inherit_inh_l10n_es_pos_sii
+#, fuzzy
 msgid "Registration key"
-msgstr ""
+msgstr "Clave de rexistro"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_pos_form_inherit_inh_l10n_es_pos_sii
+#, fuzzy
 msgid "Response"
-msgstr ""
+msgstr "Resposta"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_pos_form_inherit_inh_l10n_es_pos_sii
+#, fuzzy
 msgid "SII"
-msgstr ""
+msgstr "SII"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,field_description:l10n_es_pos_sii.field_pos_order__sii_csv
+#, fuzzy
 msgid "SII CSV"
-msgstr ""
+msgstr "CSV do SII"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,field_description:l10n_es_pos_sii.field_pos_order__sii_registration_key_code
+#, fuzzy
 msgid "SII Code"
-msgstr ""
+msgstr "Código SII"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_pos_form_inherit_inh_l10n_es_pos_sii
+#, fuzzy
 msgid "SII Information"
-msgstr ""
+msgstr "Información SII"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,field_description:l10n_es_pos_sii.field_res_company__sii_pos_description
+#, fuzzy
 msgid "SII POS Description"
-msgstr ""
+msgstr "Descrición SII do TPV"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,field_description:l10n_es_pos_sii.field_pos_order__sii_refund_type
+#, fuzzy
 msgid "SII Refund Type"
-msgstr ""
+msgstr "Tipo rectificativa SII"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_pos_form_inherit_inh_l10n_es_pos_sii
+#, fuzzy
 msgid "SII Result"
-msgstr ""
+msgstr "Resultado SII"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,field_description:l10n_es_pos_sii.field_pos_order__sii_return
+#, fuzzy
 msgid "SII Return"
-msgstr ""
+msgstr "Retorno SII"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,field_description:l10n_es_pos_sii.field_pos_order__sii_send_date
+#, fuzzy
 msgid "SII Send Date"
-msgstr ""
+msgstr "Data de envío SIII"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,field_description:l10n_es_pos_sii.field_pos_order__sii_account_registration_date
+#, fuzzy
 msgid "SII account registration date"
-msgstr ""
+msgstr "Data de rexistro contable SII"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_order_filter
+#, fuzzy
 msgid "SII cancelled"
-msgstr ""
+msgstr "Anuladas SII"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,field_description:l10n_es_pos_sii.field_pos_order__sii_description
+#, fuzzy
 msgid "SII computed description"
-msgstr ""
+msgstr "Descrición calculada SII"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_order_filter
+#, fuzzy
 msgid "SII error"
-msgstr ""
+msgstr "Erro SII"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_order_filter
+#, fuzzy
 msgid "SII failed"
-msgstr ""
+msgstr "Fallo do SII"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_order_filter
+#, fuzzy
 msgid "SII filters"
-msgstr ""
+msgstr "Filtros SII"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,field_description:l10n_es_pos_sii.field_pos_order__sii_match_difference_ids
+#, fuzzy
 msgid "SII match differences"
-msgstr ""
+msgstr "Diferenzas de emparellamento SII"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,field_description:l10n_es_pos_sii.field_pos_order__sii_match_return
+#, fuzzy
 msgid "SII match return"
-msgstr ""
+msgstr "Retorno do emparellamento do SII"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,field_description:l10n_es_pos_sii.field_pos_order__sii_match_sent
+#, fuzzy
 msgid "SII match sent"
-msgstr ""
+msgstr "Emparellamento do SII enviado"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_order_filter
+#, fuzzy
 msgid "SII not sent"
-msgstr ""
+msgstr "Non enviadas SII"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,field_description:l10n_es_pos_sii.field_pos_order__sii_registration_key
+#, fuzzy
 msgid "SII registration key"
-msgstr ""
+msgstr "Clave de rexistro SII"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,field_description:l10n_es_pos_sii.field_pos_order__sii_registration_key_domain
+#, fuzzy
 msgid "SII registration key domain"
-msgstr ""
+msgstr "Clave de rexistro SII"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,field_description:l10n_es_pos_sii.field_pos_order__aeat_send_failed
+#, fuzzy
 msgid "SII send failed"
-msgstr ""
+msgstr "Envío SII fallido"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_order_filter
+#, fuzzy
 msgid "SII sent"
-msgstr ""
+msgstr "Enviadas SII"
 
 #. module: l10n_es_pos_sii
 #: model:ir.actions.server,name:l10n_es_pos_sii.pos_order_send_to_sii_ir_actions_server
+#, fuzzy
 msgid "Send Invoices to SII (POS)"
-msgstr ""
+msgstr "Enviar facturas ao SII (TPV)"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_pos_form_inherit_inh_l10n_es_pos_sii
+#, fuzzy
 msgid "Send date"
-msgstr ""
+msgstr "Data de envío"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_pos_form_inherit_inh_l10n_es_pos_sii
+#, fuzzy
 msgid "Send error"
-msgstr ""
+msgstr "Erro de envío"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_pos_form_inherit_inh_l10n_es_pos_sii
+#, fuzzy
 msgid "Send now to SII"
-msgstr ""
+msgstr "Enviar agora ao SII"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_pos_form_inherit_inh_l10n_es_pos_sii
+#, fuzzy
 msgid "Send to SII"
-msgstr ""
+msgstr "Enviar ao SII"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,field_description:l10n_es_pos_sii.field_pos_order__sii_needs_cancel
+#, fuzzy
 msgid "Sii Needs Cancel"
-msgstr ""
+msgstr "SII necesita cancelación"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_pos_form_inherit_inh_l10n_es_pos_sii
+#, fuzzy
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_pos_form_inherit_inh_l10n_es_pos_sii
+#, fuzzy
 msgid "Technical"
-msgstr ""
+msgstr "Técnico"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,help:l10n_es_pos_sii.field_res_company__sii_pos_description
+#, fuzzy
 msgid "The description for pos orders."
-msgstr ""
+msgstr "A descrición dos pedidos do TPV."
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_order_filter
+#, fuzzy
 msgid "The last attempt to sent to SII has failed"
-msgstr ""
+msgstr "O último intento de envío ao SII fallou"
 
 #. module: l10n_es_pos_sii
 #: model:ir.model.fields,help:l10n_es_pos_sii.field_pos_order__l10n_es_exchange_invoiced
+#, fuzzy
 msgid ""
 "This field is automatically set to True when an invoice is generated after "
 "the pos order has been created. It is used to disable sii_enabled and "
 "prevent the invoice from being sent to the SII more than once."
 msgstr ""
+"Este campo establécese automaticamente en True cando se xera unha factura "
+"despois de crear o pedido do TPV. Utilízase para desactivar sii_enabled e "
+"evitar que a factura se envíe ao SII máis dunha vez."
 
 #. module: l10n_es_pos_sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_pos_sii.view_pos_order_filter
+#, fuzzy
 msgid "With modifications not sent to SII"
-msgstr ""
+msgstr "Modificacións non enviadas ao SII"
