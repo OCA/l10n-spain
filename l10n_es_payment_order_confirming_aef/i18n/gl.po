@@ -6,141 +6,169 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 19:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_es_payment_order_confirming_aef
 #. odoo-python
 #: code:addons/l10n_es_payment_order_confirming_aef/models/confirming_aef.py:0
+#, fuzzy
 msgid "- El proveedor %s no tiene establecida la ciudad."
-msgstr ""
+msgstr "- O provedor %s non ten establecida a cidade."
 
 #. module: l10n_es_payment_order_confirming_aef
 #. odoo-python
 #: code:addons/l10n_es_payment_order_confirming_aef/models/confirming_aef.py:0
+#, fuzzy
 msgid "- El proveedor %s no tiene establecido el NIF."
-msgstr ""
+msgstr "- O provedor %s non ten establecido o NIF."
 
 #. module: l10n_es_payment_order_confirming_aef
 #. odoo-python
 #: code:addons/l10n_es_payment_order_confirming_aef/models/confirming_aef.py:0
+#, fuzzy
 msgid "- El proveedor %s no tiene establecido el domicilio."
-msgstr ""
+msgstr "- O provedor %s non ten establecido o enderezo."
 
 #. module: l10n_es_payment_order_confirming_aef
 #. odoo-python
 #: code:addons/l10n_es_payment_order_confirming_aef/models/confirming_aef.py:0
+#, fuzzy
 msgid "- El proveedor %s no tiene establecido el país."
-msgstr ""
+msgstr "- O provedor %s non ten establecido o país."
 
 #. module: l10n_es_payment_order_confirming_aef
 #. odoo-python
 #: code:addons/l10n_es_payment_order_confirming_aef/models/confirming_aef.py:0
+#, fuzzy
 msgid "- La cuenta bancaria del Proveedor %s no tiene establecido el SWIFT."
-msgstr ""
+msgstr "- A conta bancaria do provedor %s non ten establecido o SWIFT."
 
 #. module: l10n_es_payment_order_confirming_aef
 #. odoo-python
 #: code:addons/l10n_es_payment_order_confirming_aef/models/confirming_aef.py:0
+#, fuzzy
 msgid ""
 "- La referencia de factura %s de proveedor no puede ocupar más de 20 "
 "caracteres."
 msgstr ""
+"- A referencia da factura %s do provedor non pode ocupar máis de 20 "
+"caracteres."
 
 #. module: l10n_es_payment_order_confirming_aef
 #. odoo-python
 #: code:addons/l10n_es_payment_order_confirming_aef/models/confirming_aef.py:0
+#, fuzzy
 msgid "- País del propietario no establecido %s."
-msgstr ""
+msgstr "- País do propietario non establecido %s."
 
 #. module: l10n_es_payment_order_confirming_aef
 #. odoo-python
 #: code:addons/l10n_es_payment_order_confirming_aef/models/confirming_aef.py:0
+#, fuzzy
 msgid "- Propietario de la cuenta no establecido para la cuenta %s."
-msgstr ""
+msgstr "- Propietario da conta non establecido para a conta %s."
 
 #. module: l10n_es_payment_order_confirming_aef
 #: model_terms:ir.ui.view,arch_db:l10n_es_payment_order_confirming_aef.account_payment_mode_form_aef
+#, fuzzy
 msgid "AEF Confirming Configuration"
-msgstr ""
+msgstr "Configuración de confirmación de AEF"
 
 #. module: l10n_es_payment_order_confirming_aef
 #: model:ir.model.fields.selection,name:l10n_es_payment_order_confirming_aef.selection__account_payment_mode__aef_confirming_type__c
+#, fuzzy
 msgid "Cheque"
-msgstr ""
+msgstr "Cheque"
 
 #. module: l10n_es_payment_order_confirming_aef
 #: model:account.payment.method,name:l10n_es_payment_order_confirming_aef.export_confirming_aef
+#, fuzzy
 msgid "Confirming AEF"
-msgstr ""
+msgstr "Confirmación de AEF"
 
 #. module: l10n_es_payment_order_confirming_aef
 #: model:ir.model.fields,field_description:l10n_es_payment_order_confirming_aef.field_account_payment_mode__aef_confirming_contract
+#, fuzzy
 msgid "Contrato AEF Confirming         (13 o 15 dígitos)"
-msgstr ""
+msgstr "Contrato AEF Confirmando         (13 ou 15 díxitos)"
 
 #. module: l10n_es_payment_order_confirming_aef
 #: model:ir.model.fields.selection,name:l10n_es_payment_order_confirming_aef.selection__account_payment_mode__aef_confirming_modality__1
+#, fuzzy
 msgid "Estandar"
-msgstr ""
+msgstr "Estándar"
 
 #. module: l10n_es_payment_order_confirming_aef
 #: model:ir.model.fields,field_description:l10n_es_payment_order_confirming_aef.field_account_payment_mode__aef_confirming_modality
+#, fuzzy
 msgid "Modalidad remesa"
-msgstr ""
+msgstr "Modalidade de remesa"
 
 #. module: l10n_es_payment_order_confirming_aef
 #: model:ir.model.fields,help:l10n_es_payment_order_confirming_aef.field_account_payment_mode__aef_confirming_modality
+#, fuzzy
 msgid "Opcional: Consultar con la entidad bancaria"
-msgstr ""
+msgstr "Opcional: Consultar coa entidade bancaria"
 
 #. module: l10n_es_payment_order_confirming_aef
 #: model:ir.model.fields.selection,name:l10n_es_payment_order_confirming_aef.selection__account_payment_mode__aef_confirming_modality__3
+#, fuzzy
 msgid "Otros"
-msgstr ""
+msgstr "Outros"
 
 #. module: l10n_es_payment_order_confirming_aef
 #: model:ir.model,name:l10n_es_payment_order_confirming_aef.model_account_payment_method
+#, fuzzy
 msgid "Payment Methods"
-msgstr ""
+msgstr "Métodos de pagamento"
 
 #. module: l10n_es_payment_order_confirming_aef
 #: model:ir.model,name:l10n_es_payment_order_confirming_aef.model_account_payment_mode
+#, fuzzy
 msgid "Payment Modes"
-msgstr ""
+msgstr "Modos de pagamento"
 
 #. module: l10n_es_payment_order_confirming_aef
 #: model:ir.model,name:l10n_es_payment_order_confirming_aef.model_account_payment_order
+#, fuzzy
 msgid "Payment Order"
-msgstr ""
+msgstr "Orde de pagamento"
 
 #. module: l10n_es_payment_order_confirming_aef
 #: model:ir.model.fields.selection,name:l10n_es_payment_order_confirming_aef.selection__account_payment_mode__aef_confirming_modality__2
+#, fuzzy
 msgid "Pronto pago"
-msgstr ""
+msgstr "Pronto pagamento"
 
 #. module: l10n_es_payment_order_confirming_aef
 #. odoo-python
 #: code:addons/l10n_es_payment_order_confirming_aef/models/confirming_aef.py:0
+#, fuzzy
 msgid "Se han encontrado los siguientes errores:\n"
-msgstr ""
+msgstr "Atopáronse os seguintes erros:\n"
 
 #. module: l10n_es_payment_order_confirming_aef
 #: model_terms:ir.ui.view,arch_db:l10n_es_payment_order_confirming_aef.account_payment_mode_form_aef
+#, fuzzy
 msgid "Tipo de pago"
-msgstr ""
+msgstr "Tipo de pagamento"
 
 #. module: l10n_es_payment_order_confirming_aef
 #: model:ir.model.fields,field_description:l10n_es_payment_order_confirming_aef.field_account_payment_mode__aef_confirming_type
+#, fuzzy
 msgid "Tipo de pago (AEF)"
-msgstr ""
+msgstr "Tipo de pagamento (AEF)"
 
 #. module: l10n_es_payment_order_confirming_aef
 #: model:ir.model.fields.selection,name:l10n_es_payment_order_confirming_aef.selection__account_payment_mode__aef_confirming_type__t
+#, fuzzy
 msgid "Transferencia"
-msgstr ""
+msgstr "Transferencia"
