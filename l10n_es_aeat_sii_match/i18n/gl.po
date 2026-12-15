@@ -6,18 +6,21 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 19:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,help:l10n_es_aeat_sii_match.field_account_bank_statement_line__sii_match_state
 #: model:ir.model.fields,help:l10n_es_aeat_sii_match.field_account_move__sii_match_state
 #: model:ir.model.fields,help:l10n_es_aeat_sii_match.field_sii_mixin__sii_match_state
+#, fuzzy
 msgid ""
 "- No testable: The counterpart is not subscribed to SII the record will not be contrasted.\n"
 "- In process of contrast: AEAT is processing the data soon will be a result.\n"
@@ -25,87 +28,113 @@ msgid ""
 "- Partially contrasted: A invoice has been found but some data is different.\n"
 "- Contrasted: The counterpart has send the invoice to SII, all is OK."
 msgstr ""
+"- Non contrastable: a contraparte non está obrigada a presentar datos no SII "
+"e o rexistro nunca se contrastará.\n"
+"- En proceso de contraste: a AEAT está procesando os datos e en breve terá o "
+"resultado.\n"
+"- Non contrastada: a contraparte aínda non rexistrou a factura no SII; a "
+"AEAT dá 4 meses para que se produza o contraste.\n"
+"- Parcialmente contrastada: atopouse a factura vinculada pero algún dato é "
+"distinto entre ambos os rexistros.\n"
+"- Contrastada: a contraparte enviou correctamente a factura, todo está "
+"correcto."
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__l10n_es_aeat_sii_match_report__period_type__01
+#, fuzzy
 msgid "01 - January"
-msgstr ""
+msgstr "01 - Xaneiro"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__l10n_es_aeat_sii_match_report__period_type__02
+#, fuzzy
 msgid "02 - February"
-msgstr ""
+msgstr "02 - Febreiro"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__l10n_es_aeat_sii_match_report__period_type__03
+#, fuzzy
 msgid "03 - March"
-msgstr ""
+msgstr "03 - Marzo"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__l10n_es_aeat_sii_match_report__period_type__04
+#, fuzzy
 msgid "04 - April"
-msgstr ""
+msgstr "04 - Abril"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__l10n_es_aeat_sii_match_report__period_type__05
+#, fuzzy
 msgid "05 - May"
-msgstr ""
+msgstr "05 - Maio"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__l10n_es_aeat_sii_match_report__period_type__06
+#, fuzzy
 msgid "06 - June"
-msgstr ""
+msgstr "06 - Xuño"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__l10n_es_aeat_sii_match_report__period_type__07
+#, fuzzy
 msgid "07 - July"
-msgstr ""
+msgstr "07 - Xullo"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__l10n_es_aeat_sii_match_report__period_type__08
+#, fuzzy
 msgid "08 - August"
-msgstr ""
+msgstr "08 - Agosto"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__l10n_es_aeat_sii_match_report__period_type__09
+#, fuzzy
 msgid "09 - September"
-msgstr ""
+msgstr "09 - Setembro"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__l10n_es_aeat_sii_match_report__period_type__10
+#, fuzzy
 msgid "10 - October"
-msgstr ""
+msgstr "10 - Outubro"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__l10n_es_aeat_sii_match_report__period_type__11
+#, fuzzy
 msgid "11 - November"
-msgstr ""
+msgstr "11 - Novembro"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__l10n_es_aeat_sii_match_report__period_type__12
+#, fuzzy
 msgid "12 - December"
-msgstr ""
+msgstr "12 - Decembro"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.actions.act_window,name:l10n_es_aeat_sii_match.action_l10n_es_aeat_sii_match_report
 #: model:ir.ui.menu,name:l10n_es_aeat_sii_match.menu_aeat_sii_match_report
+#, fuzzy
 msgid "AEAT SII Match"
-msgstr ""
+msgstr "Conciliación con AEAT"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model,name:l10n_es_aeat_sii_match.model_l10n_es_aeat_sii_match_result
+#, fuzzy
 msgid "AEAT SII Match - Result"
-msgstr ""
+msgstr "Conciliación con AEAT - Resultado"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_result__report_id
+#, fuzzy
 msgid "AEAT SII Match Report ID"
-msgstr ""
+msgstr "Informe de conciliación SII"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model,name:l10n_es_aeat_sii_match.model_l10n_es_aeat_sii_match_report
+#, fuzzy
 msgid "AEAT SII match Report"
-msgstr ""
+msgstr "Informe de conciliación SII"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_account_bank_statement_line__sii_contrast_state
@@ -114,68 +143,80 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_sii_mixin__sii_contrast_state
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_account_invoice_sii_match_filter
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_result_filter
+#, fuzzy
 msgid "AEAT contrast state"
-msgstr ""
+msgstr "Estado de contraste AEAT"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_result__csv
+#, fuzzy
 msgid "CSV"
-msgstr ""
+msgstr "CSV"
 
 #. module: l10n_es_aeat_sii_match
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_report_form
+#, fuzzy
 msgid "Calculate"
-msgstr ""
+msgstr "Calcular"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__calculate_date
+#, fuzzy
 msgid "Calculate date"
-msgstr ""
+msgstr "Data de cálculo"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__l10n_es_aeat_sii_match_report__state__calculated
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_report_filter
+#, fuzzy
 msgid "Calculated"
-msgstr ""
+msgstr "Calculado"
 
 #. module: l10n_es_aeat_sii_match
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_report_form
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__l10n_es_aeat_sii_match_report__state__cancelled
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_report_filter
+#, fuzzy
 msgid "Cancelled"
-msgstr ""
+msgstr "Cancelado"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: l10n_es_aeat_sii_match
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_report_form
+#, fuzzy
 msgid "Confirm"
-msgstr ""
+msgstr "Confirmar"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.actions.server,name:l10n_es_aeat_sii_match.action_contrast_aeat
+#, fuzzy
 msgid "Contrast Invoices with AEAT"
-msgstr ""
+msgstr "Contrastar factura con AEAT"
 
 #. module: l10n_es_aeat_sii_match
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.invoice_sii_match_form
+#, fuzzy
 msgid "Contrast with AEAT"
-msgstr ""
+msgstr "Contrastar con AEAT"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__account_move__sii_match_state__5
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__pos_order__sii_match_state__5
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__sii_mixin__sii_match_state__5
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_result_filter
+#, fuzzy
 msgid "Contrasted"
-msgstr ""
+msgstr "Contrastada"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__account_move__sii_contrast_state__correct
@@ -183,35 +224,40 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__pos_order__sii_contrast_state__correct
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__sii_mixin__sii_contrast_state__correct
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_result_filter
+#, fuzzy
 msgid "Correct"
-msgstr ""
+msgstr "Correcto"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_difference__create_uid
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__create_uid
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_result__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_difference__create_date
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__create_date
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_result__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_difference__display_name
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__display_name
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_result__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_difference__invoice_id
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_result__invoice_id
+#, fuzzy
 msgid "Document"
-msgstr ""
+msgstr "Documento"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__account_move__sii_contrast_state__no_exist
@@ -219,132 +265,154 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__pos_order__sii_contrast_state__no_exist
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__sii_mixin__sii_contrast_state__no_exist
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_result_filter
+#, fuzzy
 msgid "Doesn't exist"
-msgstr ""
+msgstr "Non existe"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__l10n_es_aeat_sii_match_report__state__done
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_report_filter
+#, fuzzy
 msgid "Done"
-msgstr ""
+msgstr "Feito"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__l10n_es_aeat_sii_match_report__state__draft
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_report_filter
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_report_form
+#, fuzzy
 msgid "Draft"
-msgstr ""
+msgstr "Borrador"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__l10n_es_aeat_sii_match_report__state__error
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_report_filter
+#, fuzzy
 msgid "Error"
-msgstr ""
+msgstr "Erro"
 
 #. module: l10n_es_aeat_sii_match
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_match/models/aeat_sii_match_report.py:0
+#, fuzzy
 msgid "Error with AEAT certificates: %(error)s"
-msgstr ""
+msgstr "Erro cos certificados de AEAT: %(error)s"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__fiscalyear
+#, fuzzy
 msgid "Fiscal year"
-msgstr ""
+msgstr "Exercicio fiscal"
 
 #. module: l10n_es_aeat_sii_match
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_report_filter
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_result_filter
+#, fuzzy
 msgid "Group By"
-msgstr ""
+msgstr "Agrupar por"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_difference__id
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__id
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_result__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__l10n_es_aeat_sii_match_report__invoice_type__in
+#, fuzzy
 msgid "In invoice/refund"
-msgstr ""
+msgstr "Factura/rectificativa de provedor"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__account_move__sii_match_state__2
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__pos_order__sii_match_state__2
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__sii_mixin__sii_match_state__2
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_result_filter
+#, fuzzy
 msgid "In process of contrast"
-msgstr ""
+msgstr "En proceso de contraste"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_result__invoice
+#, fuzzy
 msgid "Invoice"
-msgstr ""
+msgstr "Factura"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__l10n_es_aeat_sii_match_result__invoice_location__odoo
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_result_filter
+#, fuzzy
 msgid "Invoice in Odoo"
-msgstr ""
+msgstr "Factura en Odoo"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__l10n_es_aeat_sii_match_result__invoice_location__both
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_result_filter
+#, fuzzy
 msgid "Invoice in Odoo and SII"
-msgstr ""
+msgstr "Factura en Odoo e no SII"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__l10n_es_aeat_sii_match_result__invoice_location__sii
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_result_filter
+#, fuzzy
 msgid "Invoice in SII"
-msgstr ""
+msgstr "Factura no SII"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_result__invoice_location
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_result_filter
+#, fuzzy
 msgid "Invoice location"
-msgstr ""
+msgstr "Localización da factura"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__invoice_type
+#, fuzzy
 msgid "Invoice type"
-msgstr ""
+msgstr "Tipo de factura"
 
 #. module: l10n_es_aeat_sii_match
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_report_form
+#, fuzzy
 msgid "Invoices content: Odoo against SII"
-msgstr ""
+msgstr "Contido facturas: Odoo contra SII"
 
 #. module: l10n_es_aeat_sii_match
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_report_form
+#, fuzzy
 msgid "Invoices: Odoo against SII"
-msgstr ""
+msgstr "Facturas: Odoo contra SII"
 
 #. module: l10n_es_aeat_sii_match
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_report_form
+#, fuzzy
 msgid "Invoices: SII against Customers/Suppliers"
-msgstr ""
+msgstr "Facturas: SII contra Clientes/Provedores"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model,name:l10n_es_aeat_sii_match.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_difference__write_uid
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__write_uid
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_result__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_difference__write_date
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__write_date
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_result__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_account_bank_statement_line__sii_match_state
@@ -352,49 +420,56 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_result__sii_match_state
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_sii_mixin__sii_match_state
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_result_filter
+#, fuzzy
 msgid "Match state"
-msgstr ""
+msgstr "Estado de conciliación"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_difference__model
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_result__model
+#, fuzzy
 msgid "Model"
-msgstr ""
+msgstr "Modelo"
 
 #. module: l10n_es_aeat_sii_match
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_match/models/aeat_sii_match_report.py:0
+#, fuzzy
 msgid "No VAT configured for the company '{}'"
-msgstr ""
+msgstr "O IVE da empresa '{}' non está configurado"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__account_move__sii_match_state__1
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__pos_order__sii_match_state__1
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__sii_mixin__sii_match_state__1
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_result_filter
+#, fuzzy
 msgid "No testable"
-msgstr ""
+msgstr "Non contrastable"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__account_move__sii_match_state__3
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__pos_order__sii_match_state__3
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__sii_mixin__sii_match_state__3
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_result_filter
+#, fuzzy
 msgid "Not contrasted"
-msgstr ""
+msgstr "Non contrastada"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__l10n_es_aeat_sii_match_report__invoice_type__out
+#, fuzzy
 msgid "Out invoice/refund"
-msgstr ""
+msgstr "Factura/rectificativa de cliente"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__account_move__sii_match_state__4
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__pos_order__sii_match_state__4
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__sii_mixin__sii_match_state__4
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_result_filter
+#, fuzzy
 msgid "Partially contrasted"
-msgstr ""
+msgstr "Parcialmente contrastada"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__account_move__sii_contrast_state__partially
@@ -402,189 +477,227 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__pos_order__sii_contrast_state__partially
 #: model:ir.model.fields.selection,name:l10n_es_aeat_sii_match.selection__sii_mixin__sii_contrast_state__partially
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_result_filter
+#, fuzzy
 msgid "Partially correct"
-msgstr ""
+msgstr "Parcialmente correcto"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__period_type
+#, fuzzy
 msgid "Period type"
-msgstr ""
+msgstr "Tipo de período"
 
 #. module: l10n_es_aeat_sii_match
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_report_form
+#, fuzzy
 msgid "Re-Calculate"
-msgstr ""
+msgstr "Recalcular"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__number_records_contrasted
+#, fuzzy
 msgid "Records contrasted"
-msgstr ""
+msgstr "Rexistros contrastados"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__number_records_correct
+#, fuzzy
 msgid "Records correctly contrasted"
-msgstr ""
+msgstr "Rexistros correctamente contrastados"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__number_records_both
+#, fuzzy
 msgid "Records in Odoo and SII"
-msgstr ""
+msgstr "Rexistros en Odoo e no SII"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__number_records_in_process
+#, fuzzy
 msgid "Records in process of contrast"
-msgstr ""
+msgstr "Rexistros en proceso de contraste"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__number_records_no_test
+#, fuzzy
 msgid "Records no testables"
-msgstr ""
+msgstr "Rexistros non testeables"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__number_records_not_contrasted
+#, fuzzy
 msgid "Records not contasted"
-msgstr ""
+msgstr "Rexistros non contrastados"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__number_records_odoo
+#, fuzzy
 msgid "Records only in Odoo"
-msgstr ""
+msgstr "Rexistros só en Odoo"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__number_records_sii
+#, fuzzy
 msgid "Records only in SII"
-msgstr ""
+msgstr "Rexistros só no SII"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__number_records_partially_contrasted
+#, fuzzy
 msgid "Records partially contrasted"
-msgstr ""
+msgstr "Rexistros parcialmente contrastados"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__number_records_partially
+#, fuzzy
 msgid "Records partially correct"
-msgstr ""
+msgstr "Rexistros parcialmente correctos"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__number_records_no_exist
+#, fuzzy
 msgid "Records without contrast"
-msgstr ""
+msgstr "Rexistros sen contrastar"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_difference__report_id
+#, fuzzy
 msgid "Related SII match report"
-msgstr ""
+msgstr "Informe de emparellamento do SII relacionado"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__name
+#, fuzzy
 msgid "Report identifier"
-msgstr ""
+msgstr "Identificador do informe"
 
 #. module: l10n_es_aeat_sii_match
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_report_form
+#, fuzzy
 msgid "Result"
-msgstr ""
+msgstr "Resultado"
 
 #. module: l10n_es_aeat_sii_match
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_match/models/aeat_sii_match_report.py:0
+#, fuzzy
 msgid "Results"
-msgstr ""
+msgstr "Resultados"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__result_ids
+#, fuzzy
 msgid "SII Match Result"
-msgstr ""
+msgstr "Resultado de emparellamento do SII"
 
 #. module: l10n_es_aeat_sii_match
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_report_form
+#, fuzzy
 msgid "SII Match report"
-msgstr ""
+msgstr "Informe de emparellamento do SII"
 
 #. module: l10n_es_aeat_sii_match
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_report_filter
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_result_filter
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_result_form
+#, fuzzy
 msgid "SII Match result"
-msgstr ""
+msgstr "Resultado de emparellamento do SII"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model,name:l10n_es_aeat_sii_match.model_sii_mixin
+#, fuzzy
 msgid "SII Mixin"
-msgstr ""
+msgstr "Mixin SII"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_difference__sii_field
+#, fuzzy
 msgid "SII field name"
-msgstr ""
+msgstr "Nome do campo SII"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model,name:l10n_es_aeat_sii_match.model_l10n_es_aeat_sii_match_difference
+#, fuzzy
 msgid "SII match difference"
-msgstr ""
+msgstr "Diferenza de emparellamento SII"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_account_bank_statement_line__sii_match_difference_ids
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_account_move__sii_match_difference_ids
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_result__sii_match_difference_ids
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_sii_mixin__sii_match_difference_ids
+#, fuzzy
 msgid "SII match differences"
-msgstr ""
+msgstr "Diferenzas de emparellamento SII"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_account_bank_statement_line__sii_match_return
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_account_move__sii_match_return
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_sii_mixin__sii_match_return
+#, fuzzy
 msgid "SII match return"
-msgstr ""
+msgstr "Retorno do emparellamento do SII"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_account_bank_statement_line__sii_match_sent
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_account_move__sii_match_sent
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_sii_mixin__sii_match_sent
+#, fuzzy
 msgid "SII match sent"
-msgstr ""
+msgstr "Emparellamento do SII enviado"
 
 #. module: l10n_es_aeat_sii_match
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_account_invoice_sii_match_filter
+#, fuzzy
 msgid "SII match state"
-msgstr ""
+msgstr "Estado do emparellamento do SII"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_difference__sii_return_field_value
+#, fuzzy
 msgid "SII return field value"
-msgstr ""
+msgstr "Valor do campo de retorno do SII"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_difference__sii_sent_field_value
+#, fuzzy
 msgid "SII sent field value"
-msgstr ""
+msgstr "Valor do campo enviado do SII"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__state
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_report_filter
+#, fuzzy
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: l10n_es_aeat_sii_match
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_report_form
+#, fuzzy
 msgid "Summary"
-msgstr ""
+msgstr "Resumo"
 
 #. module: l10n_es_aeat_sii_match
 #. odoo-python
 #: code:addons/l10n_es_aeat_sii_match/models/account_move.py:0
+#, fuzzy
 msgid ""
 "The invoices must be posted and either already sent to the SII or have a failed send, in order to be matched.\n"
 "Non-matchable invoices: %(invoice_names)s"
 msgstr ""
+"As facturas teñen que estar contabilizadas e, ou ben xa enviadas ao SII, ou "
+"ben cun envío fallido, para poder ser emparelladas.\n"
+"Facturas non emparellables: %(invoice_names)s"
 
 #. module: l10n_es_aeat_sii_match
 #: model:ir.model.fields,field_description:l10n_es_aeat_sii_match.field_l10n_es_aeat_sii_match_report__number_records
+#, fuzzy
 msgid "Total records"
-msgstr ""
+msgstr "Rexistros totais"
 
 #. module: l10n_es_aeat_sii_match
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_sii_match.view_l10n_es_aeat_sii_match_report_form
+#, fuzzy
 msgid "View full tree"
-msgstr ""
+msgstr "Ver vista completa"
