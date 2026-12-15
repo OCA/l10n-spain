@@ -6,113 +6,142 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 19:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,help:sale_insurance_caser.field_res_config_settings__caser_agency_code
+#, fuzzy
 msgid "Agency code provided by Caser"
-msgstr ""
+msgstr "Código de axencia proporcionado por Caser"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,help:sale_insurance_caser.field_res_config_settings__caser_agent_code
+#, fuzzy
 msgid "Agent code provided by Caser"
-msgstr ""
+msgstr "Código de axente proporcionado por Caser"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_caser_price_range__caser_asset_type
+#, fuzzy
 msgid "Asset Type"
-msgstr ""
+msgstr "Tipo de activo"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,help:sale_insurance_caser.field_product_category__caser_asset_type
+#, fuzzy
 msgid "Asset type code for Caser insurance (200021=Phone, 262=Tablet)"
 msgstr ""
+"Código de tipo de activo para seguros Caser (200021=Teléfono, 262=Tablet)"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
+#, fuzzy
 msgid ""
 "Brand '%(brand)s' has no Caser code configured for asset type %(asset_type)s"
 msgstr ""
+"A marca '%(brand)s' non ten código Caser configurado para o tipo de activo %"
+"(asset_type)s"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
+#, fuzzy
 msgid ""
 "Brand '%(brand)s' has no Caser code configured for asset type "
 "%(asset_type)s. Please set it in the brand's form."
 msgstr ""
+"A marca '%(brand)s' non ten código Caser configurado para o tipo de activo %"
+"(asset_type)s. Configúreo na ficha da marca."
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,help:sale_insurance_caser.field_product_brand__caser_mobile_code
+#, fuzzy
 msgid ""
 "Brand code sent to Caser API for mobile phone policies (asset type 200021)"
 msgstr ""
+"Código de marca enviado á API de Caser para pólizas de móbil (tipo de activo "
+"200021)"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,help:sale_insurance_caser.field_product_brand__caser_tablet_code
+#, fuzzy
 msgid "Brand code sent to Caser API for tablet policies (asset type 262)"
 msgstr ""
+"Código de marca enviado á API de Caser para pólizas de tablet (tipo de "
+"activo 262)"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
+#, fuzzy
 msgid "Caser API Error: %s"
-msgstr ""
+msgstr "Erro da API de Caser: %s"
 
 #. module: sale_insurance_caser
 #: model:ir.model,name:sale_insurance_caser.model_caser_api_mixin
+#, fuzzy
 msgid "Caser API Integration Mixin"
-msgstr ""
+msgstr "Mixin de integración da API de Caser"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/caser_price_range.py:0
+#, fuzzy
 msgid "Caser API error (HTTP %s): %s"
-msgstr ""
+msgstr "Erro da API de Caser (HTTP %s): %s"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_res_config_settings__caser_agency_code
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_sale_config_settings_form
+#, fuzzy
 msgid "Caser Agency Code"
-msgstr ""
+msgstr "Código de axencia Caser"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_res_config_settings__caser_agent_code
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_sale_config_settings_form
+#, fuzzy
 msgid "Caser Agent Code"
-msgstr ""
+msgstr "Código de axente Caser"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_product_category__caser_asset_type
+#, fuzzy
 msgid "Caser Asset Type"
-msgstr ""
+msgstr "Tipo de activo Caser"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_product_brand__caser_mobile_code
+#, fuzzy
 msgid "Caser Code (Mobile)"
-msgstr ""
+msgstr "Código Caser (Móbil)"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_product_brand__caser_tablet_code
+#, fuzzy
 msgid "Caser Code (Tablet)"
-msgstr ""
+msgstr "Código Caser (Tablet)"
 
 #. module: sale_insurance_caser
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_product_brand_form_caser
+#, fuzzy
 msgid "Caser Codes"
-msgstr ""
+msgstr "Códigos Caser"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_sale_order_line__caser_error_message
+#, fuzzy
 msgid "Caser Error Message"
-msgstr ""
+msgstr "Mensaxe de erro Caser"
 
 #. module: sale_insurance_caser
 #. odoo-python
@@ -120,524 +149,635 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_order_form_caser
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_product_category_form_caser
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_sale_config_settings_form
+#, fuzzy
 msgid "Caser Insurance"
-msgstr ""
+msgstr "Seguro Caser"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_sale_order__caser_has_error
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_sales_order_filter_caser
+#, fuzzy
 msgid "Caser Insurance Error"
-msgstr ""
+msgstr "Erro de seguro Caser"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_sale_order__caser_error
+#, fuzzy
 msgid "Caser Insurance Errors"
-msgstr ""
+msgstr "Erros de seguro Caser"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_sale_order__caser_insurance_line_ids
+#, fuzzy
 msgid "Caser Insurance Lines"
-msgstr ""
+msgstr "Liñas de seguro Caser"
 
 #. module: sale_insurance_caser
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_sales_order_filter_caser
+#, fuzzy
 msgid "Caser Insurance Pending"
-msgstr ""
+msgstr "Seguro Caser pendente"
 
 #. module: sale_insurance_caser
 #: model:ir.model,name:sale_insurance_caser.model_caser_price_range
+#, fuzzy
 msgid "Caser Insurance Price Range"
-msgstr ""
+msgstr "Rango de prezos de seguro Caser"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_sale_order__caser_insurance_state
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_sales_order_filter_caser
+#, fuzzy
 msgid "Caser Insurance State"
-msgstr ""
+msgstr "Estado do seguro Caser"
 
 #. module: sale_insurance_caser
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_order_form_caser
+#, fuzzy
 msgid "Caser Policy"
-msgstr ""
+msgstr "Póliza Caser"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_sale_order_line__caser_policy_number
+#, fuzzy
 msgid "Caser Policy Number"
-msgstr ""
+msgstr "Número de póliza Caser"
 
 #. module: sale_insurance_caser
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_sale_config_settings_form
+#, fuzzy
 msgid "Caser Price Ranges"
-msgstr ""
+msgstr "Rangos de prezos Caser"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_res_config_settings__caser_is_production
+#, fuzzy
 msgid "Caser Production Environment"
-msgstr ""
+msgstr "Contorno de produción Caser"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_product_category__caser_protocol
+#, fuzzy
 msgid "Caser Protocol"
-msgstr ""
+msgstr "Protocolo Caser"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_sale_order_line__caser_request_xml
+#, fuzzy
 msgid "Caser Request Xml"
-msgstr ""
+msgstr "XML de solicitude Caser"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_sale_order_line__caser_response_xml
+#, fuzzy
 msgid "Caser Response Xml"
-msgstr ""
+msgstr "XML de resposta Caser"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_res_config_settings__caser_sica_code
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_sale_config_settings_form
+#, fuzzy
 msgid "Caser SICA Code"
-msgstr ""
+msgstr "Código SICA Caser"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_res_config_settings__caser_username
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_sale_config_settings_form
+#, fuzzy
 msgid "Caser Web Username"
-msgstr ""
+msgstr "Usuario web Caser"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
+#, fuzzy
 msgid "Caser insurance %s"
-msgstr ""
+msgstr "Seguro Caser %s"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
+#, fuzzy
 msgid "Caser insurance could not be issued for %(product)s: %(error)s"
-msgstr ""
+msgstr "Non se puido emitir o seguro Caser para %(product)s: %(error)s"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/sale_order_line.py:0
+#, fuzzy
 msgid "Caser policy already registered: %s"
-msgstr ""
+msgstr "Póliza Caser xa rexistrada: %s"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/caser_price_range.py:0
+#, fuzzy
 msgid "Caser tarification error: %s"
-msgstr ""
+msgstr "Erro de tarificación de Caser: %s"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_caser_price_range__code
+#, fuzzy
 msgid "Code"
-msgstr ""
+msgstr "Código"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,help:sale_insurance_caser.field_caser_price_range__code
+#, fuzzy
 msgid "Code sent to Caser API for this price range"
-msgstr ""
+msgstr "Código enviado á API de Caser para este rango de prezos"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
+#, fuzzy
 msgid "Company city is required"
-msgstr ""
+msgstr "A cidade da empresa é obrigatoria"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
+#, fuzzy
 msgid "Company state/province is required"
-msgstr ""
+msgstr "O estado/provincia da empresa é obrigatorio"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
+#, fuzzy
 msgid "Company street address is required"
-msgstr ""
+msgstr "O enderezo da empresa é obrigatorio"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
+#, fuzzy
 msgid "Company zip code is required"
-msgstr ""
+msgstr "O código postal da empresa é obrigatorio"
 
 #. module: sale_insurance_caser
 #: model:ir.model,name:sale_insurance_caser.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: sale_insurance_caser
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_sale_config_settings_form
+#, fuzzy
 msgid "Configure Caser insurance settings"
-msgstr ""
+msgstr "Configurar os axustes do seguro Caser"
 
 #. module: sale_insurance_caser
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_sale_config_settings_form
+#, fuzzy
 msgid "Configure Price Ranges"
-msgstr ""
+msgstr "Configurar os rangos de prezos"
 
 #. module: sale_insurance_caser
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_sale_config_settings_form
+#, fuzzy
 msgid "Configure price ranges for insurance policies."
-msgstr ""
+msgstr "Configurar os rangos de prezos para pólizas de seguros."
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_caser_price_range__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_caser_price_range__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
+#, fuzzy
 msgid "Customer VAT/NIF is required and must be at least 9 characters"
-msgstr ""
+msgstr "O IVE/NIF do cliente é obrigatorio e debe ter polo menos 9 caracteres"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
+#, fuzzy
 msgid "Customer city is required"
-msgstr ""
+msgstr "A cidade do cliente é obrigatoria"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
+#, fuzzy
 msgid "Customer state/province is required"
-msgstr ""
+msgstr "O estado/provincia do cliente é obrigatorio"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
+#, fuzzy
 msgid "Customer street address is required"
-msgstr ""
+msgstr "O enderezo do cliente é obrigatorio"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
+#, fuzzy
 msgid "Customer zip code is required"
-msgstr ""
+msgstr "O código postal do cliente é obrigatorio"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_caser_price_range__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields.selection,name:sale_insurance_caser.selection__sale_order__caser_insurance_state__error
+#, fuzzy
 msgid "Error"
-msgstr ""
+msgstr "Erro"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/caser_price_range.py:0
+#, fuzzy
 msgid "Error fetching tarification for range %s: %s"
-msgstr ""
+msgstr "Erro ao obter a tarificación para o rango %s: %s"
 
 #. module: sale_insurance_caser
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_caser_price_range_tree
+#, fuzzy
 msgid "Fetch insurance prices from Caser API and create/update products"
-msgstr ""
+msgstr "Obter prezos de seguros da API de Caser e crear/actualizar produtos"
 
 #. module: sale_insurance_caser
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_caser_price_range_tree
+#, fuzzy
 msgid "Get Prices from Caser"
-msgstr ""
+msgstr "Obter prezos de Caser"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
+#, fuzzy
 msgid "HTTP Error %s: %s"
-msgstr ""
+msgstr "Erro HTTP %s: %s"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_caser_price_range__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_caser_price_range__insurance_price
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_sale_order_line__caser_insurance_price
+#, fuzzy
 msgid "Insurance Price"
-msgstr ""
+msgstr "Prezo do seguro"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_caser_price_range__insurance_price_notax
+#, fuzzy
 msgid "Insurance Price (No Tax)"
-msgstr ""
+msgstr "Prezo do seguro (sen impostos)"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_caser_price_range__product_id
+#, fuzzy
 msgid "Insurance Product"
-msgstr ""
+msgstr "Produto de seguro"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
+#, fuzzy
 msgid "Insurance line must have an assigned lot"
-msgstr ""
+msgstr "A liña de seguro debe ter un lote asignado"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,help:sale_insurance_caser.field_caser_price_range__insurance_price_notax
+#, fuzzy
 msgid "Insurance price from Caser tarification (PRIMA_ipriom - without taxes)"
-msgstr ""
+msgstr "Prezo do seguro da tarificación de Caser (PRIMA_ipriom - sen impostos)"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,help:sale_insurance_caser.field_caser_price_range__insurance_price
+#, fuzzy
 msgid "Insurance price from Caser tarification (PRIMA_itotre - with taxes)"
-msgstr ""
+msgstr "Prezo do seguro da tarificación de Caser (PRIMA_itotre - con impostos)"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/caser_price_range.py:0
+#, fuzzy
 msgid "Insurance prices updated from Caser and products created/updated"
 msgstr ""
+"Prezos de seguros actualizados desde Caser e produtos creados/actualizados"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields.selection,name:sale_insurance_caser.selection__sale_order__caser_insurance_state__done
+#, fuzzy
 msgid "Insured"
-msgstr ""
+msgstr "Asegurado"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_sale_order_line__caser_lot_id
+#, fuzzy
 msgid "Insured Lot"
-msgstr ""
+msgstr "Lote asegurado"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_sale_order_line__caser_insured_line_id
+#, fuzzy
 msgid "Insured Product Line"
-msgstr ""
+msgstr "Liña de produto asegurada"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/sale_order_line.py:0
+#, fuzzy
 msgid "Insured qty (%(insured)s) cannot exceed product qty (%(product)s)"
 msgstr ""
+"A cantidade asegurada (%(insured)s) non pode superar a cantidade do produto "
+"(%(product)s)"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
+#, fuzzy
 msgid "Invalid insurance line or no lot assigned"
-msgstr ""
+msgstr "Liña de seguro non válida ou sen lote asignado"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_sale_order_line__is_caser_insurance
+#, fuzzy
 msgid "Is Caser Insurance"
-msgstr ""
+msgstr "É seguro Caser"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_caser_price_range__last_tarification_date
+#, fuzzy
 msgid "Last Tarification"
-msgstr ""
+msgstr "Última tarificación"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_caser_price_range__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_caser_price_range__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,help:sale_insurance_caser.field_caser_price_range__last_tarification_date
+#, fuzzy
 msgid "Last time tarification was requested from Caser"
-msgstr ""
+msgstr "Última vez que se solicitou tarificación a Caser"
 
 #. module: sale_insurance_caser
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_order_form_caser
+#, fuzzy
 msgid "Mark as reviewed"
-msgstr ""
+msgstr "Marcar como revisado"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_caser_price_range__max_price
+#, fuzzy
 msgid "Maximum Price"
-msgstr ""
+msgstr "Prezo máximo"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_caser_price_range__min_price
+#, fuzzy
 msgid "Minimum Price"
-msgstr ""
+msgstr "Prezo mínimo"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/caser_price_range.py:0
+#, fuzzy
 msgid "Minimum price must be less than maximum price"
-msgstr ""
+msgstr "O prezo mínimo debe ser menor que o prezo máximo"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
+#, fuzzy
 msgid ""
 "Missing required Caser configuration parameters:\n"
 "- %s\n"
 "\n"
 "Please configure them in Sales > Configuration > Settings"
 msgstr ""
+"Faltan parámetros de configuración requiridos de Caser:\n"
+"- %s\n"
+"\n"
+"Por favor, configúreos en Vendas > Configuración > Axustes"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
+#, fuzzy
 msgid ""
 "Missing required fields to send to CASER:\n"
 "\n"
 msgstr ""
+"Faltan campos obrigatorios para enviar a CASER:\n"
+"\n"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields.selection,name:sale_insurance_caser.selection__caser_price_range__caser_asset_type__200021
 #: model:ir.model.fields.selection,name:sale_insurance_caser.selection__product_category__caser_asset_type__200021
+#, fuzzy
 msgid "Mobile Phone"
-msgstr ""
+msgstr "Teléfono móbil"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields.selection,name:sale_insurance_caser.selection__sale_order__caser_insurance_state__no
+#, fuzzy
 msgid "No insurance"
-msgstr ""
+msgstr "Sen seguro"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/caser_price_range.py:0
+#, fuzzy
 msgid "No price range configured for amount"
-msgstr ""
+msgstr "Non hai rango de prezos configurado para o importe"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields.selection,name:sale_insurance_caser.selection__sale_order__caser_insurance_state__to_send
+#, fuzzy
 msgid "Pending"
-msgstr ""
+msgstr "Pendente"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
+#, fuzzy
 msgid "Price mismatch: line price %(line)s but Caser returned %(caser)s"
 msgstr ""
+"Diferenza de prezo: prezo de liña %(line)s pero Caser devolveu %(caser)s"
 
 #. module: sale_insurance_caser
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_order_form_caser
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
+#, fuzzy
 msgid "Product '%s' must have a brand assigned"
-msgstr ""
+msgstr "O produto '%s' debe ter unha marca asignada"
 
 #. module: sale_insurance_caser
 #: model:ir.model,name:sale_insurance_caser.model_product_brand
+#, fuzzy
 msgid "Product Brand"
-msgstr ""
+msgstr "Marca de produto"
 
 #. module: sale_insurance_caser
 #: model:ir.model,name:sale_insurance_caser.model_product_category
+#, fuzzy
 msgid "Product Category"
-msgstr ""
+msgstr "Categoría de produto"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,help:sale_insurance_caser.field_caser_price_range__product_id
+#, fuzzy
 msgid "Product automatically created/updated with tarification price"
-msgstr ""
+msgstr "Produto creado/actualizado automaticamente co prezo de tarificación"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
+#, fuzzy
 msgid "Product category '%s' must have a Caser Asset Type configured"
 msgstr ""
+"A categoría de produto '%s' debe ter un tipo de activo Caser configurado"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
+#, fuzzy
 msgid "Product category '%s' must have a Caser Protocol configured"
-msgstr ""
+msgstr "A categoría de produto '%s' debe ter un protocolo Caser configurado"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
+#, fuzzy
 msgid "Product price must be greater than 0"
-msgstr ""
+msgstr "O prezo do produto debe ser maior que 0"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,help:sale_insurance_caser.field_product_category__caser_protocol
+#, fuzzy
 msgid "Protocol code determined by asset type (61680=Phone, 61681=Tablet)"
 msgstr ""
+"Código de protocolo determinado polo tipo de activo (61680=Teléfono, "
+"61681=Tablet)"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_sale_order_line__caser_insure_quantity
+#, fuzzy
 msgid "Quantity to Insure"
-msgstr ""
+msgstr "Cantidade a asegurar"
 
 #. module: sale_insurance_caser
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_order_form_caser
+#, fuzzy
 msgid "Raw exchange"
-msgstr ""
+msgstr "Intercambio en bruto"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
+#, fuzzy
 msgid "Request error: %s"
-msgstr ""
+msgstr "Erro de petición: %s"
 
 #. module: sale_insurance_caser
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_order_form_caser
+#, fuzzy
 msgid "Retry"
-msgstr ""
+msgstr "Tentar de novo"
 
 #. module: sale_insurance_caser
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_order_form_caser
+#, fuzzy
 msgid "Retry Caser request"
-msgstr ""
+msgstr "Reintentar o envío a Caser"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,help:sale_insurance_caser.field_res_config_settings__caser_sica_code
+#, fuzzy
 msgid "SICA code provided by Caser"
-msgstr ""
+msgstr "Código SICA proporcionado por Caser"
 
 #. module: sale_insurance_caser
 #: model:ir.model,name:sale_insurance_caser.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_insurance_caser
 #: model:ir.model,name:sale_insurance_caser.model_sale_order_line
+#, fuzzy
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields.selection,name:sale_insurance_caser.selection__caser_price_range__caser_asset_type__262
 #: model:ir.model.fields.selection,name:sale_insurance_caser.selection__product_category__caser_asset_type__262
+#, fuzzy
 msgid "Tablet"
-msgstr ""
+msgstr "Tablet"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/caser_price_range.py:0
+#, fuzzy
 msgid "Tarification Complete"
-msgstr ""
+msgstr "Tarificación completada"
 
 #. module: sale_insurance_caser
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/sale_order_line.py:0
+#, fuzzy
 msgid "The quantity of a Caser insurance line cannot be modified manually."
 msgstr ""
+"A cantidade dunha liña de seguro Caser non se pode modificar manualmente."
 
 #. module: sale_insurance_caser
 #: model:ir.model,name:sale_insurance_caser.model_stock_picking
+#, fuzzy
 msgid "Transfer"
-msgstr ""
+msgstr "Traslado"
 
 #. module: sale_insurance_caser
 #: model:ir.actions.server,name:sale_insurance_caser.action_server_update_all_caser_prices
+#, fuzzy
 msgid "Update All Caser Insurance Prices"
-msgstr ""
+msgstr "Actualizar todos os prezos de seguros Caser"
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,help:sale_insurance_caser.field_res_config_settings__caser_is_production
+#, fuzzy
 msgid "Use production Caser endpoint. If unchecked uses testing."
 msgstr ""
+"Usar o endpoint de produción de Caser. Se non está marcado, usa o de probas."
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,help:sale_insurance_caser.field_res_config_settings__caser_username
+#, fuzzy
 msgid "Username for Caser SOAP service authentication"
-msgstr ""
+msgstr "Nome de usuario para a autenticación do servizo SOAP de Caser"
