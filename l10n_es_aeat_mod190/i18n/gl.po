@@ -6,19 +6,22 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 19:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_res_partner__hijos_y_descendientes
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_res_partner__hijos_y_descendientes_m
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_res_users__hijos_y_descendientes
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_res_users__hijos_y_descendientes_m
+#, fuzzy
 msgid ""
 "\n"
 "        Solo para percepciones correspondientes a las claves A,\n"
@@ -29,217 +32,280 @@ msgid ""
 "        la Ley del Impuesto.\n"
 "        "
 msgstr ""
+"\n"
+"        Só para percepcións correspondentes ás claves A,\n"
+"        B.01, B.03, B.04, B.99 e C.\n"
+"        Datos referidos aos fillos e demais descendentes do\n"
+"        perceptor polos que este teña dereito á aplicación\n"
+"        do mínimo por descendentes previsto no artigo 58 da\n"
+"        Lei do imposto.\n"
+"        "
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__l10n_es_aeat_mod190_report_line__discapacidad__0
+#, fuzzy
 msgid "0 - No disability or degree of disability less than 33 percent."
-msgstr ""
+msgstr "0 - Sen discapacidade ou grao de minusvalía inferior ao 33 por 100."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__l10n_es_aeat_mod190_report_line__prestamos_vh__0
+#, fuzzy
 msgid ""
 "0 - Si en ningún momento del ejercicio ha resultado de aplicación la "
 "reducción del tipo de retención."
 msgstr ""
+"0 - Se en ningún momento do exercicio resultou de aplicación a redución do "
+"tipo de retención."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__res_partner__discapacidad__0
+#, fuzzy
 msgid "0 - Sin discapacidad o grado de minusvalía inferior al 33 por 100."
-msgstr ""
+msgstr "0 - Sen discapacidade ou grao de minusvalía inferior ao 33 por 100."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__l10n_es_aeat_mod190_report_line__contrato_o_relacion__1
+#, fuzzy
 msgid "1 - Contract or relationship of a general nature"
-msgstr ""
+msgstr "1 - Contrato ou relación de carácter xeral"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__res_partner__contrato_o_relacion__1
+#, fuzzy
 msgid "1 - Contrato o relación de carácter general"
-msgstr ""
+msgstr "1 - Contrato ou relación de carácter xeral"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__l10n_es_aeat_mod190_report_line__discapacidad__1
+#, fuzzy
 msgid ""
 "1 - Degree of disability greater than 33 percent and less than 66 percent."
-msgstr ""
+msgstr "1 - Grao de minusvalía superior ao 33 por 100 e inferior ao 66 por 100."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__res_partner__discapacidad__1
+#, fuzzy
 msgid ""
 "1 - Grado de minusvalía superior al 33 por 100 e inferior al 66 por 100."
-msgstr ""
+msgstr "1 - Grao de minusvalía superior ao 33 por 100 e inferior ao 66 por 100."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__l10n_es_aeat_mod190_report_line__prestamos_vh__1
+#, fuzzy
 msgid ""
 "1 - Si en algún momento del ejercicio ha resultado de aplicación la "
 "reducción del tipo de retención."
 msgstr ""
+"1 - Se nalgún momento do exercicio resultou de aplicación a redución do tipo "
+"de retención."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__l10n_es_aeat_mod190_report_line__situacion_familiar__1
+#, fuzzy
 msgid ""
 "1 - Single, widowed, divorced or separated with children under 18 or "
 "incapacitated"
 msgstr ""
+"1 - Solteiro, viúvo, divorciado ou separado legalmente con fillos menores de "
+"18 anos ou incapacitados"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__res_partner__situacion_familiar__1
+#, fuzzy
 msgid ""
 "1 - Soltero, viudo, divorciado o separado con hijos menores de 18 años o "
 "mayores incapacitados"
 msgstr ""
+"1 - Solteiro, viúvo, divorciado ou separado con fillos menores de 18 anos ou "
+"maiores incapacitados"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__res_partner__situacion_familiar__2
+#, fuzzy
 msgid ""
 "2 - Casado y no separado legalmente y su conyuge no tiene rentas anuales "
 "superiores a la cuantía a la que se refiere la situación 2ª de las "
 "contempladas en el artículo 81.1"
 msgstr ""
+"2 - Casado e non separado legalmente e o seu cónxuxe non ten rendas anuais "
+"superiores á contía á que se refire a situación 2ª das contempladas no "
+"artigo 81.1"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__l10n_es_aeat_mod190_report_line__contrato_o_relacion__2
+#, fuzzy
 msgid "2 - Contract or ratio less than a year"
-msgstr ""
+msgstr "2 - Contrato ou relación inferior ao ano"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__res_partner__contrato_o_relacion__2
+#, fuzzy
 msgid "2 - Contrato o relación inferior al año"
-msgstr ""
+msgstr "2 - Contrato ou relación inferior ao ano"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__l10n_es_aeat_mod190_report_line__discapacidad__2
+#, fuzzy
 msgid ""
 "2 - Degree of disability greater than 33 percent and less than 66 percent, "
 "and reduced mobility."
 msgstr ""
+"2 - Grao de minusvalía superior ao 33 por 100 e inferior ao 66 por 100, e "
+"mobilidade reducida."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__res_partner__discapacidad__2
+#, fuzzy
 msgid ""
 "2 - Grado de minusvalía superior al 33 por 100 e inferior al 66 por 100, y "
 "movilidad reducida."
 msgstr ""
+"2 - Grao de minusvalía superior ao 33 por 100 e inferior ao 66 por 100, e "
+"mobilidade reducida."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__l10n_es_aeat_mod190_report_line__situacion_familiar__2
+#, fuzzy
 msgid ""
 "2 - Married and not legally separated and your spouse has no annual income "
 "above the amount referred to"
 msgstr ""
+"2 - Casado e non separado legalmente e o seu cónxuxe non ten rendas anuais "
+"superiores á contía á que se refire"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__l10n_es_aeat_mod190_report_line__contrato_o_relacion__3
+#, fuzzy
 msgid "3 - Contract or special employment relationship of a dependent nature"
-msgstr ""
+msgstr "3 - Contrato ou relación laboral especial de carácter dependente"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__res_partner__contrato_o_relacion__3
+#, fuzzy
 msgid "3 - Contrato o relación laboral especial de carácter dependiente"
-msgstr ""
+msgstr "3 - Contrato ou relación laboral especial de carácter dependente"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__l10n_es_aeat_mod190_report_line__discapacidad__3
+#, fuzzy
 msgid "3 - Degree of disability equal to or greater than 65%."
-msgstr ""
+msgstr "3 - Grao de discapacidade igual ou superior ao 65%."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__res_partner__situacion_familiar__3
+#, fuzzy
 msgid "3 - Distinta de las anteriores."
-msgstr ""
+msgstr "3 - Distinta das anteriores."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__res_partner__discapacidad__3
+#, fuzzy
 msgid "3 - Grado de minusvalía igual o superior al 65 por 100."
-msgstr ""
+msgstr "3 - Grao de minusvalía igual ou superior ao 65 por 100."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__l10n_es_aeat_mod190_report_line__situacion_familiar__3
+#, fuzzy
 msgid "3 - Other."
-msgstr ""
+msgstr "3 - Outros."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__res_partner__contrato_o_relacion__4
+#, fuzzy
 msgid "4 - Relación esporádica propia de los trabajadores manuales"
-msgstr ""
+msgstr "4 - Relación esporádica propia dos traballadores manuais"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__l10n_es_aeat_mod190_report_line__contrato_o_relacion__4
+#, fuzzy
 msgid "4 - Sporadic relationship of manual workers"
-msgstr ""
+msgstr "4 - Relación esporádica propia dos traballadores manuais"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__report_id
+#, fuzzy
 msgid "AEAT 190 Report ID"
-msgstr ""
+msgstr "AEAT 190 ID do informe"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.ui.menu,name:l10n_es_aeat_mod190.menu_aeat_mod190_report
+#, fuzzy
 msgid "AEAT 190 model"
-msgstr ""
+msgstr "Modelo 190"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model,name:l10n_es_aeat_mod190.model_l10n_es_aeat_mod190_report
+#, fuzzy
 msgid "AEAT 190 report"
-msgstr ""
+msgstr "Informe AEAT 190"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_tree
+#, fuzzy
 msgid "AEAT 190 reports"
-msgstr ""
+msgstr "Informes AEAT 190"
 
 #. module: l10n_es_aeat_mod190
 #: model:res.groups,name:l10n_es_aeat_mod190.group_aeat_mod190
+#, fuzzy
 msgid "AEAT Model 190 (with access to sensitive data)"
-msgstr ""
+msgstr "Informe AEAT 190 (con acceso a datos sensibles)"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.actions.act_window,name:l10n_es_aeat_mod190.action_l10n_es_aeat_mod190_report
+#, fuzzy
 msgid "AEAT model 190"
-msgstr ""
+msgstr "Modelo AEAT 190"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__move_id
+#, fuzzy
 msgid "Account entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__message_needaction
+#, fuzzy
 msgid "Action Needed"
-msgstr ""
+msgstr "Acción necesaria"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_key__active
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_mixin__active
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_subkey__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__activity_ids
+#, fuzzy
 msgid "Activities"
-msgstr ""
+msgstr "Actividades"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__activity_exception_decoration
+#, fuzzy
 msgid "Activity Exception Decoration"
-msgstr ""
+msgstr "Indicador de excepción de actividade"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__activity_state
+#, fuzzy
 msgid "Activity State"
-msgstr ""
+msgstr "Estado da actividade"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__activity_type_icon
+#, fuzzy
 msgid "Activity Type Icon"
-msgstr ""
+msgstr "Icona do tipo de actividade"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__ad_required
+#, fuzzy
 msgid "Ad Required"
-msgstr ""
+msgstr "Anuncio requirido"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_key__ad_required
@@ -247,188 +313,221 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_subkey__ad_required
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__ad_required
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__ad_required
+#, fuzzy
 msgid "Aditional data required"
-msgstr ""
+msgstr "Información adicional requirida"
 
 #. module: l10n_es_aeat_mod190
 #. odoo-python
 #: code:addons/l10n_es_aeat_mod190/models/l10n_es_aeat_mod190_report.py:0
+#, fuzzy
 msgid "All partner records fields (country, VAT number) must be filled."
 msgstr ""
+"Todos os campos dos rexistros de empresas (país, número CIF/NIF) deben estar "
+"enchidos."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__allow_posting
+#, fuzzy
 msgid "Allow Posting"
-msgstr ""
+msgstr "Permitir publicación"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__anualidades_por_alimentos
+#, fuzzy
 msgid "Annuities for food"
-msgstr ""
+msgstr "Anualidades por alimentos"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Anualidades por alimentos"
-msgstr ""
+msgstr "Anualidades por alimentos"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__reduccion_aplicable
+#, fuzzy
 msgid "Applicable reduction"
-msgstr ""
+msgstr "Redución aplicable"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_partner_form_inherit_l10n_es_aeat_mod190
+#, fuzzy
 msgid "Ascendents"
-msgstr ""
+msgstr "Ascendentes"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_partner_form_inherit_l10n_es_aeat_mod190
+#, fuzzy
 msgid "Ascendents with discapacity"
-msgstr ""
+msgstr "Ascendentes con discapacidade"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__ascendientes_discapacidad_33
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__ascendientes_discapacidad_33
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__ascendientes_discapacidad_33
+#, fuzzy
 msgid "Ascendientes con discapacidad"
-msgstr ""
+msgstr "Ascendentes con discapacidade"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__ascendientes_discapacidad_mr
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__ascendientes_discapacidad_mr
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__ascendientes_discapacidad_mr
+#, fuzzy
 msgid "Ascendientes con discapacidad de más del 33%"
-msgstr ""
+msgstr "Ascendentes con discapacidade de máis do 33%"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__ascendientes_discapacidad_entero_mr
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__ascendientes_discapacidad_entero_mr
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__ascendientes_discapacidad_entero_mr
+#, fuzzy
 msgid "Ascendientes con discapacidad de más del 33%, computados por entero"
-msgstr ""
+msgstr "Ascendentes con discapacidade de máis do 33%, computados por enteiro"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__ascendientes_discapacidad_66
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__ascendientes_discapacidad_66
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__ascendientes_discapacidad_66
+#, fuzzy
 msgid "Ascendientes con discapacidad de más del 66%"
-msgstr ""
+msgstr "Ascendentes con discapacidade de máis do 66%"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__ascendientes_discapacidad_entero_66
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__ascendientes_discapacidad_entero_66
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__ascendientes_discapacidad_entero_66
+#, fuzzy
 msgid "Ascendientes con discapacidad de más del 66%, computados por entero"
-msgstr ""
+msgstr "Ascendentes con discapacidade de máis do 66%, computados por enteiro"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__ascendientes_discapacidad_entero_33
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__ascendientes_discapacidad_entero_33
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__ascendientes_discapacidad_entero_33
+#, fuzzy
 msgid "Ascendientes con discapacidad, computados por entero"
-msgstr ""
+msgstr "Ascendentes con discapacidade, computados por enteiro"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__ascendientes_m75
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__ascendientes_m75
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__ascendientes_m75
+#, fuzzy
 msgid "Ascendientes mayores de 75 años"
-msgstr ""
+msgstr "Ascendentes maiores de 75 anos"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__ascendientes_entero_m75
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__ascendientes_entero_m75
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__ascendientes_entero_m75
+#, fuzzy
 msgid "Ascendientes mayores de 75 años, computados por entero"
-msgstr ""
+msgstr "Ascendentes maiores de 75 anos, computados por enteiro"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__ascendientes
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__ascendientes
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__ascendientes
+#, fuzzy
 msgid "Ascendientes menores de 75 años"
-msgstr ""
+msgstr "Ascendentes menores de 75 anos"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__ascendientes_entero
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__ascendientes_entero
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__ascendientes_entero
+#, fuzzy
 msgid "Ascendientes menores de 75 años, computados por entero"
-msgstr ""
+msgstr "Ascendentes menores de 75 anos, computados por enteiro"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__message_attachment_count
+#, fuzzy
 msgid "Attachment Count"
-msgstr ""
+msgstr "Número de ficheiros adxuntos"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__a_nacimiento
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__a_nacimiento
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Año de nacimiento"
-msgstr ""
+msgstr "Ano de nacemento"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__partner_bank_id
+#, fuzzy
 msgid "Bank account"
-msgstr ""
+msgstr "Conta bancaria"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_partner_form_inherit_l10n_es_aeat_mod190
+#, fuzzy
 msgid "Between 33% and 65%"
-msgstr ""
+msgstr "Entre 33% e 65%"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_partner_form_inherit_l10n_es_aeat_mod190
+#, fuzzy
 msgid "Bigger than 65%"
-msgstr ""
+msgstr "Superior ao 65%"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_partner_form_inherit_l10n_es_aeat_mod190
+#, fuzzy
 msgid "Bigger than 75 years"
-msgstr ""
+msgstr "Maior de 75 anos"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__calculation_date
+#, fuzzy
 msgid "Calculation Date"
-msgstr ""
+msgstr "Data de cálculo"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__ceuta_melilla
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__ceuta_melilla
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Ceuta o Melilla"
-msgstr ""
+msgstr "Ceuta ou Melilla"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__ceuta_melilla
+#, fuzzy
 msgid "Ceuta or Melilla"
-msgstr ""
+msgstr "Ceuta ou Melilla"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__partner_record_ok
+#, fuzzy
 msgid "Checked if partner record is OK"
-msgstr ""
+msgstr "Comprobado se o rexistro do socio está ben"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Clave"
-msgstr ""
+msgstr "Clave"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model,name:l10n_es_aeat_mod190.model_l10n_es_aeat_report_perception_key
+#, fuzzy
 msgid "Clave percepcion"
-msgstr ""
+msgstr "Clave de percepción"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model,name:l10n_es_aeat_mod190.model_l10n_es_aeat_report_perception_mixin
+#, fuzzy
 msgid "Clave percepcion (mixin)"
-msgstr ""
+msgstr "Clave de percepción (mixin)"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_account_bank_statement_line__aeat_perception_key_id
@@ -437,31 +536,37 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_account_move_line__aeat_perception_key_id
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__aeat_perception_key_id
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__aeat_perception_key_id
+#, fuzzy
 msgid "Clave percepción"
-msgstr ""
+msgstr "Clave de percepción"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_key__code
+#, fuzzy
 msgid "Code"
-msgstr ""
+msgstr "Código"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__partner_bank_id
+#, fuzzy
 msgid "Company bank account used for the presentation"
-msgstr ""
+msgstr "Conta bancaria da empresa usada para a presentación"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__pensiones_compensatorias
+#, fuzzy
 msgid "Compensatory pensions"
-msgstr ""
+msgstr "Pensións compensatorias"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid ""
 "Comunicación por el perceptor que ha destinado cantidades"
 "                                                     para la adquisición o "
@@ -469,72 +574,89 @@ msgid ""
 "                                                     utilizando financiación"
 " ajena."
 msgstr ""
+"Comunicación polo perceptor que destinou cantidades"
+"                                                     para a adquisición ou "
+"rehabilitación da súa vivenda habitual"
+"                                                     utilizando "
+"financiamento alleo."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__prestamos_vh
+#, fuzzy
 msgid "Comunicación préstamos vivienda habitual"
-msgstr ""
+msgstr "Comunicación de préstamos de vivenda habitual"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model,name:l10n_es_aeat_mod190.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__contact_email
+#, fuzzy
 msgid "Contact Email"
-msgstr ""
+msgstr "Correo electrónico de contacto"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__contrato_o_relacion
+#, fuzzy
 msgid "Contract or relationship"
-msgstr ""
+msgstr "Contrato ou relación"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__contrato_o_relacion
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__contrato_o_relacion
+#, fuzzy
 msgid "Contrato o relacion"
-msgstr ""
+msgstr "Contrato ou relación"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Contrato o relación"
-msgstr ""
+msgstr "Contrato ou relación"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__counterpart_account_id
+#, fuzzy
 msgid "Counterpart account"
-msgstr ""
+msgstr "Conta de contrapartida"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.actions.act_window,help:l10n_es_aeat_mod190.action_l10n_es_aeat_mod190_report
+#, fuzzy
 msgid "Create and query AEAT Model 190 reports."
-msgstr ""
+msgstr "Crea e consulta as declaracións do modelo 190 da AEAT."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__create_uid
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__create_uid
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_key__create_uid
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_subkey__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__create_date
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__create_date
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_key__create_date
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_subkey__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__currency_id
+#, fuzzy
 msgid "Currency"
-msgstr ""
+msgstr "Moeda"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_res_partner__computo_primeros_hijos_1
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_res_users__computo_primeros_hijos_1
+#, fuzzy
 msgid ""
 "CÓMPUTO DE LOS 3 PRIMEROS HIJOS.\n"
 "            Solo para percepciones correspondientes a las claves A,\n"
@@ -549,267 +671,330 @@ msgid ""
 "            0: En cualquier otro caso.\n"
 "             "
 msgstr ""
+"CÓMPUTO DOS 3 PRIMEIROS FILLOS.\n"
+"            Só para percepcións correspondentes ás claves A,\n"
+"            B.01, B.03, B.04, B.99 e C.\n"
+"            Datos referidos á proporción na que foi\n"
+"            computado a efectos de determinar o tipo de retención\n"
+"            cada un dos tres primeiros fillos ou descendentes do\n"
+"            perceptor, ordenados de maior a menor segundo a súa idade,\n"
+"            de acordo cos seguintes valores:\n"
+"            1: Computado por enteiro\n"
+"            2: Computado por metade\n"
+"            0: En calquera outro caso.\n"
+"             "
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__computo_primeros_hijos_1
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__computo_primeros_hijos_1
+#, fuzzy
 msgid "Cómputo de los 3 primeros hijos"
-msgstr ""
+msgstr "Cómputo dos 3 primeiros fillos"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__computo_primeros_hijos_2
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__computo_primeros_hijos_2
+#, fuzzy
 msgid "Cómputo de los 3 primeros hijos (2º)"
-msgstr ""
+msgstr "Cómputo dos 3 primeiros fillos (2º)"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__computo_primeros_hijos_3
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__computo_primeros_hijos_3
+#, fuzzy
 msgid "Cómputo de los 3 primeros hijos (3º)"
-msgstr ""
+msgstr "Cómputo dos 3 primeiros fillos (3º)"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Datos adicionales"
-msgstr ""
+msgstr "Datos adicionais"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Datos de la percepción"
-msgstr ""
+msgstr "Datos da percepción"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Decendents"
-msgstr ""
+msgstr "Descendentes"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Decendents with discapacity"
-msgstr ""
+msgstr "Descendentes con discapacidade"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__gastos_deducibles
+#, fuzzy
 msgid "Deductible expenses"
-msgstr ""
+msgstr "Gastos deducibles"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__hijos_y_desc_discapacidad_mr
+#, fuzzy
 msgid "Descendientes con discapacidad"
-msgstr ""
+msgstr "Descendentes con discapacidade"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__hijos_y_desc_discapacidad_entero_mr
+#, fuzzy
 msgid "Descendientes con discapacidad, computado de forma entera"
-msgstr ""
+msgstr "Descendentes con discapacidade, computado de forma enteira"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_key__description
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_mixin__description
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_subkey__description
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Descrición"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__discapacidad
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__discapacidad
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__discapacidad
+#, fuzzy
 msgid "Disability"
-msgstr ""
+msgstr "Discapacidade"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Discapacidad"
-msgstr ""
+msgstr "Discapacidade"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__display_name
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__display_name
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_key__display_name
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_subkey__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Ejercicio de devengo"
-msgstr ""
+msgstr "Exercicio de devengo"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__date_end
+#, fuzzy
 msgid "Ending date"
-msgstr ""
+msgstr "Data de finalización"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__error_count
+#, fuzzy
 msgid "Error Count"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__export_config_id
+#, fuzzy
 msgid "Export config"
-msgstr ""
+msgstr "Exportar configuración"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__situacion_familiar
+#, fuzzy
 msgid "Family situation"
-msgstr ""
+msgstr "Situación familiar"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_partner_form_inherit_l10n_es_aeat_mod190
+#, fuzzy
 msgid "First 3 compute"
-msgstr ""
+msgstr "Cómputo dos 3 primeiros"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model,name:l10n_es_aeat_mod190.model_account_fiscal_position
+#, fuzzy
 msgid "Fiscal Position"
-msgstr ""
+msgstr "Posición fiscal"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__message_follower_ids
+#, fuzzy
 msgid "Followers"
-msgstr ""
+msgstr "Seguidores"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__message_partner_ids
+#, fuzzy
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguidores (Contactos)"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__activity_type_icon
+#, fuzzy
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Icona de Font Awesome p. ex. fa-tasks"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__contact_name
+#, fuzzy
 msgid "Full Name"
-msgstr ""
+msgstr "Nome completo"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Gastos deducibles"
-msgstr ""
+msgstr "Gastos deducibles"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__movilidad_geografica
+#, fuzzy
 msgid "Geographical mobility"
-msgstr ""
+msgstr "Mobilidade xeográfica"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__has_message
+#, fuzzy
 msgid "Has Message"
-msgstr ""
+msgstr "Ten unha mensaxe"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__hijos_y_desc_discapacidad_mr
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__hijos_y_desc_discapacidad_mr
+#, fuzzy
 msgid "Hijos y descendientes con discapacidad"
-msgstr ""
+msgstr "Fillos e descendentes con discapacidade"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__hijos_y_desc_discapacidad_33
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__hijos_y_desc_discapacidad_33
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__hijos_y_desc_discapacidad_33
+#, fuzzy
 msgid "Hijos y descendientes con discapacidad del 33%"
-msgstr ""
+msgstr "Fillos e descendentes con discapacidade do 33%"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__hijos_y_desc_discapacidad_entero_33
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__hijos_y_desc_discapacidad_entero_33
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__hijos_y_desc_discapacidad_entero_33
+#, fuzzy
 msgid "Hijos y descendientes con discapacidad del 33%, computados por entero"
-msgstr ""
+msgstr "Fillos e descendentes con discapacidade do 33%, computados por enteiro"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__hijos_y_desc_discapacidad_66
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__hijos_y_desc_discapacidad_66
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__hijos_y_desc_discapacidad_66
+#, fuzzy
 msgid "Hijos y descendientes con discapacidad del 66%"
-msgstr ""
+msgstr "Fillos e descendentes con discapacidade do 66%"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__hijos_y_desc_discapacidad_entero_66
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__hijos_y_desc_discapacidad_entero_66
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__hijos_y_desc_discapacidad_entero_66
+#, fuzzy
 msgid "Hijos y descendientes con discapacidad del 66%, computados por entero"
-msgstr ""
+msgstr "Fillos e descendentes con discapacidade do 66%, computados por enteiro"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__hijos_y_desc_discapacidad_entero_mr
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__hijos_y_desc_discapacidad_entero_mr
+#, fuzzy
 msgid "Hijos y descendientes con discapacidad, computados por entero"
-msgstr ""
+msgstr "Fillos e descendentes con discapacidade, computados por enteiro"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__id
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__id
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_key__id
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_subkey__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__activity_exception_icon
+#, fuzzy
 msgid "Icon"
-msgstr ""
+msgstr "Icona"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__activity_exception_icon
+#, fuzzy
 msgid "Icon to indicate an exception activity."
-msgstr ""
+msgstr "Icona para indicar unha actividade de excepción."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__message_needaction
+#, fuzzy
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__message_has_error
+#, fuzzy
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__incluir_190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__incluir_190
+#, fuzzy
 msgid "Included in mod190"
-msgstr ""
+msgstr "Incluído no modelo 190"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__ingresos_a_cuenta_efectuados_incap
+#, fuzzy
 msgid "Income on account in kind made as a result of incapacity for work"
 msgstr ""
+"Ingresos a conta efectuados por prestacións en especie derivadas de "
+"incapacidade laboral"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__ingresos_a_cuenta_repercutidos
+#, fuzzy
 msgid "Income paid into account"
-msgstr ""
+msgstr "Ingresos a conta efectuados"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__ingresos_a_cuenta_efectuados
+#, fuzzy
 msgid "Income paid on account"
-msgstr ""
+msgstr "Ingresos a conta efectuados"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__ingresos_a_cuenta_repercutidos_incap
+#, fuzzy
 msgid ""
 "Income to account in kind, repercussions derived from incapacity for work"
 msgstr ""
+"Ingresos a conta repercutidos por prestacións en especie derivadas de "
+"incapacidade laboral"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Ingresos a cuenta efectuados"
-msgstr ""
+msgstr "Ingresos a conta efectuados"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Ingresos a cuenta en especie"
-msgstr ""
+msgstr "Ingresos a conta en especie"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Ingresos a cuenta repercutidos"
-msgstr ""
+msgstr "Ingresos a conta repercutidos"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_account_bank_statement_line__is_aeat_perception_subkey_visible
@@ -818,490 +1003,586 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_account_move_line__is_aeat_perception_subkey_visible
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__is_aeat_perception_subkey_visible
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__is_aeat_perception_subkey_visible
+#, fuzzy
 msgid "Is Aeat Perception Subkey Visible"
-msgstr ""
+msgstr "É visible a subclave Aeat de Percepción"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__is_first_child_computation_visible
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__is_first_child_computation_visible
+#, fuzzy
 msgid "Is First Child Computation Visible"
-msgstr ""
+msgstr "Cómputo dos primeiros fillos visible"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__message_is_follower
+#, fuzzy
 msgid "Is Follower"
-msgstr ""
+msgstr "É seguidor"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__journal_id
+#, fuzzy
 msgid "Journal"
-msgstr ""
+msgstr "Diario"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model,name:l10n_es_aeat_mod190.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model,name:l10n_es_aeat_mod190.model_account_move_line
+#, fuzzy
 msgid "Journal Item"
-msgstr ""
+msgstr "Apunte contable"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__journal_id
+#, fuzzy
 msgid "Journal in which post the move."
-msgstr ""
+msgstr "Diario no que se publica o movemento."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__representante_legal_vat
+#, fuzzy
 msgid "L. R. VAT"
-msgstr ""
+msgstr "L. R. IVE"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__representative_vat
+#, fuzzy
 msgid "L.R. VAT number"
-msgstr ""
+msgstr "NIF do representante legal"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__write_uid
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__write_uid
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_key__write_uid
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_subkey__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__write_date
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__write_date
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_key__write_date
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_subkey__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__representative_vat
+#, fuzzy
 msgid "Legal Representative VAT number."
-msgstr ""
+msgstr "NIF do representante legal."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model,name:l10n_es_aeat_mod190.model_l10n_es_aeat_mod190_report_line
+#, fuzzy
 msgid "Line for AEAT report Mod 190"
-msgstr ""
+msgstr "Liña para informe AEAT Mod 190"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_partner_form_inherit_l10n_es_aeat_mod190
+#, fuzzy
 msgid "Lower than 3 years"
-msgstr ""
+msgstr "Menores de 3 anos"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_partner_form_inherit_l10n_es_aeat_mod190
+#, fuzzy
 msgid "Lower than 75 years"
-msgstr ""
+msgstr "Menores de 75 anos"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__registro_manual
+#, fuzzy
 msgid "Manual records"
-msgstr ""
+msgstr "Rexistros manuais"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__hijos_y_descendientes_m
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__hijos_y_descendientes_m
+#, fuzzy
 msgid "Menores de 3 años"
-msgstr ""
+msgstr "Menores de 3 anos"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__hijos_y_descendientes_m_entero
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__hijos_y_descendientes_m_entero
+#, fuzzy
 msgid "Menores de 3 años, computados por entero"
-msgstr ""
+msgstr "Menores de 3 anos, computados por enteiro"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__message_has_error
+#, fuzzy
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Erro de envío de mensaxe"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__message_ids
+#, fuzzy
 msgid "Messages"
-msgstr ""
+msgstr "Mensaxes"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__number
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_key__aeat_number
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_mixin__aeat_number
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_subkey__aeat_number
+#, fuzzy
 msgid "Model number"
-msgstr ""
+msgstr "Número de modelo"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_partner_form_inherit_l10n_es_aeat_mod190
+#, fuzzy
 msgid "Modelo 190"
-msgstr ""
+msgstr "Modelo 190"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__percepciones_dinerarias
+#, fuzzy
 msgid "Monetary perceptions"
-msgstr ""
+msgstr "Percepcións dinerarias"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__percepciones_dinerarias_incap
+#, fuzzy
 msgid "Monetary perceptions derived from incapacity for work"
-msgstr ""
+msgstr "Percepcións diñeirarias derivadas de incapacidade laboral"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__retenciones_dinerarias_incap
+#, fuzzy
 msgid "Monetary withholdings derived from incapacity for work"
 msgstr ""
+"Retencións practicadas sobre prestacións derivadas de incapacidade laboral"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__retenciones_dinerarias
+#, fuzzy
 msgid "Money withholdings"
-msgstr ""
+msgstr "Retencións monetarias"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__movilidad_geografica
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__movilidad_geografica
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Movilidad geográfica"
-msgstr ""
+msgstr "Mobilidade xeográfica"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__contact_name
+#, fuzzy
 msgid "Must have name and surname."
-msgstr ""
+msgstr "Debe ter nome e apelidos."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__my_activity_date_deadline
+#, fuzzy
 msgid "My Activity Deadline"
-msgstr ""
+msgstr "Data límite da miña actividade"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__partner_vat
+#, fuzzy
 msgid "NIF"
-msgstr ""
+msgstr "NIF"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__nif_conyuge
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__nif_conyuge
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "NIF del conyuge"
-msgstr ""
+msgstr "NIF do cónxuxe"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "NIF perceptor"
-msgstr ""
+msgstr "NIF do perceptor"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__representante_legal_vat
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__representante_legal_vat
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "NIF representante legal"
-msgstr ""
+msgstr "NIF do representante legal"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__l10n_es_aeat_mod190_report_line__movilidad_geografica__0
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__res_partner__movilidad_geografica__0
+#, fuzzy
 msgid "NO"
-msgstr ""
+msgstr "NON"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_key__name
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_mixin__name
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_subkey__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__activity_date_deadline
+#, fuzzy
 msgid "Next Activity Deadline"
-msgstr ""
+msgstr "Data límite da seguinte actividade"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__activity_summary
+#, fuzzy
 msgid "Next Activity Summary"
-msgstr ""
+msgstr "Resumo da seguinte actividade"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__activity_type_id
+#, fuzzy
 msgid "Next Activity Type"
-msgstr ""
+msgstr "Tipo da seguinte actividade"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__message_needaction_counter
+#, fuzzy
 msgid "Number of Actions"
-msgstr ""
+msgstr "Número de accións"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__message_has_error_counter
+#, fuzzy
 msgid "Number of errors"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__message_needaction_counter
+#, fuzzy
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensaxes que requiren unha acción"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__message_has_error_counter
+#, fuzzy
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Número de mensaxes con erro de envío"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_form
+#, fuzzy
 msgid "Number of perceptions:"
-msgstr ""
+msgstr "Número de percepcións:"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__partner_id
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__partner_id
+#, fuzzy
 msgid "Partner"
-msgstr ""
+msgstr "Contacto"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__partner_record_ok
+#, fuzzy
 msgid "Partner Record OK"
-msgstr ""
+msgstr "Rexistro de socios OK"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__partner_record_ids
+#, fuzzy
 msgid "Partner records"
-msgstr ""
+msgstr "Rexistros de empresas"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Pensiones compensatorias"
-msgstr ""
+msgstr "Pensións compensatorias"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Percepciones dinerarias NO derivadas de incapacidad laboral"
-msgstr ""
+msgstr "Percepcións diñeirarias NON derivadas de incapacidade laboral"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Percepciones dinerarias derivadas de incapacidad laboral"
-msgstr ""
+msgstr "Percepcións diñeirarias derivadas de incapacidade laboral"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Percepciones en especie NO derivadas de incapacidad laboral"
-msgstr ""
+msgstr "Percepcións en especie NON derivadas de incapacidade laboral"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Percepciones en especie derivadas de incapacidad laboral"
-msgstr ""
+msgstr "Percepcións en especie derivadas de incapacidade laboral"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Percepción integra"
-msgstr ""
+msgstr "Percepción íntegra"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_subkey__aeat_perception_key_id
+#, fuzzy
 msgid "Perception ID"
-msgstr ""
+msgstr "ID da percepción"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model,name:l10n_es_aeat_mod190.model_l10n_es_aeat_report_perception_subkey
+#, fuzzy
 msgid "Perception Subkey"
-msgstr ""
+msgstr "Subclave de percepción"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_partner_form_inherit_l10n_es_aeat_mod190
+#, fuzzy
 msgid "Perception data"
-msgstr ""
+msgstr "Datos da percepción"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__aeat_perception_key_id
+#, fuzzy
 msgid "Perception key"
-msgstr ""
+msgstr "Clave da percepción"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__aeat_perception_subkey_id
+#, fuzzy
 msgid "Perception subkey"
-msgstr ""
+msgstr "Subclave da percepción"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__percepciones_en_especie_incap
+#, fuzzy
 msgid "Perceptions in kind arising from incapacity for work"
-msgstr ""
+msgstr "Percepción en especie derivada de incapacidade laboral"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_partner_form_inherit_l10n_es_aeat_mod190
+#, fuzzy
 msgid "Performance key"
-msgstr ""
+msgstr "Clave de rendemento"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__period_type
+#, fuzzy
 msgid "Period Type"
-msgstr ""
+msgstr "Tipo de período"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__contact_phone
+#, fuzzy
 msgid "Phone"
-msgstr ""
+msgstr "Teléfono"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__clave_b01_resto
+#, fuzzy
 msgid "Prestacion no incluida en el resto"
-msgstr ""
+msgstr "Prestación non incluída no resto"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__clave_b01_incapacidad
+#, fuzzy
 msgid "Prestación de incapacidad permanente total o parcial"
-msgstr ""
+msgstr "Prestación de incapacidade permanente total ou parcial"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__clave_b01_incapacidad
+#, fuzzy
 msgid ""
 "Prestación de incapacidad permanente total o parcial percibida en el "
 "ejercicio"
 msgstr ""
+"Prestación de incapacidade permanente total ou parcial percibida no exercicio"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__clave_b01_jubilacion
+#, fuzzy
 msgid "Prestación de jubilación"
-msgstr ""
+msgstr "Prestación de xubilación"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__clave_b01_jubilacion
+#, fuzzy
 msgid "Prestación de jubilación percibida en el ejercicio"
-msgstr ""
+msgstr "Prestación de xubilación percibida no exercicio"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__clave_b01_pensiones_no_contributivas
+#, fuzzy
 msgid "Prestación de pensiones no contributivas por invalidez o jubilación"
-msgstr ""
+msgstr "Prestación de pensións non contributivas por invalidez ou xubilación"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__clave_b01_pensiones_no_contributivas
+#, fuzzy
 msgid ""
 "Prestación de pensiones no contributivas por invalidez o jubilación "
 "percibida en el ejercicio"
 msgstr ""
+"Prestación de pensións non contributivas por invalidez ou xubilación "
+"percibida no exercicio"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__clave_b01_viudedad
+#, fuzzy
 msgid "Prestación de viudedad"
-msgstr ""
+msgstr "Prestación de viuvez"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__clave_b01_viudedad
+#, fuzzy
 msgid "Prestación de viudedad percibida en el ejercicio"
-msgstr ""
+msgstr "Prestación de viuvez percibida no exercicio"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__clave_b01_resto
+#, fuzzy
 msgid "Prestación no incluida en el resto en el ejercicio"
-msgstr ""
+msgstr "Prestación non incluída no resto no exercicio"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__previous_number
+#, fuzzy
 msgid "Previous declaration number"
-msgstr ""
+msgstr "Número de declaración anterior"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Provincia"
-msgstr ""
+msgstr "Provincia"
 
 #. module: l10n_es_aeat_mod190
 #. odoo-python
 #: code:addons/l10n_es_aeat_mod190/models/l10n_es_aeat_mod190_report.py:0
+#, fuzzy
 msgid "Provincia no definida en el cliente"
-msgstr ""
+msgstr "Provincia non definida no cliente"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__rating_ids
+#, fuzzy
 msgid "Ratings"
-msgstr ""
+msgstr "Valoracións"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Razón social"
-msgstr ""
+msgstr "Razón social"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_form
+#, fuzzy
 msgid "Recipients"
-msgstr ""
+msgstr "Destinatarios"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Reducciones aplicables"
-msgstr ""
+msgstr "Reducións aplicables"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_partner_form_inherit_l10n_es_aeat_mod190
+#, fuzzy
 msgid "Reduced mobility"
-msgstr ""
+msgstr "Mobilidade reducida"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__rendimientos_obtenidos_fondos
+#, fuzzy
 msgid ""
 "Rendimientos del trabajo obtenidos por la gestión de fondos vinculados al "
 "emprendimiento, a la innovación y al desarrollo de la actividad económica"
 msgstr ""
+"Rendementos do traballo obtidos pola xestión de fondos vinculados ao "
+"emprendemento, á innovación e ao desenvolvemento da actividade económica"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__name
+#, fuzzy
 msgid "Report identifier"
-msgstr ""
+msgstr "Identificador do informe"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__activity_user_id
+#, fuzzy
 msgid "Responsible User"
-msgstr ""
+msgstr "Usuario responsable"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__hijos_y_descendientes
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_partner_form_inherit_l10n_es_aeat_mod190
+#, fuzzy
 msgid "Rest"
-msgstr ""
+msgstr "Resto"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__hijos_y_descendientes_entero
+#, fuzzy
 msgid "Rest, computed entirely"
-msgstr ""
+msgstr "Resto, computado por enteiro"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__hijos_y_descendientes_entero
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__hijos_y_descendientes_entero
+#, fuzzy
 msgid "Resto, computadors por entero"
-msgstr ""
+msgstr "Resto, computado por enteiro"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__hijos_y_descendientes
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__hijos_y_descendientes
+#, fuzzy
 msgid "Resto:"
-msgstr ""
+msgstr "Resto:"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_form
+#, fuzzy
 msgid "Result"
-msgstr ""
+msgstr "Resultado"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Retenciones practicadas"
-msgstr ""
+msgstr "Retencións practicadas"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__l10n_es_aeat_mod190_report_line__movilidad_geografica__1
 #: model:ir.model.fields.selection,name:l10n_es_aeat_mod190.selection__res_partner__movilidad_geografica__1
+#, fuzzy
 msgid "SI"
-msgstr ""
+msgstr "Si"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__ceuta_melilla
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_res_partner__ceuta_melilla
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_res_users__ceuta_melilla
+#, fuzzy
 msgid ""
 "Se consignará el número 1 en los supuestos en que, por\n"
 "            tratarse de rentas obtenidas en Ceuta o Melilla con\n"
@@ -1313,6 +1594,15 @@ msgid ""
 "            En otro caso se hará constar en este campo el número\n"
 "            cero (0)."
 msgstr ""
+"Consignarase o número 1 nos supostos en que, por\n"
+"            tratarse de rendas obtidas en Ceuta ou Melilla con\n"
+"            dereito á dedución establecida no artigo 68.4 da\n"
+"            Lei do Imposto, o pagador determinase o\n"
+"            tipo de retención de acordo co previsto nos\n"
+"            artigos 80.2 e 95.1, último parágrafo, do Regulamento do\n"
+"            Imposto.\n"
+"            Noutro caso farase constar neste campo o número\n"
+"            cero (0)."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_account_bank_statement_line__aeat_perception_key_id
@@ -1321,45 +1611,60 @@ msgstr ""
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_account_move_line__aeat_perception_key_id
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_res_partner__aeat_perception_key_id
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_res_users__aeat_perception_key_id
+#, fuzzy
 msgid ""
 "Se consignará la clave alfabética que corresponda a las percepciones de que "
 "se trate."
 msgstr ""
+"Consignarase a clave alfabética que corresponda ás percepcións de que se "
+"trate."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_res_partner__a_nacimiento
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_res_users__a_nacimiento
+#, fuzzy
 msgid ""
 "Se consignarán las cuatro cifras del año de nacimiento del\n"
 "            perceptor."
 msgstr ""
+"Consignaranse as catro cifras do ano de nacemento do\n"
+"            perceptor."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_res_partner__situacion_familiar
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_res_users__situacion_familiar
+#, fuzzy
 msgid ""
 "Se hará constar el dígito numérico indicativo de la\n"
 "            situación familiar del perceptor"
 msgstr ""
+"Farase constar o díxito numérico indicativo da\n"
+"            situación familiar do perceptor"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_res_partner__representante_legal_vat
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_res_users__representante_legal_vat
+#, fuzzy
 msgid ""
 "Si el perceptor es menor de 14 años, se consignará en\n"
 "            este campo el número de identificación fiscal de su\n"
 "            representante legal (padre, madre o tutor)."
 msgstr ""
+"Se o perceptor é menor de 14 anos, consignarase neste\n"
+"            campo o número de identificación fiscal do\n"
+"            seu representante legal (pai, nai ou titor)."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__situacion_familiar
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__situacion_familiar
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Situación familiar"
-msgstr ""
+msgstr "Situación familiar"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__rendimientos_obtenidos_fondos
+#, fuzzy
 msgid ""
 "Solo marcar si la cuantía total de la percepción dineraria o la cuantía "
 "total de la valoración de la percepción en especie incluye, aunque sea de "
@@ -1370,10 +1675,18 @@ msgid ""
 "quincuagésima tercera a las que se refiere la Ley 35/2006, de 28 de "
 "noviembre"
 msgstr ""
+"Marcar só se a contía total da percepción dineraria ou a contía total da "
+"valoración da percepción en especie inclúe, aínda que sexa de forma parcial, "
+"rendementos do traballo derivados directa ou indirectamente de "
+"participacións, accións ou outros dereitos, incluídas comisións de éxito, "
+"que outorguen dereitos económicos especiais aos que se aplicase o disposto "
+"no apartado 3 da disposición adicional quincuaxésima terceira á que se "
+"refire a Lei 35/2006, do 28 de novembro"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_res_partner__contrato_o_relacion
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_res_users__contrato_o_relacion
+#, fuzzy
 msgid ""
 "Solo para percepciones correspondientes a la clave A.\n"
 "            Tratándose de empleados por cuenta ajena en activo, se\n"
@@ -1381,10 +1694,16 @@ msgid ""
 "            contrato o relación existente entre el perceptor y la\n"
 "            persona o entidad retenedora"
 msgstr ""
+"Só para percepcións correspondentes á clave A.\n"
+"            Tratándose de empregados por conta allea en activo, farase\n"
+"            constar o díxito numérico indicativo do tipo de contrato\n"
+"            ou relación existente entre o perceptor e a\n"
+"            persoa ou entidade retenedora"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_res_partner__discapacidad
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_res_users__discapacidad
+#, fuzzy
 msgid ""
 "Solo para percepciones correspondientes a las claves A,\n"
 "            B.01, B.03, B.04, B.99 y C.\n"
@@ -1393,10 +1712,17 @@ msgid ""
 "            por 100, se hará constar en este campo el código\n"
 "            numérico indicativo de dicho grado"
 msgstr ""
+"Só para percepcións correspondentes ás claves A,\n"
+"            B.01, B.03, B.04, B.99 e C.\n"
+"            Se o perceptor é unha persoa con discapacidade que ten\n"
+"            acreditado un grao de minusvalía igual ou superior ao 33\n"
+"            por 100, farase constar neste campo o código\n"
+"            numérico indicativo de dito grao"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_res_partner__nif_conyuge
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_res_users__nif_conyuge
+#, fuzzy
 msgid ""
 "Solo para percepciones correspondientes a las claves A,\n"
 "            B.01, B.03, B.04, B.99 y C.\n"
@@ -1405,46 +1731,63 @@ msgid ""
 "            2, se hará constar el número de identificación fiscal de su\n"
 "            cónyuge."
 msgstr ""
+"Só para percepcións correspondentes ás claves A,\n"
+"            B.01, B.03, B.04, B.99 e C.\n"
+"            Unicamente no suposto de que a «SITUACIÓN\n"
+"            FAMILIAR» do perceptor sexa a sinalada co número\n"
+"            2, farase constar o número de identificación fiscal do seu\n"
+"            cónxuxe."
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_partner_form_inherit_l10n_es_aeat_mod190
+#, fuzzy
 msgid "Sons and other decendents"
-msgstr ""
+msgstr "Fillos e outros descendentes"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_partner_form_inherit_l10n_es_aeat_mod190
+#, fuzzy
 msgid "Sons and other decendents with discapacity"
-msgstr ""
+msgstr "Fillos e outros descendentes con discapacidade"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__date_start
+#, fuzzy
 msgid "Starting date"
-msgstr ""
+msgstr "Data de inicio"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__state
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__state
+#, fuzzy
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__codigo_provincia
+#, fuzzy
 msgid "State ISO code"
-msgstr ""
+msgstr "Código ISO do Estado"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__statement_type
+#, fuzzy
 msgid "Statement Type"
-msgstr ""
+msgstr "Tipo de declaración"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__activity_state
+#, fuzzy
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
+"Estado baseado en actividades\n"
+"Vencida: a data límite xa pasou\n"
+"Hoxe: a data límite é hoxe\n"
+"Planificada: actividades futuras."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_account_bank_statement_line__aeat_perception_subkey_id
@@ -1454,68 +1797,84 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_partner__aeat_perception_subkey_id
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_res_users__aeat_perception_subkey_id
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Subclave"
-msgstr ""
+msgstr "Subclave"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_report_perception_key__aeat_perception_subkey_ids
+#, fuzzy
 msgid "Subkeys"
-msgstr ""
+msgstr "Subclaves"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__support_type
+#, fuzzy
 msgid "Support Type"
-msgstr ""
+msgstr "Tipo de soporte"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__tax_agency_ids
+#, fuzzy
 msgid "Tax Agency"
-msgstr ""
+msgstr "Axencia Tributaria"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__tax_line_ids
+#, fuzzy
 msgid "Tax lines"
-msgstr ""
+msgstr "Liñas de impostos"
 
 #. module: l10n_es_aeat_mod190
 #. odoo-python
 #: code:addons/l10n_es_aeat_mod190/models/l10n_es_aeat_mod190_report.py:0
+#, fuzzy
 msgid "The perception key of the partner, %(partner)s. Must be filled."
-msgstr ""
+msgstr "A clave de percepción do socio, %(partner)s. Debe ser cuberta."
 
 #. module: l10n_es_aeat_mod190
 #. odoo-python
 #: code:addons/l10n_es_aeat_mod190/models/l10n_es_aeat_mod190_report.py:0
+#, fuzzy
 msgid ""
 "The perceptor %s has key B.01, you must check any type of benefit for key "
 "B.01"
 msgstr ""
+"O perceptor %s ten a clave B.01, debe marcar un tipo de prestación para a "
+"clave B.01"
 
 #. module: l10n_es_aeat_mod190
 #. odoo-python
 #: code:addons/l10n_es_aeat_mod190/models/l10n_es_aeat_mod190_report.py:0
+#, fuzzy
 msgid "The state is not defined in the partner, %s"
-msgstr ""
+msgstr "A provincia non está definida na empresa, %s"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__counterpart_account_id
+#, fuzzy
 msgid ""
 "This account will be the counterpart for all the journal items that are "
 "regularized when posting the report."
 msgstr ""
+"Esta conta será a contrapartida de todos os apuntes do diario que se "
+"regularizan ao publicar o informe."
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_line_form
+#, fuzzy
 msgid "Tipos de prestaciones de la clave B.01 percibidas"
-msgstr ""
+msgstr "Tipos de prestacións da clave B.01 percibidas"
 
 #. module: l10n_es_aeat_mod190
 #: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod190.view_l10n_es_aeat_mod190_report_form
+#, fuzzy
 msgid "Totals"
-msgstr ""
+msgstr "Totais"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_account_move_line__aeat_perception_subkey_id
+#, fuzzy
 msgid ""
 "Tratándose de percepciones correspondientes a las claves\n"
 "                    B, E, F, G, H, I, K y L, deberá consignarse, además, la\n"
@@ -1534,11 +1893,31 @@ msgid ""
 "                    percepciones correspondientes a una misma clave y, en\n"
 "                    su caso, subclave."
 msgstr ""
+"Tratándose de percepcións correspondentes ás claves\n"
+"                    B, E, F, G, H, I, K e L, deberá consignarse, ademais, a\n"
+"                    subclave numérica de dous díxitos que corresponda ás\n"
+"                    percepcións de que se trate, segundo a relación de\n"
+"                    subclaves que para cada unha das mencionadas claves\n"
+"                    figura a continuación.\n"
+"                    En percepcións correspondentes a claves distintas das\n"
+"                    mencionadas, non se cumprimentará este campo.\n"
+"                    Cando deban consignarse no modelo 190\n"
+"                    percepcións satisfeitas a un mesmo perceptor que\n"
+"                    correspondan a diferentes claves ou subclaves de\n"
+"                    percepción, deberán cumprimentárselle tantos "
+"apuntamentos ou\n"
+"                    rexistros de percepción como sexa necesario, de forma "
+"que\n"
+"                    cada un deles reflicta exclusivamente os datos de\n"
+"                    percepcións correspondentes a unha mesma clave e, no seu "
+"caso,\n"
+"                    subclave."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_account_bank_statement_line__aeat_perception_subkey_id
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_account_fiscal_position__aeat_perception_subkey_id
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_account_move__aeat_perception_subkey_id
+#, fuzzy
 msgid ""
 "Tratándose de percepciones correspondientes a las claves\n"
 "                B, E, F, G, H, I, K y L, deberá consignarse, además, la\n"
@@ -1557,10 +1936,29 @@ msgid ""
 "                percepciones correspondientes a una misma clave y, en\n"
 "                su caso, subclave."
 msgstr ""
+"Tratándose de percepcións correspondentes ás claves\n"
+"                B, E, F, G, H, I, K e L, deberá consignarse, ademais, a\n"
+"                subclave numérica de dous díxitos que corresponda ás\n"
+"                percepcións de que se trate, segundo a relación de\n"
+"                subclaves que para cada unha das mencionadas claves\n"
+"                figura a continuación.\n"
+"                En percepcións correspondentes a claves distintas das\n"
+"                mencionadas, non se cumprimentará este campo.\n"
+"                Cando deban consignarse no modelo 190\n"
+"                percepcións satisfeitas a un mesmo perceptor que\n"
+"                correspondan a diferentes claves ou subclaves de\n"
+"                percepción, deberán cumprimentárselle tantos apuntamentos "
+"ou\n"
+"                rexistros de percepción como sexa necesario, de forma que\n"
+"                cada un deles reflicta exclusivamente os datos de "
+"percepcións\n"
+"                correspondentes a unha mesma clave e, no seu caso,\n"
+"                subclave."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_res_partner__aeat_perception_subkey_id
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_res_users__aeat_perception_subkey_id
+#, fuzzy
 msgid ""
 "Tratándose de percepciones correspondientes a las claves\n"
 "            B, E, F, G, H, I, K y L, deberá consignarse, además, la\n"
@@ -1579,83 +1977,115 @@ msgid ""
 "            percepciones correspondientes a una misma clave y, en\n"
 "            su caso, subclave."
 msgstr ""
+"Tratándose de percepcións correspondentes ás claves\n"
+"            B, E, F, G, H, I, K e L, deberá consignarse, ademais, a\n"
+"            subclave numérica de dous díxitos que corresponda ás\n"
+"            percepcións de que se trate, segundo a relación de\n"
+"            subclaves que para cada unha das mencionadas claves\n"
+"            figura a continuación.\n"
+"            En percepcións correspondentes a claves distintas das\n"
+"            mencionadas, non se cumprimentará este campo.\n"
+"            Cando deban consignarse no modelo 190\n"
+"            percepcións satisfeitas a un mesmo perceptor que\n"
+"            correspondan a diferentes claves ou subclaves de\n"
+"            percepción, deberán cumprimentarlle tantos apuntamentos ou\n"
+"            rexistros de percepción como sexa necesario, de forma que\n"
+"            cada un deles reflicta exclusivamente os datos de\n"
+"            percepcións correspondentes a unha mesma clave e, no seu\n"
+"            caso, subclave."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__activity_exception_decoration
+#, fuzzy
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "Tipo de actividade de excepción no rexistro."
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__hijos_y_descendientes_m
+#, fuzzy
 msgid "Under 3 years"
-msgstr ""
+msgstr "Menos de 3 anos"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__hijos_y_descendientes_m_entero
+#, fuzzy
 msgid "Under 3 years, computed entirely"
-msgstr ""
+msgstr "Menos de 3 anos, computados na súa totalidade"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__company_vat
+#, fuzzy
 msgid "VAT number"
-msgstr ""
+msgstr "NIF"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__nif_conyuge
+#, fuzzy
 msgid "VAT of the spouse"
-msgstr ""
+msgstr "NIF do cónxuxe"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__percepciones_en_especie
+#, fuzzy
 msgid "Valuation"
-msgstr ""
+msgstr "Valoración"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__valued_tax_line_ids
+#, fuzzy
 msgid "Valued tax lines"
-msgstr ""
+msgstr "Liñas de impostos con valores"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__visible_key_b01
+#, fuzzy
 msgid "Visible Key B01"
-msgstr ""
+msgstr "Clave visible B01"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__website_message_ids
+#, fuzzy
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensaxes do sitio web"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,help:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__website_message_ids
+#, fuzzy
 msgid "Website communication history"
-msgstr ""
+msgstr "Historial de comunicación do sitio web"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__year
+#, fuzzy
 msgid "Year"
-msgstr ""
+msgstr "Ano"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__a_nacimiento
+#, fuzzy
 msgid "Year of birth"
-msgstr ""
+msgstr "Ano de nacemento"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__casilla_01
+#, fuzzy
 msgid "[01] Recipients"
-msgstr ""
+msgstr "[01] Destinatarios"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__casilla_02
+#, fuzzy
 msgid "[02] Amount of perceptions"
-msgstr ""
+msgstr "[02] Importe das percepcións"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report__casilla_03
+#, fuzzy
 msgid "[03] Amount of retentions"
-msgstr ""
+msgstr "[03] Importe das retencións"
 
 #. module: l10n_es_aeat_mod190
 #: model:ir.model.fields,field_description:l10n_es_aeat_mod190.field_l10n_es_aeat_mod190_report_line__ejercicio_devengo
+#, fuzzy
 msgid "year"
-msgstr ""
+msgstr "ano"
