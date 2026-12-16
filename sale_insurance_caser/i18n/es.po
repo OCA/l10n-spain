@@ -48,8 +48,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
 msgid ""
-"Brand '%(brand)s' has no Caser code configured for asset type "
-"%(asset_type)s. Please set it in the brand's form."
+"Brand '%(brand)s' has no Caser code configured for asset type %"
+"(asset_type)s. Please set it in the brand's form."
 msgstr ""
 "La marca '%(brand)s' no tiene código Caser configurado para el tipo de "
 "activo %(asset_type)s. Configúrelo en la ficha de la marca."

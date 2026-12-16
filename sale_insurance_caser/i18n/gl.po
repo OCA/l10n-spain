@@ -6,14 +6,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-15 19:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
+"Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"Language: gl\n"
-"PO-Revision-Date: 2026-12-15 19:47+0000\n"
 "X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_insurance_caser
@@ -56,8 +56,8 @@ msgstr ""
 #: code:addons/sale_insurance_caser/models/stock_picking.py:0
 #, fuzzy
 msgid ""
-"Brand '%(brand)s' has no Caser code configured for asset type "
-"%(asset_type)s. Please set it in the brand's form."
+"Brand '%(brand)s' has no Caser code configured for asset type %"
+"(asset_type)s. Please set it in the brand's form."
 msgstr ""
 "A marca '%(brand)s' non ten código Caser configurado para o tipo de activo %"
 "(asset_type)s. Configúreo na ficha da marca."
@@ -185,6 +185,12 @@ msgid "Caser Insurance Price Range"
 msgstr "Rango de prezos de seguro Caser"
 
 #. module: sale_insurance_caser
+#: model:ir.model.fields,field_description:sale_insurance_caser.field_res_config_settings__caser_product_categ_id
+#: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_sale_config_settings_form
+msgid "Caser Insurance Product Category"
+msgstr ""
+
+#. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_sale_order__caser_insurance_state
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_sales_order_filter_caser
 #, fuzzy
@@ -274,6 +280,20 @@ msgstr "Póliza Caser xa rexistrada: %s"
 #, fuzzy
 msgid "Caser tarification error: %s"
 msgstr "Erro de tarificación de Caser: %s"
+
+#. module: sale_insurance_caser
+#: model:ir.model.fields,help:sale_insurance_caser.field_res_config_settings__caser_product_categ_id
+msgid ""
+"Category of the insurance products created from the price ranges. Set its "
+"income account to book the insurance on it."
+msgstr ""
+
+#. module: sale_insurance_caser
+#: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_sale_config_settings_form
+msgid ""
+"Category of the insurance products. Its income account is used in the "
+"invoices."
+msgstr ""
 
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_caser_price_range__code
