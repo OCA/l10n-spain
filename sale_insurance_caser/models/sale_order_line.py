@@ -151,7 +151,7 @@ class SaleOrderLine(models.Model):
         )
 
     def _adjust_insurance_lines(
-        self, order, insurance_product, quantity, existing, insured_line=None
+        self, order, insurance_product, quantity, existing, insured_line
     ):
         # Bring the number of insurance lines for a given product line in line
         # with the requested quantity: remove excess or create missing ones.
@@ -184,15 +184,13 @@ class SaleOrderLine(models.Model):
             return True
         return super(SaleOrderLine, protected).write({"product_uom_qty": 0})
 
-    def _create_missing_lines(self, order, insurance_product, count, insured_line=None):
-        for _ in range(count):
-            self.create(
-                {
-                    "order_id": order.id,
-                    "product_id": insurance_product.id,
-                    "product_uom_qty": 1,
-                    "price_unit": insurance_product.list_price,
-                    "is_caser_insurance": True,
-                    "caser_insured_line_id": insured_line.id if insured_line else False,
-                }
-            )
+    def _create_missing_lines(self, order, insurance_product, count, insured_line):
+        vals = {
+            "order_id": order.id,
+            "product_id": insurance_product.id,
+            "product_uom_qty": 1,
+            "price_unit": insurance_product.list_price,
+            "is_caser_insurance": True,
+            "caser_insured_line_id": insured_line.id,
+        }
+        self.create([dict(vals) for _ in range(count)])
