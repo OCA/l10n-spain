@@ -26,6 +26,8 @@ class WebsaleCaserInsuranceController(http.Controller):
                 and not line.is_caser_insurance
             ):
                 insurance_price = line._get_caser_insurance_price()
+                if not insurance_price:
+                    continue
                 uninsured.append(
                     {
                         "line_id": line.id,

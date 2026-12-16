@@ -60,10 +60,12 @@ class TestWebsiteSaleInsuranceCaser(BaseCommon, HttpCase):
                             "product_id": self._create_product(
                                 self.brand_with_code
                             ).product_variant_id.id,
-                            "price_unit": 700.0,
+                            "price_unit": price_unit,
                             "tax_id": [Command.clear()],
                         }
                     )
+                    # Only 700.00 is inside the price ranges
+                    for price_unit in (50.0, 700.0, 3000.0)
                 ],
             }
         )
@@ -78,3 +80,13 @@ class TestWebsiteSaleInsuranceCaser(BaseCommon, HttpCase):
         insurance_line = order.caser_insurance_line_ids
         self.assertEqual(product["insurance_price"], 76.40)
         self.assertEqual(insurance_line.price_unit, product["insurance_price"])
+
+    def test_product_page_offers_insurance_only_inside_the_price_ranges(self):
+        product = self._create_product(self.brand_with_code)
+        product.write({"is_published": True, "taxes_id": [Command.clear()]})
+        for price, offered in ((50.0, False), (700.0, True), (3000.0, False)):
+            product.list_price = price
+            html = self.url_open(product.website_url).text
+            self.assertIn("o_wsale_cta_wrapper", html)
+            self.assertEqual("logo-caser.png" in html, offered)
+            self.assertEqual("76.40€" in html, offered)
