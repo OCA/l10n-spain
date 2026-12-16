@@ -25,23 +25,14 @@ class WebsaleCaserInsuranceController(http.Controller):
                 and not line.caser_insure_quantity
                 and not line.is_caser_insurance
             ):
-                insurance_product = (
-                    request.env["caser.price.range"]
-                    .sudo()
-                    .get_insurance_product_for_price(
-                        line.price_reduce_taxinc,
-                        line.product_id.categ_id.caser_asset_type,
-                    )
-                )
+                insurance_price = line._get_caser_insurance_price()
                 uninsured.append(
                     {
                         "line_id": line.id,
                         "product_name": line.product_id.name,
                         "quantity": int(line.product_uom_qty),
                         "price": line.price_reduce_taxinc,
-                        "insurance_price": insurance_product.list_price
-                        if insurance_product
-                        else 0,
+                        "insurance_price": insurance_price,
                         "image_url": (
                             f"/web/image/product.product/"
                             f"{line.product_id.id}/image_128"
