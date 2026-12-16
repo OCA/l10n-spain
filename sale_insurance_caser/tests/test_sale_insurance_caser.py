@@ -80,6 +80,7 @@ class TestSaleInsuranceCaser(BaseCommon):
                 "caser_protocol": "61681",
             }
         )
+        tax = cls.env["account.tax"].create({"name": "Test VAT", "amount": 15.0})
         cls.phone_product = cls.env["product.product"].create(
             {
                 "name": "Samsung Galaxy S21",
@@ -89,6 +90,7 @@ class TestSaleInsuranceCaser(BaseCommon):
                 "tracking": "serial",
                 "product_brand_id": cls.brand.id,
                 "categ_id": cls.phone_category.id,
+                "taxes_id": [Command.set(tax.ids)],
             }
         )
         cls.tablet_product = cls.env["product.product"].create(
@@ -100,6 +102,7 @@ class TestSaleInsuranceCaser(BaseCommon):
                 "tracking": "serial",
                 "product_brand_id": cls.brand.id,
                 "categ_id": cls.tablet_category.id,
+                "taxes_id": [Command.set(tax.ids)],
             }
         )
 
@@ -324,7 +327,7 @@ class TestSaleInsuranceCaser(BaseCommon):
     <P_NPOLPRO>POL987654321</P_NPOLPRO>
     <P_TEXTO>OK</P_TEXTO>
     <P_DONDE>OK</P_DONDE>
-    <PRIMA_itotre>76.27</PRIMA_itotre>
+    <PRIMA_itotre>76.37</PRIMA_itotre>
 </SERVICIO>"""
         with trap_jobs() as trap:
             with patch(
@@ -351,7 +354,7 @@ class TestSaleInsuranceCaser(BaseCommon):
         if insurance_line.caser_error_message:
             self.fail(f"Insurance request failed: {insurance_line.caser_error_message}")
         self.assertEqual(insurance_line.caser_policy_number, "POL987654321")
-        self.assertEqual(insurance_line.caser_insurance_price, 76.27)
+        self.assertEqual(insurance_line.caser_insurance_price, 76.37)
         self.assertTrue(insurance_line.caser_request_xml)
         self.assertTrue(insurance_line.caser_response_xml)
         self.assertFalse(insurance_line.caser_error_message)
@@ -472,6 +475,7 @@ class TestSaleInsuranceCaser(BaseCommon):
         )
 
     def test_09_premium_is_never_repriced_by_the_pricelist(self):
+        self.phone_product.list_price = 600.0
         insurance_product = self.env.ref(
             "sale_insurance_caser.caser_price_range_mobile_5"
         ).product_id
@@ -499,7 +503,8 @@ class TestSaleInsuranceCaser(BaseCommon):
                         {
                             "product_id": self.phone_product.id,
                             "product_uom_qty": 1,
-                            "price_unit": 500.0,
+                            "price_unit": 600.0,
+                            "tax_id": [Command.clear()],
                             "caser_insure_quantity": 1,
                         }
                     ),
@@ -507,7 +512,7 @@ class TestSaleInsuranceCaser(BaseCommon):
             }
         )
         insurance_line = order.order_line.filtered("is_caser_insurance")
-        premium = insurance_product.list_price
+        premium = 76.38
         self.assertEqual(insurance_line.price_unit, premium)
         order._recompute_prices()
         self.assertEqual(insurance_line.price_unit, premium)
@@ -560,7 +565,7 @@ class TestSaleInsuranceCaser(BaseCommon):
         mock_ok = MagicMock()
         mock_ok.status_code = 200
         mock_ok.text = """<SERVICIO><P_NPOLPRO>POL111</P_NPOLPRO><P_TEXTO>OK</P_TEXTO>
-<PRIMA_itotre>76.27</PRIMA_itotre></SERVICIO>"""
+<PRIMA_itotre>76.37</PRIMA_itotre></SERVICIO>"""
         with patch(
             "odoo.addons.sale_insurance_caser.models.caser_api_mixin.CaserApiMixin._send_caser_soap_request",
             return_value=mock_ok,
@@ -634,6 +639,46 @@ class TestSaleInsuranceCaser(BaseCommon):
             price_range.action_get_tarification_prices()
         self.assertEqual(price_range.product_id.categ_id, categ)
 
+    def test_insurance_follows_device_price_until_confirmation(self):
+        price_range = self.env.ref("sale_insurance_caser.caser_price_range_mobile_6")
+        price_range.product_id = price_range._create_or_update_insurance_product(
+            price_range.insurance_price
+        )
+        salesman = self._create_new_internal_user(
+            groups="sales_team.group_sale_salesman_all_leads"
+        )
+        order = self._create_untaxed_order(self.phone_product, 600.0)
+        order = order.with_user(salesman)
+        insurance_line = order.caser_insurance_line_ids
+        phone_line = order.order_line - insurance_line
+        # 70.52 net + 5.64 IPS + 0.11 LEA + 0.11 Consorcio (600.00 * 0.018 %)
+        self.assertEqual(insurance_line.price_unit, 76.38)
+        order.action_quotation_sent()
+        phone_line.price_unit = 800.0
+        self.assertEqual(insurance_line.product_id, price_range.product_id)
+        # 87.95 net + 7.04 IPS + 0.13 LEA + 0.14 Consorcio (800.00 * 0.018 %)
+        self.assertEqual(insurance_line.price_unit, 95.26)
+        order.action_confirm()
+        phone_line.price_unit = 600.0
+        self.assertEqual(insurance_line.product_id, price_range.product_id)
+        self.assertEqual(insurance_line.price_unit, 95.26)
+
+    def test_insurance_price_uses_configured_surcharges(self):
+        # Saving the settings untouched keeps the default surcharges
+        self.env["res.config.settings"].create({}).execute()
+        order = self._create_untaxed_order(self.tablet_product, 350.0)
+        insurance_line = order.caser_insurance_line_ids
+        self.assertEqual(insurance_line.price_unit, 32.00)
+        self.env["res.config.settings"].create(
+            {"caser_ips_rate": 10.0, "caser_lea_rate": 0.0, "caser_consorcio_rate": 0.0}
+        ).execute()
+        # Only the changes affecting the price reprice an existing quotation
+        tablet_line = order.order_line - insurance_line
+        tablet_line.name = "New description"
+        self.assertEqual(insurance_line.price_unit, 32.00)
+        tablet_line.discount = 10.0
+        self.assertEqual(insurance_line.price_unit, 32.49)
+
     def test_policies_of_the_same_device_in_several_lines_and_deliveries(self):
         for number in range(4):
             self._create_stock_with_lot(self.phone_product, f"PHONE_LINE_{number}")
@@ -684,6 +729,7 @@ class TestSaleInsuranceCaser(BaseCommon):
         order.order_line.caser_insure_quantity = 3
         insurance_lines = order.caser_insurance_line_ids
         self.assertEqual(insurance_lines.mapped("product_uom_qty"), [1.0, 1.0, 1.0])
+        self.assertEqual(insurance_lines.mapped("price_unit"), [76.38, 76.38, 76.38])
         return_wizard = Form(
             self.env["stock.return.picking"].with_context(
                 active_id=picking.id, active_model="stock.picking"

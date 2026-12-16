@@ -32,6 +32,32 @@
                         <field name="caser_product_categ_id" />
                     </setting>
                     <setting
+                        string="Caser Premium Surcharges"
+                        help="Percentages Caser adds to the net premium of each range."
+                    >
+                        <div class="row">
+                            <label
+                                for="caser_ips_rate"
+                                class="col-lg-4 o_light_label"
+                            />
+                            <field name="caser_ips_rate" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="caser_lea_rate"
+                                class="col-lg-4 o_light_label"
+                            />
+                            <field name="caser_lea_rate" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="caser_consorcio_rate"
+                                class="col-lg-4 o_light_label"
+                            />
+                            <field name="caser_consorcio_rate" />
+                        </div>
+                    </setting>
+                    <setting
                         string="Caser Price Ranges"
                         help="Configure price ranges for insurance policies."
                     >

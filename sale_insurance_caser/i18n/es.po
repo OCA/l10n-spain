@@ -119,9 +119,19 @@ msgid "Caser Codes"
 msgstr "Códigos Caser"
 
 #. module: sale_insurance_caser
+#: model:ir.model.fields,field_description:sale_insurance_caser.field_res_config_settings__caser_consorcio_rate
+msgid "Caser Consorcio (%)"
+msgstr "Consorcio Caser (%)"
+
+#. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_sale_order_line__caser_error_message
 msgid "Caser Error Message"
 msgstr "Mensaje de error Caser"
+
+#. module: sale_insurance_caser
+#: model:ir.model.fields,field_description:sale_insurance_caser.field_res_config_settings__caser_ips_rate
+msgid "Caser IPS (%)"
+msgstr "IPS Caser (%)"
 
 #. module: sale_insurance_caser
 #. odoo-python
@@ -171,6 +181,11 @@ msgid "Caser Insurance State"
 msgstr "Estado del seguro Caser"
 
 #. module: sale_insurance_caser
+#: model:ir.model.fields,field_description:sale_insurance_caser.field_res_config_settings__caser_lea_rate
+msgid "Caser LEA (%)"
+msgstr "LEA Caser (%)"
+
+#. module: sale_insurance_caser
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_order_form_caser
 msgid "Caser Policy"
 msgstr "Póliza Caser"
@@ -179,6 +194,11 @@ msgstr "Póliza Caser"
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_sale_order_line__caser_policy_number
 msgid "Caser Policy Number"
 msgstr "Número de póliza Caser"
+
+#. module: sale_insurance_caser
+#: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_sale_config_settings_form
+msgid "Caser Premium Surcharges"
+msgstr "Recargos de la prima Caser"
 
 #. module: sale_insurance_caser
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_sale_config_settings_form
@@ -314,6 +334,15 @@ msgid "Configure price ranges for insurance policies."
 msgstr "Configurar rangos de precios para pólizas de seguros."
 
 #. module: sale_insurance_caser
+#: model:ir.model.fields,help:sale_insurance_caser.field_res_config_settings__caser_consorcio_rate
+msgid ""
+"Consorcio de Compensación de Seguros surcharge, applied on the price of the "
+"insured device"
+msgstr ""
+"Recargo del Consorcio de Compensación de Seguros, aplicado sobre el precio "
+"del dispositivo asegurado"
+
+#. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_caser_price_range__create_uid
 msgid "Created by"
 msgstr "Creado por"
@@ -393,6 +422,11 @@ msgid "ID"
 msgstr "ID"
 
 #. module: sale_insurance_caser
+#: model:ir.model.fields,help:sale_insurance_caser.field_res_config_settings__caser_ips_rate
+msgid "Insurance Premium Tax, applied on the net premium"
+msgstr "Impuesto sobre las Primas de Seguros, aplicado sobre la prima neta"
+
+#. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_caser_price_range__insurance_price
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_sale_order_line__caser_insurance_price
 msgid "Insurance Price"
@@ -407,6 +441,13 @@ msgstr "Precio del seguro (sin impuestos)"
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_caser_price_range__product_id
 msgid "Insurance Product"
 msgstr "Producto de seguro"
+
+#. module: sale_insurance_caser
+#: model:ir.model.fields,help:sale_insurance_caser.field_res_config_settings__caser_lea_rate
+msgid "Insurance companies liquidation surcharge, applied on the net premium"
+msgstr ""
+"Recargo de liquidación de entidades aseguradoras, aplicado sobre la prima "
+"neta"
 
 #. module: sale_insurance_caser
 #. odoo-python
@@ -553,6 +594,11 @@ msgstr "No hay rango de precios configurado para el importe"
 #: model:ir.model.fields.selection,name:sale_insurance_caser.selection__sale_order__caser_insurance_state__to_send
 msgid "Pending"
 msgstr "Pendiente"
+
+#. module: sale_insurance_caser
+#: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_sale_config_settings_form
+msgid "Percentages Caser adds to the net premium of each range."
+msgstr "Porcentajes que Caser añade a la prima neta de cada tramo."
 
 #. module: sale_insurance_caser
 #. odoo-python
