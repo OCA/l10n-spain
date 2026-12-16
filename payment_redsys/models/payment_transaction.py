@@ -97,45 +97,29 @@ class TxRedsys(models.Model):
         super()._process_notification_data(data)
         if self.provider_code != "redsys":
             return
-
         params = self.merchant_params_json2dict(data)
         status_code = int(params.get("Ds_Response", "29999"))
         state = self._get_redsys_state(status_code)
-
-        vals = {
-            "state": state,
-            "redsys_txnid": params.get("Ds_AuthorisationCode"),
-            "create_date": fields.Datetime.now(),
+        self.redsys_txnid = params.get("Ds_AuthorisationCode")
+        state_message_dict = {
+            "status_code": params.get("Ds_Response"),
+            "error_code": params.get("Ds_ErrorCode"),
         }
-
-        state_message = ""
-        feedback_error = False
         if state == "done":
-            vals["state_message"] = _("Ok: %s") % params.get("Ds_Response")
-            self._set_done()
+            self._set_done(_("Ok: %s") % params.get("Ds_Response"))
             self._post_process()
         elif state == "pending":  # 'Payment error: code: %s.'
             state_message = _("Error: %(status_code)s (%(error_code)s)")
-            self._set_pending()
+            self._set_pending(state_message % state_message_dict)
         elif state == "cancel":  # 'Payment error: bank unavailable.'
             state_message = _("Bank Error: %(status_code)s (%(error_code)s)")
-            self._set_canceled()
+            self._set_canceled(state_message % state_message_dict)
         else:
             state_message = _(
                 "Redsys: feedback error: %(status_code)s (%(error_code)s)"
             )
-            self._set_error(state_message)
-            feedback_error = True
-        if state_message:
-            vals["state_message"] = state_message % {
-                "status_code": params.get("Ds_Response"),
-                "error_code": params.get("Ds_ErrorCode"),
-            }
-            if state == "error":
-                _logger.warning(vals["state_message"])
-            if feedback_error:
-                self._set_error(state_message)
-        self.write(vals)
+            self._set_error(state_message % state_message_dict)
+            _logger.warning(state_message)
 
     def _get_specific_rendering_values(self, processing_values):
         res = super()._get_specific_rendering_values(processing_values)
