@@ -1,7 +1,7 @@
-Para configurar este módulo es necesario:
+Los impuestos OSS que genera el asistente de l10n_eu_oss_oca en una compañía
+española ya se crean con los datos que usa el SII: tipo "No sujeto por reglas
+de localización" y clave de registro 17. No hace falta configurar nada en las
+posiciones fiscales.
 
-1.  En la posiciones fiscales generadas por el modulo l10n_eu_oss
-    debemos activarlas para el envío del SII. Ademas debemos definir en
-    la opción "Clave de registro SII por defecto para ventas" la clave
-    17 y en la opción "Causa de no sujeción SII" definir Operaciones no
-    sujetas en el TAI por reglas de localización
+Al actualizar desde una versión anterior, la migración de l10n_es_aeat_sii_oca
+pone esos mismos datos en los impuestos OSS que ya existían.
