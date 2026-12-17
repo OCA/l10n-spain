@@ -154,6 +154,22 @@ class TestL10nEsAeatSiiSummary(TestL10nEsAeatSiiBase):
         self.assertEqual(sii_info["FacturaExpedida"]["TipoFactura"], "R5")
         self.assertNotIn("Contraparte", sii_info["FacturaExpedida"])
 
+    def test_summary_single_ticket(self):
+        """A summary of a single ticket is an F2 sent with the number of the
+        ticket, and its credit note keeps its own number."""
+        summary = self._summary(sii_invoice_summary_end="T-0001")
+        summary.invoice_line_ids.price_unit = 30
+        summary.action_post()
+        sii_info = summary._get_aeat_invoice_dict()
+        self.assertEqual(sii_info["IDFactura"]["NumSerieFacturaEmisor"], "T-0001")
+        self.assertNotIn("NumSerieFacturaEmisorResumenFin", sii_info["IDFactura"])
+        self.assertEqual(sii_info["FacturaExpedida"]["TipoFactura"], "F2")
+        refund = self._reverse(summary)
+        refund.action_post()
+        sii_info = refund._get_aeat_invoice_dict()
+        self.assertEqual(sii_info["IDFactura"]["NumSerieFacturaEmisor"], refund.name)
+        self.assertEqual(sii_info["FacturaExpedida"]["TipoFactura"], "R5")
+
     def test_summary_form(self):
         """Marking an invoice as a summary on the form sets its type: F4 for
         a range, F2 when the first and the last invoice are the same one."""

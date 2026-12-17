@@ -62,7 +62,10 @@ class AccountMove(models.Model):
         return super()._post(soft=soft)
 
     def _get_aeat_invoice_dict_out(self, cancel=False):
-        """An F4 is identified by its range, also when it is cancelled."""
+        """A summary is identified by the number of its tickets, also when it
+        is cancelled: the range of an F4, or the ticket of a summary covering
+        a single one. A credit note made by reversing a summary copies its
+        range, but it has its own number."""
         inv_dict = super()._get_aeat_invoice_dict_out(cancel=cancel)
         if self.l10n_es_invoice_type == "F4":
             inv_dict["IDFactura"]["NumSerieFacturaEmisor"] = (
@@ -74,6 +77,15 @@ class AccountMove(models.Model):
             exp_dict = inv_dict.get("FacturaExpedida", {})
             exp_dict.pop("TipoRectificativa", None)
             exp_dict.pop("ImporteRectificacion", None)
+        elif (
+            self.is_invoice_summary
+            and self.sii_invoice_summary_start
+            and self.sii_invoice_summary_start == self.sii_invoice_summary_end
+            and not self.reversed_entry_id
+        ):
+            inv_dict["IDFactura"]["NumSerieFacturaEmisor"] = (
+                self.sii_invoice_summary_start
+            )
         return inv_dict
 
     def _get_aeat_invoice_dict_in(self, cancel=False):
