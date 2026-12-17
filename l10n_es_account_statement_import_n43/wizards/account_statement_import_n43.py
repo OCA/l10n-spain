@@ -278,23 +278,27 @@ class AccountStatementImport(models.TransientModel):
         else:  # pragma: no cover
             return "{} / {}".format(line["referencia1"], line["referencia2"])
 
-    def _get_n43_partner_from_caixabank(self, conceptos):
+    def _get_n43_partner_from_caixabank(self, conceptos, domain=None):
         partner_obj = self.env["res.partner"]
         partner = partner_obj.browse()
         # Try to match from VAT included in concept complementary record #02
         if conceptos.get("02"):  # pragma: no cover
             vat = conceptos["02"][0][:2] + conceptos["02"][0][7:]
             if vat:
-                partner = partner_obj.search([("vat", "=", vat)], limit=1)
+                partner = partner_obj.search(
+                    [("vat", "=", vat)] + (domain or []), limit=1
+                )
         if not partner:
             # Try to match from partner name
             if conceptos.get("01"):
                 name = conceptos["01"][0][4:] + conceptos["01"][1]
                 if name and len(name) > 7:
-                    partner = partner_obj.search([("name", "ilike", name)], limit=1)
+                    partner = partner_obj.search(
+                        [("name", "ilike", name)] + (domain or []), limit=1
+                    )
         return partner
 
-    def _get_n43_partner_from_santander(self, conceptos):
+    def _get_n43_partner_from_santander(self, conceptos, domain=None):
         partner_obj = self.env["res.partner"]
         partner = partner_obj.browse()
         # Try to match from VAT included in concept complementary record #01
@@ -302,23 +306,29 @@ class AccountStatementImport(models.TransientModel):
             if conceptos["01"][1]:
                 vat = conceptos["01"][1]
                 if vat:
-                    partner = partner_obj.search([("vat", "ilike", vat)], limit=1)
+                    partner = partner_obj.search(
+                        [("vat", "ilike", vat)] + (domain or []), limit=1
+                    )
         if not partner:
             # Try to match from partner name
             if conceptos.get("01"):
                 name = conceptos["01"][0]
                 if name and len(name) > 7:
-                    partner = partner_obj.search([("name", "ilike", name)], limit=1)
+                    partner = partner_obj.search(
+                        [("name", "ilike", name)] + (domain or []), limit=1
+                    )
         return partner
 
-    def _get_n43_partner_from_sabadell(self, conceptos):
+    def _get_n43_partner_from_sabadell(self, conceptos, domain=None):
         partner_obj = self.env["res.partner"]
         partner = partner_obj.browse()
         # Try to match from partner name
         if conceptos.get("01"):
             name = conceptos["01"][1]
             if name and len(name) > 7:
-                partner = partner_obj.search([("name", "ilike", name)], limit=1)
+                partner = partner_obj.search(
+                    [("name", "ilike", name)] + (domain or []), limit=1
+                )
         return partner
 
     def _get_n43_partner(self, line, journal):
@@ -329,15 +339,16 @@ class AccountStatementImport(models.TransientModel):
             search_methods = [x[0] for x in selection if x[0] not in ("all", "none")]
         else:
             search_methods = [journal.n43_partner_search]
-        own_partner = journal.company_id.partner_id
+        # Exclude the journal's own company (or a contact of it) in the search
+        # itself: the concept text may contain the company name (e.g. a
+        # transfer whose concept reads "Transfer <company name>"), and with
+        # limit=1 it would hide any other partner matching the same text.
+        domain = [("commercial_partner_id", "!=", journal.company_id.partner_id.id)]
         for search_method in search_methods:
             partner = getattr(self, f"_get_n43_partner_from_{search_method}")(
-                line["conceptos"]
+                line["conceptos"], domain=domain
             )
-            # Never match the journal's own company (or a contact of it):
-            # the concept text may contain the company name (e.g. a transfer
-            # whose concept reads "Transfer <company name>").
-            if partner and partner.commercial_partner_id != own_partner:
+            if partner:
                 return partner
         return self.env["res.partner"]
 
