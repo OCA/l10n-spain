@@ -21,26 +21,52 @@ GOODS_CODES = {"SFESB", "SFENS", "SFESBE", "SFESISP"}
 SERVICE_CODES = {"SFESS", "SFESNS", "SFESSE"}
 # Registration key codes whose meaning depends on the use: the core catalog
 # suffixes them. The use is the one of the invoice or of the fiscal position
-# field, not the type of the old key record (fiscal positions often had the
-# sale record 01 as purchase key).
+# field, which may differ from the type of the old key record: the 19.0 chart
+# template gave the sale records 01 and 11 to the purchase field of the fiscal
+# positions until OCA/l10n-spain#5494.
 SUFFIXED_KEYS = {
     "sale": {"02", "09", "12", "13", "14", "16"},
     "purchase": {"02", "09", "12", "13", "14"},
 }
-# Codes of the core catalog that are not valid for purchases
-SALE_ONLY_KEYS = {"10", "11", "15", "17"}
+# Codes with the same meaning on sales and purchases
+SHARED_KEYS = {"01", "03", "04", "05", "06", "07", "08"}
+# Lease keys of sales (11 to 13, depending on the withholding): the purchase one
+# is the 12
+SALE_LEASE_KEYS = {"11", "12", "13"}
 
 
-def _key_code_sql(alias, use_sql):
+def _sql_codes(codes):
+    return ", ".join(repr(code) for code in sorted(codes))
+
+
+def _key_code_sql(alias, use_sql, by_meaning=False):
     """SQL expression of the core catalog code of a registration key record
-    for the given use ('sale' or 'purchase' SQL expression)."""
+    for the given use ('sale' or 'purchase' SQL expression).
+
+    A record of the other use keeps its meaning with ``by_meaning`` (the keys to
+    apply from now on): a shared code, the purchase lease for a sale lease, or
+    none. Otherwise its code is the one that was sent, which the AEAT took with
+    the meaning of the use, but for the sale lease key 11, which the AEAT
+    rejects on purchases and so becomes the purchase lease."""
+    if by_meaning:
+        other_use = (
+            f"WHEN {alias}.type <> {use_sql} THEN CASE "
+            f"WHEN {alias}.code IN ({_sql_codes(SHARED_KEYS)}) THEN {alias}.code "
+            f"WHEN {use_sql} = 'purchase' "
+            f"AND {alias}.code IN ({_sql_codes(SALE_LEASE_KEYS)}) "
+            "THEN '12_purchase' END"
+        )
+    else:
+        other_use = (
+            f"WHEN {use_sql} = 'purchase' AND {alias}.type = 'sale' "
+            f"AND {alias}.code = '11' THEN '12_purchase'"
+        )
     whens = " ".join(
-        f"WHEN {use_sql} = '{use}' AND {alias}.code IN "
-        f"({', '.join(repr(code) for code in sorted(codes))}) "
+        f"WHEN {use_sql} = '{use}' AND {alias}.code IN ({_sql_codes(codes)}) "
         f"THEN {alias}.code || '_{use}'"
         for use, codes in SUFFIXED_KEYS.items()
     )
-    return f"CASE {whens} ELSE {alias}.code END"
+    return f"CASE {other_use} {whens} ELSE {alias}.code END"
 
 
 def _type_from_codes(codes):
@@ -420,15 +446,18 @@ def _migrate_fiscal_position_keys(env):
     """A registration key of a fiscal position is kept as forced key only when
     the taxes of the fiscal position do not give it already (01 is the default
     one, 02 comes from the export taxes, 09 from the intra-community acquisition
-    ones and 17 from the OSS ones)."""
+    ones and 17 from the OSS ones), with its meaning for the use of the field."""
     if not openupgrade.column_exists(
         env.cr, "account_fiscal_position", "sii_registration_key_sale"
     ):
         return
     env.cr.execute(
         f"""
-        SELECT fp.id, {_key_code_sql("sale_key", "'sale'")},
-               {_key_code_sql("purchase_key", "'purchase'")}
+        SELECT fp.id,
+               sale_key.type, sale_key.code,
+               {_key_code_sql("sale_key", "'sale'", by_meaning=True)},
+               purchase_key.type, purchase_key.code,
+               {_key_code_sql("purchase_key", "'purchase'", by_meaning=True)}
           FROM account_fiscal_position fp
           LEFT JOIN aeat_sii_mapping_registration_keys sale_key
             ON sale_key.id = fp.sii_registration_key_sale
@@ -439,23 +468,25 @@ def _migrate_fiscal_position_keys(env):
     )
     rows = env.cr.fetchall()
     positions = env["account.fiscal.position"].with_context(active_test=False)
-    for fp_id, sale_code, purchase_code in rows:
+    for fp_id, *keys in rows:
         position = positions.browse(fp_id)
         tax_codes = set(position.tax_ids.mapped("l10n_es_regime_code"))
         vals = {}
-        for field, code in (
-            ("sii_regime_code_sale", sale_code),
-            ("sii_regime_code_purchase", purchase_code),
+        for field, (key_type, key_code, code) in (
+            ("sii_regime_code_sale", keys[:3]),
+            ("sii_regime_code_purchase", keys[3:]),
         ):
-            if not code or code == "01" or code in tax_codes:
-                continue
-            if field == "sii_regime_code_purchase" and code in SALE_ONLY_KEYS:
+            if key_code and not code:
                 _logger.warning(
-                    "Fiscal position %s: purchase SII key %s is only valid for "
-                    "sales, not kept",
+                    "Fiscal position %s: SII key %s of %s has no meaning in "
+                    "the field %s, not kept",
                     fp_id,
-                    code,
+                    key_code,
+                    key_type,
+                    field,
                 )
+                continue
+            if not code or code == "01" or code in tax_codes:
                 continue
             vals[field] = code
         if vals:
