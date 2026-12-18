@@ -1396,11 +1396,6 @@
 					<xs:documentation>Modificación bases y cuotas operaciones intragrupo</xs:documentation>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="CRV" minOccurs="0" maxOccurs="1" type="T_BASE_CUOTA">
-				<xs:annotation>
-					<xs:documentation>Cuotas devueltas en Régimen de viajeros</xs:documentation>
-				</xs:annotation>
-			</xs:element>
 			<xs:element name="CAT" minOccurs="0" maxOccurs="1" type="T_BASE_CUOTA">
 				<xs:annotation>
 					<xs:documentation>Compensación artículo 87.Uno 1º Ley 4/2012</xs:documentation>

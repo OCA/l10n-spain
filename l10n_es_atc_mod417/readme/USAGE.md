@@ -11,8 +11,6 @@ Para crear un modelo, por ejemplo de un trimestre del año:
 
 5.  Rellenar (si es necesario) aquellos campos que Odoo no calcula
     automáticamente:
-    - Viajeros Base: Casilla \[23\]
-    - Viajeros Cuota: Casilla \[24\]
     - Cuotas ganaderas y pesqueras: Casilla \[36\]
     - Cuotas de bienes de inversión: Casilla \[37\]
     - Cuota Antes del inicio de la actividad: Casilla \[38\]
