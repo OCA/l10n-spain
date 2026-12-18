@@ -5,7 +5,7 @@ from unittest.mock import MagicMock, patch
 
 from odoo import Command
 from odoo.exceptions import UserError
-from odoo.tests import tagged
+from odoo.tests import Form, tagged
 
 from odoo.addons.base.tests.common import BaseCommon
 from odoo.addons.queue_job.tests.common import trap_jobs
@@ -80,6 +80,7 @@ class TestSaleInsuranceCaser(BaseCommon):
                 "caser_protocol": "61681",
             }
         )
+        tax = cls.env["account.tax"].create({"name": "Test VAT", "amount": 15.0})
         cls.phone_product = cls.env["product.product"].create(
             {
                 "name": "Samsung Galaxy S21",
@@ -89,6 +90,7 @@ class TestSaleInsuranceCaser(BaseCommon):
                 "tracking": "serial",
                 "product_brand_id": cls.brand.id,
                 "categ_id": cls.phone_category.id,
+                "taxes_id": [Command.set(tax.ids)],
             }
         )
         cls.tablet_product = cls.env["product.product"].create(
@@ -100,6 +102,7 @@ class TestSaleInsuranceCaser(BaseCommon):
                 "tracking": "serial",
                 "product_brand_id": cls.brand.id,
                 "categ_id": cls.tablet_category.id,
+                "taxes_id": [Command.set(tax.ids)],
             }
         )
 
@@ -166,6 +169,22 @@ class TestSaleInsuranceCaser(BaseCommon):
             product, self.env.ref("stock.stock_location_stock"), quantity, lot_id=lot
         )
         return lot
+
+    def _create_untaxed_order(self, product, *price_units, qty=1, insure_qty=1):
+        return self._create_sale_order_with_insurance(
+            [
+                Command.create(
+                    {
+                        "product_id": product.id,
+                        "product_uom_qty": qty,
+                        "price_unit": price_unit,
+                        "tax_id": [Command.clear()],
+                        "caser_insure_quantity": insure_qty,
+                    }
+                )
+                for price_unit in price_units
+            ]
+        )
 
     def test_01_lot_assignment_by_price_range(self):
         # Verify lots are assigned to insurance lines matching price range
@@ -308,7 +327,7 @@ class TestSaleInsuranceCaser(BaseCommon):
     <P_NPOLPRO>POL987654321</P_NPOLPRO>
     <P_TEXTO>OK</P_TEXTO>
     <P_DONDE>OK</P_DONDE>
-    <PRIMA_itotre>76.27</PRIMA_itotre>
+    <PRIMA_itotre>76.37</PRIMA_itotre>
 </SERVICIO>"""
         with trap_jobs() as trap:
             with patch(
@@ -335,7 +354,7 @@ class TestSaleInsuranceCaser(BaseCommon):
         if insurance_line.caser_error_message:
             self.fail(f"Insurance request failed: {insurance_line.caser_error_message}")
         self.assertEqual(insurance_line.caser_policy_number, "POL987654321")
-        self.assertEqual(insurance_line.caser_insurance_price, 76.27)
+        self.assertEqual(insurance_line.caser_insurance_price, 76.37)
         self.assertTrue(insurance_line.caser_request_xml)
         self.assertTrue(insurance_line.caser_response_xml)
         self.assertFalse(insurance_line.caser_error_message)
@@ -452,10 +471,11 @@ class TestSaleInsuranceCaser(BaseCommon):
         picking = order.picking_ids
         self.assertFalse(picking._get_insurance_lines_with_lots())
         self.assertFalse(
-            picking._get_available_insurance_lines_for_product(dropped.product_id)
+            picking._get_available_insurance_lines(dropped.caser_insured_line_id)
         )
 
     def test_09_premium_is_never_repriced_by_the_pricelist(self):
+        self.phone_product.list_price = 600.0
         insurance_product = self.env.ref(
             "sale_insurance_caser.caser_price_range_mobile_5"
         ).product_id
@@ -483,7 +503,8 @@ class TestSaleInsuranceCaser(BaseCommon):
                         {
                             "product_id": self.phone_product.id,
                             "product_uom_qty": 1,
-                            "price_unit": 500.0,
+                            "price_unit": 600.0,
+                            "tax_id": [Command.clear()],
                             "caser_insure_quantity": 1,
                         }
                     ),
@@ -491,7 +512,7 @@ class TestSaleInsuranceCaser(BaseCommon):
             }
         )
         insurance_line = order.order_line.filtered("is_caser_insurance")
-        premium = insurance_product.list_price
+        premium = 76.38
         self.assertEqual(insurance_line.price_unit, premium)
         order._recompute_prices()
         self.assertEqual(insurance_line.price_unit, premium)
@@ -544,7 +565,7 @@ class TestSaleInsuranceCaser(BaseCommon):
         mock_ok = MagicMock()
         mock_ok.status_code = 200
         mock_ok.text = """<SERVICIO><P_NPOLPRO>POL111</P_NPOLPRO><P_TEXTO>OK</P_TEXTO>
-<PRIMA_itotre>76.27</PRIMA_itotre></SERVICIO>"""
+<PRIMA_itotre>76.37</PRIMA_itotre></SERVICIO>"""
         with patch(
             "odoo.addons.sale_insurance_caser.models.caser_api_mixin.CaserApiMixin._send_caser_soap_request",
             return_value=mock_ok,
@@ -617,3 +638,107 @@ class TestSaleInsuranceCaser(BaseCommon):
         ):
             price_range.action_get_tarification_prices()
         self.assertEqual(price_range.product_id.categ_id, categ)
+
+    def test_insurance_follows_device_price_until_confirmation(self):
+        price_range = self.env.ref("sale_insurance_caser.caser_price_range_mobile_6")
+        price_range.product_id = price_range._create_or_update_insurance_product(
+            price_range.insurance_price
+        )
+        salesman = self._create_new_internal_user(
+            groups="sales_team.group_sale_salesman_all_leads"
+        )
+        order = self._create_untaxed_order(self.phone_product, 600.0)
+        order = order.with_user(salesman)
+        insurance_line = order.caser_insurance_line_ids
+        phone_line = order.order_line - insurance_line
+        # 70.52 net + 5.64 IPS + 0.11 LEA + 0.11 Consorcio (600.00 * 0.018 %)
+        self.assertEqual(insurance_line.price_unit, 76.38)
+        order.action_quotation_sent()
+        phone_line.price_unit = 800.0
+        self.assertEqual(insurance_line.product_id, price_range.product_id)
+        # 87.95 net + 7.04 IPS + 0.13 LEA + 0.14 Consorcio (800.00 * 0.018 %)
+        self.assertEqual(insurance_line.price_unit, 95.26)
+        order.action_confirm()
+        phone_line.price_unit = 600.0
+        self.assertEqual(insurance_line.product_id, price_range.product_id)
+        self.assertEqual(insurance_line.price_unit, 95.26)
+
+    def test_insurance_price_uses_configured_surcharges(self):
+        # Saving the settings untouched keeps the default surcharges
+        self.env["res.config.settings"].create({}).execute()
+        order = self._create_untaxed_order(self.tablet_product, 350.0)
+        insurance_line = order.caser_insurance_line_ids
+        self.assertEqual(insurance_line.price_unit, 32.00)
+        self.env["res.config.settings"].create(
+            {"caser_ips_rate": 10.0, "caser_lea_rate": 0.0, "caser_consorcio_rate": 0.0}
+        ).execute()
+        # Only the changes affecting the price reprice an existing quotation
+        tablet_line = order.order_line - insurance_line
+        tablet_line.name = "New description"
+        self.assertEqual(insurance_line.price_unit, 32.00)
+        tablet_line.discount = 10.0
+        self.assertEqual(insurance_line.price_unit, 32.49)
+
+    def test_policies_of_the_same_device_in_several_lines_and_deliveries(self):
+        for number in range(4):
+            self._create_stock_with_lot(self.phone_product, f"PHONE_LINE_{number}")
+        order = self._create_untaxed_order(
+            self.phone_product, 560.0, 740.0, qty=2, insure_qty=2
+        )
+        order.action_confirm()
+        picking = order.picking_ids
+        picking.action_assign()
+        picking.move_ids.quantity = 1
+        # None of the requests queued by the deliveries reaches Caser
+        with trap_jobs():
+            picking.with_context(skip_backorder=True).button_validate()
+            backorder = picking.backorder_ids
+            backorder.action_assign()
+            backorder.button_validate()
+        insurance_lines = order.caser_insurance_line_ids
+        self.assertEqual(len(insurance_lines.caser_lot_id), 4)
+        response = MagicMock(
+            status_code=200,
+            text="<SERVICIO><P_NPOLPRO>POL222</P_NPOLPRO><P_TEXTO>OK</P_TEXTO>"
+            "<PRIMA_itotre>76.38</PRIMA_itotre></SERVICIO>",
+        )
+        with patch(
+            "odoo.addons.sale_insurance_caser.models.caser_api_mixin.CaserApiMixin._send_caser_soap_request",
+            return_value=response,
+        ):
+            for insurance_line in insurance_lines:
+                phone_line = insurance_line.caser_insured_line_id
+                self.assertIn(insurance_line.caser_lot_id, phone_line.move_ids.lot_ids)
+                insurance_line.action_retry_caser_insurance()
+                self.assertIn(
+                    f"<TXM_ELDO_PR_3827>{phone_line.price_unit}<",
+                    insurance_line.caser_request_xml,
+                )
+                self.assertEqual(insurance_line.caser_policy_number, "POL222")
+
+    def test_returned_devices_are_not_insured(self):
+        for number in range(3):
+            self._create_stock_with_lot(self.phone_product, f"PHONE_RETURN_{number}")
+        order = self._create_untaxed_order(
+            self.phone_product, 600.0, qty=3, insure_qty=0
+        )
+        order.action_confirm()
+        picking = order.picking_ids
+        picking.action_assign()
+        picking.button_validate()
+        order.order_line.caser_insure_quantity = 3
+        insurance_lines = order.caser_insurance_line_ids
+        self.assertEqual(insurance_lines.mapped("product_uom_qty"), [1.0, 1.0, 1.0])
+        self.assertEqual(insurance_lines.mapped("price_unit"), [76.38, 76.38, 76.38])
+        return_wizard = Form(
+            self.env["stock.return.picking"].with_context(
+                active_id=picking.id, active_model="stock.picking"
+            )
+        ).save()
+        return_action = return_wizard.action_create_returns_all()
+        return_picking = self.env["stock.picking"].browse(return_action["res_id"])
+        with trap_jobs() as trap:
+            return_picking.button_validate()
+            trap.assert_jobs_count(0)
+        self.assertEqual(return_picking.state, "done")
+        self.assertFalse(insurance_lines.caser_lot_id)

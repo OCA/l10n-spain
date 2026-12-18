@@ -62,7 +62,7 @@ class SaleOrderLine(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         lines = super().create(vals_list)
-        lines._sync_caser_insurance_lines()
+        lines.filtered("caser_insure_quantity")._sync_caser_insurance_lines()
         return lines
 
     def write(self, vals):
@@ -90,7 +90,18 @@ class SaleOrderLine(models.Model):
                 self._sync_caser_insurance_lines()
                 return True
         res = super().write(vals)
-        self._sync_caser_insurance_lines()
+        if vals.keys() & {
+            "product_id",
+            "product_uom",
+            "product_uom_qty",
+            "product_packaging_id",
+            "product_packaging_qty",
+            "price_unit",
+            "discount",
+            "tax_id",
+            "caser_insure_quantity",
+        }:
+            self._sync_caser_insurance_lines()
         return res
 
     def _caser_active_insurance_lines(self):
@@ -126,6 +137,17 @@ class SaleOrderLine(models.Model):
             for ins_line in order.order_line._caser_active_insurance_lines():
                 if ins_line.caser_insured_line_id not in product_lines:
                     ins_line._remove_caser_insurance_lines()
+            if order.state in ("draft", "sent"):
+                for ins_line in order.order_line._caser_active_insurance_lines():
+                    insured_line = ins_line.caser_insured_line_id
+                    product = insured_line._get_caser_insurance_product()
+                    if product and product != ins_line.product_id:
+                        ins_line.product_id = product
+                    price = insured_line._get_caser_insurance_price()
+                    if price and ins_line.currency_id.compare_amounts(
+                        ins_line.price_unit, price
+                    ):
+                        ins_line.price_unit = price
 
     def action_retry_caser_insurance(self):
         self.ensure_one()
@@ -150,8 +172,15 @@ class SaleOrderLine(models.Model):
             self.product_id.categ_id.caser_asset_type,
         )
 
+    def _get_caser_insurance_price(self):
+        self.ensure_one()
+        return self.env["caser.price.range"].get_insurance_price_for_amount(
+            self.price_reduce_taxinc,
+            self.product_id.categ_id.caser_asset_type,
+        )
+
     def _adjust_insurance_lines(
-        self, order, insurance_product, quantity, existing, insured_line=None
+        self, order, insurance_product, quantity, existing, insured_line
     ):
         # Bring the number of insurance lines for a given product line in line
         # with the requested quantity: remove excess or create missing ones.
@@ -184,15 +213,13 @@ class SaleOrderLine(models.Model):
             return True
         return super(SaleOrderLine, protected).write({"product_uom_qty": 0})
 
-    def _create_missing_lines(self, order, insurance_product, count, insured_line=None):
-        for _ in range(count):
-            self.create(
-                {
-                    "order_id": order.id,
-                    "product_id": insurance_product.id,
-                    "product_uom_qty": 1,
-                    "price_unit": insurance_product.list_price,
-                    "is_caser_insurance": True,
-                    "caser_insured_line_id": insured_line.id if insured_line else False,
-                }
-            )
+    def _create_missing_lines(self, order, insurance_product, count, insured_line):
+        vals = {
+            "order_id": order.id,
+            "product_id": insurance_product.id,
+            "product_uom_qty": 1,
+            "price_unit": insured_line._get_caser_insurance_price(),
+            "is_caser_insurance": True,
+            "caser_insured_line_id": insured_line.id,
+        }
+        self.create([dict(vals) for _ in range(count)])

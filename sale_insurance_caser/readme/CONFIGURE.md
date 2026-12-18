@@ -10,3 +10,6 @@ Go to *Settings > Sales > Caser Insurance* and configure:
    insurance on that account instead of the default sales one. The category
    is applied to the existing products the next time their prices are
    updated from Caser.
+7. **Caser Premium Surcharges**: Percentages Caser adds to the net premium of
+   each price range: IPS and LEA over the net premium, and Consorcio over the
+   price of the insured device. Each surcharge is rounded separately.
