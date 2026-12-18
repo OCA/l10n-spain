@@ -59,11 +59,6 @@
                         t-att-BAS="MBC['base']"
                         t-att-CUO="MBC['amount']"
                     />
-                    <CRV
-                        t-if="doc.casilla_23"
-                        t-att-BAS="doc._format_amount(doc.casilla_23)"
-                        t-att-CUO="doc._format_amount(doc.casilla_24)"
-                    />
                 </IGI_DEV>
             </t>
             <t t-set="deducible_fields" t-value="[('RED', 34, 35)]" />
