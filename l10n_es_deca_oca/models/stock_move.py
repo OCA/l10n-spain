@@ -23,7 +23,7 @@ class StockMove(models.Model):
                 product_qty = move.product_uom._compute_quantity(
                     move.quantity, move.product_id.uom_id, rounding_method="HALF-UP"
                 )
-            if move.product_id.uom_id._has_common_reference(uom_kgm):
+            if move.product_id.uom_id.category_id == uom_kgm.category_id:
                 weight = move.product_id.uom_id._compute_quantity(
                     product_qty, uom_kgm, round=False
                 )

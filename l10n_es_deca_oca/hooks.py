@@ -17,8 +17,7 @@ def post_init_hook(env):
     """Compute deca_weight via SQL for existing stock moves and pickings."""
     env.flush_all()
     uom_kgm = env.ref("uom.product_uom_kgm")
-    kgm_root = uom_kgm.parent_path.split("/")[0]
-    precision = env["decimal.precision"].precision_get("Product Unit")
+    precision = env["decimal.precision"].precision_get("Product Unit of Measure")
     weight_precision = env["decimal.precision"].precision_get("Stock Weight")
     env.cr.execute(
         """
@@ -27,7 +26,7 @@ def post_init_hook(env):
                 sm.id,
                 pt.uom_id AS prod_uom_id,
                 prod_uom.factor AS prod_uom_factor,
-                prod_uom.parent_path AS prod_uom_parent_path,
+                prod_uom.category_id AS prod_uom_category_id,
                 COALESCE(pp.weight, 0.0) AS product_weight,
                 CASE
                     WHEN COALESCE(sm.quantity, 0.0) != 0.0 THEN
@@ -36,7 +35,7 @@ def post_init_hook(env):
                                 CASE
                                     WHEN sm.product_uom = pt.uom_id
                                     THEN sm.quantity
-                                    ELSE sm.quantity * move_uom.factor / prod_uom.factor
+                                    ELSE sm.quantity / move_uom.factor * prod_uom.factor
                                 END
                             )::numeric,
                             %(precision)s
@@ -54,12 +53,12 @@ def post_init_hook(env):
         SET deca_weight = ROUND(
             (
                 CASE
-                    WHEN split_part(mq.prod_uom_parent_path, '/', 1) = %(kgm_root)s
+                    WHEN mq.prod_uom_category_id = %(kgm_category_id)s
                     THEN
                         CASE
                             WHEN mq.prod_uom_id = %(kgm_id)s
                             THEN mq.product_qty
-                            ELSE mq.product_qty * mq.prod_uom_factor / %(kgm_factor)s
+                            ELSE mq.product_qty / mq.prod_uom_factor * %(kgm_factor)s
                         END
                     ELSE mq.product_qty * mq.product_weight
                 END
@@ -72,7 +71,7 @@ def post_init_hook(env):
         {
             "precision": precision,
             "weight_precision": weight_precision,
-            "kgm_root": kgm_root,
+            "kgm_category_id": uom_kgm.category_id.id,
             "kgm_id": uom_kgm.id,
             "kgm_factor": uom_kgm.factor,
         },

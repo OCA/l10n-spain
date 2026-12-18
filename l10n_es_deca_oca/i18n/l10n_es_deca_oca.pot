@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 17.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -58,6 +58,7 @@ msgstr ""
 #. module: l10n_es_deca_oca
 #. odoo-python
 #: code:addons/l10n_es_deca_oca/models/stock_picking.py:0
+#, python-format
 msgid "Carrier NIF (VAT)"
 msgstr ""
 
@@ -65,6 +66,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_es_deca_oca/models/stock_picking.py:0
 #: model:ir.model.fields,field_description:l10n_es_deca_oca.field_stock_picking__carrier_contact_id
+#, python-format
 msgid "Carrier contact"
 msgstr ""
 
@@ -76,6 +78,7 @@ msgstr ""
 #. module: l10n_es_deca_oca
 #. odoo-python
 #: code:addons/l10n_es_deca_oca/models/stock_picking.py:0
+#, python-format
 msgid "Consignee NIF (VAT)"
 msgstr ""
 
@@ -112,13 +115,6 @@ msgid "Deca Weight"
 msgstr ""
 
 #. module: l10n_es_deca_oca
-#: model:ir.model.fields,field_description:l10n_es_deca_oca.field_stock_move__display_name
-#: model:ir.model.fields,field_description:l10n_es_deca_oca.field_stock_picking__display_name
-#: model:ir.model.fields,field_description:l10n_es_deca_oca.field_stock_picking_type__display_name
-msgid "Display Name"
-msgstr ""
-
-#. module: l10n_es_deca_oca
 #: model_terms:ir.ui.view,arch_db:l10n_es_deca_oca.report_deca_document
 msgid "Document for electronic Control of Administration (DeCA)"
 msgstr ""
@@ -129,16 +125,10 @@ msgid "Enable DeCA"
 msgstr ""
 
 #. module: l10n_es_deca_oca
-#: model:ir.model.fields,field_description:l10n_es_deca_oca.field_stock_move__id
-#: model:ir.model.fields,field_description:l10n_es_deca_oca.field_stock_picking__id
-#: model:ir.model.fields,field_description:l10n_es_deca_oca.field_stock_picking_type__id
-msgid "ID"
-msgstr ""
-
-#. module: l10n_es_deca_oca
 #. odoo-python
 #: code:addons/l10n_es_deca_oca/models/stock_picking.py:0
 #: model:ir.model.fields,field_description:l10n_es_deca_oca.field_stock_picking__tractor_license_plate
+#, python-format
 msgid "Main vehicle or tractor licence plate"
 msgstr ""
 
@@ -170,6 +160,7 @@ msgstr ""
 #. module: l10n_es_deca_oca
 #. odoo-python
 #: code:addons/l10n_es_deca_oca/models/stock_picking.py:0
+#, python-format
 msgid "Sender NIF (VAT)"
 msgstr ""
 
@@ -196,6 +187,7 @@ msgstr ""
 #. module: l10n_es_deca_oca
 #. odoo-python
 #: code:addons/l10n_es_deca_oca/models/stock_picking.py:0
+#, python-format
 msgid ""
 "The following data is missing for the DeCA report for picking %(picking)s:\n"
 "%(missing)s"
@@ -253,6 +245,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_es_deca_oca/models/stock_picking.py:0
 #: model_terms:ir.ui.view,arch_db:l10n_es_deca_oca.report_deca_document
+#, python-format
 msgid "Weight"
 msgstr ""
 
