@@ -43,6 +43,11 @@ https://docs.bankinter.com/stf/plataformas/empresas/gestion/ficheros/formatos_fi
 .. contents::
    :local:
 
+Installation
+============
+
+Este módulo depende de *unidecode* para exportar fichero en ASCII
+
 Configuration
 =============
 
@@ -88,14 +93,14 @@ Authors
 Contributors
 ------------
 
-- `Tecnativa <https://www.tecnativa.com>`__:
+-  `Tecnativa <https://www.tecnativa.com>`__:
 
-  - Pedro M. Baeza
-  - Ernesto García Medina
+   -  Pedro M. Baeza
+   -  Ernesto García Medina
 
-- `APSL-Nagarro <https://apsl.tech>`__:
+-  `APSL-Nagarro <https://apsl.tech>`__:
 
-  - Bernat Obrador <bernat.obrador@nagarro.com>
+   -  Bernat Obrador <bernat.obrador@nagarro.com>
 
 Maintainers
 -----------
