@@ -13,7 +13,7 @@
 {
     "name": "AEAT Base",
     "summary": "Modulo base para declaraciones de la AEAT",
-    "version": "19.0.2.0.4",
+    "version": "19.0.2.1.0",
     "author": "Pexego, "
     "Acysos S.L., "
     "AvanzOSC, "
