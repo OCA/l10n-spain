@@ -16,7 +16,7 @@
                         data-oe-model="product.product"
                         t-att-data-oe-id="product.id"
                     >
-                        <t t-esc="product.name" />
+                        <t t-out="product.name" />
                     </a>
                 </li>
             </ul>

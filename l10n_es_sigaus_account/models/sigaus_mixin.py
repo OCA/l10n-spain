@@ -1,9 +1,7 @@
 # Copyright 2023 Manuel Regidor <manuel.regidor@sygel.es>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from datetime import date
-
-from odoo import SUPERUSER_ID, fields, models
+from odoo import fields, models
 
 
 class SigausMixin(models.AbstractModel):
@@ -83,6 +81,7 @@ class SigausMixin(models.AbstractModel):
                 self._sigaus_secondary_unit_fields["line_ids"]
             ]._sigaus_secondary_unit_fields["uom_field"]
         ] = kg_uom_id.id
+
         date = False
         sigaus_lines = (
             lines
@@ -170,22 +169,15 @@ class SigausMixin(models.AbstractModel):
                     "l10n_es_sigaus_account.exception_sigaus", values
                 )
                 if not rec.sigaus_automated_exception_id:
-                    odoobot_id = rec.env.ref("base.partner_root").id
-                    activity = rec.activity_schedule(
+                    odoobot_user = rec.env.ref("base.user_root")
+                    activity = rec.with_user(odoobot_user).activity_schedule(
                         "mail.mail_activity_data_warning",
-                        date.today(),
+                        fields.Date.context_today(rec),
                         note=note,
-                        user_id=rec.user_id.id or SUPERUSER_ID,
+                        user_id=rec.user_id.id or rec.env.uid,
                     )
-                    activity.write(
-                        {
-                            "create_uid": odoobot_id,
-                        }
-                    )
-                    rec.write(
-                        {
-                            "sigaus_automated_exception_id": activity.id,
-                        }
-                    )
+                    rec.with_context(
+                        avoid_recursion=True
+                    ).sigaus_automated_exception_id = activity.id
                 else:
-                    rec.sigaus_automated_exception_id.write({"note": note})
+                    rec.sigaus_automated_exception_id.sudo().note = note
