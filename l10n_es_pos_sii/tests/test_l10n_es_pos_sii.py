@@ -443,3 +443,7 @@ class TestSpainPosSii(TestPoSCommon, TestL10nEsAeatSiiBase):
         )
         order.action_pos_order_invoice()
         self.assertEqual(order.sii_enabled, False)
+
+    def test_08_is_aeat_unidentified_document(self):
+        for order in self.session.order_ids:
+            self.assertTrue(order._is_aeat_unidentified_document())
