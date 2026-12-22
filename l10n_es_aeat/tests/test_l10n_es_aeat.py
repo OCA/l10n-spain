@@ -124,6 +124,25 @@ class TestL10nEsAeat(BaseCommon):
         self.assertEqual(identifier_type, "04")
         self.assertEqual(vat_number, "CU12345678Z")
 
+    def test_normalize_aeat_identifier(self):
+        """AEAT identifiers are compared without separators and uppercased.
+
+        It is the rule the SII and Veri*Factu declarations already apply to
+        the identifier returned by ``_parse_aeat_vat_info``.
+        """
+        self.assertEqual(
+            self.partner._normalize_aeat_identifier("ES B3800-0089"),
+            "ESB38000089",
+        )
+        self.assertEqual(
+            self.partner._normalize_aeat_identifier("b38000089"), "B38000089"
+        )
+        self.assertEqual(
+            self.partner._normalize_aeat_identifier("12345.678-Z"), "12345678Z"
+        )
+        self.assertEqual(self.partner._normalize_aeat_identifier(""), "")
+        self.assertEqual(self.partner._normalize_aeat_identifier(None), "")
+
     def test_parse_vat_info_no_collision_between_partners(self):
         """Two partners without VAT and the same country must not share their
         AEAT identification. This guards against a caching regression where the
