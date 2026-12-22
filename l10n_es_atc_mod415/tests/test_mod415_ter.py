@@ -1,9 +1,18 @@
 # Copyright 2026 Binhex - Christian Ramos (http://binhex.es)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
+import hashlib
+import io
+import os
+import shutil
+import zipfile
+from unittest import mock
+
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 
+from odoo.addons.l10n_es_atc.models import l10n_es_atc_report
+from odoo.addons.l10n_es_atc.models.l10n_es_atc_report import ATC_JAR_URL
 from odoo.addons.l10n_es_atc_mod415.tests.test_l10n_es_atc_mod415 import (
     TestL10nEsAtcMod415Base,
 )
@@ -394,3 +403,129 @@ class TestL10nEsAtcMod415Ter(TestL10nEsAtcMod415Base):
             self.assertEqual(type1[232], statement_type)
             self.assertEqual(type1[233:246], "4155214408362")
 
+    def test_atc_messages_require_city_and_previous_number(self):
+        messages = self.report._atc_get_messages()
+        self.assertFalse(
+            [m for m in messages if "Please set the code in the city" in m]
+        )
+        self.assertFalse([m for m in messages if "previous declaration number" in m])
+        self.company_partner.city_id = False
+        self.report.write(
+            {
+                "statement_type": "C",
+                "previous_number": "4155214408362",
+            }
+        )
+        messages = self.report._atc_get_messages()
+        self.assertTrue([m for m in messages if "Please set the code in the city" in m])
+        self.report.flush_recordset()
+        self.env.cr.execute(
+            "UPDATE l10n_es_atc_mod415_report SET previous_number = NULL "
+            "WHERE id = %s",
+            [self.report.id],
+        )
+        self.report.invalidate_recordset(["previous_number"])
+        messages = self.report._atc_get_messages()
+        self.assertIn(
+            "- Please set the previous declaration number in the report",
+            messages,
+        )
+
+    def test_action_rejects_wrong_exercise(self):
+        self.report.year = 2024
+        with self.assertRaisesRegex(UserError, "2025"):
+            self.report.action_generar_mod415()
+
+    def test_action_rejects_output_type_i(self):
+        # "I" is inherited from l10n_es_atc but rejected by the telematic-only JAR.
+        self.report.output_type = "I"
+        with self.assertRaisesRegex(UserError, "autoliquidación"):
+            self.report.action_generar_mod415()
+
+    def _jar_zip_content(self, jar_bytes=b"official jar bytes"):
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as zip_file:
+            zip_file.writestr("dist/pa-mod415.jar", jar_bytes)
+        return buf.getvalue()
+
+    def _clean_jar_cache(self):
+        def _clean():
+            self.env["ir.attachment"].search(
+                [
+                    ("name", "=", "pa-mod415.jar"),
+                    ("res_model", "=", self.report._name),
+                ]
+            ).unlink()
+            self.env["ir.config_parameter"].sudo().search(
+                [("key", "=", "l10n_es_atc.jar_sha256.pa-mod415.jar")]
+            ).unlink()
+
+        self.addCleanup(_clean)
+
+    def test_action_generar_mod415_invocation(self):
+        self.report.write(
+            {
+                "representative_name": "Representative Test",
+                "representative_position": "Administrador",
+            }
+        )
+        self._clean_jar_cache()
+        self._record(self.partner_a, amount=10000.0, first_quarter=10000.0)
+        run_result = mock.Mock(returncode=0, stdout="", stderr="")
+        with (
+            mock.patch.object(l10n_es_atc_report, "requests") as requests,
+            mock.patch.object(
+                l10n_es_atc_report.subprocess, "run", return_value=run_result
+            ) as run,
+        ):
+            requests.get.return_value.content = self._jar_zip_content(b"fake jar")
+            requests.head.return_value.headers = {}
+            with self.assertRaisesRegex(UserError, "Declaracion no generada"):
+                self.report.with_context(
+                    test_l10n_es_atc_report=True
+                ).action_generar_mod415()
+        cmd = run.call_args.args[0]
+        self.assertIsInstance(cmd, list)
+        self.assertIn("/S:T", cmd)
+        additional = [arg for arg in cmd if arg.startswith("/A:")]
+        self.assertEqual(len(additional), 1)
+        self.assertTrue(additional[0].endswith("_adicional.txt"))
+        # The download hits the URL registered for this model
+        self.assertEqual(requests.get.call_args.args[0], ATC_JAR_URL["415"])
+
+    def test_real_jar_when_available(self):
+        jar_path = os.environ.get("ATC_MOD415_JAR_PATH")
+        if not shutil.which("java") or not jar_path or not os.path.exists(jar_path):
+            self.skipTest("Needs java and ATC_MOD415_JAR_PATH with the real JAR")
+        self._record(self.partner_a, amount=10000.0, first_quarter=10000.0)
+        self.report.write(
+            {
+                "representative_name": "Representative Test",
+                "representative_position": "Administrador",
+            }
+        )
+        with open(jar_path, "rb") as jar_file:
+            jar_bytes = jar_file.read()
+        self._clean_jar_cache()
+        # The secured runner only executes a JAR matching the trusted hash.
+        self.env["ir.config_parameter"].sudo().set_param(
+            "l10n_es_atc.jar_sha256.pa-mod415.jar",
+            hashlib.sha256(jar_bytes).hexdigest(),
+        )
+        self.env["ir.attachment"].create(
+            {
+                "name": "pa-mod415.jar",
+                "raw": jar_bytes,
+                "res_model": self.report._name,
+                "res_id": 0,
+                "company_id": False,
+            }
+        )
+        with mock.patch.object(l10n_es_atc_report, "requests") as requests:
+            requests.head.return_value.headers = {}
+            action = self.report.action_generar_mod415()
+        attachment = self.env["ir.attachment"].browse(
+            int(action["url"].split("/")[2].split("?")[0])
+        )
+        self.assertEqual(attachment.name, "modelo415.dec")
+        self.assertTrue(attachment.raw)
