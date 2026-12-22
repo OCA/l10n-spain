@@ -122,25 +122,50 @@ class L10nEsAtcReport(models.AbstractModel):
             )
         return codigo_provincia
 
-    def _atc_run_cmd(self, report_name, filename, jar_filename, main_class):
+    def _atc_run_cmd(
+        self,
+        report_name,
+        filename,
+        jar_filename,
+        main_class,
+        additional_content=None,
+        input_content=None,
+    ):
         """
         Run the command to generate the report
         :param report_name: name of the report to generate
         :param filename: name of the file to generate without extension
         :param jar_filename: jar file name
         :param main_class: main class
+        :param additional_content: optional content of a second input file
+            (the JAR ``/A`` argument), e.g. the 415 ADICIONAL record
+        :param input_content: optional plain content of the input file,
+            instead of rendering the QWeb XML report ``report_name``
         :return: browse_record(ir.attachment)
         """
-        xml_data = self.env["ir.actions.report"]._render_qweb_xml(
-            report_name, self.ids
-        )[0]
+        if input_content is None:
+            xml_data = self.env["ir.actions.report"]._render_qweb_xml(
+                report_name, self.ids
+            )[0]
+            input_content = xml_data.decode("iso-8859-1")
         dir_paths = self._atc_make_tmp_dir(filename)
         with open(dir_paths["xml_path"], "w", encoding="iso-8859-1") as f:
-            f.write(xml_data.decode("iso-8859-1"))
+            f.write(input_content)
+        if additional_content is not None:
+            with open(dir_paths["additional_path"], "w", encoding="iso-8859-1") as f:
+                f.write(additional_content)
         full_filename = (
             f"{filename}.dec" if self.output_type == "T" else f"{filename}.pdf"
         )
-        cmd = self._atc_make_cmd(dir_paths, filename, jar_filename, main_class)
+        cmd = self._atc_make_cmd(
+            dir_paths,
+            filename,
+            jar_filename,
+            main_class,
+            additional_path=(
+                dir_paths["additional_path"] if additional_content is not None else None
+            ),
+        )
         try:
             result = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
             if result.returncode != 0:
@@ -178,6 +203,7 @@ class L10nEsAtcReport(models.AbstractModel):
         """
         TMP_DIR = tempfile.mkdtemp()
         xml_path = os.path.join(TMP_DIR, f"{file_name}.xml")
+        additional_path = os.path.join(TMP_DIR, f"{file_name}_adicional.txt")
         errores_path = os.path.join(TMP_DIR, "FICH_ERRORES.txt")
         control_path = os.path.join(TMP_DIR, "FICH_CONTROL.txt")
         resultado_path = os.path.join(TMP_DIR, "Resultado")
@@ -186,19 +212,24 @@ class L10nEsAtcReport(models.AbstractModel):
         os.makedirs(servicio_path, exist_ok=True)
         return {
             "xml_path": xml_path,
+            "additional_path": additional_path,
             "errores_path": errores_path,
             "control_path": control_path,
             "resultado_path": resultado_path,
             "servicio_path": servicio_path,
         }
 
-    def _atc_make_cmd(self, dir_paths, filename, jar_filename, main_class):
+    def _atc_make_cmd(
+        self, dir_paths, filename, jar_filename, main_class, additional_path=None
+    ):
         """
         Make the command to run the java program
         :param dir_paths: dict with the paths of the files
         :param filename: name of the file to generate without extension
         :param jar_filename: jar file name
         :param main_class: main class the jar file
+        :param additional_path: optional path of a second input file
+            (the JAR ``/A`` argument)
         :return: list with the command to run
         """
         irc_param = self.env["ir.config_parameter"].sudo()
@@ -228,6 +259,8 @@ class L10nEsAtcReport(models.AbstractModel):
             "/N:N",
             f"/W:{servicio_path}",
         ]
+        if additional_path:
+            cmd.append(f"/A:{additional_path}")
         return cmd
 
     def _atc_jar_sha256(self, content):
