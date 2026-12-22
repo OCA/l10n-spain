@@ -457,6 +457,19 @@ class CommonTest(CommonTestBase):
                 active_model="account.move",
             ).create_facturae_file()
 
+    def test_refund_linked_without_wizard(self):
+        self._activate_certificate(self.certificate_password)
+        self.move.action_post()
+        self.move.name = "2999/99999"
+        self.refund_move.reversed_entry_id = self.move
+        self.refund_move.action_post()
+        self.refund_move.name = "2998/99999"
+        facturae_xml = self._create_facturae_file(self.refund_move)
+        self.assertEqual(facturae_xml.xpath("//Corrective/ReasonCode")[0].text, "10")
+        self.assertEqual(
+            facturae_xml.xpath("//Corrective/CorrectionMethod")[0].text, "02"
+        )
+
     def test_refund_amounts_file_generation(self):
         self._activate_certificate(self.certificate_password)
         self._check_amounts(self.refund_move, *self.refund_check_amount)

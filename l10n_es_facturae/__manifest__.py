@@ -10,7 +10,7 @@
 
 {
     "name": "Creación de Facturae",
-    "version": "16.0.1.13.2",
+    "version": "16.0.1.14.0",
     "author": "ASR-OSS, "
     "FactorLibre, "
     "Tecon, "
