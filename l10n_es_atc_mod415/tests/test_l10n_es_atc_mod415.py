@@ -229,6 +229,27 @@ class TestL10nEsAtcMod415(TestL10nEsAtcMod415Base):
         self.assertFalse(partner_form.not_in_mod415)
         self.assertTrue(Form(partner).not_in_mod415)
 
+    def test_model_415_imports_not_in_key_a(self):
+        """Import purchases are excluded from key A (Decreto 268/2011
+        art. 141.Uno.3.g): neither a direct import tax nor the child of
+        the DUA group tax counts towards the partner total."""
+        partners = []
+        for name, tax_code in (
+            ("Test import supplier", "igic_sop_i_7"),
+            ("Test DUA supplier", "igic_sop_i_7_group"),
+        ):
+            partner = self.supplier.copy({"name": name})
+            partners.append(partner)
+            tax_key = f"account_tax_template_{tax_code}"
+            self.assertTrue(self._get_taxes(tax_key), tax_code)
+            with patch.object(type(self), "taxes_purchase", {tax_key: (4000, 280)}):
+                self._invoice_purchase_create("2019-05-01", {"partner_id": partner.id})
+        self.model415.button_calculate()
+        records = self.model415.partner_record_ids.filtered(
+            lambda r: r.partner_id in partners
+        )
+        self.assertFalse(records)
+
     def test_model_415_igic_taxes_of_odoo_core(self):
         """Every IGIC tax of Odoo core counts in the key of its side: purchases
         in A and sales in B, with the tax set directly on the invoice line, as
@@ -237,8 +258,6 @@ class TestL10nEsAtcMod415(TestL10nEsAtcMod415Base):
             "A": (
                 "igic_sop_5",
                 "igic_sop_5_inv",
-                "igic_sop_i_5",
-                "igic_sop_i_5_inv",
                 "igic_ISP5",
                 "igic_p_re05",
                 "igic_sop_0_s",
