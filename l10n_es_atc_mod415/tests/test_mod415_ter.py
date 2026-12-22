@@ -1,6 +1,7 @@
 # Copyright 2026 Binhex - Christian Ramos (http://binhex.es)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
+from odoo.exceptions import UserError
 from odoo.tests import tagged
 
 from odoo.addons.l10n_es_atc_mod415.tests.test_l10n_es_atc_mod415 import (
@@ -43,8 +44,15 @@ class TestL10nEsAtcMod415Ter(TestL10nEsAtcMod415Base):
             }
         )
         cls.company.write({"atc_public_way": "CL", "representative_vat": "12345678Z"})
-        # No res.city on purpose: the module does not depend on
-        # base_location, and the builder guards the city_id field.
+        cls.palmas_city = cls.env["res.city"].create(
+            {
+                "name": "Las Palmas de Gran Canaria",
+                "code": "35016",
+                "state_id": cls.env.ref("base.state_es_gc").id,
+                "country_id": cls.env.ref("base.es").id,
+            }
+        )
+        cls.company_partner.city_id = cls.palmas_city
         cls.partner_a = cls.env["res.partner"].create(
             {"name": "Supplier A SL", "vat": "ESB87654323"}
         )
@@ -108,3 +116,275 @@ class TestL10nEsAtcMod415Ter(TestL10nEsAtcMod415Base):
         # commit of this PR; the abstract model carries the method.
         dir_paths = self.env["l10n.es.atc.report"]._atc_make_tmp_dir("modelo415")
         self.assertTrue(dir_paths["additional_path"].endswith("_adicional.txt"))
+
+    def test_ter_record_lengths_and_type1_totals(self):
+        self._record(
+            self.partner_a,
+            amount=10000.0,
+            first_quarter=10000.0,
+        )
+        self._record(
+            self.partner_b,
+            operation_key="B",
+            amount=6420.0,
+            third_quarter=6420.0,
+            cash_amount=6420.0,
+            origin_year=2025,
+        )
+        lines = self._lines()
+        self.assertEqual([len(line) for line in lines], [246, 356, 356])
+        type1 = lines[0]
+        self.assertEqual(type1[0:4], "1415")
+        self.assertEqual(type1[4:8], "2025")
+        self.assertEqual(type1[8:17], self.declarant_vat)
+        # Key A: 1 record, 1000000 cents; key B: 1 record, 642000 cents
+        self.assertEqual(int(type1[57:66]), 1)
+        self.assertAlmostEqual(_amount16(type1[66:82]), 10000.0)
+        self.assertEqual(int(type1[82:91]), 1)
+        self.assertAlmostEqual(_amount16(type1[91:107]), 6420.0)
+        self.assertEqual(int(type1[107:116]), 0)
+        # Cash of the B record: amount in quarters, origin exercise 2025
+        type2_b = self._type2("12345678Z")
+        self.assertAlmostEqual(_amount15(type2_b[113:128]), 6420.0)
+        self.assertEqual(type2_b[160:164], "2025")
+        self.assertAlmostEqual(_amount16(type2_b[97:113]), 6420.0)
+        self.assertAlmostEqual(_amount16(type2_b[260:276]), 6420.0)
+
+    def test_ter_rents_go_to_rents_fields_with_type3(self):
+        general = self._record(
+            self.partner_rent,
+            operation_key="B",
+            amount=3000.0,
+            first_quarter=3000.0,
+        )
+        rent = self._record(
+            self.partner_rent,
+            operation_key="B",
+            amount=6420.0,
+            second_quarter=6420.0,
+            bussiness_real_estate_rent=True,
+        )
+        self.assertTrue(general and rent)
+        self.env["l10n.es.atc.mod415.real_estate_record"].create(
+            {
+                "report_id": self.report.id,
+                "partner_id": self.partner_rent.id,
+                "partner_vat": rent.partner_vat,
+                "amount": 6420.0,
+                "situation": "1",
+                "reference": "1234567890123456789012345",
+                "address_type": "CL",
+                "address": "Calle del Local",
+                "number_type": "NUM",
+                "number": 5,
+                "city": "Las Palmas de Gran Canaria",
+                "township": "Las Palmas de Gran Canaria",
+                "township_code": "35016",
+                "state_code": "35",
+                "postal_code": "35001",
+            }
+        )
+        lines = self._lines()
+        self.assertEqual([len(line) for line in lines], [246, 356, 309])
+        type2 = lines[1]
+        # Rents are not into the operations amount, but in rents fields
+        self.assertAlmostEqual(_amount16(type2[97:113]), 3000.0)
+        self.assertAlmostEqual(_amount16(type2[128:144]), 6420.0)
+        self.assertAlmostEqual(_amount16(type2[164:180]), 3000.0)
+        self.assertAlmostEqual(_amount16(type2[228:244]), 6420.0)
+        # Type 1 amount of key B adds operations + rents + transmissions
+        self.assertEqual(int(lines[0][82:91]), 1)
+        self.assertAlmostEqual(_amount16(lines[0][91:107]), 9420.0)
+        # Type 3 record
+        type3 = lines[2]
+        self.assertEqual(type3[90], "S")
+        self.assertEqual(type3[91:116], "1234567890123456789012345")
+        self.assertAlmostEqual(_amount16(type3[75:90]), 6420.0)
+
+    def test_ter_excludes_declarant_and_merges_duplicates(self):
+        self._record(
+            self.partner_a,
+            amount=1000.0,
+            first_quarter=1000.0,
+        )
+        self._record(
+            self.partner_a,
+            amount=2000.0,
+            second_quarter=2000.0,
+        )
+        self_record_partner = self.env["res.partner"].create(
+            {"name": "The Company Itself", "vat": f"ES{self.declarant_vat}"}
+        )
+        self._record(
+            self_record_partner,
+            amount=9999.0,
+            first_quarter=9999.0,
+        )
+        lines = self._lines()
+        type2_lines = [line for line in lines if line[0] == "2"]
+        self.assertEqual(len(type2_lines), 1)
+        self.assertAlmostEqual(_amount16(type2_lines[0][97:113]), 3000.0)
+        self.assertEqual(int(lines[0][57:66]), 1)
+        self.assertAlmostEqual(_amount16(lines[0][66:82]), 3000.0)
+
+    def test_ter_cash_below_limit_and_cash_only_record(self):
+        self._record(
+            self.partner_a,
+            amount=7000.0,
+            first_quarter=7000.0,
+            cash_amount=4049.95,
+            origin_year=2025,
+        )
+        self._record(
+            self.partner_b,
+            operation_key="B",
+            amount=0.0,
+            cash_amount=8000.0,
+            origin_year=2025,
+        )
+        line_a = self._type2("B87654323")
+        # Cash under 6000 is not emitted
+        self.assertAlmostEqual(_amount15(line_a[113:128]), 0.0)
+        self.assertEqual(line_a[160:164], "0000")
+        line_b = self._type2("12345678Z")
+        # Cash-only record of the current exercise: the cash goes to the
+        # operations amount and its quarters, with its origin exercise
+        self.assertAlmostEqual(_amount15(line_b[113:128]), 8000.0)
+        self.assertEqual(line_b[160:164], "2025")
+        self.assertAlmostEqual(_amount16(line_b[97:113]), 8000.0)
+        quarters = sum(
+            _amount16(line_b[start : start + 16]) for start in (164, 212, 260, 308)
+        )
+        self.assertAlmostEqual(quarters, 8000.0)
+
+    def test_ter_flags_foreign_negative_and_transmissions(self):
+        self._record(
+            self.partner_foreign,
+            operation_key="B",
+            partner_vat="",
+            partner_country_code="FR",
+            partner_state_code="99",
+            amount=5000.0,
+            first_quarter=5000.0,
+            tax_person_operation=True,
+            real_estate_transmissions_amount=2000.0,
+            first_quarter_real_estate_transmission=2000.0,
+        )
+        self._record(
+            self.partner_b,
+            operation_key="B",
+            amount=-5350.0,
+            first_quarter=-5350.0,
+            exempt_operation=True,
+        )
+        foreign = [line for line in self._lines() if line[0] == "2"][0]
+        self.assertEqual(foreign[18:27], " " * 9)
+        self.assertEqual(foreign[76:78], "FR")
+        self.assertEqual(foreign[79], "X")  # reverse charge
+        self.assertAlmostEqual(_amount16(foreign[144:160]), 2000.0)
+        self.assertAlmostEqual(_amount16(foreign[196:212]), 2000.0)
+        negative = self._type2("12345678Z")
+        self.assertEqual(negative[97], "N")
+        self.assertAlmostEqual(_amount16(negative[97:113]), -5350.0)
+        self.assertEqual(negative[80], "X")  # exempt art. 13
+
+    def test_ter_cash_basis_operation_has_no_quarters(self):
+        self._record(
+            self.partner_a,
+            amount=9000.0,
+            first_quarter=9000.0,
+            cash_basis_operation=True,
+        )
+        line = self._type2("B87654323")
+        self.assertEqual(line[78], "X")
+        self.assertAlmostEqual(_amount16(line[81:97]), 9000.0)
+        for start in (164, 212, 260, 308):
+            self.assertAlmostEqual(_amount16(line[start : start + 16]), 0.0)
+
+    def test_ter_quarters_mismatch_raises(self):
+        self._record(
+            self.partner_a,
+            amount=1000.0,
+            first_quarter=500.0,
+        )
+        with self.assertRaisesRegex(UserError, "B87654323"):
+            self.report._get_ter_content()
+
+    def test_adicional_record(self):
+        self.report.write(
+            {
+                "representative_name": "Representative Test",
+                "representative_position": "Administrador",
+                "address_number_type": "NUM",
+                "address_number": "10",
+            }
+        )
+        content = self.report._get_ter_adicional_content()
+        lines = content.splitlines()
+        self.assertEqual(len(lines), 1)
+        line = lines[0]
+        self.assertEqual(len(line), 322)
+        self.assertEqual(line[0:4], "1415")
+        self.assertEqual(line[4:8], "2025")
+        self.assertEqual(line[8:17], self.declarant_vat)
+        # Administration code computed from the company province (35)
+        self.assertEqual(line[17:22], "35601")
+        self.assertEqual(line[62:64], "CL")
+        self.assertIn("CALLE DE PRUEBA", line[64:89])
+        self.assertEqual(line[89:92], "NUM")
+        self.assertEqual(line[92:97], "00010")
+        # Municipality code from the company city, zero filled
+        self.assertEqual(line[191:196], "35016")
+        self.assertEqual(line[196:198], "35")
+        self.assertEqual(line[198:203], "35001")
+        self.assertEqual(line[243:252], "12345678Z")
+        self.assertIn("REPRESENTATIVE TEST", line[252:292])
+        self.assertIn("ADMINISTRADOR", line[292:322])
+
+    def test_adicional_administration_code_override(self):
+        self.report.atc_administration_code = "35004"
+        line = self.report._get_ter_adicional_content().splitlines()[0]
+        self.assertEqual(line[17:22], "35004")
+
+    def test_adicional_numeric_fields_zero_filled(self):
+        city = self.env["res.city"].create(
+            {
+                "name": "Short code city",
+                "code": "3501",
+                "state_id": self.env.ref("base.state_es_gc").id,
+                "country_id": self.env.ref("base.es").id,
+            }
+        )
+        self.company_partner.write({"city_id": city.id, "zip": "3501"})
+        line = self.report._get_ter_adicional_content().splitlines()[0]
+        self.assertEqual(line[191:196], "03501")
+        self.assertEqual(line[196:198], "35")
+        self.assertEqual(line[198:203], "03501")
+
+    def test_ter_names_are_formatted_like_the_jar(self):
+        self.company.name = "Compañía García & Cía, S.L."
+        partner = self.env["res.partner"].create(
+            {"name": "José García y Asociados (S.L.)", "vat": "ES12345678Z"}
+        )
+        self._record(partner, amount=4000.0, first_quarter=4000.0)
+        lines = self._lines()
+        type1 = lines[0]
+        type2 = self._type2("12345678Z")
+        self.assertEqual(type1[17:57], "COMPAÑIA GARCIA  CIA, S.L.".ljust(40))
+        self.assertEqual(type2[27:67], "JOSE GARCIA Y ASOCIADOS S.L.".ljust(40))
+        for name in (type1[17:57], type2[27:67]):
+            self.assertRegex(name, r"^[0-9A-ZÑ ,.-]+$")
+
+    def test_ter_previous_number_for_complementary_and_substitutive(self):
+        self._record(self.partner_a, amount=4000.0, first_quarter=4000.0)
+        for statement_type in ("C", "S"):
+            self.report.write(
+                {
+                    "statement_type": statement_type,
+                    "previous_number": "4155214408362",
+                }
+            )
+            type1 = self._lines()[0]
+            self.assertEqual(type1[232], statement_type)
+            self.assertEqual(type1[233:246], "4155214408362")
+
