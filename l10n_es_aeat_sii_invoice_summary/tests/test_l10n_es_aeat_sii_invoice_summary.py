@@ -257,6 +257,21 @@ class TestL10nEsAeatSiiSummary(TestL10nEsAeatSiiBase):
             )
         return
 
+    def test_cancel_summary_same_key(self):
+        invoice = self._create_invoice("out_invoice")
+        invoice.write(
+            {
+                "is_invoice_summary": True,
+                "sii_invoice_summary_start": "T-0001",
+                "sii_invoice_summary_end": "T-0010",
+            }
+        )
+        sent = invoice._get_aeat_invoice_dict()["IDFactura"]
+        self.assertEqual(sent["NumSerieFacturaEmisor"], "T-0001")
+        self.assertEqual(sent.pop("NumSerieFacturaEmisorResumenFin"), "T-0010")
+        cancel = invoice._get_cancel_sii_invoice_dict()["IDFactura"]
+        self.assertEqual(cancel, sent)
+
     def _compare_sii_dict(
         self, json_file, inv_type, lines, extra_vals=None, module=None
     ):
