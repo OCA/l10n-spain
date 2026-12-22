@@ -526,14 +526,15 @@ class L10nEsAeatMod347Report(models.Model):
         for cash_group in cash_groups:
             partner = partner_obj.browse(cash_group["partner_id"][0])
             amount = abs(cash_group["balance"])
-            if amount <= self.received_cash_limit:
-                continue
             move_lines = move_line_obj.search(cash_group["__domain"])
-            # Each record carries the cash of its operations: the rent one,
-            # the share of the rents in the invoices paid
-            for is_rent, (lines, cash_amount) in self._split_cash_lines(
-                move_lines, amount
-            ).items():
+            # Each record carries its rent share and leaves the excluded cash out.
+            split_cash = self._split_cash_lines(move_lines, amount)
+            declarable_cash = currency.round(
+                sum(cash_amount for _lines, cash_amount in split_cash.values())
+            )
+            if declarable_cash <= self.received_cash_limit:
+                continue
+            for is_rent, (lines, cash_amount) in split_cash.items():
                 if currency.is_zero(cash_amount):
                     continue
                 partner_record = partner_record_obj.search(
@@ -565,34 +566,43 @@ class L10nEsAeatMod347Report(models.Model):
                     partner_record_obj.create(vals)
 
     def _split_cash_lines(self, move_lines, amount):
-        """Split the cash payment lines of a partner between the general
-        record and the rent one, by the share of the rents in the invoices
-        each payment is reconciled with.
-
-        :param amount: the cash amount of the lines
-        :return: {is_rent: (lines, amount)}
-        """
+        """Split the cash payment lines of a partner, excluded invoices left out."""
         currency = self.company_id.currency_id
+        not_included = self._get_not_included_field()
         partials = move_lines.matched_debit_ids | move_lines.matched_credit_ids
         shares = self._get_real_estate_rent_shares(
             (partials.debit_move_id | partials.credit_move_id).move_id
         )
         lines = {False: move_lines.browse(), True: move_lines.browse()}
         rent_amount = 0.0
+        excluded_amount = 0.0
         for line in move_lines:
             line_rent = 0.0
+            line_excluded = 0.0
             for partial in line.matched_debit_ids | line.matched_credit_ids:
                 invoice_line = (partial.debit_move_id | partial.credit_move_id) - line
+                if invoice_line.move_id[not_included]:
+                    line_excluded += partial.amount
+                    continue
                 line_rent += partial.amount * shares.get(invoice_line.move_id, 0.0)
+            line_excluded = currency.round(line_excluded)
+            # A refund of an excluded invoice adds back to the declarable cash.
+            excluded_amount += -line_excluded if line.balance > 0 else line_excluded
             if not currency.is_zero(line_rent):
                 lines[True] |= line
-            if currency.compare_amounts(abs(line.balance), line_rent) > 0:
+            if (
+                currency.compare_amounts(
+                    currency.round(abs(line.balance) - line_excluded), line_rent
+                )
+                > 0
+            ):
                 lines[False] |= line
             # Received, or paid back for a refund
             rent_amount += line_rent if line.balance < 0 else -line_rent
         if sum(move_lines.mapped("balance")) > 0:
             rent_amount = -rent_amount
         rent_amount = currency.round(rent_amount)
+        amount = currency.round(amount - excluded_amount)
         return {
             False: (lines[False], currency.round(amount - rent_amount)),
             True: (lines[True], rent_amount),
