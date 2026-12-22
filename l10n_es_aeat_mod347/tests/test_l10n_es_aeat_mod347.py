@@ -248,9 +248,19 @@ class TestL10nEsAeatMod347(TestL10nEsAeatModBase):
         # The declaration is read again, as the screen does
         self.env.invalidate_all()
         self.assertEqual(self.model347.error_count, 1)
-        with self.assertRaises(exceptions.ValidationError):
+        # The error names the partner with its NIF, or alone without it
+        name = self.customer_2.name
+        with self.assertRaisesRegex(
+            exceptions.ValidationError, rf"- {name} {partner_record.partner_vat}\n"
+        ):
+            self.model347.button_confirm()
+        vat = partner_record.partner_vat
+        with Form(partner_record) as record_form:
+            record_form.partner_vat = False
+        with self.assertRaisesRegex(exceptions.ValidationError, rf"- {name}\n"):
             self.model347.button_confirm()
         with Form(partner_record) as record_form:
+            record_form.partner_vat = vat
             record_form.partner_state_code = "28"
         self.assertTrue(partner_record.check_ok)
         self.model347.button_confirm()

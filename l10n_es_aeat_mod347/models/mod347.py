@@ -137,6 +137,17 @@ class L10nEsAeatMod347Report(models.Model):
             ) + real_estate_record_error_dict.get(report.id, 0)
         return ret_val
 
+    def _record_error_description(self, record):
+        """Name and NIF of a record in the confirmation error, leaving the NIF
+        out when it is missing so no literal False is shown."""
+        if record.partner_vat:
+            return self.env._(
+                "- %(name)s %(vat)s",
+                name=record.partner_id.name,
+                vat=record.partner_vat,
+            )
+        return self.env._("- %(name)s", name=record.partner_id.name)
+
     def button_confirm(self):
         """Different check out in report"""
         for item in self:
@@ -146,21 +157,13 @@ class L10nEsAeatMod347Report(models.Model):
             for partner_record in item.partner_record_ids:
                 if not partner_record.check_ok:
                     partner_errors.append(
-                        self.env._(
-                            "- %(name)s %(id)s",
-                            name=partner_record.partner_id.name,
-                            id=partner_record.partner_id.id,
-                        )
+                        self._record_error_description(partner_record)
                     )
             real_state_errors = []
             for real_estate_record in item.real_estate_record_ids:
                 if not real_estate_record.check_ok:
                     real_state_errors.append(
-                        self.env._(
-                            "- %(name)s %(id)s",
-                            name=real_estate_record.partner_id.name,
-                            id=real_estate_record.partner_id.id,
-                        )
+                        self._record_error_description(real_estate_record)
                     )
             error = self.env._(
                 "Please review partner and real estate records, "
