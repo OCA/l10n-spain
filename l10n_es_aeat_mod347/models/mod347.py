@@ -603,7 +603,9 @@ class L10nEsAeatMod347Report(models.Model):
                     continue
                 line_rent += partial.amount * shares.get(invoice_line.move_id, 0.0)
             line_excluded = currency.round(line_excluded)
-            excluded_amount += line_excluded
+            # A refund of an excluded invoice goes out, so it adds back to
+            # the declarable cash instead of reducing it.
+            excluded_amount += -line_excluded if line.balance > 0 else line_excluded
             if not currency.is_zero(line_rent):
                 lines[True] |= line
             if (

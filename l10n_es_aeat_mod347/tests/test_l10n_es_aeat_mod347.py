@@ -2,6 +2,8 @@
 # Copyright 2026 Tecnativa - Carlos Dauden
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
+from unittest.mock import patch
+
 from odoo.exceptions import ValidationError
 from odoo.fields import Command
 from odoo.tests import Form
@@ -636,6 +638,48 @@ class TestL10nEsAeatMod347(TestL10nEsAeatModBase):
         )
         self.assertTrue(records, "the included invoice must still be declared")
         self.assertAlmostEqual(sum(records.mapped("cash_amount")), 0)
+
+    def test_cash_refund_excluded_invoice(self):
+        """A cash refund of an excluded invoice does not reduce the cash of
+        the included invoices below the limit."""
+        partner = self.customer.copy(
+            {"name": "Test excluded refund customer", "vat": "ESB87654323"}
+        )
+        self.model347.received_cash_limit = 6000
+        with patch.object(type(self), "taxes_sale", {"S_IVA10S": (8000, 800)}):
+            excluded = self._invoice_sale_create(
+                "2019-07-01", {"partner_id": partner.id, "not_in_mod347": True}
+            )
+        with patch.object(type(self), "taxes_sale", {"S_IVA10S": (6000, 600)}):
+            excluded_refund = self._invoice_sale_create(
+                "2019-07-01",
+                {
+                    "partner_id": partner.id,
+                    "move_type": "out_refund",
+                    "not_in_mod347": True,
+                },
+            )
+        with patch.object(type(self), "taxes_sale", {"S_IVA10S": (9000, 900)}):
+            included = self._invoice_sale_create(
+                "2019-07-01", {"partner_id": partner.id}
+            )
+        self.assertTrue(excluded.not_in_mod347)
+        self.assertTrue(excluded_refund.not_in_mod347)
+        for invoice in (excluded, excluded_refund, included):
+            payment_form = Form(
+                self.payment_model.with_context(
+                    active_model="account.move", active_ids=invoice.ids
+                )
+            )
+            payment_form.journal_id = self.journal_cash
+            payment_form.payment_date = "2019-07-01"
+            payment_form.save().action_create_payments()
+        self.model347.button_calculate()
+        records = self.model347.partner_record_ids.filtered(
+            lambda r: r.partner_id == partner
+        )
+        self.assertTrue(records)
+        self.assertAlmostEqual(sum(records.mapped("cash_amount")), 9900.0)
 
     def test_mod347_cash_other_company(self):
         """Cash collected by another company of the user is not declared."""
