@@ -250,6 +250,30 @@ class TestL10nEsAtcMod415(TestL10nEsAtcMod415Base):
         )
         self.assertFalse(records)
 
+    def test_model_415_exports_not_in_key_b(self):
+        """Exempt exports are excluded from key B, the exempt tax passed on counts."""
+        partners = {}
+        for name, tax_code in (
+            ("Test export customer", "igic_ex_0"),
+            ("Test exempt customer", "igic_re_ex"),
+        ):
+            partner = self.customer.copy({"name": name})
+            partners[tax_code] = partner
+            tax_key = f"l10n_es.account_tax_template_{tax_code}"
+            self.assertTrue(self._get_taxes(tax_key), tax_code)
+            with patch.object(type(self), "taxes_sale", {tax_key: (4000, 0)}):
+                self._invoice_sale_create("2019-05-01", {"partner_id": partner.id})
+        self.model415.button_calculate()
+        self.assertFalse(
+            self.model415.partner_record_ids.filtered(
+                lambda r: r.partner_id == partners["igic_ex_0"]
+            )
+        )
+        exempt_record = self.model415.partner_record_ids.filtered(
+            lambda r: r.partner_id == partners["igic_re_ex"]
+        )
+        self.assertEqual(exempt_record.operation_key, "B")
+
     def test_model_415_igic_taxes_of_odoo_core(self):
         """Every IGIC tax of Odoo core counts in the key of its side: purchases
         in A and sales in B, with the tax set directly on the invoice line, as
