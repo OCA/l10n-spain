@@ -115,8 +115,8 @@ class L10nEsAeatMod347Report(models.Model):
         string="Real Estate Records",
     )
 
-    def _error_count(self, model):
-        records_error_group = self.env[f"l10n.es.aeat.mod347.{model}"].read_group(
+    def _error_count(self, record_model):
+        records_error_group = record_model.read_group(
             domain=[("check_ok", "=", False), ("report_id", "in", self.ids)],
             fields=["report_id"],
             groupby=["report_id"],
@@ -127,8 +127,10 @@ class L10nEsAeatMod347Report(models.Model):
 
     def _compute_error_count(self):
         ret_val = super()._compute_error_count()
-        partner_records_error_dict = self._error_count("partner_record")
-        real_estate_record_error_dict = self._error_count("real_estate_record")
+        partner_records_error_dict = self._error_count(self._get_partner_record_model())
+        real_estate_record_error_dict = self._error_count(
+            self._get_real_estate_record_model()
+        )
 
         for report in self:
             report.error_count += partner_records_error_dict.get(
@@ -196,6 +198,9 @@ class L10nEsAeatMod347Report(models.Model):
 
     def _get_partner_record_model(self):
         return self.env[self._fields["partner_record_ids"].comodel_name]
+
+    def _get_real_estate_record_model(self):
+        return self.env[self._fields["real_estate_record_ids"].comodel_name]
 
     def btn_list_records(self):
         return {
@@ -342,7 +347,7 @@ class L10nEsAeatMod347Report(models.Model):
 
         :return: the rents, as _get_real_estate_rents returns them
         """
-        real_estate_record_obj = self.env["l10n.es.aeat.mod347.real_estate_record"]
+        real_estate_record_obj = self._get_real_estate_record_model()
         currency = self.company_id.currency_id
         self.real_estate_record_ids.filtered(
             lambda r: r.calculated and (partners is None or r.partner_id in partners)
