@@ -181,12 +181,25 @@ class L10nEsAeatMod347Report(models.Model):
             lambda x: x.state == "pending"
         ).send_email_direct()
 
+    def _get_key_tax_mapping(self):
+        """XML-IDs of the tax map lines of the keys A and B. Hook for the
+        declarations that inherit this one with their own map."""
+        return KEY_TAX_MAPPING
+
+    def _get_not_included_field(self):
+        """Name of the partner and move flag that leaves them out of the
+        declaration. Hook for the declarations that inherit this one."""
+        return "not_in_mod347"
+
+    def _get_partner_record_model(self):
+        return self.env[self._fields["partner_record_ids"].comodel_name]
+
     def btn_list_records(self):
         return {
             "domain": "[('report_id','in'," + str(self.ids) + ")]",
             "name": self.env._("Partner records"),
             "view_mode": "list,form",
-            "res_model": "l10n.es.aeat.mod347.partner_record",
+            "res_model": self._get_partner_record_model()._name,
             "context": dict(self.env.context, default_report_id=self.id),
             "type": "ir.actions.act_window",
         }
@@ -196,9 +209,10 @@ class L10nEsAeatMod347Report(models.Model):
 
         :param: taxes: Taxes to look for in move lines.
         """
+        not_included = self._get_not_included_field()
         return [
-            ("partner_id.not_in_mod347", "=", False),
-            ("move_id.not_in_mod347", "=", False),
+            (f"partner_id.{not_included}", "=", False),
+            (f"move_id.{not_included}", "=", False),
             ("date", ">=", self.date_start),
             ("date", "<=", self.date_end),
             "|",
@@ -367,7 +381,7 @@ class L10nEsAeatMod347Report(models.Model):
         declare aside, and to the real estate records."""
         self.ensure_one()
         sign = -1 if key == "B" else 1
-        partner_record_obj = self.env["l10n.es.aeat.mod347.partner_record"]
+        partner_record_obj = self._get_partner_record_model()
         partner_obj = self.env["res.partner"]
         currency = self.company_id.currency_id
         map_line = self.env.ref(map_ref)
@@ -499,7 +513,7 @@ class L10nEsAeatMod347Report(models.Model):
             ("journal_id", "in", cash_journals.ids),
             ("date", ">=", self.date_start),
             ("date", "<=", self.date_end),
-            ("partner_id.not_in_mod347", "=", False),
+            (f"partner_id.{self._get_not_included_field()}", "=", False),
         ]
         if partners is not None:
             domain += [("partner_id", "in", partners.ids)]
@@ -507,7 +521,7 @@ class L10nEsAeatMod347Report(models.Model):
             domain, ["partner_id", "balance"], ["partner_id"]
         )
         currency = self.company_id.currency_id
-        partner_record_obj = self.env["l10n.es.aeat.mod347.partner_record"]
+        partner_record_obj = self._get_partner_record_model()
         for cash_group in cash_groups:
             partner = partner_obj.browse(cash_group["partner_id"][0])
             amount = abs(cash_group["balance"])
@@ -588,8 +602,9 @@ class L10nEsAeatMod347Report(models.Model):
             # Delete previous partner records, the calculated real estate
             # records are created again with the B ones
             report.partner_record_ids.unlink()
-            report._create_partner_records("A", KEY_TAX_MAPPING["A"])
-            report._create_partner_records("B", KEY_TAX_MAPPING["B"])
+            key_tax_mapping = report._get_key_tax_mapping()
+            report._create_partner_records("A", key_tax_mapping["A"])
+            report._create_partner_records("B", key_tax_mapping["B"])
             report._create_cash_moves()
             self.env.flush_all()
             report.partner_record_ids.calculate_quarter_totals()
@@ -914,7 +929,9 @@ class L10nEsAeatMod347PartnerRecord(models.Model):
             record.id: (record.amount, record.cash_amount)
             for record in partner_records()
         }
-        report._create_partner_records(key, KEY_TAX_MAPPING[key], partner_record=self)
+        report._create_partner_records(
+            key, report._get_key_tax_mapping()[key], partner_record=self
+        )
         if key == "B":
             report._create_cash_moves(partners=partner)
         partner_records().filtered(
