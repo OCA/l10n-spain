@@ -2,6 +2,7 @@
 # Copyright 2026 Tecnativa - Carlos Dauden
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
+from odoo.exceptions import ValidationError
 from odoo.tests import Form
 
 from odoo.addons.l10n_es_aeat.tests.test_l10n_es_aeat_mod_base import (
@@ -576,6 +577,36 @@ class TestL10nEsAeatMod347(TestL10nEsAeatModBase):
         self.assertFalse(records)
         self.assertAlmostEqual(sum(records.mapped("cash_amount")), 0)
         self.assertAlmostEqual(self.model347.total_cash_amount, 13200)
+
+    def test_confirm_error_shows_partner_vat(self):
+        """The confirmation error lists the partner name and NIF of the
+        records to review, never their database id."""
+        action = self.model347.btn_list_records()
+        partner = self.customer.copy(
+            {"name": "Test wrong record", "vat": "ES12345678Z"}
+        )
+        record_form = Form(
+            self.env[action["res_model"]].with_context(**action.get("context", {}))
+        )
+        record_form.partner_id = partner
+        record_form.operation_key = "B"
+        record = record_form.save()
+        no_vat = self.customer.copy({"name": "Test record without NIF"})
+        no_vat_form = Form(
+            self.env[action["res_model"]].with_context(**action.get("context", {}))
+        )
+        no_vat_form.partner_id = no_vat
+        no_vat_form.operation_key = "B"
+        no_vat_record = no_vat_form.save()
+        self.assertFalse(record.check_ok)
+        self.assertFalse(no_vat_record.check_ok)
+        with self.assertRaises(ValidationError) as error:
+            self.model347.button_confirm()
+        message = str(error.exception)
+        self.assertIn(f"- {partner.name} {record.partner_vat}", message)
+        self.assertNotIn(f"- {partner.name} {partner.id}", message)
+        self.assertIn(f"- {no_vat.name}", message)
+        self.assertNotIn("False", message)
 
     def test_cash_limit_applies_after_exclusion(self):
         """The received-cash limit applies to the cash left after leaving out
