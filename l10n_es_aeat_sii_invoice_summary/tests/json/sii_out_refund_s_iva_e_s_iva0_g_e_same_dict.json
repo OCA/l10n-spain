@@ -3,7 +3,7 @@
     "IDEmisorFactura": {
       "NIF": "U2687761C"
     },
-    "NumSerieFacturaEmisor": "TEST001",
+    "NumSerieFacturaEmisor": "1",
     "FechaExpedicionFacturaEmisor": "01-01-2020"
   },
   "PeriodoLiquidacion": {
@@ -13,6 +13,7 @@
   "FacturaExpedida": {
     "TipoFactura": "R5",
     "ClaveRegimenEspecialOTrascendencia": "01",
+    "ClaveRegimenEspecialOTrascendenciaAdicional1": "02",
     "DescripcionOperacion": "/",
     "TipoDesglose": {
       "DesgloseFactura": {
@@ -24,7 +25,7 @@
             "DetalleExenta": [
               {
                 "BaseImponible": -200.0,
-                "CausaExencion": "E5"
+                "CausaExencion": "E2"
               }
             ]
           }
