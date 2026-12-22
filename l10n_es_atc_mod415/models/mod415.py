@@ -9,6 +9,17 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 from odoo.addons.l10n_es_aeat.models.spanish_states_mapping import SPANISH_STATES
+from odoo.addons.l10n_es_atc.models.l10n_es_atc_report import ATC_JAR_URL
+
+ATC_JAR_URL["415"] = (
+    "https://www3.gobiernodecanarias.org/tributos/atc/documents/d/"
+    "agencia-tributaria-canaria/m415v6111e25-zip-1"
+)
+
+# Exercise of the official JAR in ATC_JAR_URL: the program is published
+# per exercise and rewrites the year of the declaration to its own, so
+# generating an .dec/PDF for another exercise with it is refused.
+ATC_MOD415_JAR_EXERCISE = 2025
 
 KEY_TAX_MAPPING = {
     "A": "l10n_es_atc_mod415.atc_mod415_map_a",
@@ -67,7 +78,7 @@ def _ter_int(value, size):
 
 
 class L10nEsAtcMod415Report(models.Model):
-    _inherit = "l10n.es.aeat.mod347.report"
+    _inherit = ["l10n.es.aeat.mod347.report", "l10n.es.atc.report"]
     _name = "l10n.es.atc.mod415.report"
     _description = "ATC 415 Report"
     _period_yearly = True
@@ -86,12 +97,10 @@ class L10nEsAtcMod415Report(models.Model):
         inverse_name="report_id",
         string="Real Estate Records",
     )
-    # Representative of the declarant (ADICIONAL record). The JAR requires
-    # it whenever the declarant NIF is a CIF.
-    representative_vat = fields.Char(
-        size=9,
-        help="NIF of the representative of the declarant",
-    )
+    # Representative of the declarant (ADICIONAL record). Its NIF is the
+    # representative_vat inherited from the AEAT report, computed from
+    # the company. The JAR requires name and position whenever the
+    # declarant NIF is a CIF.
     representative_name = fields.Char(
         size=40,
         help="Name and surnames of the representative of the declarant",
@@ -160,6 +169,78 @@ class L10nEsAtcMod415Report(models.Model):
 
     def _get_not_included_field(self):
         return "not_in_mod415"
+
+    def _atc_get_messages(self):
+        messages = super()._atc_get_messages()
+        declarant_vat = _ter_clean_vat(self.company_vat)
+        if declarant_vat and not declarant_vat[0].isdigit():
+            # CIF declarant: the JAR requires the representative data
+            if not self.representative_vat:
+                messages.append(
+                    self.env._("- Please set the representative VAT in the company")
+                )
+            if not self.representative_name:
+                messages.append(
+                    self.env._("- Please set the representative name in the report")
+                )
+            if not self.representative_position:
+                messages.append(
+                    self.env._("- Please set the representative position in the report")
+                )
+        if not self.company_id.city_id.code:
+            messages.append(
+                self.env._(
+                    "- Please set the code in the city: %s",
+                    self.company_id.city_id.display_name,
+                )
+            )
+        if self.statement_type in ("C", "S") and not self.previous_number:
+            messages.append(
+                self.env._("- Please set the previous declaration number in the report")
+            )
+        if not self.atc_administration_code:
+            messages.append(
+                self.env._("- Please set the ATC administration code in the report")
+            )
+        if not self.company_id.atc_public_way:
+            messages.append(self.env._("- Please set the Public Way in the company"))
+        return messages
+
+    def action_generar_mod415(self):
+        """Generate the official .dec (T) or draft PDF (B) with the ATC JAR."""
+        self.ensure_one()
+        # The 415 JAR is the telematic-only variant: it has no
+        # "Imprimir autoliquidación final" (I) output mode. The selection
+        # is inherited unchanged from l10n_es_atc, so reject "I" here.
+        if self.output_type == "I":
+            raise UserError(
+                _(
+                    "The 415 ATC JAR cannot print the final declaration "
+                    "(Imprimir autoliquidación final); choose 'Presentación "
+                    "telemática' or 'Imprimir Borrador'."
+                )
+            )
+        if self.year != ATC_MOD415_JAR_EXERCISE:
+            raise UserError(
+                _(
+                    "The available ATC JAR is for the exercise %(exercise)s "
+                    "and cannot generate the declaration of %(year)s."
+                )
+                % {"exercise": ATC_MOD415_JAR_EXERCISE, "year": self.year}
+            )
+        self._atc_validate_fields()
+        attachment = self._atc_run_cmd(
+            None,
+            "modelo415",
+            "pa-mod415.jar",
+            "org.grecasa.ext.pa.mod415.MIModelo415",
+            additional_content=self._get_ter_adicional_content(),
+            input_content=self._get_ter_content(),
+        )
+        return {
+            "type": "ir.actions.act_url",
+            "url": f"/web/content/{attachment.id}?download=true",
+        }
 
     # --- TER / ADICIONAL builder (BOC 41/2015) -------------------------
     #
