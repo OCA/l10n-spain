@@ -17,7 +17,6 @@ import requests
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
-from odoo.tools import ustr
 from odoo.tools.float_utils import float_is_zero, float_round
 
 from odoo.addons.l10n_es_aeat.models.spanish_states_mapping import SPANISH_STATES
@@ -122,25 +121,39 @@ class L10nEsAtcReport(models.AbstractModel):
             )
         return codigo_provincia
 
-    def _atc_run_cmd(self, report_name, filename, jar_filename, main_class):
-        """
-        Run the command to generate the report
-        :param report_name: name of the report to generate
-        :param filename: name of the file to generate without extension
-        :param jar_filename: jar file name
-        :param main_class: main class
-        :return: browse_record(ir.attachment)
-        """
-        xml_data = self.env["ir.actions.report"]._render_qweb_xml(
-            report_name, self.ids
-        )[0]
+    def _atc_run_cmd(
+        self,
+        report_name,
+        filename,
+        jar_filename,
+        main_class,
+        additional_content=None,
+        input_content=None,
+    ):
+        """Run the command to generate the report and return its attachment."""
+        if input_content is None:
+            xml_data = self.env["ir.actions.report"]._render_qweb_xml(
+                report_name, self.ids
+            )[0]
+            input_content = xml_data.decode("iso-8859-1")
         dir_paths = self._atc_make_tmp_dir(filename)
         with open(dir_paths["xml_path"], "w", encoding="iso-8859-1") as f:
-            f.write(xml_data.decode("iso-8859-1"))
+            f.write(input_content)
+        if additional_content is not None:
+            with open(dir_paths["additional_path"], "w", encoding="iso-8859-1") as f:
+                f.write(additional_content)
         full_filename = (
             f"{filename}.dec" if self.output_type == "T" else f"{filename}.pdf"
         )
-        cmd = self._atc_make_cmd(dir_paths, filename, jar_filename, main_class)
+        cmd = self._atc_make_cmd(
+            dir_paths,
+            filename,
+            jar_filename,
+            main_class,
+            additional_path=(
+                dir_paths["additional_path"] if additional_content is not None else None
+            ),
+        )
         try:
             result = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
             if result.returncode != 0:
@@ -152,7 +165,7 @@ class L10nEsAtcReport(models.AbstractModel):
                 )
         except Exception as e:
             raise UserError(
-                _(f"Excepción durante la ejecución del comando:\n{ustr(e)}")
+                _("Excepción durante la ejecución del comando:\n%(error)s", error=e)
             ) from e
         # check if there are errors
         if os.path.exists(dir_paths["errores_path"]):
@@ -178,6 +191,7 @@ class L10nEsAtcReport(models.AbstractModel):
         """
         TMP_DIR = tempfile.mkdtemp()
         xml_path = os.path.join(TMP_DIR, f"{file_name}.xml")
+        additional_path = os.path.join(TMP_DIR, f"{file_name}_adicional.txt")
         errores_path = os.path.join(TMP_DIR, "FICH_ERRORES.txt")
         control_path = os.path.join(TMP_DIR, "FICH_CONTROL.txt")
         resultado_path = os.path.join(TMP_DIR, "Resultado")
@@ -186,21 +200,17 @@ class L10nEsAtcReport(models.AbstractModel):
         os.makedirs(servicio_path, exist_ok=True)
         return {
             "xml_path": xml_path,
+            "additional_path": additional_path,
             "errores_path": errores_path,
             "control_path": control_path,
             "resultado_path": resultado_path,
             "servicio_path": servicio_path,
         }
 
-    def _atc_make_cmd(self, dir_paths, filename, jar_filename, main_class):
-        """
-        Make the command to run the java program
-        :param dir_paths: dict with the paths of the files
-        :param filename: name of the file to generate without extension
-        :param jar_filename: jar file name
-        :param main_class: main class the jar file
-        :return: list with the command to run
-        """
+    def _atc_make_cmd(
+        self, dir_paths, filename, jar_filename, main_class, additional_path=None
+    ):
+        """Make the command to run the java program without a shell."""
         irc_param = self.env["ir.config_parameter"].sudo()
         java_param = irc_param.get_param("l10n_es_atc.java_parameters")
         xml_path = dir_paths["xml_path"]
@@ -228,6 +238,8 @@ class L10nEsAtcReport(models.AbstractModel):
             "/N:N",
             f"/W:{servicio_path}",
         ]
+        if additional_path:
+            cmd.append(f"/A:{additional_path}")
         return cmd
 
     def _atc_jar_sha256(self, content):
@@ -302,7 +314,7 @@ class L10nEsAtcReport(models.AbstractModel):
                 _logger.debug(
                     "Could not check for JAR updates from %s: %s",
                     url,
-                    ustr(error),
+                    error,
                     exc_info=True,
                 )
             if attachment:
@@ -317,7 +329,7 @@ class L10nEsAtcReport(models.AbstractModel):
                 _(
                     "Error downloading the jar file from: %(url)s\n%(error)s",
                     url=url,
-                    error=ustr(error),
+                    error=error,
                 )
             ) from error
         content = response.content
