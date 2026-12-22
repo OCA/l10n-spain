@@ -504,6 +504,58 @@ class TestL10nEsAtcMod415(TestL10nEsAtcMod415Base):
         self.model415.invalidate_recordset(["error_count"])
         self.assertEqual(self.model415.error_count, 2)
 
+    def test_model_415_lessor_rent_real_estate_record(self):
+        """A customer invoice line with a company real estate yields a
+        rent partner record and a calculated real estate record of the
+        415, inherited from the 347 calculation of PR 1."""
+        self.env.user.groups_id |= self.env.ref(
+            "l10n_es_aeat.group_use_aeat_real_estates"
+        )
+        premises = self.env["l10n.es.aeat.real_estate"].create(
+            {
+                "partner_id": self.company.partner_id.id,
+                "name": "Premises",
+                "address_type": "CALLE",
+                "address": "Mayor",
+                "number_type": "NUM",
+                "number": 5,
+                "reference": "8374992BV4192Q4560EG",
+                "city": "Aravaca",
+                "municipality": "Madrid",
+                "municipality_code": "28079",
+                "zip": "28023",
+                "state_id": self.env.ref("base.state_es_m").id,
+                "floor": "2",
+            }
+        )
+        tenant = self.customer.copy({"name": "Test tenant", "vat": "ES12345678Z"})
+        invoice_form = Form(
+            self.env["account.move"].with_context(default_move_type="out_invoice")
+        )
+        invoice_form.partner_id = tenant
+        invoice_form.invoice_date = "2019-03-01"
+        with invoice_form.invoice_line_ids.new() as line_form:
+            line_form.name = "Premises rent"
+            line_form.price_unit = 5000
+            line_form.tax_ids.clear()
+            for tax in self._get_taxes("account_tax_template_igic_r_7"):
+                line_form.tax_ids.add(tax)
+            line_form.l10n_es_aeat_real_estate_id = premises
+        invoice = invoice_form.save()
+        invoice.action_post()
+        model415 = self.model415
+        model415.button_calculate()
+        rent_records = model415.partner_record_ids.filtered(
+            lambda r: r.partner_id == tenant and r.bussiness_real_estate_rent
+        )
+        self.assertTrue(rent_records)
+        self.assertAlmostEqual(rent_records.amount, 5350, 2)
+        estate_records = model415.real_estate_record_ids.filtered("calculated")
+        self.assertTrue(estate_records)
+        self.assertEqual(estate_records.partner_id, tenant)
+        self.assertEqual(estate_records.real_estate_id, premises)
+        self.assertAlmostEqual(estate_records.amount, 5350, 2)
+
 
 @tagged("post_install", "-at_install")
 class TestL10nEsAtcMod415Answer(TestL10nEsAtcMod415Base, HttpCase):
