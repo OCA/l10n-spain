@@ -245,8 +245,100 @@ class L10nEsAeatMod347Report(models.Model):
         ]
 
     @api.model
+    def _get_partner_nif_key(self, partner):
+        """Country code and normalized NIF of a partner, or False without
+        NIF."""
+        identification = self._get_partner_347_identification(partner)
+        vat = partner._normalize_aeat_identifier(
+            identification.get("partner_vat") or identification.get("community_vat")
+        )
+        if not vat:
+            return False
+        return (identification.get("partner_country_code") or "", vat)
+
+    @api.model
+    def _get_partner_group_key(self, partner):
+        """Key of the person of a partner in the declaration. Partners with
+        the same NIF are one person (Decreto 268/2011 art. 141.Uno.1 and
+        142.1.b); partners without NIF (foreigners, consumers) keep grouping
+        by commercial partner."""
+        nif_key = self._get_partner_nif_key(partner)
+        if nif_key:
+            return ("nif",) + nif_key
+        return ("partner", partner.id)
+
+    @api.model
+    def _get_group_main_partner(self, amounts):
+        """Partner shown by a merged record: the one with the largest
+        absolute amount, the lowest id on a tie."""
+        return max(
+            amounts,
+            key=lambda partner, values=amounts: (abs(values[partner]), -partner.id),
+        )
+
+    def _read_group_by_nif(self, domain):
+        """Group the balances of the move lines by the NIF group of their
+        partner."""
+        partner_obj = self.env["res.partner"]
+        groups = self.env["account.move.line"].read_group(
+            domain,
+            ["partner_id", "balance"],
+            ["partner_id"],
+        )
+        partner_groups = defaultdict(
+            lambda: {
+                "partners": partner_obj.browse(),
+                "balances": {},
+                "balance": 0.0,
+                "domains": [],
+            }
+        )
+        for group in groups:
+            partner = partner_obj.browse(group["partner_id"][0])
+            group_key = self._get_partner_group_key(partner)
+            partner_group = partner_groups[group_key]
+            partner_group["partners"] |= partner
+            partner_group["balances"][partner] = (
+                partner_group["balances"].get(partner, 0.0) + group["balance"]
+            )
+            partner_group["balance"] += group["balance"]
+            partner_group["domains"].append(group["__domain"])
+        return partner_groups
+
+    def _get_group_move_amounts(self, partner_group, sign):
+        """Amount of every move of a NIF group, from the domains of its
+        partners."""
+        move_amounts = defaultdict(float)
+        for partner_domain in partner_group["domains"]:
+            move_groups = self.env["account.move.line"].read_group(
+                partner_domain,
+                ["move_id", "balance"],
+                ["move_id"],
+            )
+            for move_group in move_groups:
+                move_amounts[move_group["move_id"][0]] += sign * move_group["balance"]
+        return dict(move_amounts)
+
+    def _get_rent_partners(self, partner_record, record_key, partner_groups):
+        """Commercial partners of a NIF group whose rents are recalculated,
+        with the ones of the existing records of the group."""
+        rent_partners = partner_record.partner_id
+        group = partner_groups.get(record_key)
+        if group:
+            rent_partners |= group["partners"]
+        rent_partners |= self.partner_record_ids.filtered(
+            lambda r: r.operation_key == "B"
+            and self._get_partner_group_key(r.partner_id) == record_key
+        ).partner_id
+        rent_partners |= self.real_estate_record_ids.filtered(
+            lambda r: self._get_partner_group_key(r.partner_id) == record_key
+        ).partner_id
+        return rent_partners
+
+    @api.model
     def _get_partner_347_identification(self, partner):
         country_code, _, vat = partner._parse_aeat_vat_info()
+        vat = partner._normalize_aeat_identifier(vat)
         if country_code == "ES":
             return {
                 "partner_vat": vat,
@@ -355,45 +447,76 @@ class L10nEsAeatMod347Report(models.Model):
 
     def _create_real_estate_records(self, taxes, partners=None):
         """Create again the calculated real estate records, of the partners
-        given or of all, one per partner and real estate with its rents,
+        given or of all, one per NIF group and real estate with its rents,
         whatever their amount, keeping the manual ones and leaving out the
-        partners and real estates they declare already, by the real estate
-        or by its cadastral reference.
+        groups and real estates they declare already, by the real estate
+        or by its cadastral reference. The merged record shows the partner
+        with the largest absolute rent, the lowest id on a tie.
 
-        :return: the rents, as _get_real_estate_rents returns them
+        :return: the rents of every NIF group, with their moves and real
+            estates summed
         """
         real_estate_record_obj = self._get_real_estate_record_model()
+        partner_obj = self.env["res.partner"]
         currency = self.company_id.currency_id
         self.real_estate_record_ids.filtered(
             lambda r: r.calculated and (partners is None or r.partner_id in partners)
         ).unlink()
         manual_records = self.real_estate_record_ids
-        manual_estates = {(r.partner_id, r.real_estate_id) for r in manual_records}
-        manual_references = {(r.partner_id, r.reference) for r in manual_records}
-        rents = self._get_real_estate_rents(taxes, partners)
+        manual_estates = {
+            (self._get_partner_group_key(r.partner_id), r.real_estate_id)
+            for r in manual_records
+        }
+        manual_references = {
+            (self._get_partner_group_key(r.partner_id), r.reference)
+            for r in manual_records
+        }
+        rents = defaultdict(
+            lambda: {
+                "partners": partner_obj.browse(),
+                "moves": defaultdict(float),
+                "real_estates": defaultdict(float),
+                "estate_partners": defaultdict(lambda: defaultdict(float)),
+            }
+        )
+        for partner, rent in self._get_real_estate_rents(taxes, partners).items():
+            group_key = self._get_partner_group_key(partner)
+            group = rents[group_key]
+            group["partners"] |= partner
+            for move_id, amount in rent["moves"].items():
+                group["moves"][move_id] += amount
+            for real_estate, amount in rent["real_estates"].items():
+                group["real_estates"][real_estate] += amount
+                group["estate_partners"][real_estate][partner] += amount
         vals_list = []
-        for partner, rent in rents.items():
-            partner_vat = self._get_partner_347_identification(partner).get(
-                "partner_vat"
-            )
-            vals_list += [
-                {
-                    "report_id": self.id,
-                    "partner_id": partner.id,
-                    "partner_vat": partner_vat,
-                    "real_estate_id": real_estate.id,
-                    "calculated": True,
-                    "amount": currency.round(amount),
-                    **real_estate_record_obj._prepare_real_estate_vals(real_estate),
-                }
-                for real_estate, amount in rent["real_estates"].items()
-                if not currency.is_zero(amount)
-                and (partner, real_estate) not in manual_estates
-                and (
-                    not real_estate.reference
-                    or (partner, real_estate.reference) not in manual_references
+        for group_key, rent in rents.items():
+            for real_estate, amount in rent["real_estates"].items():
+                if (
+                    currency.is_zero(amount)
+                    or (group_key, real_estate) in manual_estates
+                    or (
+                        real_estate.reference
+                        and (group_key, real_estate.reference) in manual_references
+                    )
+                ):
+                    continue
+                partner = self._get_group_main_partner(
+                    rent["estate_partners"][real_estate]
                 )
-            ]
+                partner_vat = self._get_partner_347_identification(partner).get(
+                    "partner_vat"
+                )
+                vals_list.append(
+                    {
+                        "report_id": self.id,
+                        "partner_id": partner.id,
+                        "partner_vat": partner_vat,
+                        "real_estate_id": real_estate.id,
+                        "calculated": True,
+                        "amount": currency.round(amount),
+                        **real_estate_record_obj._prepare_real_estate_vals(real_estate),
+                    }
+                )
         real_estate_record_obj.create(vals_list)
         return rents
 
@@ -436,74 +559,89 @@ class L10nEsAeatMod347Report(models.Model):
             else:
                 move_amounts.pop(move_id, None)
 
+    def _unlink_unsplit_records(self, partner_records, records_data):
+        """Drop the records of a split that the records_data no longer
+        carries: their operations merged into the general one."""
+        if (True, False) not in records_data:
+            partner_records.filtered(
+                lambda r: r.bussiness_real_estate_rent and r.move_record_ids
+            ).unlink()
+        if (False, True) not in records_data:
+            partner_records.filtered(
+                lambda r: r.tax_person_operation and r.move_record_ids
+            ).unlink()
+
     def _create_partner_records(self, key, map_ref, partner_record=None):
         """Create the partner records of the operation key, or rewrite the ones
-        of the partner of partner_record. The rents of the real estates of a
-        B partner go to their own partner record, which the AEAT asks to
-        declare aside, and to the real estate records. The reverse charge
-        acquisitions of an A partner go to their own record with the ISP
-        mark."""
+        of the person of partner_record. Partners sharing a NIF are one person
+        for the operations limit and their amounts add up
+        (Decreto 268/2011 art. 141.Uno.1 and 142.1.b); the record shows the
+        partner with the largest absolute amount, the lowest id on a tie.
+        The rents of the real estates of a B person go to their own partner
+        record, which the AEAT asks to declare aside, and to the real estate
+        records. The reverse charge acquisitions of an A person go to their
+        own record with the ISP mark."""
         self.ensure_one()
         sign = -1 if key == "B" else 1
         partner_record_obj = self._get_partner_record_model()
-        partner_obj = self.env["res.partner"]
         currency = self.company_id.currency_id
         map_line = self.env.ref(map_ref)
         taxes = map_line.get_taxes_for_company(self.company_id)
         # Only the recipient marks the reverse charge operations (BOE pos. 282)
         isp_taxes = self._get_isp_taxes(taxes, map_line) if key == "A" else taxes[:0]
         domain = self._account_move_line_domain(taxes)
+        partner_groups = self._read_group_by_nif(domain)
+        record_key = None
         if partner_record:
-            domain += [("partner_id", "=", partner_record.partner_id.id)]
-        groups = self.env["account.move.line"].read_group(
-            domain,
-            ["partner_id", "balance"],
-            ["partner_id"],
-        )
-        filtered_groups = list(
-            filter(lambda d: abs(d["balance"]) > self.operations_limit, groups)
-        )
+            record_key = self._get_partner_group_key(partner_record.partner_id)
+            partner_groups = {
+                group_key: partner_group
+                for group_key, partner_group in partner_groups.items()
+                if group_key == record_key
+            }
+        filtered_groups = [
+            (group_key, partner_group)
+            for group_key, partner_group in partner_groups.items()
+            if abs(partner_group["balance"]) > self.operations_limit
+        ]
         if partner_record and not filtered_groups:
-            # The partner has no operations above the limit any more: its
+            # The person has no operations above the limit any more: its
             # records lose them and keep only their cash, if any
             records = self.partner_record_ids.filtered(
-                lambda r: r.partner_id == partner_record.partner_id
+                lambda r: self._get_partner_group_key(r.partner_id) == record_key
                 and r.operation_key == key
             )
             records.move_record_ids.unlink()
             records.write({"amount": 0})
         rents = {}
         if key == "B":
-            rents = self._create_real_estate_records(
-                taxes, partner_record.partner_id if partner_record else None
-            )
-        for group in filtered_groups:
-            partner = partner_obj.browse(group["partner_id"][0])
+            rent_partners = None
+            if partner_record:
+                rent_partners = self._get_rent_partners(
+                    partner_record, record_key, partner_groups
+                )
+            rents = self._create_real_estate_records(taxes, rent_partners)
+        for group_key, partner_group in filtered_groups:
+            partner = self._get_group_main_partner(partner_group["balances"])
             vals = {
                 "report_id": self.id,
                 "partner_id": partner.id,
                 "representative_vat": "",
                 "operation_key": key,
-                "amount": sign * group["balance"],
+                "amount": sign * partner_group["balance"],
                 "tax_person_operation": False,
             }
             vals.update(self._get_partner_347_identification(partner))
-            move_groups = self.env["account.move.line"].read_group(
-                group["__domain"],
-                ["move_id", "balance"],
-                ["move_id"],
-            )
-            move_amounts = {
-                move_group["move_id"][0]: sign * move_group["balance"]
-                for move_group in move_groups
-            }
+            move_amounts = self._get_group_move_amounts(partner_group, sign)
             # The reverse charge quota lines cancel, so a move nets to its base
             isp_move_amounts = self._get_isp_move_amounts(
-                group["__domain"], isp_taxes, sign
+                domain + [("partner_id", "in", partner_group["partners"].ids)],
+                isp_taxes,
+                sign,
             )
             # Values and move amounts of the general, rent and reverse charge records
             records_data = {(False, False): (vals, move_amounts)}
-            rent = rents.get(partner)
+            rent = rents.get(group_key)
             rent_amount = currency.round(sum(rent["moves"].values())) if rent else 0
             if rent_amount:
                 rent_move_amounts = {
@@ -528,12 +666,13 @@ class L10nEsAeatMod347Report(models.Model):
             partner_records = partner_record_obj
             if partner_record:
                 partner_records = self.partner_record_ids.filtered(
-                    lambda r, p=partner: r.partner_id == p and r.operation_key == key
+                    lambda r, gkey=group_key: r.operation_key == key
+                    and self._get_partner_group_key(r.partner_id) == gkey
                 )
             for (is_rent, is_isp), (record_vals, amounts) in records_data.items():
                 record = partner_record or partner_record_obj
                 if partner_records:
-                    # The record of the partner with these flags, recomputed first
+                    # The record of the person with these flags, recomputed first
                     record = partner_records.filtered(
                         lambda r, rent=is_rent, isp=is_isp: (
                             r.bussiness_real_estate_rent == rent
@@ -563,25 +702,22 @@ class L10nEsAeatMod347Report(models.Model):
                     record.write(record_vals)
                 else:
                     partner_record_obj.create(record_vals)
-            if (True, False) not in records_data:
-                # The rents taken in a previous calculation are not split now
-                partner_records.filtered(
-                    lambda r: r.bussiness_real_estate_rent and r.move_record_ids
-                ).unlink()
-            if (False, True) not in records_data:
-                # The reverse charge operations split before are not split now
-                partner_records.filtered(
-                    lambda r: r.tax_person_operation and r.move_record_ids
-                ).unlink()
+            self._unlink_unsplit_records(partner_records, records_data)
 
     def _create_cash_moves(self, partners=None):
-        """Put the cash payments in the B partner records, of the partners
-        given, splitting their cash again, or of all."""
+        """Put the cash payments in the B partner records of the NIF groups
+        of the partners given, splitting their cash again, or of all. The
+        cash of partners sharing a NIF adds up for the received-cash limit;
+        a record created only for cash shows the partner with the largest
+        absolute cash, the lowest id on a tie."""
         partner_obj = self.env["res.partner"]
         move_line_obj = self.env["account.move.line"]
+        group_keys = None
         if partners is not None:
+            group_keys = {self._get_partner_group_key(partner) for partner in partners}
             self.partner_record_ids.filtered(
-                lambda r: r.partner_id in partners and r.operation_key == "B"
+                lambda r: r.operation_key == "B"
+                and self._get_partner_group_key(r.partner_id) in group_keys
             ).write({"cash_record_ids": [Command.clear()], "cash_amount": 0})
         company_domain = [("company_id", "child_of", self.company_id.id)]
         cash_journals = self.env["account.journal"].search(
@@ -589,24 +725,42 @@ class L10nEsAeatMod347Report(models.Model):
         )
         if not cash_journals:
             return
-        domain = company_domain + [
+        cash_domain = company_domain + [
             ("account_id.account_type", "=", "asset_receivable"),
             ("journal_id", "in", cash_journals.ids),
             ("date", ">=", self.date_start),
             ("date", "<=", self.date_end),
             (f"partner_id.{self._get_not_included_field()}", "=", False),
         ]
-        if partners is not None:
-            domain += [("partner_id", "in", partners.ids)]
         cash_groups = move_line_obj.read_group(
-            domain, ["partner_id", "balance"], ["partner_id"]
+            cash_domain, ["partner_id", "balance"], ["partner_id"]
         )
-        currency = self.company_id.currency_id
-        partner_record_obj = self._get_partner_record_model()
+        cash_groups_by_key = defaultdict(
+            lambda: {
+                "partners": partner_obj.browse(),
+                "balances": {},
+                "balance": 0.0,
+            }
+        )
         for cash_group in cash_groups:
             partner = partner_obj.browse(cash_group["partner_id"][0])
+            group_key = self._get_partner_group_key(partner)
+            if group_keys is not None and group_key not in group_keys:
+                continue
+            group = cash_groups_by_key[group_key]
+            group["partners"] |= partner
+            group["balances"][partner] = (
+                group["balances"].get(partner, 0.0) + cash_group["balance"]
+            )
+            group["balance"] += cash_group["balance"]
+        currency = self.company_id.currency_id
+        partner_record_obj = self._get_partner_record_model()
+        for group_key, cash_group in cash_groups_by_key.items():
+            partner = self._get_group_main_partner(cash_group["balances"])
             amount = abs(cash_group["balance"])
-            move_lines = move_line_obj.search(cash_group["__domain"])
+            move_lines = move_line_obj.search(
+                cash_domain + [("partner_id", "in", cash_group["partners"].ids)]
+            )
             # Each record carries the cash of its operations: the rent one,
             # the share of the rents in the invoices paid. The limit applies
             # to the cash left after the excluded invoices are left out.
@@ -619,15 +773,11 @@ class L10nEsAeatMod347Report(models.Model):
             for is_rent, (lines, cash_amount) in split_cash.items():
                 if currency.is_zero(cash_amount):
                     continue
-                partner_record = partner_record_obj.search(
-                    [
-                        ("partner_id", "=", partner.id),
-                        ("operation_key", "=", "B"),
-                        ("bussiness_real_estate_rent", "=", is_rent),
-                        ("report_id", "=", self.id),
-                    ],
-                    limit=1,
-                )
+                partner_record = self.partner_record_ids.filtered(
+                    lambda r, gkey=group_key, rent=is_rent: r.operation_key == "B"
+                    and r.bussiness_real_estate_rent == rent
+                    and self._get_partner_group_key(r.partner_id) == gkey
+                )[:1]
                 cash_vals = {
                     "cash_record_ids": [Command.set(lines.ids)],
                     "cash_amount": cash_amount,
@@ -1011,19 +1161,21 @@ class L10nEsAeatMod347PartnerRecord(models.Model):
 
     def button_recompute(self):
         """Recompute the record, and the general and rent B records of the
-        partner together, as they split its operations and its cash. When the
-        record is gone, because the operations of its side are, open the
-        other one, or the declaration when none is left."""
+        person (the NIF group) together, as they split its operations and its
+        cash. When the record is gone, because the operations of its side
+        are, open the other one, or the declaration when none is left."""
         self.ensure_one()
         key = self.operation_key
         if key not in ("A", "B"):
             return
         report = self.report_id
         partner = self.partner_id
+        group_key = report._get_partner_group_key(partner)
 
         def partner_records():
             return report.partner_record_ids.filtered(
-                lambda r: r.partner_id == partner and r.operation_key == key
+                lambda r: r.operation_key == key
+                and report._get_partner_group_key(r.partner_id) == group_key
             )
 
         prev_amounts = {
