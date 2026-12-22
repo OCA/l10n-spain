@@ -2,13 +2,10 @@
 # License AGPL-3 - See http://www.gnu.org/licenses/agpl-3.0.html
 
 
+from unidecode import unidecode
+
 from odoo import fields
 from odoo.exceptions import UserError
-
-try:
-    from unidecode import unidecode
-except ImportError:
-    unidecode = str
 
 
 class ConfirmingAEF:
@@ -27,7 +24,7 @@ class ConfirmingAEF:
             validation_errors.append(
                 self._(
                     "- Propietario de la cuenta no establecido para la cuenta %s.",
-                    self.record.company_partner_bank_id.acc_number,
+                    self.record.company_partner_bank_id.account_number,
                 )
             )
         if not self.partner_bank.country_id:
@@ -90,15 +87,17 @@ class ConfirmingAEF:
                     )
                 )
             # IBAN o cuenta internacional
-            if line.partner_bank_id.acc_type == "bank":
+            if (
+                line.partner_bank_id.account_type == "bank"
+                and line.partner_id.country_id.code in sepa_country_codes
+            ):
                 # Si no es IBAN, el proveedor debería ser internacional
-                if line.partner_id.country_id.code in sepa_country_codes:
-                    validation_errors.append(
-                        self._(
-                            "- La cuenta bancaria del proveedor %s no es un IBAN.",
-                            line.partner_id.name,
-                        )
+                validation_errors.append(
+                    self._(
+                        "- La cuenta bancaria del proveedor %s no es un IBAN.",
+                        line.partner_id.name,
                     )
+                )
         if validation_errors:
             error = self._("Se han encontrado los siguientes errores:\n")
             error += "\n".join(validation_errors)
@@ -157,7 +156,7 @@ class ConfirmingAEF:
         contract_cxb = self.record.payment_mode_id.aef_confirming_contract
         text += self._aef_convert_text(contract_cxb, 20, "left")
         # 103 - 136 Cuenta de cargo
-        cuenta = self.record.company_partner_bank_id.sanitized_acc_number
+        cuenta = self.record.company_partner_bank_id.sanitized_account_number
         text += self._aef_convert_text(cuenta, 34, "left")
         # 137 - 139 Código divisa
         currency = self.record.journal_id.currency_id or self.record.company_currency_id
@@ -235,10 +234,10 @@ class ConfirmingAEF:
         text += self.record.payment_mode_id.aef_confirming_type
         # 3 - 36 IBAN
         iban = (
-            line.partner_bank_id.sanitized_acc_number
+            line.partner_bank_id.sanitized_account_number
             if (
                 self.record.payment_mode_id.aef_confirming_type == "T"
-                and line.partner_bank_id.acc_type == "iban"
+                and line.partner_bank_id.account_type == "iban"
             )
             else ""
         )
@@ -247,10 +246,10 @@ class ConfirmingAEF:
         text += self._aef_convert_text(line.partner_bank_id.bank_bic, 11, "left")
         # 48 - 81 Cuenta pagos internacionales (sin IBAN)
         acc_number = (
-            line.partner_bank_id.sanitized_acc_number
+            line.partner_bank_id.sanitized_account_number
             if (
                 self.record.payment_mode_id.aef_confirming_type == "T"
-                and line.partner_bank_id.acc_type == "bank"
+                and line.partner_bank_id.account_type == "bank"
             )
             else ""
         )
