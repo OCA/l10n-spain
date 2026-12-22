@@ -548,3 +548,59 @@ class TestL10nEsAeatMod347(TestL10nEsAeatModBase):
         record.button_recompute()
         self.assertEqual(partner_records(self.tenant_2), record)
         self.assertEqual(values(record), [(False, 0, 6050)])
+
+    def test_cash_excluded_invoice(self):
+        """Cash paid for an invoice excluded from the declaration is not
+        counted as received cash of its partner."""
+        partner = self.customer.copy(
+            {"name": "Test excluded cash customer", "vat": "ES12345678Z"}
+        )
+        self.model347.received_cash_limit = 4000
+        with patch.object(type(self), "taxes_sale", {"S_IVA10S": (5000, 500)}):
+            invoice = self._invoice_sale_create(
+                "2019-07-01", {"partner_id": partner.id, "not_in_mod347": True}
+            )
+        self.assertTrue(invoice.not_in_mod347)
+        payment_form = Form(
+            self.payment_model.with_context(
+                active_model="account.move", active_ids=invoice.ids
+            )
+        )
+        payment_form.journal_id = self.journal_cash
+        payment_form.payment_date = "2019-07-01"
+        payment_form.save().action_create_payments()
+        self.model347.button_calculate()
+        records = self.model347.partner_record_ids.filtered(
+            lambda r: r.partner_id == partner
+        )
+        self.assertFalse(records)
+        self.assertAlmostEqual(sum(records.mapped("cash_amount")), 0)
+        self.assertAlmostEqual(self.model347.total_cash_amount, 13200)
+
+    def test_cash_limit_applies_after_exclusion(self):
+        """The received-cash limit applies to the cash left after leaving out
+        the payments of invoices excluded from the declaration."""
+        partner = self.customer.copy({"name": "Test excluded cash limit"})
+        self.model347.received_cash_limit = 6000
+        with patch.object(type(self), "taxes_sale", {"S_IVA10S": (5000, 500)}):
+            excluded = self._invoice_sale_create(
+                "2019-07-01", {"partner_id": partner.id, "not_in_mod347": True}
+            )
+            included = self._invoice_sale_create(
+                "2019-07-01", {"partner_id": partner.id}
+            )
+        self.assertTrue(excluded.not_in_mod347)
+        payment_form = Form(
+            self.payment_model.with_context(
+                active_model="account.move", active_ids=(excluded | included).ids
+            )
+        )
+        payment_form.journal_id = self.journal_cash
+        payment_form.payment_date = "2019-07-01"
+        payment_form.save().action_create_payments()
+        self.model347.button_calculate()
+        records = self.model347.partner_record_ids.filtered(
+            lambda r: r.partner_id == partner
+        )
+        self.assertTrue(records, "the included invoice must still be declared")
+        self.assertAlmostEqual(sum(records.mapped("cash_amount")), 0)
