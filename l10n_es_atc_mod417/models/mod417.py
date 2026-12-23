@@ -4,7 +4,7 @@
 # Copyright 2026 Tecnativa - Carlos Dauden
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl
 
-from odoo import api, models
+from odoo import api, fields, models
 
 from odoo.addons.l10n_es_atc.models.l10n_es_atc_report import ATC_JAR_URL
 
@@ -25,6 +25,86 @@ class L10nEsAtcmod417Report(models.Model):
     _period_monthly = True
     _period_yearly = False
 
+    # Operaciones realizadas en el ejercicio (casillas 52-65), only in period 12.
+    casilla_52 = fields.Monetary(
+        string="[52] General regime operations",
+        compute="_compute_casilla_52",
+        store=True,
+        readonly=False,
+        help="Computed from the accrued bases of this period "
+        "(casillas 01, 04, 07, 10, 13 and 16). In period 12 it must "
+        "reflect the operations of the whole year, so adjust it if "
+        "the taxpayer had operations in earlier periods.",
+    )
+    casilla_53 = fields.Monetary(
+        string="[53] Cash-basis regime operations",
+        default=0,
+        help="Operations that, had the special cash-basis regime not "
+        "applied, would have accrued under the general rule",
+    )
+    casilla_54 = fields.Monetary(
+        string="[54] Exports and assimilated operations",
+        default=0,
+        help="Definitive exports and operations assimilated to exports",
+    )
+    casilla_55 = fields.Monetary(
+        string="[55] Exempt-area operations",
+        default=0,
+        help="Operations relating to exempt areas",
+    )
+    casilla_56 = fields.Monetary(
+        string="[56] Exempt operations art. 25 Ley 19/1994",
+        default=0,
+        help="Domestic deliveries of investment goods exempt under "
+        "article 25 of Ley 19/1994",
+    )
+    casilla_57 = fields.Monetary(
+        string="[57] Other exempt operations with deduction",
+        default=0,
+    )
+    casilla_58 = fields.Monetary(
+        string="[58] Exempt operations without deduction",
+        default=0,
+    )
+    casilla_59 = fields.Monetary(
+        string="[59] Non-subject / reverse-charge operations",
+        default=0,
+        help="Operations not subject due to place-of-supply rules "
+        "and reverse-charge deliveries made by the taxpayer",
+    )
+    casilla_60 = fields.Monetary(
+        string="[60] Agriculture and livestock regime operations",
+        default=0,
+        help="Operations under the special agriculture, livestock "
+        "and fishing regime, including compensations received",
+    )
+    casilla_61 = fields.Monetary(
+        string="[61] Used goods regime operations",
+        default=0,
+        help="Operations under the special used goods, art and antiques regime",
+    )
+    casilla_62 = fields.Monetary(
+        string="[62] Travel agencies regime operations",
+        default=0,
+    )
+    casilla_63 = fields.Monetary(
+        string="[63] Occasional real estate / financial operations",
+        default=0,
+        help="Occasional deliveries of real estate and non-habitual "
+        "financial operations",
+    )
+    casilla_64 = fields.Monetary(
+        string="[64] Investment goods deliveries",
+        default=0,
+        help="Deliveries of goods considered investment goods for the transferor",
+    )
+    casilla_65 = fields.Monetary(
+        string="[65] Total volume of operations",
+        compute="_compute_casilla_65",
+        store=True,
+        help="52+53+54+55+56+57+58+59+60+61+62-63-64",
+    )
+
     @api.depends("tax_line_ids", "tax_line_ids.amount")
     def _compute_total_devengado(self):
         """The boxes 23 and 24 (travelers) of the model 420 were removed from the
@@ -34,6 +114,48 @@ class L10nEsAtcmod417Report(models.Model):
             if not report.currency_id.is_zero(report.casilla_23):
                 report.total_devengado += report.casilla_24
         return res
+
+    @api.depends("tax_line_ids", "tax_line_ids.amount")
+    def _compute_casilla_52(self):
+        casillas_base = (1, 4, 7, 10, 13, 16)
+        for report in self:
+            tax_lines = report.tax_line_ids.filtered(
+                lambda x: x.field_number in casillas_base
+            )
+            report.casilla_52 = sum(tax_lines.mapped("amount"))
+
+    @api.depends(
+        "casilla_52",
+        "casilla_53",
+        "casilla_54",
+        "casilla_55",
+        "casilla_56",
+        "casilla_57",
+        "casilla_58",
+        "casilla_59",
+        "casilla_60",
+        "casilla_61",
+        "casilla_62",
+        "casilla_63",
+        "casilla_64",
+    )
+    def _compute_casilla_65(self):
+        for report in self:
+            report.casilla_65 = (
+                report.casilla_52
+                + report.casilla_53
+                + report.casilla_54
+                + report.casilla_55
+                + report.casilla_56
+                + report.casilla_57
+                + report.casilla_58
+                + report.casilla_59
+                + report.casilla_60
+                + report.casilla_61
+                + report.casilla_62
+                - report.casilla_63
+                - report.casilla_64
+            )
 
     def action_generar_mod417(self):
         self.ensure_one()

@@ -500,11 +500,12 @@ class TestL10nEsAtcmod417Base(TestL10nEsAeatModBase):
         ):
             yield runs
 
-    def _generated_files(self):
+    def _generated_files(self, report=None):
+        report = report or self.model417
         return self.env["ir.attachment"].search(
             [
-                ("res_model", "=", self.model417._name),
-                ("res_id", "=", self.model417.id),
+                ("res_model", "=", report._name),
+                ("res_id", "=", report.id),
             ]
         )
 
@@ -523,6 +524,8 @@ class TestL10nEsAeatmod417(TestL10nEsAtcmod417Base):
         cls._invoice_sale_create("2026-01-12")
         sale = cls._invoice_sale_create("2026-01-13")
         cls._invoice_refund(sale, "2026-01-14")
+        # Sale invoice for the yearly boxes of period 12
+        cls._invoice_sale_create("2026-12-11")
         cls.bank_account = cls.env["res.partner.bank"].create(
             {
                 "account_number": "ES9121000418450200051332",
@@ -725,6 +728,41 @@ class TestL10nEsAeatmod417(TestL10nEsAtcmod417Base):
         self.assertEqual(res_node[0].attrib["IMP"], "111540")
         self.assertEqual(res_node[0].attrib["FPA"], "5")
         self.assertFalse(res_node[0].attrib.get("IBAN"))
+        # Only the last period has the yearly operations
+        self.assertFalse(dec_node.xpath("//OPE"))
+        # One December sale invoice, no refund: box 52 sums the bases to 12300
+        model417_12 = self.model417.copy(
+            {
+                "name": "9990000000418",
+                "period_type": "12",
+                "date_start": "2026-12-01",
+                "date_end": "2026-12-31",
+            }
+        )
+        model417_12.button_calculate()
+        self.assertAlmostEqual(model417_12.casilla_52, 12300, 2)
+        with Form(model417_12) as report_form:
+            report_form.casilla_54 = 1000
+            report_form.casilla_58 = 2000
+            report_form.casilla_63 = 500
+        # 12300 + 1000 (54) + 2000 (58) - 500 (63)
+        self.assertAlmostEqual(model417_12.casilla_65, 14800, 2)
+        model417_12.button_confirm()
+        with self._atc_program():
+            model417_12.action_generar_mod417()
+        dec_node = etree.fromstring(self._generated_files(model417_12).raw.content)
+        self.assertEqual(
+            [dict(node.attrib) for node in dec_node.xpath("//OPE")],
+            [
+                {
+                    "REG": "1230000",
+                    "EXP": "100000",
+                    "ESD": "200000",
+                    "EBI": "50000",
+                    "TOT": "1480000",
+                }
+            ],
+        )
 
     @freeze_time("2026-02-01")
     def test_model_417_declaration_direct_debit(self):
