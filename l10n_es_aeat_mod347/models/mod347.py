@@ -344,7 +344,8 @@ class L10nEsAeatMod347Report(models.Model):
         for cash_group in cash_groups:
             partner = cash_group[0]
             partner_record_obj = self._get_partner_record_model()
-            amount = abs(cash_group[1])
+            # Received minus paid back: a net refund is not cash received
+            amount = -cash_group[1]
             if amount > self.received_cash_limit:
                 move_lines = move_line_obj.search(
                     domain & Domain("partner_id", "=", partner.id)

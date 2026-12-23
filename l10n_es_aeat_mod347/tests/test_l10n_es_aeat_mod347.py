@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from typing import ClassVar
+from unittest.mock import patch
 
 from odoo import exceptions
 from odoo.fields import Command
@@ -444,6 +445,27 @@ class TestL10nEsAeatMod347(TestL10nEsAeatModBase):
         self.assertAlmostEqual(partner_record.amount, 4400)
         self.assertAlmostEqual(partner_record.cash_amount, 0)
         self.assertAlmostEqual(self.model347.total_cash_amount, 13200)
+
+    def test_mod347_cash_net_refund(self):
+        """The cash paid back to a partner is not declared as received."""
+        partner = self.customer.copy({"name": "Test cash refund customer"})
+        self.model347.received_cash_limit = 6000
+        with patch.object(type(self), "taxes_sale", {"S_IVA10S": (7000, 700)}):
+            refund = self._invoice_sale_create(
+                "2019-07-01", {"partner_id": partner.id, "move_type": "out_refund"}
+            )
+        payment_form = Form(
+            self.payment_model.with_context(
+                active_model="account.move", active_ids=refund.ids
+            )
+        )
+        payment_form.journal_id = self.journal_cash
+        payment_form.payment_date = "2019-07-01"
+        payment_form.save().action_create_payments()
+        self.model347.button_calculate()
+        partner_record = self._partner_record(partner)
+        self.assertAlmostEqual(partner_record.amount, -7700)
+        self.assertAlmostEqual(partner_record.cash_amount, 0)
 
     def test_mod347_boe_export(self):
         self.model347.button_calculate()
