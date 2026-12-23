@@ -197,6 +197,37 @@ class TestSiiSendBatch(TestL10nEsAeatSiiBase):
         self.assertEqual(other_invoice.sii_csv, "CSV1")
         self.assertFalse(invoice.sii_csv)
 
+    def test_send_duplicated_of_other_document(self):
+        """A refund entered with the number and date of its original bill is not
+        registered in the AEAT, so it can be corrected and sent again."""
+        bill = self._create_posted_invoices("in_invoice", 1, ref="SUP-1")
+        self._send(bill, FakeSiiService())
+        refund = self._create_posted_invoices("in_refund", 1, ref="SUP-1")
+        supplier_nif = self.partner._parse_aeat_vat_info()[2]
+        service = FakeSiiService(
+            results={
+                (supplier_nif, "SUP-1"): {
+                    "EstadoRegistro": "Incorrecto",
+                    "CodigoErrorRegistro": 3000,
+                    "DescripcionErrorRegistro": "Factura duplicada",
+                    "RegistroDuplicado": {"EstadoRegistro": "Correcta"},
+                },
+            }
+        )
+        self._send(refund, service)
+        self.assertEqual(refund.aeat_state, "not_sent")
+        self.assertTrue(refund.aeat_send_failed)
+        self.assertIn(bill.name, refund.aeat_send_error)
+        self.assertEqual(bill.aeat_state, "sent")
+        refund.button_draft()
+        refund.ref = "SUP-1-R"
+        refund.action_post()
+        self._send(refund, service)
+        self.assertEqual(self._sent_numbers(service), [["SUP-1"], ["SUP-1-R"]])
+        self.assertEqual(refund.aeat_state, "sent")
+        self.assertFalse(refund.aeat_send_failed)
+        self.assertFalse(refund.aeat_send_error)
+
     def test_send_batch_isolates_rejected_document(self):
         invoices = self._create_posted_invoices("out_invoice", 5)
         service = FakeSiiService(faulty=[invoices[3].name])
