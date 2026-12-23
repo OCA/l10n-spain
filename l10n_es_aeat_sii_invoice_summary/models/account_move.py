@@ -38,12 +38,27 @@ class AccountMove(models.Model):
 
     def _get_aeat_invoice_dict_out(self, cancel=False):
         inv_dict = super()._get_aeat_invoice_dict_out(cancel=cancel)
-        if inv_dict.get("FacturaExpedida", {}).get("TipoFactura", "") == "F4":
+        # Not read from inv_dict: a cancellation has no FacturaExpedida, and it is
+        # identified by the first number too. The last one isn't part of the key and
+        # the cancellation schema doesn't have it
+        if self._get_sii_invoice_type() == "F4":
             inv_dict["IDFactura"]["NumSerieFacturaEmisor"] = (
                 self.sii_invoice_summary_start
             )
-            inv_dict["IDFactura"]["NumSerieFacturaEmisorResumenFin"] = (
-                self.sii_invoice_summary_end
+            if not cancel:
+                inv_dict["IDFactura"]["NumSerieFacturaEmisorResumenFin"] = (
+                    self.sii_invoice_summary_end
+                )
+        elif (
+            self.is_invoice_summary
+            and self.sii_invoice_summary_start
+            and self.sii_invoice_summary_start == self.sii_invoice_summary_end
+            and not self.reversed_entry_id
+        ):
+            # A single simplified invoice is sent with its ticket number. A credit
+            # note reversing the summary copies that number, but it has its own
+            inv_dict["IDFactura"]["NumSerieFacturaEmisor"] = (
+                self.sii_invoice_summary_start
             )
         return inv_dict
 

@@ -257,6 +257,43 @@ class TestL10nEsAeatSiiSummary(TestL10nEsAeatSiiBase):
             )
         return
 
+    def test_cancel_summary_same_key(self):
+        invoice = self._create_invoice("out_invoice")
+        invoice.write(
+            {
+                "is_invoice_summary": True,
+                "sii_invoice_summary_start": "T-0001",
+                "sii_invoice_summary_end": "T-0010",
+            }
+        )
+        sent = invoice._get_aeat_invoice_dict()["IDFactura"]
+        self.assertEqual(sent["NumSerieFacturaEmisor"], "T-0001")
+        self.assertEqual(sent.pop("NumSerieFacturaEmisorResumenFin"), "T-0010")
+        cancel = invoice._get_cancel_sii_invoice_dict()["IDFactura"]
+        self.assertEqual(cancel, sent)
+
+    def test_single_ticket_summary_key(self):
+        invoice = self._create_invoice("out_invoice")
+        invoice.write(
+            {
+                "is_invoice_summary": True,
+                "sii_invoice_summary_start": "T-0007",
+                "sii_invoice_summary_end": "T-0007",
+            }
+        )
+        sent = invoice._get_aeat_invoice_dict()["IDFactura"]
+        self.assertEqual(sent["NumSerieFacturaEmisor"], "T-0007")
+        self.assertNotIn("NumSerieFacturaEmisorResumenFin", sent)
+        cancel = invoice._get_cancel_sii_invoice_dict()["IDFactura"]
+        self.assertEqual(cancel, sent)
+        # A credit note reversing the summary keeps its own number
+        invoice.action_post()
+        refund = invoice._reverse_moves([{"invoice_date": invoice.invoice_date}])
+        refund.action_post()
+        self.assertEqual(refund.sii_invoice_summary_start, "T-0007")
+        refund_sent = refund._get_aeat_invoice_dict()["IDFactura"]
+        self.assertEqual(refund_sent["NumSerieFacturaEmisor"], refund.name)
+
     def _compare_sii_dict(
         self, json_file, inv_type, lines, extra_vals=None, module=None
     ):
