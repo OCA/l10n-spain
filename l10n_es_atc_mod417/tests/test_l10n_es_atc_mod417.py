@@ -589,6 +589,8 @@ class TestL10nEsAeatmod417(TestL10nEsAtcmod417Base):
         )[0]
         # Parse the XML data and check the values
         doc = etree.XML(xml_data)
+        # Period 01 has no OPE block; the period-12 report below must have one.
+        self.assertEqual(doc.xpath("//OPE"), [])
         dec_node = doc.xpath("//DEC")
         self.assertEqual(len(dec_node), 1)
         dec_node = dec_node[0]
@@ -615,6 +617,51 @@ class TestL10nEsAeatmod417(TestL10nEsAtcmod417Base):
         self.assertEqual(res_node[0].attrib["TIP"], "I")
         self.assertEqual(res_node[0].attrib["IMP"], "78385")
         self.assertEqual(res_node[0].attrib["FPA"], "5")
+        # Casilla 52 sums the bases (12300 per sale invoice) of the whole year: three
+        # invoices of January, one of them refunded, and the December one.
+        self._invoice_sale_create("2016-12-31")
+        self._invoice_sale_create("2017-12-11")
+        self._invoice_sale_create("2018-01-01")
+        model417_12 = self.env["l10n.es.atc.mod417.report"].create(
+            {
+                "name": "9990000000418",
+                "company_id": self.company.id,
+                "company_vat": "1234567890",
+                "contact_name": "Test owner",
+                "statement_type": "N",
+                "support_type": "T",
+                "contact_phone": "911234455",
+                "year": 2017,
+                "period_type": "12",
+                "date_start": "2017-12-01",
+                "date_end": "2017-12-31",
+                "journal_id": self.journal_misc.id,
+            }
+        )
+        model417_12.button_calculate()
+        self.assertAlmostEqual(model417_12.casilla_52, 36900, 2)
+        model417_12.write(
+            {
+                "casilla_54": 1000,
+                "casilla_58": 2000,
+                "casilla_63": 500,
+            }
+        )
+        # 36900 + 1000 (54) + 2000 (58) - 500 (63)
+        self.assertAlmostEqual(model417_12.casilla_65, 39400, 2)
+        xml_data = self.env["ir.actions.report"]._render_qweb_xml(
+            report_name, model417_12.ids
+        )[0]
+        doc = etree.XML(xml_data)
+        ope_nodes = doc.xpath("//OPE")
+        self.assertEqual(len(ope_nodes), 1)
+        ope_node = ope_nodes[0]
+        self.assertEqual(ope_node.attrib["REG"], "3690000")
+        self.assertEqual(ope_node.attrib["EXP"], "100000")
+        self.assertEqual(ope_node.attrib["ESD"], "200000")
+        self.assertEqual(ope_node.attrib["EBI"], "50000")
+        self.assertEqual(ope_node.attrib["TOT"], "3940000")
+        self.assertNotIn("REC", ope_node.attrib)
 
     @freeze_time("2026-01-01")
     def test_model_417_declaration_pdf(self):
