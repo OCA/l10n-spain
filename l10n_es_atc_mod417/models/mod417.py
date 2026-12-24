@@ -9,7 +9,7 @@ from odoo.addons.l10n_es_atc.models.l10n_es_atc_report import ATC_JAR_URL
 
 ATC_JAR_URL[
     "417"
-] = "https://www3.gobiernodecanarias.org/tributos/atc/documents/d/agencia-tributaria-canaria/m417v231e26-zip-1"
+] = "https://www3.gobiernodecanarias.org/tributos/atc/documents/d/agencia-tributaria-canaria/m417v232e26-zip"
 
 
 class L10nEsAtcmod417Report(models.Model):
@@ -43,7 +43,9 @@ class L10nEsAtcmod417Report(models.Model):
         store=True,
     )
 
-    # Cuotas devueltas en regimen de viajeros
+    # Cuotas devueltas en regimen de viajeros.
+    # Removed from the official model (ATC 417 v2.3.2): no longer used in the
+    # calculations nor exported. Kept only for backward compatibility.
     casilla_23 = fields.Monetary(
         string="[23] Traveler Base",
         default=0,
@@ -137,7 +139,7 @@ class L10nEsAtcmod417Report(models.Model):
     )
     allow_posting = fields.Boolean(string="Allow posting", default=True)
 
-    @api.depends("tax_line_ids", "tax_line_ids.amount", "casilla_23", "casilla_24")
+    @api.depends("tax_line_ids", "tax_line_ids.amount")
     def _compute_total_devengado(self):
         casillas_devengado = (3, 6, 9, 12, 15, 18, 20, 22)
         for report in self:
@@ -145,8 +147,6 @@ class L10nEsAtcmod417Report(models.Model):
                 lambda x: x.field_number in casillas_devengado
             )
             report.total_devengado = sum(tax_lines.mapped("amount"))
-            if not report.currency_id.is_zero(report.casilla_23):
-                report.total_devengado -= report.casilla_24
 
     @api.depends("tax_line_ids", "tax_line_ids.amount")
     def _compute_total_deducir(self):
