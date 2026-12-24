@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="mod417_report_xml">
+        <t t-foreach="docs" t-as="doc">
+            <!-- The file has the elements of the one of the 420. TODO: support
+            for ACT_EST, OPE, ACT_PRO, ACT_DED of the 417 -->
+            <t t-call="l10n_es_atc_mod420.mod420_report_xml_doc" />
+        </t>
+    </template>
+    <template
+        id="mod420_report_xml_doc"
+        inherit_id="l10n_es_atc_mod420.mod420_report_xml_doc"
+    >
+        <!-- The ATC program of the 417 (v2.3.2) rejects the travelers element -->
+        <xpath expr="//CRV" position="attributes">
+            <attribute
+                name="t-if"
+            >doc._aeat_number != '417' and doc.casilla_23</attribute>
+        </xpath>
+    </template>
+    <record id="mod417_xml_report" model="ir.actions.report">
+        <field name="name">Mod 417 xml report</field>
+        <field name="model">l10n.es.atc.mod417.report</field>
+        <field name="report_type">qweb-xml</field>
+        <field name="report_name">l10n_es_atc_mod417.mod417_report_xml</field>
+        <field name="binding_model_id" eval="False" />
+        <field
+            name="xsd_schema"
+            type="bytes"
+            file="l10n_es_atc_mod417/reports/Presentacion-417-XMLSchema.xsd"
+        />
+    </record>
+</odoo>
