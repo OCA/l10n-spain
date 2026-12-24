@@ -800,6 +800,22 @@ class TestL10nEsAeatmod417(TestL10nEsAtcmod417Base):
         self.assertEqual(res_node.attrib["IMP"], "5460")
 
     @freeze_time("2026-02-01")
+    def test_model_417_declaration_old_traveler_boxes(self):
+        """The travelers boxes entered in a report before the ATC removed them
+        do not change the total nor reach the file."""
+        self.model417.write({"casilla_23": 100, "casilla_24": 7})
+        self.model417.button_calculate()
+        self.assertAlmostEqual(self.model417.total_devengado, 2917.3, 2)
+        self._set_f417_fields()
+        self.model417.button_confirm()
+        with self._atc_program():
+            self.model417.action_generar_mod417()
+        dec_node = etree.fromstring(self._generated_files().raw.content)
+        igi_dev_node = dec_node.xpath("//IGI_DEV")[0]
+        self.assertEqual(igi_dev_node.attrib["TOT"], "291730")
+        self.assertFalse(igi_dev_node.xpath("CRV"))
+
+    @freeze_time("2026-02-01")
     def test_model_417_declaration_pdf(self):
         """A draft is a PDF made by the same program with output type B."""
         self.model417.button_calculate()

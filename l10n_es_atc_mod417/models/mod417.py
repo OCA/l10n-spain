@@ -4,12 +4,12 @@
 # Copyright 2026 Tecnativa - Carlos Dauden
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl
 
-from odoo import models
+from odoo import api, models
 
 from odoo.addons.l10n_es_atc.models.l10n_es_atc_report import ATC_JAR_URL
 
 ATC_JAR_URL["417"] = (
-    "https://www3.gobiernodecanarias.org/tributos/atc/documents/d/agencia-tributaria-canaria/m417v231e26-zip-1"
+    "https://www3.gobiernodecanarias.org/tributos/atc/documents/d/agencia-tributaria-canaria/m417v232e26-zip"
 )
 
 
@@ -24,6 +24,16 @@ class L10nEsAtcmod417Report(models.Model):
     _period_quarterly = False
     _period_monthly = True
     _period_yearly = False
+
+    @api.depends("tax_line_ids", "tax_line_ids.amount")
+    def _compute_total_devengado(self):
+        """The boxes 23 and 24 (travelers) of the model 420 were removed from the
+        417 (ATC 417 v2.3.2): they are hidden and kept only for old reports."""
+        res = super()._compute_total_devengado()
+        for report in self:
+            if not report.currency_id.is_zero(report.casilla_23):
+                report.total_devengado += report.casilla_24
+        return res
 
     def action_generar_mod417(self):
         self.ensure_one()

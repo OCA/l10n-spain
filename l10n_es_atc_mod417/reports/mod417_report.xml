@@ -7,6 +7,17 @@
             <t t-call="l10n_es_atc_mod420.mod420_report_xml_doc" />
         </t>
     </template>
+    <template
+        id="mod420_report_xml_doc"
+        inherit_id="l10n_es_atc_mod420.mod420_report_xml_doc"
+    >
+        <!-- The ATC program of the 417 (v2.3.2) rejects the travelers element -->
+        <xpath expr="//CRV" position="attributes">
+            <attribute
+                name="t-if"
+            >doc._aeat_number != '417' and doc.casilla_23</attribute>
+        </xpath>
+    </template>
     <record id="mod417_xml_report" model="ir.actions.report">
         <field name="name">Mod 417 xml report</field>
         <field name="model">l10n.es.atc.mod417.report</field>

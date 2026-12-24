@@ -23,6 +23,13 @@
         />
         <field name="mode">primary</field>
         <field name="arch" type="xml">
+            <!-- Removed from the model by the ATC, kept only for old reports -->
+            <field name="casilla_23" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="casilla_24" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
             <button name="action_generar_mod420" position="attributes">
                 <attribute name="name">action_generar_mod417</attribute>
             </button>
