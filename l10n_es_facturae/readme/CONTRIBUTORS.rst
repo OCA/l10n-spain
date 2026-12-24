@@ -12,3 +12,4 @@
 * Eric Antones (eantones@nuobit.com>
 * Alberto Martínez (alberto.martinez@sygel.es)
 * Carolina Fernandez (http://www.tecnativa.com)
+* Juan Carlos Oñate (https://www.tecnativa.com)

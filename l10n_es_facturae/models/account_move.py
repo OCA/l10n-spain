@@ -25,7 +25,10 @@ class AccountMove(models.Model):
                 "durante un periodo",
             ),
             ("04", "Autorizadas por la Agencia Tributaria"),
-        ]
+        ],
+        compute="_compute_correction_method",
+        store=True,
+        readonly=False,
     )
 
     facturae_refund_reason = fields.Selection(
@@ -60,7 +63,10 @@ class AccountMove(models.Model):
                 "Base imponible modificada cuotas repercutidas no "
                 "satisfechas. Auto de declaración de concurso",
             ),
-        ]
+        ],
+        compute="_compute_facturae_refund_reason",
+        store=True,
+        readonly=False,
     )
     facturae_start_date = fields.Date(
         readonly=True,
@@ -113,6 +119,18 @@ class AccountMove(models.Model):
                     "out_invoice",
                     "out_refund",
                 ]
+            )
+
+    @api.depends("move_type")
+    def _compute_correction_method(self):
+        for move in self:
+            move.correction_method = "02" if move.move_type == "out_refund" else False
+
+    @api.depends("move_type")
+    def _compute_facturae_refund_reason(self):
+        for move in self:
+            move.facturae_refund_reason = (
+                "10" if move.move_type == "out_refund" else False
             )
 
     @api.depends("amount_untaxed", "facturae_withheld_percent")
