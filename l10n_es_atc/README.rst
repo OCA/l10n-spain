@@ -53,16 +53,29 @@ Verificación del fichero JAR
 ----------------------------
 
 El fichero ``.jar`` que genera cada modelo se descarga de la web oficial
-de la ATC y se ejecuta en el servidor. Por seguridad, el módulo guarda
-el hash SHA-256 de lo descargado en el parámetro del sistema
-``l10n_es_atc.jar_sha256.<nombre_del_jar>`` (por ejemplo
-``l10n_es_atc.jar_sha256.pa-mod420.jar``) y solo ejecuta un JAR cacheado
-si su contenido coincide con ese hash.
+de la ATC y se ejecuta en el servidor. Por seguridad, cada módulo de
+modelo fija junto a la URL de descarga el hash SHA-256 del JAR, y solo
+se ejecuta un JAR cuyo contenido coincida con ese hash.
 
-Este parámetro se gestiona de forma automática: se escribe tras cada
-descarga oficial correcta. No es necesario configurarlo a mano. Si se
-elimina, el módulo volverá a descargar el JAR de la web de la ATC y
-recalculará el hash en el siguiente uso.
+Si la ATC publica un fichero nuevo antes de que se actualice el módulo,
+la generación del modelo da un error que muestra el hash del fichero
+descargado. Tras comprobar que el fichero es el publicado por la ATC, un
+administrador puede aceptarlo creando el parámetro del sistema
+``l10n_es_atc.jar_sha256.<nombre_del_jar>`` (por ejemplo
+``l10n_es_atc.jar_sha256.pa-mod420.jar``) con ese hash.
+
+Actualizar el programa de la ATC
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Cuando la ATC publica una versión nueva hay que cambiar en el módulo del
+modelo la URL de descarga (``ATC_JAR_URL``) y, justo debajo, el hash
+(``ATC_JAR_SHA256``). Para obtener el hash, por ejemplo del modelo 417,
+se descarga el zip de la URL nueva y se calcula el del JAR que contiene:
+
+::
+
+   curl -Lo /tmp/atc.zip <URL nueva>
+   unzip -p /tmp/atc.zip '*pa-mod417.jar' | sha256sum
 
 Bug Tracker
 ===========
