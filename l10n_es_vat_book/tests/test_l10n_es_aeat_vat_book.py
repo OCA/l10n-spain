@@ -38,8 +38,7 @@ class TestL10nEsAeatVatBook(TestL10nEsAeatVatBookBase):
         self.customer.write(
             {
                 "vat": False,
-                "aeat_identification_type": "06",
-                "aeat_identification": "ABC123456",
+                "l10n_es_other_id": "ABC123456",
             }
         )
         # Purchase invoices
@@ -51,7 +50,7 @@ class TestL10nEsAeatVatBook(TestL10nEsAeatVatBookBase):
         tax = self.company._get_taxes_from_xmlids(["account_tax_template_p_iva21_sc"])
         tax.active = False
         # Create model
-        self.company.vat = "ES12345678Z"
+        self.company.sudo().vat = "ES12345678Z"
         vat_book = self.env["l10n.es.vat.book"].create(
             {
                 "name": "Test VAT Book",

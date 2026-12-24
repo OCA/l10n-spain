@@ -21,7 +21,7 @@ class L10nEsVatBook(models.Model):
     _aeat_number = "LIVA"
     _period_yearly = True
 
-    number = fields.Char(default="vat_book", readonly=True)
+    number = fields.Char(default="vat_book", readonly=True, size=10)
 
     line_ids = fields.One2many(
         comodel_name="l10n.es.vat.book.line",
