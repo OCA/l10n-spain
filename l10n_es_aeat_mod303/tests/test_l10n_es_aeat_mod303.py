@@ -432,6 +432,12 @@ class TestL10nEsAeatMod303(TestL10nEsAeatMod303Base):
         cls._invoice_purchase_create("2024-01-02")
         purchase = cls._invoice_purchase_create("2024-01-03")
         cls._invoice_refund(purchase, "2024-01-18")
+        # Exempt sales art. 22 LIVA: boxes 60 and 94 (not 83)
+        cls.taxes_sale = {**cls.taxes_sale, "S_IVA0_ART22": (2600, 0)}
+        cls.taxes_result = {
+            **cls.taxes_result,
+            "60": (2 * 4600) + (2 * 2600),  # S_IVA0_G_E, S_IVA0_ART22
+        }
         # Sale invoices
         cls._invoice_sale_create("2024-01-11")
         cls._invoice_sale_create("2024-01-12")
@@ -569,7 +575,22 @@ class TestL10nEsAeatMod303(TestL10nEsAeatMod303Base):
             ).amount,
             14280.0,
         )
-        self.assertAlmostEqual(self.model303_4t.casilla_88, 46480.0)
+        self.assertAlmostEqual(
+            self.model303_4t.tax_line_ids.filtered(
+                lambda x: x.field_number == 83
+            ).amount,
+            0,
+        )
+        self.assertAlmostEqual(
+            self.model303_4t.tax_line_ids.filtered(
+                lambda x: x.field_number == 94
+            ).amount,
+            (2 * 4600) + (2 * 2600),  # S_IVA0_G_E, S_IVA0_ART22
+        )
+        self.assertAlmostEqual(
+            self.model303_4t.casilla_88,
+            46480.0 + (2 * 2600),  # S_IVA0_ART22
+        )
         # Check change of period type
         self.model303_4t.period_type = "1T"
         self.assertEqual(self.model303_4t.exonerated_390, "2")
