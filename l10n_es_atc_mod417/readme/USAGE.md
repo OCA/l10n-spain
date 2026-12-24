@@ -18,6 +18,27 @@ Para crear un modelo, por ejemplo de un trimestre del año:
     - Regularización de cuotas: Casilla \[42\]
     - Cuotas a compensar: Casilla \[43\]
     - A deducir: Casilla \[44\]
+    - Operaciones realizadas en el ejercicio (solo en el período 12,
+      casillas \[52\] a \[65\]; la \[52\] se calcula desde las bases
+      devengadas del período y puede ajustarse al total anual, y la
+      \[65\] es la suma 52+53+54+55+56+57+58+59+60+61+62-63-64):
+      - Operaciones en régimen general: Casilla \[52\] (calculada)
+      - Operaciones en régimen especial del criterio de caja: Casilla \[53\]
+      - Exportaciones definitivas y asimiladas: Casilla \[54\]
+      - Operaciones relativas a áreas exentas: Casilla \[55\]
+      - Operaciones interiores exentas art. 25 Ley 19/1994: Casilla \[56\]
+      - Otras operaciones exentas con derecho a deducción: Casilla \[57\]
+      - Operaciones exentas sin derecho a deducción: Casilla \[58\]
+      - Operaciones no sujetas o con inversión del sujeto pasivo: Casilla \[59\]
+      - Régimen especial de agricultura, ganadería y pesca: Casilla \[60\]
+      - Régimen especial de bienes usados: Casilla \[61\]
+      - Régimen especial de agencias de viajes: Casilla \[62\]
+      - Entregas de inmuebles y operaciones financieras no habituales: Casilla \[63\]
+      - Entregas de bienes de inversión para el transmitente: Casilla \[64\]
+      - Total volumen de operaciones: Casilla \[65\] (calculada)
+
+      La casilla \[52\] debe ajustarse después de pulsar «Calcular»,
+      porque volver a calcular sobrescribe el ajuste manual.
 
 6.  Cuando los valores sean los correctos, pulsar en el botón
     "Confirmar"

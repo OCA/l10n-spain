@@ -617,6 +617,71 @@ class TestL10nEsAeatmod417(TestL10nEsAtcmod417Base):
         self.assertEqual(res_node[0].attrib["FPA"], "5")
 
     @freeze_time("2026-01-01")
+    def test_model_417_declaration_xml_ope_period12(self):
+        """
+        Period 12 must emit <OPE> (the ATC 417 JAR requires the
+        operaciones del ejercicio block in the last period and rejects
+        it in the others).
+
+        Casilla 52 is computed from the devengado bases (casillas 01,
+        04, 07, 10, 13 and 16); casillas 53-64 are entered by the user
+        and casilla 65 is 52+53+...+62-63-64 (BOC order approving
+        modelo 417).
+        """
+        self.model417.button_calculate()
+        self._set_f417_fields()
+        report_name = "l10n_es_atc_mod417.mod417_report_xml"
+        xml_data = self.env["ir.actions.report"]._render_qweb_xml(
+            report_name, self.model417.ids
+        )[0]
+        doc = etree.XML(xml_data)
+        self.assertEqual(doc.xpath("//OPE"), [])
+        # One December sale invoice, no refund: casilla 52 is the sum of
+        # the taxed bases 1500 + (2000-200) + (2200-220) + (2400-240)
+        # + (2600-260) + (2800-280) = 12300.
+        self._invoice_sale_create("2017-12-11")
+        model417_12 = self.env["l10n.es.atc.mod417.report"].create(
+            {
+                "name": "9990000000418",
+                "company_id": self.company.id,
+                "company_vat": "1234567890",
+                "contact_name": "Test owner",
+                "statement_type": "N",
+                "support_type": "T",
+                "contact_phone": "911234455",
+                "year": 2017,
+                "period_type": "12",
+                "date_start": "2017-12-01",
+                "date_end": "2017-12-31",
+                "journal_id": self.journal_misc.id,
+            }
+        )
+        model417_12.button_calculate()
+        self.assertAlmostEqual(model417_12.casilla_52, 12300, 2)
+        model417_12.write(
+            {
+                "casilla_54": 1000,
+                "casilla_58": 2000,
+                "casilla_63": 500,
+            }
+        )
+        # 12300 + 1000 (54) + 2000 (58) - 500 (63)
+        self.assertAlmostEqual(model417_12.casilla_65, 14800, 2)
+        xml_data = self.env["ir.actions.report"]._render_qweb_xml(
+            report_name, model417_12.ids
+        )[0]
+        doc = etree.XML(xml_data)
+        ope_nodes = doc.xpath("//OPE")
+        self.assertEqual(len(ope_nodes), 1)
+        ope_node = ope_nodes[0]
+        self.assertEqual(ope_node.attrib["REG"], "1230000")
+        self.assertEqual(ope_node.attrib["EXP"], "100000")
+        self.assertEqual(ope_node.attrib["ESD"], "200000")
+        self.assertEqual(ope_node.attrib["EBI"], "50000")
+        self.assertEqual(ope_node.attrib["TOT"], "1480000")
+        self.assertNotIn("REC", ope_node.attrib)
+
+    @freeze_time("2026-01-01")
     def test_model_417_declaration_pdf(self):
         """
         Test the generation of the .pdf file

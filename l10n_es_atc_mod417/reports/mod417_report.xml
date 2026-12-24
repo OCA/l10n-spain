@@ -125,7 +125,25 @@
                 t-att-IMP="doc._format_amount(abs(doc.resultado_autoliquidacion))"
                 t-att-FPA="doc.payment_type"
             />
-            <!-- TODO: support for SAF, ACT_EST, OPE, ACT_PRO, ACT_DED? -->
+            <t t-if="doc.period_type == '12'">
+                <OPE
+                    t-att-REG="doc._format_amount(doc.casilla_52) or '00'"
+                    t-att-REC="doc.casilla_53 and doc._format_amount(doc.casilla_53) or None"
+                    t-att-EXP="doc.casilla_54 and doc._format_amount(doc.casilla_54) or None"
+                    t-att-EXE="doc.casilla_55 and doc._format_amount(doc.casilla_55) or None"
+                    t-att-OIE="doc.casilla_56 and doc._format_amount(doc.casilla_56) or None"
+                    t-att-ECD="doc.casilla_57 and doc._format_amount(doc.casilla_57) or None"
+                    t-att-ESD="doc.casilla_58 and doc._format_amount(doc.casilla_58) or None"
+                    t-att-NSJ="doc.casilla_59 and doc._format_amount(doc.casilla_59) or None"
+                    t-att-REAG="doc.casilla_60 and doc._format_amount(doc.casilla_60) or None"
+                    t-att-REBU="doc.casilla_61 and doc._format_amount(doc.casilla_61) or None"
+                    t-att-REAV="doc.casilla_62 and doc._format_amount(doc.casilla_62) or None"
+                    t-att-EBI="doc.casilla_63 and doc._format_amount(doc.casilla_63) or None"
+                    t-att-EBT="doc.casilla_64 and doc._format_amount(doc.casilla_64) or None"
+                    t-att-TOT="doc._format_amount(doc.casilla_65) or '00'"
+                />
+            </t>
+            <!-- TODO: support for SAF, ACT_EST, ACT_PRO, ACT_DED? -->
         </DEC>
     </template>
     <template id="mod417_report_xml">
