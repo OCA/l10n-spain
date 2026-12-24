@@ -467,7 +467,7 @@ class L10nEsAtcReport(models.AbstractModel):
                 base = map_line._get_amount_from_moves(base_aml)
                 data_total["base"] += base
                 data_total["amount_by_tax"].setdefault(tax, dict(default_tax_data))
-                data_total["amount_by_tax"][tax]["base"] += self._format_amount(base)
+                data_total["amount_by_tax"][tax]["base"] += self._amount_to_cents(base)
         for tax_line in tax_lines:
             map_line = tax_line.map_line_id
             taxes = tax_line.move_line_ids.tax_line_id
@@ -478,24 +478,35 @@ class L10nEsAtcReport(models.AbstractModel):
                 amount = map_line._get_amount_from_moves(tax_aml)
                 data_total["amount"] += amount
                 data_total["amount_by_tax"].setdefault(tax, dict(default_tax_data))
-                data_total["amount_by_tax"][tax]["amount"] += self._format_amount(
+                data_total["amount_by_tax"][tax]["amount"] += self._amount_to_cents(
                     amount
                 )
-                data_total["amount_by_tax"][tax]["percentage"] = self._format_amount(
+                data_total["amount_by_tax"][tax]["percentage"] = self._amount_to_cents(
                     tax.amount
                 )
         # format amount
         data_total.update(
             {
-                "base": self._format_amount(data_total["base"]),
-                "amount": self._format_amount(data_total["amount"]),
+                "base": self._amount_to_cents(data_total["base"]),
+                "amount": self._amount_to_cents(data_total["amount"]),
             }
         )
         return data_total
 
-    def _format_amount(self, amount):
-        """
-        Format amount to 2 decimal places and convert to int
-        Example: 1234.56 -> 123456
-        """
+    def _amount_to_cents(self, amount):
+        """Return the amount in cents (int) with 2-decimal rounding."""
         return int(float_round(amount * 100, 2))
+
+    def _format_amount(self, amount):
+        """Format a non-zero amount as an ATC XML cents string (>= 2 digits).
+
+        The ATC JARs read amount attributes as cents with 2 implied decimals
+        and require at least 2 characters (IMPA15Type: -?\\d{2,15}), but Odoo
+        renders an int as "5" for 0.05. A zero amount returns False so QWeb
+        omits the attribute, which the JAR accepts.
+        """
+        value = self._amount_to_cents(amount)
+        if not value:
+            return False
+        sign = "-" if value < 0 else ""
+        return f"{sign}{abs(value):02d}"
