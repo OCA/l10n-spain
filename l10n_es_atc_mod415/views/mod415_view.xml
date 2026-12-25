@@ -24,7 +24,9 @@
         />
         <field name="mode">primary</field>
         <field name="arch" type="xml">
-            <xpath expr="." position="inside" />
+            <xpath expr="//field[@name='tax_person_operation']" position="after">
+                <field name="exempt_operation" />
+            </xpath>
         </field>
     </record>
     <!-- Search view -->
@@ -83,6 +85,52 @@
             <field name="export_config_id" position="attributes">
                 <attribute name="invisible">True</attribute>
             </field>
+            <header position="inside">
+                <button
+                    name="action_generar_mod415"
+                    string="Generar declaración"
+                    invisible="state in ['draft', 'cancelled']"
+                    type="object"
+                    icon="fa-share"
+                />
+            </header>
+            <xpath expr="//field[@name='statement_type']" position="after">
+                <field name="output_type" readonly="state == 'done'" required="1" />
+            </xpath>
+            <xpath
+                expr="//group[@name='group_declaration']/following-sibling::notebook/page[2]"
+                position="before"
+            >
+                <page string="ATC declaration">
+                    <group>
+                        <group string="Representative">
+                            <field name="representative_vat" />
+                            <field name="representative_name" />
+                            <field name="representative_position" />
+                        </group>
+                        <group string="ATC administration">
+                            <field name="atc_administration_code" />
+                        </group>
+                    </group>
+                    <group string="Company address for ATC">
+                        <group>
+                            <field name="address_number_type" />
+                            <field name="address_number" />
+                            <field name="address_number_qualifier" />
+                            <field name="address_block" />
+                            <field name="address_portal" />
+                        </group>
+                        <group>
+                            <field name="address_stairway" />
+                            <field name="address_floor" />
+                            <field name="address_door" />
+                            <field name="address_complement" />
+                            <field name="address_mobile" />
+                            <field name="address_fax" />
+                        </group>
+                    </group>
+                </page>
+            </xpath>
         </field>
     </record>
     <!-- Window action -->
