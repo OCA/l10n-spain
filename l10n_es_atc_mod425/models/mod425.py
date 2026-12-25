@@ -5,7 +5,7 @@ from odoo.addons.l10n_es_atc.models.l10n_es_atc_report import ATC_JAR_URL
 
 ATC_JAR_URL[
     "425"
-] = "https://www3.gobiernodecanarias.org/tributos/atc/documents/d/agencia-tributaria-canaria/m425v631e25-zip-1"
+] = "https://www3.gobiernodecanarias.org/tributos/atc/documents/d/agencia-tributaria-canaria/m425v640e26-zip"
 
 ACTIVITY_CODE_SELECTION = [
     (
@@ -268,6 +268,8 @@ class L10nEsAtcMod425Report(models.Model):
     casilla_76 = fields.Monetary(
         string="[76] Operaciones con inversión del sujeto pasivo Cuotas"
     )
+    # Removed from the official model (ATC 425 v6.4.0): no longer used in the
+    # calculations nor exported. Kept only for backward compatibility.
     casilla_77 = fields.Monetary(string="[77] Régimen de viajeros Bases")
     casilla_78 = fields.Monetary(string="[78] Régimen de viajeros Cuotas")
     casilla_79 = fields.Monetary(
@@ -384,9 +386,7 @@ class L10nEsAtcMod425Report(models.Model):
                 - report.casilla_72
             )
 
-    @api.depends(
-        "tax_line_ids", "tax_line_ids.amount", "casilla_73", "casilla_76", "casilla_78"
-    )
+    @api.depends("tax_line_ids", "tax_line_ids.amount", "casilla_73", "casilla_76")
     def _compute_casilla_79(self):
         for report in self:
             report.casilla_79 = (
@@ -424,7 +424,6 @@ class L10nEsAtcMod425Report(models.Model):
                 )
                 - report.casilla_73
                 + report.casilla_76
-                - report.casilla_78
             )
 
     @api.depends(
