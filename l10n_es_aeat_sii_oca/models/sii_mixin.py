@@ -890,6 +890,12 @@ class SiiMixin(models.AbstractModel):
             id_factura["FechaExpedicionFacturaEmisor"],
         )
 
+    def _get_sii_registered_duplicate(self, id_factura):
+        """Return the other document already registered in the AEAT with the same
+        issuer, number and date, if any. To be extended by each model."""
+        self.ensure_one()
+        return self.browse()
+
     @api.model
     def _get_sii_fault_vals(self, fault):
         return {
@@ -1106,6 +1112,24 @@ class SiiMixin(models.AbstractModel):
         self.ensure_one()
         duplicated_state = (line.get("RegistroDuplicado") or {}).get("EstadoRegistro")
         doc_vals = {"sii_send_date": False, "aeat_send_error": False}
+        if duplicated_state:
+            duplicate = self._get_sii_registered_duplicate(line["IDFactura"])
+            if duplicate:
+                # The registered record is not this document, which remains
+                # pending: as sent, a later modification or cancellation would
+                # alter the record of the other one
+                doc_vals.update(
+                    {
+                        "aeat_send_failed": True,
+                        "aeat_send_error": _(
+                            "%(code)s | Same issuer, number and date as %(document)s, "
+                            "already registered in the SII",
+                            code=line.get("CodigoErrorRegistro"),
+                            document=duplicate.display_name,
+                        ),
+                    }
+                )
+                return doc_vals
         if line["EstadoRegistro"] == "Correcto" or duplicated_state == "Correcta":
             doc_vals.update({"aeat_state": "sent", "aeat_send_failed": False})
         elif (
