@@ -1,4 +1,5 @@
 # Copyright 2019 Tecnativa - Pedro M. Baeza
+# Copyright 2026 Tecnativa - Carlos Dauden
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo.tests import Form
@@ -206,3 +207,344 @@ class TestL10nEsAeatMod347(TestL10nEsAeatModBase):
         first_partner.email = "test1@email.com"
         self.model347.button_send_mails()
         self.assertTrue(first_partner_mod347_record.state, "sent")
+
+    def _create_real_estates(self):
+        self.env.user.groups_id |= self.env.ref(
+            "l10n_es_aeat.group_use_aeat_real_estates"
+        )
+        estate_vals = {
+            "partner_id": self.company.partner_id.id,
+            "address_type": "CALLE",
+            "address": "Mayor",
+            "number_type": "NUM",
+            "number": 5,
+        }
+        self.premises, self.shop = self.env["l10n.es.aeat.real_estate"].create(
+            [
+                {
+                    **estate_vals,
+                    "name": "Premises",
+                    "reference": "8374992BV4192Q4560EG",
+                    "city": "Aravaca",
+                    "municipality": "Madrid",
+                    "municipality_code": "28079",
+                    "zip": "28023",
+                    "state_id": self.env.ref("base.state_es_m").id,
+                    "floor": "2",
+                },
+                {
+                    **estate_vals,
+                    "name": "Shop",
+                    "reference": "201001000123400001",
+                    "city": "Pamplona",
+                    "municipality_code": "31201",
+                    "zip": "31001",
+                    "state_id": self.env.ref("base.state_es_na").id,
+                },
+            ]
+        )
+        self.tenant, self.tenant_2, self.tenant_3 = (
+            self.customer.copy({"name": name, "vat": "ES12345678Z"})
+            for name in ("Tenant", "Tenant 2", "Tenant 3")
+        )
+
+    def _invoice_form(self, partner, date, lines, move_type="out_invoice"):
+        invoice_form = Form(
+            self.env["account.move"].with_context(default_move_type=move_type)
+        )
+        invoice_form.partner_id = partner
+        invoice_form.invoice_date = date
+        for price, taxes, real_estate in lines:
+            with invoice_form.invoice_line_ids.new() as line_form:
+                line_form.name = real_estate.name or "Sale"
+                line_form.price_unit = price
+                line_form.tax_ids.clear()
+                for tax in self._get_taxes(taxes):
+                    line_form.tax_ids.add(tax)
+                line_form.l10n_es_aeat_real_estate_id = real_estate
+        invoice = invoice_form.save()
+        invoice.action_post()
+        return invoice
+
+    def _create_rents(self):
+        """The tenant rents the premises and the shop and buys something else,
+        paying in cash the invoice of a rent and the other purchase, the
+        tenant 2 only rents the shop and pays it in cash, and the tenant 3
+        rents the shop for less than the operations limit."""
+        self._create_real_estates()
+        no_estate = self.env["l10n.es.aeat.real_estate"]
+        invoices = self.env["account.move"]
+        for partner, date, lines, move_type in (
+            (
+                self.tenant,
+                "2019-02-01",
+                [
+                    # The withholding is not a 347 operation
+                    (1000, "S_IVA21S,S_IRPF19", self.premises),
+                    (3000, "S_IVA21B", no_estate),
+                ],
+                "out_invoice",
+            ),
+            (self.tenant, "2019-05-01", [(500, "S_IVA21S", self.shop)], "out_invoice"),
+            (
+                self.tenant,
+                "2019-06-01",
+                [(200, "S_IVA21S", self.premises)],
+                "out_refund",
+            ),
+            (
+                self.tenant_2,
+                "2019-03-01",
+                [(5000, "S_IVA21S", self.shop)],
+                "out_invoice",
+            ),
+            (
+                self.tenant_3,
+                "2019-04-01",
+                [(2000, "S_IVA21S", self.shop)],
+                "out_invoice",
+            ),
+        ):
+            invoices |= self._invoice_form(partner, date, lines, move_type)
+        # The first invoice of the tenant and the one of the tenant 2
+        payment_form = Form(
+            self.env["account.payment.register"].with_context(
+                active_model="account.move", active_ids=invoices[0:4:3].ids
+            )
+        )
+        payment_form.journal_id = self.journal_cash
+        payment_form.payment_date = "2019-03-01"
+        payment_form.save().action_create_payments()
+
+    def _tenant_records(self):
+        return self.model347.partner_record_ids.filtered(
+            lambda r: r.partner_id in (self.tenant | self.tenant_2 | self.tenant_3)
+        )
+
+    def _real_estate_records(self):
+        return self.model347.real_estate_record_ids.filtered("calculated")
+
+    def test_real_estate_rents(self):
+        """The rents go to their own partner record, with the cash of their
+        share in the invoices paid, and to a real estate record per partner
+        and real estate, whatever its amount, filled from the real estate,
+        unless a manual record declares it, and recomputing either partner
+        record of a partner recomputes both."""
+        self._create_rents()
+        # The tenant pays more than the limit in cash
+        self.model347.received_cash_limit = 4000
+        fields = ["situation", "reference", "floor", "city", "township"]
+        fields += ["township_code", "state_code", "postal_code"]
+        estate_values = {
+            self.premises: ("1", "8374992BV4192Q4560EG", "2", "Aravaca", "Madrid")
+            + ("28079", "28", "28023"),
+            self.shop: ("2", "201001000123400001", False, False, "Pamplona")
+            + ("31201", "31", "31001"),
+        }
+        RealEstateRecord = self.env["l10n.es.aeat.mod347.real_estate_record"]
+        manual = RealEstateRecord.create(
+            {
+                "report_id": self.model347.id,
+                "partner_id": self.tenant.id,
+                "situation": "3",
+                "state_code": "28",
+                "amount": 1000,
+            }
+        )
+        with Form(RealEstateRecord.with_context(report_id=self.model347.id)) as form:
+            form.real_estate_id = self.premises
+            # The province of the real estate is kept
+            form.partner_id = self.tenant_2
+        chosen = form.record
+        self.assertEqual(tuple(chosen[f] for f in fields), estate_values[self.premises])
+        # A real estate abroad has no province code, and needs none
+        abroad = self.premises.copy(
+            {
+                "name": "Abroad",
+                "reference": False,
+                "city": "Paris",
+                "municipality": False,
+                "municipality_code": False,
+                "zip": "75001",
+                "country_id": self.env.ref("base.fr").id,
+                "state_id": False,
+            }
+        )
+        with Form(RealEstateRecord.with_context(report_id=self.model347.id)) as form:
+            form.real_estate_id = abroad
+            form.partner_id = self.tenant_3
+        chosen |= form.record
+        self.assertEqual(
+            (form.record.situation, form.record.state_code, form.record.check_ok),
+            ("4", False, True),
+        )
+        # The shop of the tenant was declared by hand before
+        declared = RealEstateRecord.create(
+            {
+                "report_id": self.model347.id,
+                "partner_id": self.tenant.id,
+                "situation": "2",
+                "reference": "201001000123400001",
+                "state_code": "31",
+                "amount": 605,
+            }
+        )
+        # The calculation replaces the calculated records
+        self.model347.button_calculate()
+        self.assertEqual(
+            {
+                (r.partner_id, r.bussiness_real_estate_rent, r.amount, r.cash_amount)
+                + (r.first_quarter, r.second_quarter)
+                for r in self._tenant_records()
+            },
+            {
+                # The rent of the invoice paid in cash is 1210 - 190 withheld
+                (self.tenant, False, 3630, 3630, 3630, 0),
+                (self.tenant, True, 1573, 1020, 1210, 363),
+                (self.tenant_2, True, 6050, 6050, 6050, 0),
+            },
+        )
+        self.assertEqual(
+            {
+                (r.partner_id, r.partner_vat, r.real_estate_id, r.amount)
+                + tuple(r[f] for f in fields)
+                for r in self._real_estate_records()
+            },
+            {
+                (partner, "12345678Z", estate, amount) + estate_values[estate]
+                for partner, estate, amount in (
+                    (self.tenant, self.premises, 968),
+                    (self.tenant_2, self.shop, 6050),
+                    (self.tenant_3, self.shop, 2420),
+                )
+            },
+        )
+        # The manual records are kept, also the one with a real estate
+        self.assertEqual(
+            self.model347.real_estate_record_ids - self._real_estate_records(),
+            manual | chosen | declared,
+        )
+
+        general, rent = (
+            self._tenant_records()
+            .filtered(lambda r: r.partner_id == self.tenant)
+            .sorted("bussiness_real_estate_rent")
+        )
+        for amount, record, rent_amount, premises_amount in (
+            (100, rent, 1694, 1089),
+            (1000, general, 2904, 2299),
+        ):
+            self._invoice_form(
+                self.tenant, "2019-11-01", [(amount, "S_IVA21S", self.premises)]
+            )
+            record.button_recompute()
+            self.assertEqual(
+                (general.amount, rent.amount, rent.fourth_quarter),
+                (3630, rent_amount, rent_amount - 1573),
+            )
+            self.assertEqual(
+                self._real_estate_records()
+                .filtered(lambda r: r.real_estate_id == self.premises)
+                .mapped("amount"),
+                [premises_amount],
+            )
+
+    def test_real_estate_rents_recompute(self):
+        """Recomputing a partner record splits the cash of the partner again,
+        turns the rent record into the general one when the rents are gone,
+        keeps only the cash when the operations are, and opens the other
+        record of the partner when its own is gone, or the declaration."""
+        self._create_rents()
+        self.model347.received_cash_limit = 4000
+        no_estate = self.env["l10n.es.aeat.real_estate"]
+        sale = self._invoice_form(
+            self.tenant_3, "2019-07-01", [(1000, "S_IVA21B", no_estate)]
+        )
+        self._invoice_form(self.tenant_3, "2019-08-01", [(2000, "S_IVA21S", self.shop)])
+        self.model347.button_calculate()
+
+        def partner_records(partner):
+            return (
+                self._tenant_records()
+                .filtered(lambda r: r.partner_id == partner)
+                .sorted("bussiness_real_estate_rent")
+            )
+
+        def values(records):
+            return [
+                (r.bussiness_real_estate_rent, r.amount, r.cash_amount) for r in records
+            ]
+
+        general, rent = partner_records(self.tenant_3)
+        self.assertEqual(values(general | rent), [(False, 1210, 0), (True, 4840, 0)])
+        # The sale is cancelled: the general record is gone
+        sale.button_draft()
+        sale.button_cancel()
+        action = general.button_recompute()
+        self.assertFalse(general.exists())
+        self.assertEqual(action["res_id"], rent.id)
+        self.assertEqual(values(partner_records(self.tenant_3)), [(True, 4840, 0)])
+        # The invoice of the tenant 2, paid in cash, is not a rent any more
+        rent = partner_records(self.tenant_2)
+        self.assertEqual(values(rent), [(True, 6050, 6050)])
+        invoice_lines = self.env["account.move.line"].search(
+            [
+                ("partner_id", "=", self.tenant_2.id),
+                ("l10n_es_aeat_real_estate_id", "!=", False),
+            ]
+        )
+        invoice_lines.l10n_es_aeat_real_estate_id = False
+        self.assertFalse(rent.button_recompute())
+        self.assertEqual(partner_records(self.tenant_2), rent)
+        self.assertEqual(values(rent), [(False, 6050, 6050)])
+        self.assertFalse(
+            self._real_estate_records().filtered(
+                lambda r: r.partner_id == self.tenant_2
+            )
+        )
+        # The premises of the invoice of the tenant paid in cash is not a
+        # rent any more: its cash goes to the general record
+        general, rent = partner_records(self.tenant)
+        self.assertEqual(
+            values(general | rent), [(False, 3630, 3630), (True, 1573, 1020)]
+        )
+        invoice_lines = self.env["account.move.line"].search(
+            [
+                ("partner_id", "=", self.tenant.id),
+                ("move_id.invoice_date", "=", "2019-02-01"),
+                ("l10n_es_aeat_real_estate_id", "!=", False),
+            ]
+        )
+        invoice_lines.l10n_es_aeat_real_estate_id = False
+        rent.button_recompute()
+        self.assertEqual(values(general | rent), [(False, 4840, 4650), (True, 363, 0)])
+        # The invoices of the tenant 3 are cancelled: no record is left
+        invoices = self.env["account.move"].search(
+            [
+                ("partner_id", "=", self.tenant_3.id),
+                ("move_type", "=", "out_invoice"),
+                ("state", "=", "posted"),
+            ]
+        )
+        invoices.button_draft()
+        invoices.button_cancel()
+        rent = partner_records(self.tenant_3)
+        action = rent.button_recompute()
+        self.assertFalse(rent.exists())
+        self.assertEqual(action["res_id"], self.model347.id)
+        self.assertFalse(
+            self._real_estate_records().filtered(
+                lambda r: r.partner_id == self.tenant_3
+            )
+        )
+        # The invoice of the tenant 2, paid in cash, is cancelled: the record
+        # keeps only the cash
+        invoice = self.env["account.move"].search(
+            [("partner_id", "=", self.tenant_2.id), ("move_type", "=", "out_invoice")]
+        )
+        invoice.button_draft()
+        invoice.button_cancel()
+        record = partner_records(self.tenant_2)
+        record.button_recompute()
+        self.assertEqual(partner_records(self.tenant_2), record)
+        self.assertEqual(values(record), [(False, 0, 6050)])
