@@ -33,32 +33,20 @@ class StockPicking(models.Model):
         )
 
     def _assign_caser_insured_lots(self):
-        # Assign delivered lots to insurance lines matching the correct price range
+        # Assign delivered lots to the insurance lines of their own product line
         for picking in self:
-            if not picking.sale_id:
-                continue
             for sale_line in picking._get_product_lines_to_insure():
-                # Get the correct insurance product for this sale line's price
-                insurance_product = sale_line._get_caser_insurance_product()
-                if not insurance_product:
-                    continue
-                # Get available insurance lines for this specific insurance product
-                available_lines = picking._get_available_insurance_lines_for_product(
-                    insurance_product
-                )
-                if not available_lines:
-                    continue
-                # Assign lots to the matching insurance lines
-                lots_to_assign = picking._get_lots_to_assign(sale_line)
-                for lot in lots_to_assign:
-                    if not available_lines:
-                        break
-                    available_lines[0].caser_lot_id = lot.id
-                    available_lines = available_lines[1:]
+                for insurance_line, lot in zip(
+                    picking._get_available_insurance_lines(sale_line),
+                    picking._get_lots_to_assign(sale_line),
+                    strict=False,
+                ):
+                    insurance_line.caser_lot_id = lot
 
-    def _get_available_insurance_lines_for_product(self, insurance_product):
+    def _get_available_insurance_lines(self, sale_line):
         return self.sale_id.order_line._caser_active_insurance_lines().filtered(
-            lambda line: not line.caser_lot_id and line.product_id == insurance_product
+            lambda line: not line.caser_lot_id
+            and line.caser_insured_line_id == sale_line
         )
 
     def _get_product_lines_to_insure(self):
@@ -68,16 +56,14 @@ class StockPicking(models.Model):
 
     def _get_lots_to_assign(self, sale_line):
         delivered_lots = self.move_line_ids.filtered(
-            lambda ml: ml.move_id.sale_line_id == sale_line and ml.lot_id
-        ).mapped("lot_id")
+            lambda ml: ml.move_id.sale_line_id == sale_line
+            and ml.location_id.usage != "customer"
+            and ml.location_dest_id._is_outgoing()
+        ).lot_id
         assigned_lots = self.sale_id.order_line.filtered(
-            lambda line: line.is_caser_insurance
-            and line.caser_lot_id
-            and line.caser_lot_id.product_id == sale_line.product_id
-        ).mapped("caser_lot_id")
-        new_lots = [lot for lot in delivered_lots if lot not in assigned_lots]
-        max_lots = sale_line.caser_insure_quantity - len(assigned_lots)
-        return new_lots[:max_lots]
+            lambda line: line.caser_insured_line_id == sale_line
+        ).caser_lot_id
+        return delivered_lots - assigned_lots
 
     def _send_caser_insurance_request(self, insurance_line):
         self.ensure_one()
@@ -454,9 +440,7 @@ class StockPicking(models.Model):
     def _get_product_amount_and_description(self, insurance_line):
         # Get the amount and description for the insured product from the sale line
         self.ensure_one()
-        lot = insurance_line.caser_lot_id
-        move_line = self.move_line_ids.filtered(lambda ml: ml.lot_id == lot)
-        sale_line = move_line[0].move_id.sale_line_id
+        sale_line = insurance_line.caser_insured_line_id
         return sale_line.price_reduce_taxinc, sale_line.product_id.name
 
     def _get_partner_data(self):
