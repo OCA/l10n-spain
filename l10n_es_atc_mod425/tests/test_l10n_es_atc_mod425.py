@@ -422,10 +422,10 @@ class TestL10nEsAtcMod425Base(TestL10nEsAeatModBase):
                 "statement_type": "N",
                 "support_type": "T",
                 "contact_phone": "911234455",
-                "year": 2025,
+                "year": 2026,
                 "period_type": "0A",
-                "date_start": "2025-01-01",
-                "date_end": "2025-12-31",
+                "date_start": "2026-01-01",
+                "date_end": "2026-12-31",
                 "journal_id": cls.journal_misc.id,
             }
         )
@@ -501,15 +501,15 @@ class TestL10nEsAeatMod425(TestL10nEsAtcMod425Base):
     def setUpClass(cls):
         super().setUpClass()
         # Purchase invoices
-        cls._invoice_purchase_create("2025-01-01")
-        cls._invoice_purchase_create("2025-01-02")
-        purchase = cls._invoice_purchase_create("2025-01-03")
-        cls._invoice_refund(purchase, "2025-01-18")
+        cls._invoice_purchase_create("2026-01-01")
+        cls._invoice_purchase_create("2026-01-02")
+        purchase = cls._invoice_purchase_create("2026-01-03")
+        cls._invoice_refund(purchase, "2026-01-18")
         # Sale invoices
-        cls._invoice_sale_create("2025-01-11")
-        cls._invoice_sale_create("2025-01-12")
-        sale = cls._invoice_sale_create("2025-01-13")
-        cls._invoice_refund(sale, "2025-01-14")
+        cls._invoice_sale_create("2026-01-11")
+        cls._invoice_sale_create("2026-01-12")
+        sale = cls._invoice_sale_create("2026-01-13")
+        cls._invoice_refund(sale, "2026-01-14")
 
     def _check_tax_lines(self):
         for field, result in iter(self.taxes_result.items()):
@@ -561,12 +561,12 @@ class TestL10nEsAeatMod425(TestL10nEsAtcMod425Base):
         self.model425.first_representative_name = "Primer Representante"
         self.model425.first_representative_vat = "B12345674"
         self.model425.first_representative_notary = "01"
-        self.model425.first_representative_date = "2025-01-01"
+        self.model425.first_representative_date = "2026-01-01"
         with Form(company) as company_form:
             company_form.zip_id = self.palmas_zip
 
     def test_model_425(self):
-        _logger.debug("Calculate ATC 425 0A 2025")
+        _logger.debug("Calculate ATC 425 0A 2026")
         self.model425.button_calculate()
         self.assertEqual(self.model425.state, "calculated")
         # Fill manual fields
@@ -618,7 +618,22 @@ class TestL10nEsAeatMod425(TestL10nEsAtcMod425Base):
         self.model425.button_cancel()
         self.assertEqual(self.model425.state, "cancelled")
 
-    @freeze_time("2026-01-15")
+    @freeze_time("2027-01-15")
+    def test_model_425_declaration_old_traveler_boxes(self):
+        """The travelers boxes entered in a report before the ATC removed them
+        do not change the total nor reach the file."""
+        self.model425.write({"casilla_77": 100, "casilla_78": 7})
+        self.model425.button_calculate()
+        self.assertAlmostEqual(self.model425.casilla_79, 2505.60, 2)
+        self._set_f425_fields()
+        self.model425.button_confirm()
+        with self._atc_program():
+            self.model425.action_generar_mod425()
+        dec_node = etree.fromstring(self._generated_files().raw.content)
+        self.assertTrue(dec_node.xpath("//DEV"))
+        self.assertFalse(dec_node.xpath("//CRV"))
+
+    @freeze_time("2027-01-15")
     def test_model_425_declaration_dec(self):
         """The telematic file is the XML of the declaration run through the ATC
         program: accrued base 24600 (TBA 2460000) and quota 2505.60, deductible
@@ -652,7 +667,7 @@ class TestL10nEsAeatMod425(TestL10nEsAtcMod425Base):
         dec_node = etree.fromstring(generated.raw.content)
         self.assertEqual(dec_node.tag, "DEC")
         self.assertEqual(dec_node.attrib["MOD"], "425")
-        self.assertEqual(dec_node.attrib["ANY"], "2025")
+        self.assertEqual(dec_node.attrib["ANY"], "2026")
         self.assertEqual(dec_node.attrib["PER"], "0A")
         act_node = dec_node.xpath("//EST/ACT")
         self.assertEqual(len(act_node), 1)
@@ -665,7 +680,7 @@ class TestL10nEsAeatMod425(TestL10nEsAtcMod425Base):
         rep_node = rep_node[0]
         self.assertEqual(rep_node.attrib["TIP"], "PJ")
         self.assertEqual(rep_node.attrib["NOT"], "01")
-        self.assertEqual(rep_node.attrib["FPO"], "01/01/2025")
+        self.assertEqual(rep_node.attrib["FPO"], "01/01/2026")
         person_node = rep_node.xpath("//OTP/PER")
         self.assertEqual(len(person_node), 1)
         person_node = person_node[0]
@@ -695,7 +710,7 @@ class TestL10nEsAeatMod425(TestL10nEsAtcMod425Base):
         self.assertEqual(len(res_node), 1)
         self.assertEqual(res_node[0].attrib["TOT"], "2460000")
 
-    @freeze_time("2026-01-15")
+    @freeze_time("2027-01-15")
     def test_model_425_substitutive_declaration(self):
         """A substitutive annual summary carries the SUS mark and the number of
         the declaration it replaces, the attributes of the schema of the 425,
@@ -714,7 +729,7 @@ class TestL10nEsAeatMod425(TestL10nEsAtcMod425Base):
         self.assertEqual(dec_node.attrib["NJA"], "4250000000001")
         self.assertNotIn("COM", dec_node.attrib)
 
-    @freeze_time("2026-01-15")
+    @freeze_time("2027-01-15")
     def test_model_425_declaration_pdf(self):
         """A draft is a PDF made by the same program with output type B."""
         self.model425.button_calculate()
@@ -793,7 +808,7 @@ class TestL10nEsAtcMod425Map(TestL10nEsAtcMod425Base):
             ("igic_sop_5", self._invoice_purchase_create),
         ):
             create(
-                "2025-02-10",
+                "2026-02-10",
                 {
                     "invoice_line_ids": [
                         Command.create(
