@@ -40,10 +40,9 @@ class ResPartner(models.Model):
                 raise exceptions.ValidationError(
                     self.env._("Country must be defined in order to send to FACe")
                 )
-            if record.country_id.code_alpha3 == "ESP":
-                if not record.state_id:
-                    raise exceptions.ValidationError(
-                        self.env._(
-                            "State must be defined in Spain in order to send to FACe"
-                        )
+            if record.country_id.code_alpha3 == "ESP" and not record.state_id:
+                raise exceptions.ValidationError(
+                    self.env._(
+                        "State must be defined in Spain in order to send to FACe"
                     )
+                )
