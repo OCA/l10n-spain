@@ -195,6 +195,10 @@ class L10nEsAeatMod347Report(models.Model):
         declaration. Hook for the declarations that inherit this one."""
         return "not_in_mod347"
 
+    def _get_isp_taxes(self, taxes, map_line):
+        """Reverse charge taxes of the map line, declared apart with the ISP mark."""
+        return taxes.filtered(lambda tax: tax.l10n_es_type == "sujeto_isp")
+
     def _get_partner_record_model(self):
         return self.env[self._fields["partner_record_ids"].comodel_name]
 
@@ -381,11 +385,45 @@ class L10nEsAeatMod347Report(models.Model):
         real_estate_record_obj.create(vals_list)
         return rents
 
+    def _get_isp_move_amounts(self, domain, isp_taxes, sign):
+        """Amount of the reverse charge lines of every move, the base only."""
+        if not isp_taxes:
+            return {}
+        amounts = defaultdict(float)
+        for line in self.env["account.move.line"].search(domain):
+            if line.tax_line_id in isp_taxes or line.tax_ids & isp_taxes:
+                amounts[line.move_id.id] += line.balance
+        currency = self.company_id.currency_id
+        return {
+            move_id: currency.round(sign * amount)
+            for move_id, amount in amounts.items()
+        }
+
+    def _split_isp_records_data(self, records_data, vals, move_amounts, isp_amounts):
+        """Add the reverse charge record of the group to its records."""
+        currency = self.company_id.currency_id
+        isp_amount = currency.round(sum(isp_amounts.values()))
+        if not isp_amount:
+            return
+        isp_moves = {
+            move_id: amount
+            for move_id, amount in isp_amounts.items()
+            if not currency.is_zero(amount)
+        }
+        records_data[(False, True)] = (
+            {**vals, "amount": isp_amount, "tax_person_operation": True},
+            isp_moves,
+        )
+        vals["amount"] = currency.round(vals["amount"] - isp_amount)
+        for move_id, amount in isp_moves.items():
+            remaining = currency.round(move_amounts.get(move_id, 0.0) - amount)
+            if remaining:
+                move_amounts[move_id] = remaining
+            else:
+                move_amounts.pop(move_id, None)
+
     def _create_partner_records(self, key, map_ref, partner_record=None):
-        """Create the partner records of the operation key, or rewrite the ones
-        of the partner of partner_record. The rents of the real estates of a
-        B partner go to their own partner record, which the AEAT asks to
-        declare aside, and to the real estate records."""
+        """Create the records of the operation key, rents and reverse charge apart."""
         self.ensure_one()
         sign = -1 if key == "B" else 1
         partner_record_obj = self._get_partner_record_model()
@@ -393,6 +431,8 @@ class L10nEsAeatMod347Report(models.Model):
         currency = self.company_id.currency_id
         map_line = self.env.ref(map_ref)
         taxes = map_line.get_taxes_for_company(self.company_id)
+        # Only the recipient marks the reverse charge operations (BOE pos. 282)
+        isp_taxes = self._get_isp_taxes(taxes, map_line) if key == "A" else taxes[:0]
         domain = self._account_move_line_domain(taxes)
         if partner_record:
             domain += [("partner_id", "=", partner_record.partner_id.id)]
@@ -426,6 +466,7 @@ class L10nEsAeatMod347Report(models.Model):
                 "representative_vat": "",
                 "operation_key": key,
                 "amount": sign * group["balance"],
+                "tax_person_operation": False,
             }
             vals.update(self._get_partner_347_identification(partner))
             move_groups = self.env["account.move.line"].read_group(
@@ -437,8 +478,12 @@ class L10nEsAeatMod347Report(models.Model):
                 move_group["move_id"][0]: sign * move_group["balance"]
                 for move_group in move_groups
             }
-            # Values and move amounts of the general record and the rent one
-            records_data = {False: (vals, move_amounts)}
+            # The reverse charge quota lines cancel, so a move nets to its base
+            isp_move_amounts = self._get_isp_move_amounts(
+                group["__domain"], isp_taxes, sign
+            )
+            # Values and move amounts of the general, rent and reverse charge records
+            records_data = {(False, False): (vals, move_amounts)}
             rent = rents.get(partner)
             rent_amount = currency.round(sum(rent["moves"].values())) if rent else 0
             if rent_amount:
@@ -447,7 +492,7 @@ class L10nEsAeatMod347Report(models.Model):
                     for move_id, amount in rent["moves"].items()
                     if not currency.is_zero(amount)
                 }
-                records_data[True] = (
+                records_data[(True, False)] = (
                     {**vals, "amount": rent_amount, "bussiness_real_estate_rent": True},
                     rent_move_amounts,
                 )
@@ -458,30 +503,34 @@ class L10nEsAeatMod347Report(models.Model):
                         move_amounts[move_id] = remaining
                     else:
                         move_amounts.pop(move_id, None)
+            self._split_isp_records_data(
+                records_data, vals, move_amounts, isp_move_amounts
+            )
             partner_records = partner_record_obj
-            if partner_record and key == "B":
+            if partner_record:
                 partner_records = self.partner_record_ids.filtered(
-                    lambda r, p=partner: r.partner_id == p and r.operation_key == "B"
+                    lambda r, p=partner: r.partner_id == p and r.operation_key == key
                 )
-            for is_rent, (record_vals, amounts) in records_data.items():
+            for (is_rent, is_isp), (record_vals, amounts) in records_data.items():
                 # Without its operations it may have been deleted just before
                 record = (partner_record or partner_record_obj).exists()
                 if partner_records:
-                    # The general or rent record of the partner, the one
-                    # recomputed first
+                    # The record of the partner with these flags, recomputed first
                     record = partner_records.filtered(
-                        lambda r, rent=is_rent: r.bussiness_real_estate_rent == rent
+                        lambda r, rent=is_rent, isp=is_isp: (
+                            r.bussiness_real_estate_rent == rent
+                            and r.tax_person_operation == isp
+                        )
                     )
                     record = (record & partner_record) or record[:1]
-                    if not record and True not in records_data:
-                        # The rents are gone: the rent record becomes the
-                        # general one, with its cash
+                    if not record and len(records_data) == 1:
+                        # The split is gone: its record becomes the general one
                         record = (partner_records & partner_record) or (
                             partner_records[:1]
                         )
                         record_vals["bussiness_real_estate_rent"] = False
                 if not amounts and not record.cash_amount:
-                    # All the operations are rents
+                    # All the operations are rents or reverse charge
                     partner_records -= record
                     record.unlink()
                     continue
@@ -496,10 +545,15 @@ class L10nEsAeatMod347Report(models.Model):
                     record.write(record_vals)
                 else:
                     partner_record_obj.create(record_vals)
-            if True not in records_data:
+            if (True, False) not in records_data:
                 # The rents taken in a previous calculation are not split now
                 partner_records.filtered(
                     lambda r: r.bussiness_real_estate_rent and r.move_record_ids
+                ).unlink()
+            if (False, True) not in records_data:
+                # The reverse charge operations split before are not split now
+                partner_records.filtered(
+                    lambda r: r.tax_person_operation and r.move_record_ids
                 ).unlink()
 
     def _create_cash_moves(self, partners=None):

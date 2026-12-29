@@ -191,6 +191,86 @@ class TestL10nEsAeatMod347(TestL10nEsAeatModBase):
             export_config = self.env.ref(xml_id)
             self.assertTrue(export_to_boe._export_config(self.model347, export_config))
 
+    def _reverse_charge_invoices(self, partner):
+        """One reverse charge purchase in Q1 and one ordinary purchase in Q2."""
+        with patch.object(type(self), "taxes_purchase", {"P_IVA21_ISP": (1000, 210)}):
+            self._invoice_purchase_create("2019-02-01", {"partner_id": partner.id})
+        with patch.object(type(self), "taxes_purchase", {"P_IVA21_BC": (4000, 840)}):
+            self._invoice_purchase_create("2019-05-01", {"partner_id": partner.id})
+
+    def test_model_347_reverse_charge_operations_apart(self):
+        """The reverse charge purchases of a supplier get their own key A record."""
+        partner = self.supplier.copy({"name": "Test reverse charge supplier"})
+        self.assertEqual(self._get_taxes("P_IVA21_ISP").l10n_es_type, "sujeto_isp")
+        self._reverse_charge_invoices(partner)
+        self.model347.button_calculate()
+        records = self.model347.partner_record_ids.filtered(
+            lambda r: r.partner_id == partner
+        )
+        self.assertEqual(len(records), 2)
+        isp_record = records.filtered("tax_person_operation")
+        general_record = records - isp_record
+        self.assertEqual(isp_record.operation_key, "A")
+        self.assertEqual(general_record.operation_key, "A")
+        # The reverse charge amount is the base only, without the self-assessed quota.
+        self.assertAlmostEqual(isp_record.amount, 1000)
+        self.assertAlmostEqual(isp_record.first_quarter, 1000)
+        self.assertAlmostEqual(general_record.amount, 4840)
+        self.assertAlmostEqual(general_record.second_quarter, 4840)
+        self.assertFalse(general_record.tax_person_operation)
+
+    def test_model_347_reverse_charge_recompute(self):
+        """Recomputing one key A record keeps both records consistent."""
+        partner = self.supplier.copy({"name": "Test reverse charge supplier"})
+        self._reverse_charge_invoices(partner)
+        self.model347.button_calculate()
+        general_record = self.model347.partner_record_ids.filtered(
+            lambda r: r.partner_id == partner and not r.tax_person_operation
+        )
+        general_record.button_recompute()
+        with patch.object(type(self), "taxes_purchase", {"P_IVA21_BC": (500, 105)}):
+            self._invoice_purchase_create("2019-07-10", {"partner_id": partner.id})
+        general_record.button_recompute()
+        records = self.model347.partner_record_ids.filtered(
+            lambda r: r.partner_id == partner
+        )
+        self.assertEqual(len(records), 2)
+        isp_record = records.filtered("tax_person_operation")
+        general_record = records - isp_record
+        self.assertAlmostEqual(isp_record.amount, 1000)
+        self.assertAlmostEqual(isp_record.first_quarter, 1000)
+        self.assertAlmostEqual(general_record.amount, 5445)
+        self.assertAlmostEqual(general_record.second_quarter, 4840)
+        self.assertAlmostEqual(general_record.third_quarter, 605)
+
+    def test_model_347_reverse_charge_recompute_from_general(self):
+        """A recompute with all purchases reverse charge yields one ISP record."""
+        partner = self.supplier.copy({"name": "Test recompute to ISP supplier"})
+        with patch.object(type(self), "taxes_purchase", {"P_IVA21_BC": (4000, 840)}):
+            invoice = self._invoice_purchase_create(
+                "2019-05-01", {"partner_id": partner.id}
+            )
+        self.model347.button_calculate()
+        general = self.model347.partner_record_ids.filtered(
+            lambda r: r.partner_id == partner
+        )
+        self.assertEqual(len(general), 1)
+        self.assertFalse(general.tax_person_operation)
+        # All the purchases become reverse charge, as in a report computed earlier
+        invoice.button_draft()
+        invoice.button_cancel()
+        with patch.object(type(self), "taxes_purchase", {"P_IVA21_ISP": (4000, 210)}):
+            self._invoice_purchase_create("2019-05-01", {"partner_id": partner.id})
+        action = general.button_recompute()
+        records = self.model347.partner_record_ids.filtered(
+            lambda r: r.partner_id == partner
+        )
+        self.assertEqual(len(records), 1)
+        self.assertTrue(records.tax_person_operation)
+        self.assertAlmostEqual(records.amount, 4000)
+        self.assertAlmostEqual(records.second_quarter, 4000)
+        self.assertEqual(action["res_id"], records.id)
+
     def test_partner_record_ids_states(self):
         self.model347.button_calculate()
         first_partner_mod347_record = self.model347.partner_record_ids[0]
