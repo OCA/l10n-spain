@@ -773,3 +773,26 @@ class TestSaleInsuranceCaser(BaseCommon):
             trap.assert_jobs_count(0)
         self.assertEqual(return_picking.state, "done")
         self.assertFalse(insurance_lines.caser_lot_id)
+
+    def test_failed_policy_is_not_requested_again_on_return(self):
+        self._create_stock_with_lot(self.phone_product, "PHONE_FAIL_RET")
+        order = self._create_untaxed_order(self.phone_product, 600.0)
+        order.action_confirm()
+        picking = order.picking_ids
+        picking.action_assign()
+        with trap_jobs() as trap:
+            picking.button_validate()
+            trap.assert_jobs_count(1)
+        insurance_line = order.caser_insurance_line_ids
+        self.assertTrue(insurance_line.caser_lot_id)
+        self.assertFalse(insurance_line.caser_policy_number)
+        return_wizard = Form(
+            self.env["stock.return.picking"].with_context(
+                active_id=picking.id, active_model="stock.picking"
+            )
+        ).save()
+        return_action = return_wizard.action_create_returns_all()
+        return_picking = self.env["stock.picking"].browse(return_action["res_id"])
+        with trap_jobs() as trap:
+            return_picking.button_validate()
+            trap.assert_jobs_count(0)

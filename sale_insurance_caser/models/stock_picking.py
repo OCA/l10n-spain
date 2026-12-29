@@ -28,8 +28,13 @@ class StockPicking(models.Model):
     def _get_insurance_lines_with_lots(self):
         if not self.sale_id:
             return self.env["sale.order.line"]
+        delivered_lots = self.move_line_ids.filtered(
+            lambda ml: ml.location_id.usage != "customer"
+            and ml.location_dest_id._is_outgoing()
+        ).lot_id
         return self.sale_id.order_line._caser_active_insurance_lines().filtered(
-            lambda line: line.caser_lot_id and not line.caser_policy_number
+            lambda line: line.caser_lot_id in delivered_lots
+            and not line.caser_policy_number
         )
 
     def _assign_caser_insured_lots(self):
