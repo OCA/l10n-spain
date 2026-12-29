@@ -5,7 +5,8 @@
 
 import openpyxl
 
-from odoo import exceptions, models, tools
+from odoo import exceptions, models
+from odoo.api import ormcache
 from odoo.tools.misc import file_path
 
 UOM_MAPPING = {
@@ -24,7 +25,7 @@ class L10nEsPartnerImportWizard(models.TransientModel):
     _name = "l10n.es.intrastat.code.import"
     _description = "Intrastat HS Code Import for Spain"
 
-    @tools.ormcache("name")
+    @ormcache("name")
     def _get_intrastat_unit(self, name):
         return self.env["intrastat.unit"].search([("name", "=", name)]).id
 
