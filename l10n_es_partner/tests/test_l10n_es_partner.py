@@ -130,6 +130,10 @@ class TestPartnerCommercialNameVisibility(L10nEsPartnerCommon):
                 partner_form.name = "Autónomo sin NIF"
                 partner_form.email = "autonomo@example.test"
                 partner_form.comercial = "Bar Pepe"
+                if view_xmlid == "base.view_partner_form":
+                    # intrastat_base requires country_id. Spain without a
+                    # freelancer VAT is treated as a company by l10n_es.
+                    partner_form.country_id = self.env.ref("base.fr")
             self.assertFalse(partner_form.record.is_company)
             self.assertEqual(partner_form.record.comercial, "Bar Pepe")
 
@@ -137,5 +141,7 @@ class TestPartnerCommercialNameVisibility(L10nEsPartnerCommon):
                 child_form.name = "Contacto hijo"
                 child_form.parent_id = self.partner
                 child_form.email = "contacto@example.test"
+                if view_xmlid == "base.view_partner_form":
+                    child_form.country_id = self.env.ref("base.fr")
                 with self.assertRaises(AssertionError):
                     child_form.comercial = "Nombre oculto"
