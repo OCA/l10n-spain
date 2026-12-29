@@ -663,6 +663,37 @@ class TestSaleInsuranceCaser(BaseCommon):
         self.assertEqual(insurance_line.product_id, price_range.product_id)
         self.assertEqual(insurance_line.price_unit, 95.26)
 
+    def test_quotation_insurance_dropped_outside_price_ranges(self):
+        order = self._create_untaxed_order(self.phone_product, 600.0)
+        phone_line = order.order_line - order.caser_insurance_line_ids
+        phone_line.price_unit = 3000.0
+        self.assertEqual(order.order_line, phone_line)
+        phone_line.price_unit = 600.0
+        self.assertEqual(order.caser_insurance_line_ids.price_unit, 76.38)
+
+    def test_quotation_insurance_dropped_when_updating_prices(self):
+        pricelist = self.env["product.pricelist"].create(
+            {
+                "name": "Expensive phone",
+                "item_ids": [
+                    Command.create(
+                        {
+                            "applied_on": "0_product_variant",
+                            "product_id": self.phone_product.id,
+                            "compute_price": "fixed",
+                            "fixed_price": 3000.0,
+                        }
+                    )
+                ],
+            }
+        )
+        order = self._create_untaxed_order(self.phone_product, 600.0)
+        phone_line = order.order_line - order.caser_insurance_line_ids
+        order.pricelist_id = pricelist
+        order.action_update_prices()
+        self.assertEqual(phone_line.price_unit, 3000.0)
+        self.assertEqual(order.order_line, phone_line)
+
     def test_insurance_price_uses_configured_surcharges(self):
         # Saving the settings untouched keeps the default surcharges
         self.env["res.config.settings"].create({}).execute()

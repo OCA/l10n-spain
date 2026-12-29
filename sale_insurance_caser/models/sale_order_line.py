@@ -141,7 +141,10 @@ class SaleOrderLine(models.Model):
                 for ins_line in order.order_line._caser_active_insurance_lines():
                     insured_line = ins_line.caser_insured_line_id
                     product = insured_line._get_caser_insurance_product()
-                    if product and product != ins_line.product_id:
+                    if not product:
+                        ins_line._remove_caser_insurance_lines()
+                        continue
+                    if product != ins_line.product_id:
                         ins_line.product_id = product
                     price = insured_line._get_caser_insurance_price()
                     if price and ins_line.currency_id.compare_amounts(

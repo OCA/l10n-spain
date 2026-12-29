@@ -66,6 +66,13 @@ class SaleOrder(models.Model):
                 "is_caser_insurance"
             )
 
+    def _get_update_prices_lines(self):
+        return (
+            super()
+            ._get_update_prices_lines()
+            .filtered(lambda line: not line.is_caser_insurance)
+        )
+
     def _caser_handle_failure(self, message):
         """Hook on a failed Caser policy: logs it; override to also block/notify."""
         self.ensure_one()
