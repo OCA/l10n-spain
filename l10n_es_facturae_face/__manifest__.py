@@ -3,7 +3,7 @@
 
 {
     "name": "Envío de Facturae a FACe",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "author": "Creu Blanca, Odoo Community Association (OCA)",
     "category": "Accounting & Finance",
     "website": "https://github.com/OCA/l10n-spain",
@@ -13,7 +13,7 @@
         "edi_account_oca",
     ],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "data/edi.xml",
         "data/face_data.xml",
         "data/cron_data.xml",

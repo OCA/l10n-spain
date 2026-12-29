@@ -1,8 +1,8 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!-- Copyright 2020 n
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
-    <record model="ir.ui.view" id="edi_exchange_record_view_form">
+    <record id="edi_exchange_record_view_form" model="ir.ui.view">
         <field name="name">edi.exchange.record.form (in l10n_es_facturae_face)</field>
         <field name="model">edi.exchange.record</field>
         <field name="inherit_id" ref="edi_core_oca.edi_exchange_record_view_form" />

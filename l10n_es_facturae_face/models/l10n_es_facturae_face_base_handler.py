@@ -3,7 +3,7 @@
 
 import base64
 import hashlib
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 import jwt
 import requests
@@ -37,8 +37,10 @@ class L10nEsFacturaeFaceBaseHandler(models.AbstractModel):
         }
         return jwt.encode(
             {
-                "iat": int(datetime.now().timestamp()),
-                "exp": int((datetime.now() + timedelta(minutes=5)).timestamp()),
+                "iat": int(datetime.now(timezone.utc).timestamp()),
+                "exp": int(
+                    (datetime.now(timezone.utc) + timedelta(minutes=5)).timestamp()
+                ),
                 "username": hashlib.sha1(username.encode("utf-8")).hexdigest(),
             },
             key,
@@ -50,9 +52,7 @@ class L10nEsFacturaeFaceBaseHandler(models.AbstractModel):
         self, public_crt, private_key, file_data, file_name, email, anexos_list=False
     ):
         jwt_token = self.generate_jwt(public_crt, private_key)
-        server = (
-            self.env["ir.config_parameter"].sudo().get_param("facturae.face.ws_rest")
-        )
+        server = self.env["ir.config_parameter"].sudo().get_str("facturae.face.ws_rest")
         response = requests.post(
             f"{server}/providers/v1/invoices",
             headers={
@@ -86,9 +86,7 @@ class L10nEsFacturaeFaceBaseHandler(models.AbstractModel):
 
     def consult_invoice(self, public_crt, private_key, invoice_number):
         jwt_token = self.generate_jwt(public_crt, private_key)
-        server = (
-            self.env["ir.config_parameter"].sudo().get_param("facturae.face.ws_rest")
-        )
+        server = self.env["ir.config_parameter"].sudo().get_str("facturae.face.ws_rest")
         response = requests.get(
             f"{server}/providers/v1/invoices/{invoice_number}",
             headers={
@@ -108,9 +106,7 @@ class L10nEsFacturaeFaceBaseHandler(models.AbstractModel):
 
     def cancel(self, public_crt, private_key, identifier, motive):
         jwt_token = self.generate_jwt(public_crt, private_key)
-        server = (
-            self.env["ir.config_parameter"].sudo().get_param("facturae.face.ws_rest")
-        )
+        server = self.env["ir.config_parameter"].sudo().get_str("facturae.face.ws_rest")
         response = requests.post(
             f"{server}/providers/v1/invoices/{identifier}/cancellation-requests",
             headers={

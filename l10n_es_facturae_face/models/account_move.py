@@ -102,7 +102,7 @@ class AccountMove(models.Model):
         ]
 
     def validate_facturae_fields(self):
-        super().validate_facturae_fields()
+        res = super().validate_facturae_fields()
         if (
             self.partner_id.l10n_es_facturae_sending_code == "face"
             and not self.partner_id.organo_gestor
@@ -118,7 +118,7 @@ class AccountMove(models.Model):
             and not self.partner_id.oficina_contable
         ):
             raise ValidationError(self.env._("Oficina Contable not provided"))
-        return
+        return res
 
     def _get_l10n_es_facturae_face_backend(self):
         return self.env.ref("l10n_es_facturae_face.face_backend")

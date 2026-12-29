@@ -3,9 +3,7 @@
 
 import base64
 import hashlib
-import importlib.util
-from datetime import datetime, timedelta
-from pathlib import Path
+from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from unittest import mock
 
@@ -29,13 +27,16 @@ from odoo.addons.l10n_es_aeat.tests.test_l10n_es_aeat_mod_base import (
 class TestL10nEsFacturaeFace(
     EDIBackendCommonTestCase, TestL10nEsAeatCertificateBase, TestL10nEsAeatModBase
 ):
+    # Activating the certificate writes the company, as in the Facturae tests.
+    _test_user_groups = TestL10nEsAeatCertificateBase._test_user_groups
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
         cls.http_error_response = requests.Response()
         cls.http_error_response.status_code = 400
         cls.http_error_response.url = "https://face.example.test/providers/v1/invoices"
-        cls.env["ir.config_parameter"].sudo().set_param(
+        cls.env["ir.config_parameter"].sudo().set_str(
             "facturae.face.ws_rest",
             "https://face.example.test",
         )
@@ -107,16 +108,14 @@ class TestL10nEsFacturaeFace(
             )
         bank_obj = cls.env["res.partner.bank"]
         cls.bank = bank_obj.search(
-            [("acc_number", "=", "FR20 1242 1242 1242 1242 1242 124")], limit=1
+            [("account_number", "=", "FR20 1242 1242 1242 1242 1242 124")], limit=1
         )
         if not cls.bank:
             cls.bank = bank_obj.create(
                 {
-                    "acc_number": "FR20 1242 1242 1242 1242 1242 124",
+                    "account_number": "FR20 1242 1242 1242 1242 1242 124",
                     "partner_id": main_company.partner_id.id,
-                    "bank_id": cls.env["res.bank"]
-                    .search([("bic", "=", "PSSTFRPPXXX")], limit=1)
-                    .id,
+                    "bank_bic": "PSSTFRPPXXX",
                 }
             )
         cls.payment_method = cls.env.ref("account.account_payment_method_manual_in")
@@ -233,9 +232,11 @@ class TestL10nEsFacturaeFace(
         )
         with self.assertRaises(jwt.InvalidSignatureError):
             jwt.decode(".".join(parts), public_key, algorithms=["RS256"])
-        with freeze_time(datetime.now() + timedelta(minutes=6)):
-            with self.assertRaises(jwt.ExpiredSignatureError):
-                jwt.decode(token, public_key, algorithms=["RS256"])
+        with (
+            freeze_time(datetime.now(timezone.utc) + timedelta(minutes=6)),
+            self.assertRaises(jwt.ExpiredSignatureError),
+        ):
+            jwt.decode(token, public_key, algorithms=["RS256"])
 
     def test_http_requests(self):
         self._activate_certificate(self.certificate_password)
@@ -304,33 +305,6 @@ class TestL10nEsFacturaeFace(
                 ):
                     getattr(handler, method)(public_crt, private_key, *args)
                 self.assertIsInstance(error.exception.__cause__, requests.HTTPError)
-
-    def test_migrate_rest_endpoint(self):
-        path = (
-            Path(__file__).resolve().parents[1]
-            / "migrations/19.0.1.0.0/post-migration.py"
-        )
-        spec = importlib.util.spec_from_file_location("face_rest_migration", path)
-        migration = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(migration)
-        params = self.env["ir.config_parameter"].sudo()
-        for old_url, new_url in [
-            (
-                "https://webservice.face.gob.es/facturasspp2?wsdl",
-                "https://api.face.gob.es",
-            ),
-            (
-                "https://se-face-webservice.redsara.es/facturasspp2?wsdl",
-                "https://se-api-face.redsara.es",
-            ),
-        ]:
-            with self.subTest(old_url=old_url):
-                params.set_param("facturae.face.ws", old_url)
-                migration.migrate.__wrapped__(self.env, "18.0.1.0.4")
-                self.assertEqual(params.get_param("facturae.face.ws_rest"), new_url)
-                self.assertFalse(params.get_param("facturae.face.ws"))
-                migration.migrate.__wrapped__(self.env, "18.0.1.0.4")
-                self.assertEqual(params.get_param("facturae.face.ws_rest"), new_url)
 
     def test_constrain_company_mail(self):
         with self.assertRaises(exceptions.ValidationError):
@@ -550,7 +524,7 @@ class TestL10nEsFacturaeFace(
 
     @mute_logger("odoo.addons.queue_job.utils")
     def test_facturae_face_cron_delayed(self):
-        now = datetime.now()
+        now = datetime.now(timezone.utc)
         self._activate_certificate(self.certificate_password)
         integration_code = "1234567890"
         self.assertFalse(self.move.exchange_record_ids)
