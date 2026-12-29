@@ -17,5 +17,4 @@ class ConfigEsToponyms(models.TransientModel):
         wizard_obj = self.env["city.zip.geonames.import"]
         country_es = self.env.ref("base.es")
         wizard = wizard_obj.create({"country_ids": [Command.link(country_es.id)]})
-        wizard = wizard_obj.create({"country_ids": [(4, country_es.id)]})
         return wizard.run_import()
