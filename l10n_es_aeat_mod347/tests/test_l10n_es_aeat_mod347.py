@@ -770,6 +770,38 @@ class TestL10nEsAeatMod347(TestL10nEsAeatModBase):
         self.assertTrue(records)
         self.assertAlmostEqual(sum(records.mapped("cash_amount")), 9900.0)
 
+    def test_cash_net_refund(self):
+        """The cash paid back to a partner is not declared as received."""
+        partner = self.customer.copy({"name": "Test cash refund customer"})
+        excluded_partner = self.customer.copy({"name": "Test excluded cash refund"})
+        self.model347.received_cash_limit = 6000
+        with patch.object(type(self), "taxes_sale", {"S_IVA10S": (7000, 700)}):
+            refunds = self._invoice_sale_create(
+                "2019-07-01", {"partner_id": partner.id, "move_type": "out_refund"}
+            ) | self._invoice_sale_create(
+                "2019-07-01",
+                {
+                    "partner_id": excluded_partner.id,
+                    "move_type": "out_refund",
+                    "not_in_mod347": True,
+                },
+            )
+        for refund in refunds:
+            payment_form = Form(
+                self.payment_model.with_context(
+                    active_model="account.move", active_ids=refund.ids
+                )
+            )
+            payment_form.journal_id = self.journal_cash
+            payment_form.payment_date = "2019-07-01"
+            payment_form.save().action_create_payments()
+        self.model347.button_calculate()
+        records = self.model347.partner_record_ids
+        record = records.filtered(lambda r: r.partner_id == partner)
+        self.assertAlmostEqual(record.amount, -7700)
+        self.assertAlmostEqual(record.cash_amount, 0)
+        self.assertNotIn(excluded_partner, records.partner_id)
+
     def test_mod347_cash_other_company(self):
         """Cash collected by another company of the user is not declared."""
         company_2 = self.env["res.company"].sudo().create({"name": "Company 2"})

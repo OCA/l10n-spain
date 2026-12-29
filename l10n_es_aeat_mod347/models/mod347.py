@@ -587,7 +587,8 @@ class L10nEsAeatMod347Report(models.Model):
         partner_record_obj = self._get_partner_record_model()
         for cash_group in cash_groups:
             partner = partner_obj.browse(cash_group["partner_id"][0])
-            amount = abs(cash_group["balance"])
+            # Received minus paid back: a net refund is not cash received
+            amount = -cash_group["balance"]
             move_lines = move_line_obj.search(cash_group["__domain"])
             # Each record carries its rent share and leaves the excluded cash out.
             split_cash = self._split_cash_lines(move_lines, amount)
@@ -661,8 +662,6 @@ class L10nEsAeatMod347Report(models.Model):
                 lines[False] |= line
             # Received, or paid back for a refund
             rent_amount += line_rent if line.balance < 0 else -line_rent
-        if sum(move_lines.mapped("balance")) > 0:
-            rent_amount = -rent_amount
         rent_amount = currency.round(rent_amount)
         amount = currency.round(amount - excluded_amount)
         return {
