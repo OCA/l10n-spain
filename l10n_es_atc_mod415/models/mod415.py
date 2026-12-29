@@ -37,6 +37,13 @@ class L10nEsAtcMod415Report(models.Model):
     def _get_not_included_field(self):
         return "not_in_mod415"
 
+    def _get_isp_taxes(self, taxes, map_line):
+        """IGIC templates carry no l10n_es_type: add the map xmlids with ISP."""
+        isp_by_xmlid = self.company_id._get_taxes_from_xmlids(
+            [x for x in map_line.tax_xmlid_ids.mapped("name") if "isp" in x.lower()]
+        )
+        return super()._get_isp_taxes(taxes, map_line) | isp_by_xmlid
+
 
 class L10nEsAtcMod415PartnerRecord(models.Model):
     _inherit = "l10n.es.aeat.mod347.partner_record"

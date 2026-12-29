@@ -323,6 +323,37 @@ class TestL10nEsAtcMod415(TestL10nEsAtcMod415Base):
             self.assertEqual(record.operation_key, key, partner.name)
             self.assertAlmostEqual(record.amount, amount, 2, partner.name)
 
+    def test_model_415_igic_reverse_charge_operations_apart(self):
+        """IGIC reverse charge purchases get their own key A record (BOC 41/2015)."""
+        partner = self.supplier.copy({"name": "Test reverse charge supplier"})
+        with patch.object(
+            type(self),
+            "taxes_purchase",
+            {"l10n_es.account_tax_template_igic_ISP7": (4000, 280)},
+        ):
+            self._invoice_purchase_create("2019-02-01", {"partner_id": partner.id})
+        with patch.object(
+            type(self),
+            "taxes_purchase",
+            {"l10n_es.account_tax_template_igic_sop_7": (5350, 374.5)},
+        ):
+            self._invoice_purchase_create("2019-05-01", {"partner_id": partner.id})
+        self.model415.button_calculate()
+        records = self.model415.partner_record_ids.filtered(
+            lambda r: r.partner_id == partner
+        )
+        self.assertEqual(len(records), 2)
+        isp_record = records.filtered("tax_person_operation")
+        general_record = records - isp_record
+        self.assertEqual(isp_record.operation_key, "A")
+        self.assertEqual(general_record.operation_key, "A")
+        # The reverse charge amount is the base only, without the IGIC quota.
+        self.assertAlmostEqual(isp_record.amount, 4000)
+        self.assertAlmostEqual(isp_record.first_quarter, 4000)
+        self.assertAlmostEqual(general_record.amount, 5724.5)
+        self.assertAlmostEqual(general_record.second_quarter, 5724.5)
+        self.assertFalse(general_record.tax_person_operation)
+
     def test_model_415_cash_of_another_company(self):
         """With several companies active, the cash collected by another
         company is not declared in the 415 of this one."""
