@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2025 Netkia Soluciones SLU (http://www.netkia.es)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_l10n_es_aeat_mod180_recipient_form" model="ir.ui.view">
+        <field name="name">l10n.es.aeat.mod180.recipient.form</field>
+        <field name="model">l10n.es.aeat.mod180.recipient</field>
+        <field name="arch" type="xml">
+            <form string="Recipient record">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id" />
+                            <field name="representative_vat" />
+                            <field name="sign" />
+                            <field name="retentions_base" />
+                            <field name="retentions_percentage" />
+                        </group>
+                        <group>
+                            <field name="l10n_es_aeat_real_estate_id" />
+                            <field name="accrual_year" />
+                            <field name="retentions_fee" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_l10n_es_aeat_mod180_recipient_list" model="ir.ui.view">
+        <field name="name">l10n.es.aeat.mod180.recipient.list</field>
+        <field name="model">l10n.es.aeat.mod180.recipient</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="partner_id" />
+                <field name="l10n_es_aeat_real_estate_id" />
+                <field name="sign" />
+                <field name="retentions_base" />
+                <button
+                    name="action_get_base_move_lines"
+                    type="object"
+                    icon="fa-search-plus"
+                    title="View base journal items"
+                />
+                <field name="retentions_fee" />
+                <field name="retentions_percentage" />
+                <field name="accrual_year" />
+            </list>
+        </field>
+    </record>
+</odoo>
