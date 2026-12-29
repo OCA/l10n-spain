@@ -695,7 +695,7 @@ class SiiMixin(models.AbstractModel):
         vat_country_code = partner._map_aeat_country_iso_code(country) or vat_prefix
         # Limpiar alfanum
         if identifier:
-            identifier = "".join(e for e in identifier if e.isalnum()).upper()
+            identifier = partner._normalize_aeat_identifier(identifier)
         else:
             identifier = "NO_DISPONIBLE"
             identifier_type = "06"
