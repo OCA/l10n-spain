@@ -51,6 +51,15 @@ class L10nEsAccountStatementImportN43(common.TransactionCase):
                 "currency_id": eur_currency.id,
             }
         )
+        # The company may have no chart of accounts yet when these tests run
+        suspense_account = cls.env["account.account"].create(
+            {
+                "code": "N43SUSP",
+                "name": "Test N43 suspense",
+                "account_type": "asset_current",
+            }
+        )
+        (cls.journal + cls.journal_01).suspense_account_id = suspense_account
         n43_file_path = file_path("l10n_es_account_statement_import_n43/tests/test.n43")
         n43_file = base64.b64encode(open(n43_file_path, "rb").read())
         cls.import_wizard = (
