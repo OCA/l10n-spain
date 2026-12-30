@@ -127,6 +127,18 @@ class L10nEsAccountStatementImportN43(common.TransactionCase):
         partner = self.import_wizard._get_n43_partner(line, self.journal)
         self.assertEqual(partner, partner_st)
 
+    def test_n43_partner_search_own_company_does_not_hide_real_partner(self):
+        """The own company is left out of the search, so it can't hide a real
+        partner that matches the same text."""
+        self.env.company.partner_id.name = "Own Company N43 Test"
+        real_partner = self.env["res.partner"].create(
+            {"name": "Own Company N43 Test SL"}
+        )
+        self.journal.n43_partner_search = "santander"
+        line = {"conceptos": {"01": ("Own Company N43 Test", "")}}
+        partner = self.import_wizard._get_n43_partner(line, self.journal)
+        self.assertEqual(partner, real_partner)
+
     def test_import_n43_own_company_not_matched(self):
         """A concept containing the company name must not set the own
         company as partner of the imported line."""
