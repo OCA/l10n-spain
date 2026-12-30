@@ -5,7 +5,9 @@
 
 
 import logging
+import re
 from datetime import datetime
+from unittest.mock import patch
 
 import requests
 from freezegun import freeze_time
@@ -352,6 +354,12 @@ class TestL10nEsAtcmod417Base(TestL10nEsAeatModBase):
                 + 370  # account_tax_template_igic_ISP95,
                 + 380  # account_tax_template_igic_ISP15,
                 + 390  # account_tax_template_igic_ISP20,
+                # account_tax_template_igic_sop_i_3 to igic_sop_i_20
+                + (220 + 230 + 240 + 250 + 260)
+                # account_tax_template_igic_sop_i_3_inv to igic_sop_i_20_inv
+                + (280 + 290 + 310 + 320 + 330)
+                # account_tax_template_igic_p_re0 to igic_p_re20
+                + (410 + 420 + 430 + 440 + 450 + 460)
             )
         ),
         # Rectificación de deducciones - Cuota
@@ -388,6 +396,12 @@ class TestL10nEsAtcmod417Base(TestL10nEsAeatModBase):
                 + 35.15  # account_tax_template_igic_ISP95,
                 + 57  # account_tax_template_igic_ISP15,
                 + 78  # account_tax_template_igic_ISP20,
+                # account_tax_template_igic_sop_i_3 to igic_sop_i_20
+                + (6.6 + 16.1 + 22.8 + 37.5 + 52)
+                # account_tax_template_igic_sop_i_3_inv to igic_sop_i_20_inv
+                + (8.4 + 20.3 + 29.45 + 48 + 66)
+                # account_tax_template_igic_p_re0 to igic_p_re20
+                + (0 + 1.26 + 3.01 + 4.18 + 6.75 + 9.2)
             )
         ),
     }
@@ -605,15 +619,15 @@ class TestL10nEsAeatmod417(TestL10nEsAtcmod417Base):
         self.assertEqual(igi_dev_node[0].attrib["TOT"], "291730")
         igi_ded_node = dec_node.xpath("//IGI_DED")
         self.assertEqual(len(igi_ded_node), 1)
-        self.assertEqual(igi_ded_node[0].attrib["TOT"], "213345")
+        self.assertEqual(igi_ded_node[0].attrib["TOT"], "180190")
         liq_node = dec_node.xpath("//LIQ")
         self.assertEqual(len(liq_node), 1)
-        self.assertEqual(liq_node[0].attrib["DIF"], "78385")
-        self.assertEqual(liq_node[0].attrib["RLI"], "78385")
+        self.assertEqual(liq_node[0].attrib["DIF"], "111540")
+        self.assertEqual(liq_node[0].attrib["RLI"], "111540")
         res_node = dec_node.xpath("//RES")
         self.assertEqual(len(res_node), 1)
         self.assertEqual(res_node[0].attrib["TIP"], "I")
-        self.assertEqual(res_node[0].attrib["IMP"], "78385")
+        self.assertEqual(res_node[0].attrib["IMP"], "111540")
         self.assertEqual(res_node[0].attrib["FPA"], "5")
 
     @freeze_time("2026-01-01")
@@ -675,3 +689,105 @@ class TestL10nEsAeatmod417(TestL10nEsAtcmod417Base):
             self.model417.with_context(
                 test_l10n_es_atc_report=True
             ).action_generar_mod417()
+
+
+@tagged("post_install", "-at_install")
+class TestL10nEsAtcMod417CoreTaxes(TestL10nEsAtcmod417Base):
+    """IGIC taxes of the Odoo core chart that were in no box of the model."""
+
+    taxes_sale = {}
+    taxes_purchase = {
+        # tax code: (base, tax_amount)
+        "l10n_es_igic.account_tax_template_igic_sop_7_s": (1000, 70),
+        "l10n_es_igic.account_tax_template_igic_ISP5": (1100, 55),
+        "l10n_es_igic.account_tax_template_igic_p_re05": (1200, 6),
+        "l10n_es_igic.account_tax_template_igic_sop_i_5": (1300, 65),
+        "l10n_es_igic.account_tax_template_igic_sop_i_5_inv": (1400, 70),
+    }
+
+    def _check_boxes(self, expected):
+        for field, amount in expected.items():
+            lines = self.model417.tax_line_ids.filtered(
+                lambda x, field=field: x.field_number == field
+            )
+            self.assertAlmostEqual(
+                sum(lines.mapped("amount")), amount, 2, f"Incorrect field {field}"
+            )
+
+    def test_core_taxes(self):
+        purchase = self._invoice_purchase_create("2017-01-10")
+        self.model417.button_calculate()
+        invoice_boxes = {
+            19: 1100,  # reverse charge
+            20: 55,
+            26: 1000 + 1100 + 1200,  # current goods and services
+            27: 70 + 55 + 6,
+            30: 1300,  # imports of current goods
+            31: 65,
+            32: 1400,  # imports of investment goods
+            33: 70,
+        }
+        self._check_boxes(invoice_boxes)
+        self.assertAlmostEqual(self.model417.total_deducir, 266, 2)
+        # The refund goes to the modification and rectification boxes
+        self._invoice_refund(purchase, "2017-01-20")
+        self.model417.button_calculate()
+        self._check_boxes(
+            {
+                **invoice_boxes,
+                21: -1100,
+                22: -55,
+                34: -(1000 + 1100 + 1200 + 1300 + 1400),
+                35: -(70 + 55 + 6 + 65 + 70),
+            }
+        )
+        self.assertAlmostEqual(self.model417.total_deducir, 0, 2)
+
+    def test_grouped_import(self):
+        """The base of the grouped imports (customs declaration) is reported."""
+        taxes = {"l10n_es_igic.account_tax_template_igic_sop_i_7_group": (1000, 70)}
+        with patch.object(self.__class__, "taxes_purchase", taxes):
+            invoice = self._invoice_purchase_create("2017-01-10")
+        self.model417.button_calculate()
+        self._check_boxes({30: 1000, 31: 70, 34: 0, 35: 0})
+        self._invoice_refund(invoice, "2017-01-20")
+        self.model417.button_calculate()
+        self._check_boxes({30: 1000, 31: 70, 34: -1000, 35: -70})
+
+    def test_map_follows_core_tags(self):
+        """Every IGIC tax is in the boxes that Odoo core tags on it."""
+        # Odoo core keeps the refunds of reverse charge purchases in the boxes of
+        # the invoices (19, 20). This model has them in the modification ones.
+        refund_boxes = {19: 21, 20: 22}
+        map_lines = self.env.ref("l10n_es_atc_mod417.atc_mod417_map").map_line_ids
+        taxes = (
+            self.env["account.tax"]
+            .with_context(active_test=False)
+            .search([("company_id", "=", self.company.id)])
+        )
+        missing = []
+        checked = 0
+        for tax in taxes:
+            for move_type, repartition_lines in (
+                ("regular", tax.invoice_repartition_line_ids),
+                ("refund", tax.refund_repartition_line_ids),
+            ):
+                for tag in repartition_lines.tag_ids:
+                    match = re.search(r"mod420\[(\d+)\]", tag.name)
+                    if not match:
+                        continue
+                    checked += 1
+                    box = int(match[1])
+                    if move_type == "refund":
+                        box = refund_boxes.get(box, box)
+                    lines = map_lines.filtered(
+                        lambda x, box=box, move_type=move_type: x.field_number == box
+                        and x.move_type in (move_type, "all")
+                    )
+                    if not any(
+                        tax in line.get_taxes_for_company(self.company)
+                        for line in lines
+                    ):
+                        missing.append(f"{tax.name} ({move_type}): [{box}]")
+        self.assertTrue(checked)
+        self.assertFalse(missing)
