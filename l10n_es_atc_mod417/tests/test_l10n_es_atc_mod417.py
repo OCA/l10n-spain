@@ -524,8 +524,10 @@ class TestL10nEsAeatmod417(TestL10nEsAtcmod417Base):
         cls._invoice_sale_create("2026-01-12")
         sale = cls._invoice_sale_create("2026-01-13")
         cls._invoice_refund(sale, "2026-01-14")
-        # Sale invoice for the yearly boxes of period 12
+        # Sale invoices for the yearly boxes of period 12
+        cls._invoice_sale_create("2025-12-31")
         cls._invoice_sale_create("2026-12-11")
+        cls._invoice_sale_create("2027-01-01")
         cls.bank_account = cls.env["res.partner.bank"].create(
             {
                 "account_number": "ES9121000418450200051332",
@@ -730,7 +732,8 @@ class TestL10nEsAeatmod417(TestL10nEsAtcmod417Base):
         self.assertFalse(res_node[0].attrib.get("IBAN"))
         # Only the last period has the yearly operations
         self.assertFalse(dec_node.xpath("//OPE"))
-        # One December sale invoice, no refund: box 52 sums the bases to 12300
+        # Box 52 sums the bases (12300 per sale invoice) of the whole year: three
+        # invoices of January, one of them refunded, and the December one
         model417_12 = self.model417.copy(
             {
                 "name": "9990000000418",
@@ -740,13 +743,13 @@ class TestL10nEsAeatmod417(TestL10nEsAtcmod417Base):
             }
         )
         model417_12.button_calculate()
-        self.assertAlmostEqual(model417_12.casilla_52, 12300, 2)
+        self.assertAlmostEqual(model417_12.casilla_52, 36900, 2)
         with Form(model417_12) as report_form:
             report_form.casilla_54 = 1000
             report_form.casilla_58 = 2000
             report_form.casilla_63 = 500
-        # 12300 + 1000 (54) + 2000 (58) - 500 (63)
-        self.assertAlmostEqual(model417_12.casilla_65, 14800, 2)
+        # 36900 + 1000 (54) + 2000 (58) - 500 (63)
+        self.assertAlmostEqual(model417_12.casilla_65, 39400, 2)
         model417_12.button_confirm()
         with self._atc_program():
             model417_12.action_generar_mod417()
@@ -755,11 +758,11 @@ class TestL10nEsAeatmod417(TestL10nEsAtcmod417Base):
             [dict(node.attrib) for node in dec_node.xpath("//OPE")],
             [
                 {
-                    "REG": "1230000",
+                    "REG": "3690000",
                     "EXP": "100000",
                     "ESD": "200000",
                     "EBI": "50000",
-                    "TOT": "1480000",
+                    "TOT": "3940000",
                 }
             ],
         )
