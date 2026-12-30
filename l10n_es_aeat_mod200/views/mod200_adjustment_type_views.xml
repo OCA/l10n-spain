@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Acysos S.L.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_mod200_adjustment_type_list" model="ir.ui.view">
+        <field name="name">l10n.es.aeat.mod200.adjustment.type.list</field>
+        <field name="model">l10n.es.aeat.mod200.adjustment.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="page" />
+                <field name="code" />
+                <field name="name" />
+                <field name="box_increase" optional="show" />
+                <field name="box_decrease" optional="show" />
+                <field name="default_nature" />
+                <field name="account_prefixes" optional="show" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mod200_adjustment_type_form" model="ir.ui.view">
+        <field name="name">l10n.es.aeat.mod200.adjustment.type.form</field>
+        <field name="model">l10n.es.aeat.mod200.adjustment.type</field>
+        <field name="arch" type="xml">
+            <form string="Accounting Result Adjustment Type (Form 200)">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="page" />
+                            <field name="code" />
+                            <field name="name" />
+                            <field name="default_nature" />
+                            <field name="account_prefixes" />
+                        </group>
+                        <group>
+                            <field name="box_increase" />
+                            <field name="pos_increase" />
+                            <field name="box_decrease" />
+                            <field name="pos_decrease" />
+                            <field name="active" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mod200_adjustment_type" model="ir.actions.act_window">
+        <field name="name">Form 200 - Accounting Result Adjustment Types</field>
+        <field name="res_model">l10n.es.aeat.mod200.adjustment.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_mod200_adjustment_type"
+        name="Form 200 - P&amp;L Adjustments"
+        parent="l10n_es_aeat.menu_l10n_es_aeat_config"
+        action="action_mod200_adjustment_type"
+        sequence="201"
+        groups="l10n_es_aeat.group_account_aeat"
+    />
+</odoo>

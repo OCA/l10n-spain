@@ -1,0 +1,1147 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Acysos S.L.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <record id="mod200_adj_type_p12_01230" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">10</field>
+        <field name="page">12</field>
+        <field name="code">01230/01231</field>
+        <field
+            name="name"
+        >Correcciones al resultado contable referidos al grupo fiscal</field>
+        <field name="box_increase">01230</field>
+        <field name="pos_increase">98</field>
+        <field name="box_decrease">01231</field>
+        <field name="pos_decrease">115</field>
+    </record>
+    <record id="mod200_adj_type_p12_03401" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">20</field>
+        <field name="page">12</field>
+        <field name="code">03401/-----</field>
+        <field
+            name="name"
+        >Corrección por el Impuesto sobre el margen de intereses y comisiones de determinadas entidades financieras (DF 9ª Ley 7/2024)</field>
+        <field name="box_increase">03401</field>
+        <field name="pos_increase">132</field>
+    </record>
+    <record id="mod200_adj_type_p12_00355" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">30</field>
+        <field name="page">12</field>
+        <field name="code">00355/00356</field>
+        <field name="name">Cambio de criterios contables (art.11.3.2º LIS)</field>
+        <field name="box_increase">00355</field>
+        <field name="pos_increase">149</field>
+        <field name="box_decrease">00356</field>
+        <field name="pos_decrease">166</field>
+    </record>
+    <record id="mod200_adj_type_p12_00357" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">40</field>
+        <field name="page">12</field>
+        <field name="code">00357/00358</field>
+        <field name="name">Operaciones a plazos (art.11.4 LIS)</field>
+        <field name="box_increase">00357</field>
+        <field name="pos_increase">183</field>
+        <field name="box_decrease">00358</field>
+        <field name="pos_decrease">200</field>
+    </record>
+    <record id="mod200_adj_type_p12_00359" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">50</field>
+        <field name="page">12</field>
+        <field name="code">00359/00360</field>
+        <field
+            name="name"
+        >Reversión del deterioro de valor elem. patrimoniales (art. 11.6 LIS)</field>
+        <field name="box_increase">00359</field>
+        <field name="pos_increase">217</field>
+        <field name="box_decrease">00360</field>
+        <field name="pos_decrease">234</field>
+    </record>
+    <record id="mod200_adj_type_p12_00225" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">60</field>
+        <field name="page">12</field>
+        <field name="code">00225/00226</field>
+        <field name="name">Rentas negativas (art. 11.9 y 11.10 LIS)</field>
+        <field name="box_increase">00225</field>
+        <field name="pos_increase">251</field>
+        <field name="box_decrease">00226</field>
+        <field name="pos_decrease">268</field>
+    </record>
+    <record id="mod200_adj_type_p12_01514" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">70</field>
+        <field name="page">12</field>
+        <field name="code">01514/00272</field>
+        <field
+            name="name"
+        >Ajustes por rentas derivadas de operaciones con quita o espera (art.11.13 LIS)</field>
+        <field name="box_increase">01514</field>
+        <field name="pos_increase">285</field>
+        <field name="box_decrease">00272</field>
+        <field name="pos_decrease">302</field>
+    </record>
+    <record id="mod200_adj_type_p12_00361" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">80</field>
+        <field name="page">12</field>
+        <field name="code">00361/00362</field>
+        <field
+            name="name"
+        >otras diferencias de imputac. temporal de ingresos y gastos (art.11 LIS)</field>
+        <field name="box_increase">00361</field>
+        <field name="pos_increase">319</field>
+        <field name="box_decrease">00362</field>
+        <field name="pos_decrease">336</field>
+    </record>
+    <record id="mod200_adj_type_p12_00303" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">90</field>
+        <field name="page">12</field>
+        <field name="code">00303/00304</field>
+        <field
+            name="name"
+        >Diferencias entre amortización contable y fiscal (arts. 12.1 LIS)</field>
+        <field name="box_increase">00303</field>
+        <field name="pos_increase">353</field>
+        <field name="box_decrease">00304</field>
+        <field name="pos_decrease">370</field>
+    </record>
+    <record id="mod200_adj_type_p12_00505" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">100</field>
+        <field name="page">12</field>
+        <field name="code">-----/00505</field>
+        <field
+            name="name"
+        >Deducción del 30% importe gastos de amortiz.contable (excluidas emp.reducida dimensión)(art. 7 Ley 16/2012)</field>
+        <field name="box_decrease">00505</field>
+        <field name="pos_decrease">387</field>
+    </record>
+    <record id="mod200_adj_type_p12_01005" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">110</field>
+        <field name="page">12</field>
+        <field name="code">01005/01006</field>
+        <field
+            name="name"
+        >Amortización del inmovilizado intangible y fondo de comercio (art. 12.2 LIS) y amortización de la DT 13ª.1 LIS</field>
+        <field name="box_increase">01005</field>
+        <field name="pos_increase">404</field>
+        <field name="box_decrease">01006</field>
+        <field name="pos_decrease">421</field>
+    </record>
+    <record id="mod200_adj_type_p12_00305" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">120</field>
+        <field name="page">12</field>
+        <field name="code">00305/00306</field>
+        <field
+            name="name"
+        >Amortización inmovilizado afecto investigación y desarrollo (art. 12.3.b) LIS)</field>
+        <field name="box_increase">00305</field>
+        <field name="pos_increase">438</field>
+        <field name="box_decrease">00306</field>
+        <field name="pos_decrease">455</field>
+    </record>
+    <record id="mod200_adj_type_p12_00307" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">130</field>
+        <field name="page">12</field>
+        <field name="code">00307/00308</field>
+        <field
+            name="name"
+        >Libertad de amortización de gastos de investigación y desarrollo (art. 12.3.c) LIS)</field>
+        <field name="box_increase">00307</field>
+        <field name="pos_increase">472</field>
+        <field name="box_decrease">00308</field>
+        <field name="pos_decrease">489</field>
+    </record>
+    <record id="mod200_adj_type_p12_01003" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">140</field>
+        <field name="page">12</field>
+        <field name="code">01003/01004</field>
+        <field
+            name="name"
+        >Libertad de amortización inmovilizado material nuevo (art. 12.3 e) LIS)</field>
+        <field name="box_increase">01003</field>
+        <field name="pos_increase">506</field>
+        <field name="box_decrease">01004</field>
+        <field name="pos_decrease">523</field>
+    </record>
+    <record id="mod200_adj_type_p12_00309" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">150</field>
+        <field name="page">12</field>
+        <field name="code">00309/00310</field>
+        <field
+            name="name"
+        >Otros supuestos de libertad de amortización (art. 12.3 a) y d) DA 16ª y 17ª LIS)</field>
+        <field name="box_increase">00309</field>
+        <field name="pos_increase">540</field>
+        <field name="box_decrease">00310</field>
+        <field name="pos_decrease">557</field>
+    </record>
+    <record id="mod200_adj_type_p12_00775" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">160</field>
+        <field name="page">12</field>
+        <field name="code">00775/00776</field>
+        <field
+            name="name"
+        >Amortización acelerada de determinados vehículos y de nuevas infraestructuras de recarga (DA 18ª LIS RDL 5/2023)</field>
+        <field name="box_increase">00775</field>
+        <field name="pos_increase">574</field>
+        <field name="box_decrease">00776</field>
+        <field name="pos_decrease">591</field>
+    </record>
+    <record id="mod200_adj_type_p12_00005" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">170</field>
+        <field name="page">12</field>
+        <field name="code">00005/00006</field>
+        <field
+            name="name"
+        >Libertad de amortización de determinados vehículos y de nuevas infraestructuras de recarga (DA 18ª LIS RDL 4/2024 y RDL 7/2026)</field>
+        <field name="box_increase">00005</field>
+        <field name="pos_increase">608</field>
+        <field name="box_decrease">00006</field>
+        <field name="pos_decrease">625</field>
+    </record>
+    <record id="mod200_adj_type_p12_00514" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">180</field>
+        <field name="page">12</field>
+        <field name="code">00514/00509</field>
+        <field
+            name="name"
+        >Libertad de amortización con mantenimiento de empleo (RDL 6/2010 y DT 13ª.2 LIS)</field>
+        <field name="box_increase">00514</field>
+        <field name="pos_increase">642</field>
+        <field name="box_decrease">00509</field>
+        <field name="pos_decrease">659</field>
+    </record>
+    <record id="mod200_adj_type_p12_00516" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">190</field>
+        <field name="page">12</field>
+        <field name="code">00516/00551</field>
+        <field
+            name="name"
+        >Libertad de amortización sin mantenimiento de empleo (RDL 13/2010 y DT 13ª.2 LIS)</field>
+        <field name="box_increase">00516</field>
+        <field name="pos_increase">676</field>
+        <field name="box_decrease">00551</field>
+        <field name="pos_decrease">693</field>
+    </record>
+    <record id="mod200_adj_type_p12_00321" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">200</field>
+        <field name="page">12</field>
+        <field name="code">00321/00322</field>
+        <field
+            name="name"
+        >Pérdidas por deterioro del art. 13.1 lis no afectada por el art. 11.12 y DT 33ª.1 LIS</field>
+        <field name="box_increase">00321</field>
+        <field name="pos_increase">710</field>
+        <field name="box_decrease">00322</field>
+        <field name="pos_decrease">727</field>
+    </record>
+    <record id="mod200_adj_type_p12_00415" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">210</field>
+        <field name="page">12</field>
+        <field name="code">00415/00211</field>
+        <field
+            name="name"
+        >Pérdidas por deterioro del art.13.1 LIS y provisiones y gastos</field>
+        <field name="box_increase">00415</field>
+        <field name="pos_increase">744</field>
+        <field name="box_decrease">00211</field>
+        <field name="pos_decrease">761</field>
+    </record>
+    <record id="mod200_adj_type_p12_00331" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">220</field>
+        <field name="page">12</field>
+        <field name="code">00331/00332</field>
+        <field
+            name="name"
+        >Perdidas por deterioro de IM, inversiones inmob. e II, incluido fondo comercio</field>
+        <field name="box_increase">00331</field>
+        <field name="pos_increase">778</field>
+        <field name="box_decrease">00332</field>
+        <field name="pos_decrease">795</field>
+    </record>
+    <record id="mod200_adj_type_p12_00325" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">230</field>
+        <field name="page">12</field>
+        <field name="code">00325/00326</field>
+        <field
+            name="name"
+        >Ajustes por pérdidas por deterioro de valores repr. de partic.en el capital o fondos propios (art 13.2 b) LIS)</field>
+        <field name="box_increase">00325</field>
+        <field name="pos_increase">812</field>
+        <field name="box_decrease">00326</field>
+        <field name="pos_decrease">829</field>
+    </record>
+    <record id="mod200_adj_type_p12_00327" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">240</field>
+        <field name="page">12</field>
+        <field name="code">00327/00328</field>
+        <field
+            name="name"
+        >Pérdidas por deterioro de valores representativos de deuda (art. 13.2 c) LIS y DT 15ª LIS)</field>
+        <field name="box_increase">00327</field>
+        <field name="pos_increase">846</field>
+        <field name="box_decrease">00328</field>
+        <field name="pos_decrease">863</field>
+    </record>
+    <record id="mod200_adj_type_p12_02919" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">250</field>
+        <field name="page">12</field>
+        <field name="code">02919/02920</field>
+        <field
+            name="name"
+        >Ajustes por deterioro de valores repr. de partic. en el capital o fondos propios (DT 16ª.1 y 2 LIS)</field>
+        <field name="box_increase">02919</field>
+        <field name="pos_increase">880</field>
+        <field name="box_decrease">02920</field>
+        <field name="pos_decrease">897</field>
+    </record>
+    <record id="mod200_adj_type_p12_00524" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">260</field>
+        <field name="page">12</field>
+        <field name="code">00524/00525</field>
+        <field
+            name="name"
+        >Ajustes por deterioro de valores repr. de partic. en el capital o fondos propios (DT 16ª.3 LIS)</field>
+        <field name="box_increase">00524</field>
+        <field name="pos_increase">914</field>
+        <field name="box_decrease">00525</field>
+        <field name="pos_decrease">931</field>
+    </record>
+    <record id="mod200_adj_type_p12_00416" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">270</field>
+        <field name="page">12</field>
+        <field name="code">00416/00543</field>
+        <field
+            name="name"
+        >Aplicac. limite del art. 11.12 LIS a las perdidas por deterioro del art. 13.1 LIS y provisiones y gastos</field>
+        <field name="box_increase">00416</field>
+        <field name="pos_increase">948</field>
+        <field name="box_decrease">00543</field>
+        <field name="pos_decrease">965</field>
+    </record>
+    <record id="mod200_adj_type_p12_00335" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">280</field>
+        <field name="page">12</field>
+        <field name="code">00335/00336</field>
+        <field
+            name="name"
+        >Gastos y provisiones por pensiones no afectos por el art. 11.12 LIS</field>
+        <field name="box_increase">00335</field>
+        <field name="pos_increase">982</field>
+        <field name="box_decrease">00336</field>
+        <field name="pos_decrease">999</field>
+    </record>
+    <record id="mod200_adj_type_p12_00337" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">290</field>
+        <field name="page">12</field>
+        <field name="code">00337/00338</field>
+        <field
+            name="name"
+        >Otras provisiones no deducibles fiscalmente (art. 14 LIS) no afectas por el art. 11.12 LIS</field>
+        <field name="box_increase">00337</field>
+        <field name="pos_increase">1016</field>
+        <field name="box_decrease">00338</field>
+        <field name="pos_decrease">1033</field>
+    </record>
+    <record id="mod200_adj_type_p12_00368" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">300</field>
+        <field name="page">12</field>
+        <field name="code">-----/00368</field>
+        <field
+            name="name"
+        >Subvenciones públic.incluidas en el resultado ejercicio no integrable en BI (art. 14.8 LIS)</field>
+        <field name="box_decrease">00368</field>
+        <field name="pos_decrease">1050</field>
+    </record>
+    <record id="mod200_adj_type_p12_01002" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">310</field>
+        <field name="page">12</field>
+        <field name="code">01002/-----</field>
+        <field
+            name="name"
+        >Gastos no deducibles por considerarse retribución de fondos propios (art. 15 a) LIS)</field>
+        <field name="box_increase">01002</field>
+        <field name="pos_increase">1067</field>
+    </record>
+    <record id="mod200_adj_type_p12_01815" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">320</field>
+        <field name="page">12</field>
+        <field name="code">01815/-----</field>
+        <field name="name">Multas, sanciones y otros (art. 15 c) LIS)</field>
+        <field name="box_increase">01815</field>
+        <field name="pos_increase">1084</field>
+    </record>
+    <record id="mod200_adj_type_p12_00343" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">330</field>
+        <field name="page">12</field>
+        <field name="code">00343/-----</field>
+        <field name="name">Pérdidas del juego (art. 15 d) LIS)</field>
+        <field name="box_increase">00343</field>
+        <field name="pos_increase">1101</field>
+    </record>
+    <record id="mod200_adj_type_p12_00339" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">340</field>
+        <field name="page">12</field>
+        <field name="code">00339/-----</field>
+        <field name="name">Gastos por donativos y liberalidades (art. 15 e) LIS)</field>
+        <field name="box_increase">00339</field>
+        <field name="pos_increase">1118</field>
+    </record>
+    <record id="mod200_adj_type_p12_01816" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">350</field>
+        <field name="page">12</field>
+        <field name="code">01816/-----</field>
+        <field
+            name="name"
+        >Gastos de actuaciones contrarias al ordenamiento jurídico (art. 15 f) LIS)</field>
+        <field name="box_increase">01816</field>
+        <field name="pos_increase">1135</field>
+    </record>
+    <record id="mod200_adj_type_p12_00341" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">360</field>
+        <field name="page">12</field>
+        <field name="code">00341/00342</field>
+        <field
+            name="name"
+        >Operaciones realizadas con jurisdicciones no cooperativas (art. 15 g) LIS)</field>
+        <field name="box_increase">00341</field>
+        <field name="pos_increase">1152</field>
+        <field name="box_decrease">00342</field>
+        <field name="pos_decrease">1169</field>
+    </record>
+    <record id="mod200_adj_type_p12_00508" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">370</field>
+        <field name="page">12</field>
+        <field name="code">00508/-----</field>
+        <field
+            name="name"
+        >Gastos financieros derivados de deudas y operaciones con entidades del grupo (art. 15 h) LIS)</field>
+        <field name="box_increase">00508</field>
+        <field name="pos_increase">1186</field>
+    </record>
+    <record id="mod200_adj_type_p12_01817" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">380</field>
+        <field name="page">12</field>
+        <field name="code">01817/-----</field>
+        <field
+            name="name"
+        >Gastos derivados de la extinción de la relación laboral o mercantil (art. 15 i) LIS)</field>
+        <field name="box_increase">01817</field>
+        <field name="pos_increase">1203</field>
+    </record>
+    <record id="mod200_adj_type_p12_02469" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">390</field>
+        <field name="page">12</field>
+        <field name="code">02469/02470</field>
+        <field
+            name="name"
+        >Asimetrías híbridas (art. 15 bis LIS, excepto art. 15 bis.12 LIS)</field>
+        <field name="box_increase">02469</field>
+        <field name="pos_increase">1220</field>
+        <field name="box_decrease">02470</field>
+        <field name="pos_decrease">1237</field>
+    </record>
+    <record id="mod200_adj_type_p12_00333" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">400</field>
+        <field name="page">12</field>
+        <field name="code">00333/00334</field>
+        <field
+            name="name"
+        >Entidad en régimen de atribución de rentas: asimetrías híbridas (art. 15 bis.12 LIS)</field>
+        <field name="box_increase">00333</field>
+        <field name="pos_increase">1254</field>
+        <field name="box_decrease">00334</field>
+        <field name="pos_decrease">1271</field>
+    </record>
+    <record id="mod200_adj_type_p12_01807" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">410</field>
+        <field name="page">12</field>
+        <field name="code">01807/01811</field>
+        <field
+            name="name"
+        >Pérdidas por deterioro de valores repr. de partic. en el capital o fondos propios (art. 15 k) LIS)</field>
+        <field name="box_increase">01807</field>
+        <field name="pos_increase">1288</field>
+        <field name="box_decrease">01811</field>
+        <field name="pos_decrease">1305</field>
+    </record>
+    <record id="mod200_adj_type_p12_01808" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">420</field>
+        <field name="page">12</field>
+        <field name="code">01808/01812</field>
+        <field
+            name="name"
+        >Disminución de valor originada por criterio de valor razonable (art. 15 l) LIS)</field>
+        <field name="box_increase">01808</field>
+        <field name="pos_increase">1322</field>
+        <field name="box_decrease">01812</field>
+        <field name="pos_decrease">1339</field>
+    </record>
+    <record id="mod200_adj_type_p12_01813" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">430</field>
+        <field name="page">12</field>
+        <field name="code">01813/01814</field>
+        <field
+            name="name"
+        >Deuda tributaria de actos jurídicos documentados (ITP y AJD) (art. 15 m) LIS)</field>
+        <field name="box_increase">01813</field>
+        <field name="pos_increase">1356</field>
+        <field name="box_decrease">01814</field>
+        <field name="pos_decrease">1373</field>
+    </record>
+    <record id="mod200_adj_type_p12_02311" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">440</field>
+        <field name="page">12</field>
+        <field name="code">02311/-----</field>
+        <field
+            name="name"
+        >Gastos que sean objeto de la deducción por inversiones realizadas por las autoridades portuarias (art. 15 n) LIS)</field>
+        <field name="box_increase">02311</field>
+        <field name="pos_increase">1390</field>
+    </record>
+    <record id="mod200_adj_type_p12_00363" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">450</field>
+        <field name="page">12</field>
+        <field name="code">00363/00364</field>
+        <field
+            name="name"
+        >Ajustes por la limitación en la deduc. de gastos financieros (art. 16 LIS)</field>
+        <field name="box_increase">00363</field>
+        <field name="pos_increase">1407</field>
+        <field name="box_decrease">00364</field>
+        <field name="pos_decrease">1424</field>
+    </record>
+    <record id="mod200_adj_type_p12_00345" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">460</field>
+        <field name="page">12</field>
+        <field name="code">00345/00346</field>
+        <field name="name">Revalorizaciones contables (art. 17.1 LIS)</field>
+        <field name="box_increase">00345</field>
+        <field name="pos_increase">1441</field>
+        <field name="box_decrease">00346</field>
+        <field name="pos_decrease">1458</field>
+    </record>
+    <record id="mod200_adj_type_p12_01818" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">470</field>
+        <field name="page">12</field>
+        <field name="code">01818/01819</field>
+        <field
+            name="name"
+        >Operaciones de aumento de capital o fondos propios por compensación de créditos (art. 17.2 LIS)</field>
+        <field name="box_increase">01818</field>
+        <field name="pos_increase">1475</field>
+        <field name="box_decrease">01819</field>
+        <field name="pos_decrease">1492</field>
+    </record>
+    <record id="mod200_adj_type_p12_00371" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">480</field>
+        <field name="page">12</field>
+        <field name="code">00371/-----</field>
+        <field
+            name="name"
+        >Socio SICAV: Reducciones de capital y distribución de la prima de emisión (art. 17.6 LIS)</field>
+        <field name="box_increase">00371</field>
+        <field name="pos_increase">1509</field>
+    </record>
+    <record id="mod200_adj_type_p12_00347" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">490</field>
+        <field name="page">12</field>
+        <field name="code">00347/00348</field>
+        <field
+            name="name"
+        >Transmisiones lucrativas y societarias: aplicación del valor normal de mercado (art. 17.4 LIS)</field>
+        <field name="box_increase">00347</field>
+        <field name="pos_increase">1526</field>
+        <field name="box_decrease">00348</field>
+        <field name="pos_decrease">1543</field>
+    </record>
+    <record id="mod200_adj_type_p12_01011" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">500</field>
+        <field name="page">12</field>
+        <field name="code">01011/01012</field>
+        <field
+            name="name"
+        >Operaciones vinculadas: aplicación del valor normal de mercado (art. 18 LIS)</field>
+        <field name="box_increase">01011</field>
+        <field name="pos_increase">1560</field>
+        <field name="box_decrease">01012</field>
+        <field name="pos_decrease">1577</field>
+    </record>
+    <record id="mod200_adj_type_p12_01572" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">510</field>
+        <field name="page">12</field>
+        <field name="code">01572/01573</field>
+        <field
+            name="name"
+        >Cambio de residencia a Estados miembros de la Unión Europea o EEE (art. 19.1 LIS)</field>
+        <field name="box_increase">01572</field>
+        <field name="pos_increase">1594</field>
+        <field name="box_decrease">01573</field>
+        <field name="pos_decrease">1611</field>
+    </record>
+    <record id="mod200_adj_type_p13_01574" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">520</field>
+        <field name="page">13</field>
+        <field name="code">01574/01575</field>
+        <field
+            name="name"
+        >Operaciones del art. 19 LIS distintas del cambio de residencia a Estados miembros de la Unión Europea o EEE</field>
+        <field name="box_increase">01574</field>
+        <field name="pos_increase">13</field>
+        <field name="box_decrease">01575</field>
+        <field name="pos_decrease">30</field>
+    </record>
+    <record id="mod200_adj_type_p13_01015" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">530</field>
+        <field name="page">13</field>
+        <field name="code">01015/01016</field>
+        <field
+            name="name"
+        >Efectos de la valoración contable diferente a la fiscal (art. 20 LIS)</field>
+        <field name="box_increase">01015</field>
+        <field name="pos_increase">47</field>
+        <field name="box_decrease">01016</field>
+        <field name="pos_decrease">64</field>
+    </record>
+    <record id="mod200_adj_type_p13_00370" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">540</field>
+        <field name="page">13</field>
+        <field name="code">-----/00370</field>
+        <field
+            name="name"
+        >Exención sobre dividendos o participaciones en beneficios de entidades residentes (art. 21.1, 21.10 y DT 40ª LIS)</field>
+        <field name="box_decrease">00370</field>
+        <field name="pos_decrease">81</field>
+    </record>
+    <record id="mod200_adj_type_p13_02181" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">550</field>
+        <field name="page">13</field>
+        <field name="code">-----/02181</field>
+        <field
+            name="name"
+        >Exención sobre dividendos o participaciones en beneficios de entidades no residentes (art. 21.1, 21.10 y DT 40ª LIS)</field>
+        <field name="box_decrease">02181</field>
+        <field name="pos_decrease">98</field>
+    </record>
+    <record id="mod200_adj_type_p13_01764" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">560</field>
+        <field name="page">13</field>
+        <field name="code">-----/01764</field>
+        <field
+            name="name"
+        >Exención sobre dividendos o participaciones en beneficios de entidades residentes (art. 21.11 LIS)</field>
+        <field name="box_decrease">01764</field>
+        <field name="pos_decrease">115</field>
+    </record>
+    <record id="mod200_adj_type_p13_01765" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">570</field>
+        <field name="page">13</field>
+        <field name="code">-----/01765</field>
+        <field
+            name="name"
+        >Exención sobre dividendos o participaciones en beneficios de entidades no residentes (art. 21.11 LIS)</field>
+        <field name="box_decrease">01765</field>
+        <field name="pos_decrease">132</field>
+    </record>
+    <record id="mod200_adj_type_p13_02182" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">580</field>
+        <field name="page">13</field>
+        <field name="code">02182/02183</field>
+        <field
+            name="name"
+        >Exención sobre la renta obtenida en la transmisión de valores entidades residentes (art. 21.3, 21.10 y DT 40ª LIS)</field>
+        <field name="box_increase">02182</field>
+        <field name="pos_increase">149</field>
+        <field name="box_decrease">02183</field>
+        <field name="pos_decrease">166</field>
+    </record>
+    <record id="mod200_adj_type_p13_02184" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">590</field>
+        <field name="page">13</field>
+        <field name="code">02184/02185</field>
+        <field
+            name="name"
+        >Exención sobre la renta obtenida en la transmisión de valores entidades no residentes (art. 21.3, 21.10 y DT 40ª LIS)</field>
+        <field name="box_increase">02184</field>
+        <field name="pos_increase">183</field>
+        <field name="box_decrease">02185</field>
+        <field name="pos_decrease">200</field>
+    </record>
+    <record id="mod200_adj_type_p13_02186" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">600</field>
+        <field name="page">13</field>
+        <field name="code">02186/02187</field>
+        <field
+            name="name"
+        >Exención sobre la renta obtenida en los supuestos del art. 21.3, 21.10 y DT 40ª LIS distintos a transmisiones de valores entidades residentes</field>
+        <field name="box_increase">02186</field>
+        <field name="pos_increase">217</field>
+        <field name="box_decrease">02187</field>
+        <field name="pos_decrease">234</field>
+    </record>
+    <record id="mod200_adj_type_p13_02188" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">610</field>
+        <field name="page">13</field>
+        <field name="code">02188/02189</field>
+        <field
+            name="name"
+        >Exención sobre la renta obtenida en los supuestos del art. 21.3, 21.10 y DT 40ª LIS distintos a transmisiones de valores entidades no residentes</field>
+        <field name="box_increase">02188</field>
+        <field name="pos_increase">251</field>
+        <field name="box_decrease">02189</field>
+        <field name="pos_decrease">268</field>
+    </record>
+    <record id="mod200_adj_type_p13_00256" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">620</field>
+        <field name="page">13</field>
+        <field name="code">00256/00278</field>
+        <field name="name">Exención de rentas en el extranjero (art. 22 LIS)</field>
+        <field name="box_increase">00256</field>
+        <field name="pos_increase">285</field>
+        <field name="box_decrease">00278</field>
+        <field name="pos_decrease">302</field>
+    </record>
+    <record id="mod200_adj_type_p13_01822" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">630</field>
+        <field name="page">13</field>
+        <field name="code">01822/00372</field>
+        <field
+            name="name"
+        >Reducción de ingresos procedentes de determinados activos intangibles (art. 23 LIS)</field>
+        <field name="box_increase">01822</field>
+        <field name="pos_increase">319</field>
+        <field name="box_decrease">00372</field>
+        <field name="pos_decrease">336</field>
+    </record>
+    <record id="mod200_adj_type_p13_00373" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">640</field>
+        <field name="page">13</field>
+        <field name="code">00373/00374</field>
+        <field
+            name="name"
+        >Obra benéfico-social de las cajas de ahorro y fundaciones bancarias (art. 24 LIS)</field>
+        <field name="box_increase">00373</field>
+        <field name="pos_increase">353</field>
+        <field name="box_decrease">00374</field>
+        <field name="pos_decrease">370</field>
+    </record>
+    <record id="mod200_adj_type_p13_00340" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">650</field>
+        <field name="page">13</field>
+        <field name="code">00340/01589</field>
+        <field
+            name="name"
+        >Impuesto extranjero soportado por el contribuyente, no deducible por afectar a rentas con deducc. doble imp.</field>
+        <field name="box_increase">00340</field>
+        <field name="pos_increase">387</field>
+        <field name="box_decrease">01589</field>
+        <field name="pos_decrease">404</field>
+    </record>
+    <record id="mod200_adj_type_p13_00351" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">660</field>
+        <field name="page">13</field>
+        <field name="code">00351/-----</field>
+        <field
+            name="name"
+        >Impuesto extranjero sobre beneficios con cargo a los cuales se pagan los dividendos objeto deducc.doble imp.internac.</field>
+        <field name="box_increase">00351</field>
+        <field name="pos_increase">421</field>
+    </record>
+    <record id="mod200_adj_type_p13_00375" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">670</field>
+        <field name="page">13</field>
+        <field name="code">00375/00376</field>
+        <field
+            name="name"
+        >Agrupación de interés económico (Cap. II Tit. VII LIS)</field>
+        <field name="box_increase">00375</field>
+        <field name="pos_increase">438</field>
+        <field name="box_decrease">00376</field>
+        <field name="pos_decrease">455</field>
+    </record>
+    <record id="mod200_adj_type_p13_01320" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">680</field>
+        <field name="page">13</field>
+        <field name="code">01320/01321</field>
+        <field name="name">Unión temporal de empresas, ajustes del art. 45.1 LIS</field>
+        <field name="box_increase">01320</field>
+        <field name="pos_increase">472</field>
+        <field name="box_decrease">01321</field>
+        <field name="pos_decrease">489</field>
+    </record>
+    <record id="mod200_adj_type_p13_00184" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">690</field>
+        <field name="page">13</field>
+        <field name="code">00184/00544</field>
+        <field
+            name="name"
+        >Unión temporal de empresas, ajustes por rentas exentas de UTE que opera en el extranjero</field>
+        <field name="box_increase">00184</field>
+        <field name="pos_increase">506</field>
+        <field name="box_decrease">00544</field>
+        <field name="pos_decrease">523</field>
+    </record>
+    <record id="mod200_adj_type_p13_01022" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">700</field>
+        <field name="page">13</field>
+        <field name="code">01022/01023</field>
+        <field
+            name="name"
+        >Unión temporal de empresas, ajustes por rentas exentas por participar en el extranjero en formulas de colaboración análogas a las UTE (art. 45.2 LIS)</field>
+        <field name="box_increase">01022</field>
+        <field name="pos_increase">540</field>
+        <field name="box_decrease">01023</field>
+        <field name="pos_decrease">557</field>
+    </record>
+    <record id="mod200_adj_type_p13_01018" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">710</field>
+        <field name="page">13</field>
+        <field name="code">01018/01019</field>
+        <field
+            name="name"
+        >Unión temporal de empresas, ajustes por criterios de imputación temporal (art. 46.2 LIS)</field>
+        <field name="box_increase">01018</field>
+        <field name="pos_increase">574</field>
+        <field name="box_decrease">01019</field>
+        <field name="pos_decrease">591</field>
+    </record>
+    <record id="mod200_adj_type_p13_01275" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">720</field>
+        <field name="page">13</field>
+        <field name="code">01275/01276</field>
+        <field
+            name="name"
+        >BI negativas generadas dentro del grupo fiscal por la entidad transmitida y que hayan sido compensadas</field>
+        <field name="box_increase">01275</field>
+        <field name="pos_increase">608</field>
+        <field name="box_decrease">01276</field>
+        <field name="pos_decrease">625</field>
+    </record>
+    <record id="mod200_adj_type_p13_00377" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">730</field>
+        <field name="page">13</field>
+        <field name="code">00377/00378</field>
+        <field
+            name="name"
+        >Soc. y fondos de capital-riesgo y soc. desarrollo industrial regional (cap.IV, titulo VII LIS)</field>
+        <field name="box_increase">00377</field>
+        <field name="pos_increase">642</field>
+        <field name="box_decrease">00378</field>
+        <field name="pos_decrease">659</field>
+    </record>
+    <record id="mod200_adj_type_p13_00379" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">740</field>
+        <field name="page">13</field>
+        <field name="code">00379/00380</field>
+        <field
+            name="name"
+        >Valoración bienes y derechos. Régimen especial operaciones reestructuración (cap.VII, titulo VII LIS)</field>
+        <field name="box_increase">00379</field>
+        <field name="pos_increase">676</field>
+        <field name="box_decrease">00380</field>
+        <field name="pos_decrease">693</field>
+    </record>
+    <record id="mod200_adj_type_p13_00381" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">750</field>
+        <field name="page">13</field>
+        <field name="code">00381/00382</field>
+        <field
+            name="name"
+        >Minería e hidrocarburos: factor agotamiento (arts. 91 y 95 LIS)</field>
+        <field name="box_increase">00381</field>
+        <field name="pos_increase">710</field>
+        <field name="box_decrease">00382</field>
+        <field name="pos_decrease">727</field>
+    </record>
+    <record id="mod200_adj_type_p13_00383" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">760</field>
+        <field name="page">13</field>
+        <field name="code">00383/00384</field>
+        <field
+            name="name"
+        >Hidrocarburos: Amortización inversiones intangibles y gastos de investigación (art. 99 LIS)</field>
+        <field name="box_increase">00383</field>
+        <field name="pos_increase">744</field>
+        <field name="box_decrease">00384</field>
+        <field name="pos_decrease">761</field>
+    </record>
+    <record id="mod200_adj_type_p13_00387" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">770</field>
+        <field name="page">13</field>
+        <field name="code">00387/00388</field>
+        <field name="name">Transparencia fiscal internacional (art. 100 LIS)</field>
+        <field name="box_increase">00387</field>
+        <field name="pos_increase">778</field>
+        <field name="box_decrease">00388</field>
+        <field name="pos_decrease">795</field>
+    </record>
+    <record id="mod200_adj_type_p13_00311" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">780</field>
+        <field name="page">13</field>
+        <field name="code">00311/00312</field>
+        <field
+            name="name"
+        >Empresas de reducida dimensión: libertad de amortización (art. 102 LIS)</field>
+        <field name="box_increase">00311</field>
+        <field name="pos_increase">812</field>
+        <field name="box_decrease">00312</field>
+        <field name="pos_decrease">829</field>
+    </record>
+    <record id="mod200_adj_type_p13_00313" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">790</field>
+        <field name="page">13</field>
+        <field name="code">00313/00314</field>
+        <field
+            name="name"
+        >Empresas de reducida dimensión: amortización acelerada (art. 103 LIS y DT 28ª LIS)</field>
+        <field name="box_increase">00313</field>
+        <field name="pos_increase">846</field>
+        <field name="box_decrease">00314</field>
+        <field name="pos_decrease">863</field>
+    </record>
+    <record id="mod200_adj_type_p13_00323" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">800</field>
+        <field name="page">13</field>
+        <field name="code">00323/00324</field>
+        <field
+            name="name"
+        >Empresas de reducida dimensión: pérdidas por deterioro créditos insolvencias (art. 104 LIS)</field>
+        <field name="box_increase">00323</field>
+        <field name="pos_increase">880</field>
+        <field name="box_decrease">00324</field>
+        <field name="pos_decrease">897</field>
+    </record>
+    <record id="mod200_adj_type_p13_00317" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">810</field>
+        <field name="page">13</field>
+        <field name="code">00317/00318</field>
+        <field
+            name="name"
+        >Arrendamiento financiero: régimen especial (art. 106 LIS)</field>
+        <field name="box_increase">00317</field>
+        <field name="pos_increase">914</field>
+        <field name="box_decrease">00318</field>
+        <field name="pos_decrease">931</field>
+    </record>
+    <record id="mod200_adj_type_p13_00385" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">820</field>
+        <field name="page">13</field>
+        <field name="code">00385/00386</field>
+        <field
+            name="name"
+        >Régimen fiscal entidades de tenencia valores extranjeros</field>
+        <field name="box_increase">00385</field>
+        <field name="pos_increase">948</field>
+        <field name="box_decrease">00386</field>
+        <field name="pos_decrease">965</field>
+    </record>
+    <record id="mod200_adj_type_p13_00389" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">830</field>
+        <field name="page">13</field>
+        <field name="code">00389/00390</field>
+        <field
+            name="name"
+        >Régimen de entidades parcialmente exentas (cap. XIV, título VII LIS)</field>
+        <field name="box_increase">00389</field>
+        <field name="pos_increase">982</field>
+        <field name="box_decrease">00390</field>
+        <field name="pos_decrease">999</field>
+    </record>
+    <record id="mod200_adj_type_p13_00396" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">840</field>
+        <field name="page">13</field>
+        <field name="code">-----/00396</field>
+        <field
+            name="name"
+        >Montes vecinales en mano común (cap. XV, título VII LIS)</field>
+        <field name="box_decrease">00396</field>
+        <field name="pos_decrease">1016</field>
+    </record>
+    <record id="mod200_adj_type_p13_00397" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">850</field>
+        <field name="page">13</field>
+        <field name="code">00397/00398</field>
+        <field
+            name="name"
+        >Régimen entidades navieras en función del tonelaje (cap. XVI del titulo VII LIS)</field>
+        <field name="box_increase">00397</field>
+        <field name="pos_increase">1033</field>
+        <field name="box_decrease">00398</field>
+        <field name="pos_decrease">1050</field>
+    </record>
+    <record id="mod200_adj_type_p13_00250" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">860</field>
+        <field name="page">13</field>
+        <field name="code">00250/00251</field>
+        <field
+            name="name"
+        >Aportaciones y colaborac. A favor entidad sin fines lucrativos</field>
+        <field name="box_increase">00250</field>
+        <field name="pos_increase">1067</field>
+        <field name="box_decrease">00251</field>
+        <field name="pos_decrease">1084</field>
+    </record>
+    <record id="mod200_adj_type_p13_00391" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">870</field>
+        <field name="page">13</field>
+        <field name="code">00391/00392</field>
+        <field
+            name="name"
+        >Régimen fiscal entidades sin fines lucrativos (Ley 49/2002)</field>
+        <field name="box_increase">00391</field>
+        <field name="pos_increase">1101</field>
+        <field name="box_decrease">00392</field>
+        <field name="pos_decrease">1118</field>
+    </record>
+    <record id="mod200_adj_type_p13_00400" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">880</field>
+        <field name="page">13</field>
+        <field name="code">-----/00400</field>
+        <field
+            name="name"
+        >Cooperativas: Fondo de reserva obligatorio (Ley 20/1990)</field>
+        <field name="box_decrease">00400</field>
+        <field name="pos_decrease">1135</field>
+    </record>
+    <record id="mod200_adj_type_p13_00403" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">890</field>
+        <field name="page">13</field>
+        <field name="code">00403/00404</field>
+        <field name="name">Reservas inversiones en Canarias (Ley 19/1994)</field>
+        <field name="box_increase">00403</field>
+        <field name="pos_increase">1152</field>
+        <field name="box_decrease">00404</field>
+        <field name="pos_decrease">1169</field>
+    </record>
+    <record id="mod200_adj_type_p13_00778" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">900</field>
+        <field name="page">13</field>
+        <field name="code">00778/00813</field>
+        <field
+            name="name"
+        >Reservas inversiones en Illes Balears (DA 70ª Ley 31/2022 )</field>
+        <field name="box_increase">00778</field>
+        <field name="pos_increase">1186</field>
+        <field name="box_decrease">00813</field>
+        <field name="pos_decrease">1203</field>
+    </record>
+    <record id="mod200_adj_type_p13_00518" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">910</field>
+        <field name="page">13</field>
+        <field name="code">00518/00519</field>
+        <field name="name">Exención transmisión bienes inmuebles (DA 6ª LIS)</field>
+        <field name="box_increase">00518</field>
+        <field name="pos_increase">1220</field>
+        <field name="box_decrease">00519</field>
+        <field name="pos_decrease">1237</field>
+    </record>
+    <record id="mod200_adj_type_p13_01824" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">920</field>
+        <field name="page">13</field>
+        <field name="code">-----/01824</field>
+        <field
+            name="name"
+        >Rentas procedentes de transmisión de inmovilizado obtenidas por las Autoridades Portuarias (DA 68ª Ley 6/2018)</field>
+        <field name="box_decrease">01824</field>
+        <field name="pos_decrease">1254</field>
+    </record>
+    <record id="mod200_adj_type_p13_01905" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">930</field>
+        <field name="page">13</field>
+        <field name="code">01905/01906</field>
+        <field name="name">XXXVII Copa América Barcelona (Ley 31/2022)</field>
+        <field name="box_increase">01905</field>
+        <field name="pos_increase">1271</field>
+        <field name="box_decrease">01906</field>
+        <field name="pos_decrease">1288</field>
+    </record>
+    <record id="mod200_adj_type_p13_00510" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">940</field>
+        <field name="page">13</field>
+        <field name="code">00510/00512</field>
+        <field name="name">Operaciones a plazos (DT 1ª LIS)</field>
+        <field name="box_increase">00510</field>
+        <field name="pos_increase">1305</field>
+        <field name="box_decrease">00512</field>
+        <field name="pos_decrease">1322</field>
+    </record>
+    <record id="mod200_adj_type_p13_00329" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">950</field>
+        <field name="page">13</field>
+        <field name="code">00329/00330</field>
+        <field
+            name="name"
+        >Adquisición de participaciones en entidades no residentes (DT 14ª LIS)</field>
+        <field name="box_increase">00329</field>
+        <field name="pos_increase">1339</field>
+        <field name="box_decrease">00330</field>
+        <field name="pos_decrease">1356</field>
+    </record>
+    <record id="mod200_adj_type_p13_00365" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">960</field>
+        <field name="page">13</field>
+        <field name="code">00365/01026</field>
+        <field
+            name="name"
+        >Reinversión de beneficios extraordinarios (DT 24ª LIS)</field>
+        <field name="box_increase">00365</field>
+        <field name="pos_increase">1373</field>
+        <field name="box_decrease">01026</field>
+        <field name="pos_decrease">1390</field>
+    </record>
+    <record id="mod200_adj_type_p13_01014" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">970</field>
+        <field name="page">13</field>
+        <field name="code">-----/01014</field>
+        <field
+            name="name"
+        >Socio SICAV: Rentas derivadas de liquidaciones de SICAV (DT 41.2 LIS)</field>
+        <field name="box_decrease">01014</field>
+        <field name="pos_decrease">1407</field>
+    </record>
+    <record id="mod200_adj_type_p13_00409" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">980</field>
+        <field name="page">13</field>
+        <field name="code">00409/00410</field>
+        <field
+            name="name"
+        >Entidades rég. atribución rentas constituidas extranjero, presencia territorio español</field>
+        <field name="box_increase">00409</field>
+        <field name="pos_increase">1424</field>
+        <field name="box_decrease">00410</field>
+        <field name="pos_decrease">1441</field>
+    </record>
+    <record id="mod200_adj_type_p13_00411" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">990</field>
+        <field name="page">13</field>
+        <field name="code">00411/00412</field>
+        <field
+            name="name"
+        >Correcciones específicas entidades sometidas normativa foral</field>
+        <field name="box_increase">00411</field>
+        <field name="pos_increase">1458</field>
+        <field name="box_decrease">00412</field>
+        <field name="pos_decrease">1475</field>
+    </record>
+    <record id="mod200_adj_type_p13_01027" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">1000</field>
+        <field name="page">13</field>
+        <field name="code">01027/01028</field>
+        <field
+            name="name"
+        >Eliminaciones pdte. de incorporar sdes.que dejen de pertenecer a un grupo</field>
+        <field name="box_increase">01027</field>
+        <field name="pos_increase">1492</field>
+        <field name="box_decrease">01028</field>
+        <field name="pos_decrease">1509</field>
+    </record>
+    <record id="mod200_adj_type_p13_00413" model="l10n.es.aeat.mod200.adjustment.type">
+        <field name="sequence">1010</field>
+        <field name="page">13</field>
+        <field name="code">00413/00414</field>
+        <field
+            name="name"
+        >Otras correcciones al resultado cta. pérdidas y ganancias</field>
+        <field name="box_increase">00413</field>
+        <field name="pos_increase">1526</field>
+        <field name="box_decrease">00414</field>
+        <field name="pos_decrease">1543</field>
+    </record>
+</odoo>

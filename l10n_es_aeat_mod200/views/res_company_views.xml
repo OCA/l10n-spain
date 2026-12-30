@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Acysos S.L.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_company_form_mod200" model="ir.ui.view">
+        <field name="name">res.company.form.l10n.es.aeat.mod200</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="l10n_es_aeat.view_company_aeat_form" />
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page
+                    string="Form 200 (CIT)"
+                    name="aeat_mod200"
+                    invisible="country_code != 'ES'"
+                >
+                    <group>
+                        <group string="Default Tax Parameters">
+                            <field name="l10n_es_mod200_cnae_code" />
+                            <field name="l10n_es_mod200_tax_rate" />
+                            <field name="l10n_es_mod200_is_erd" />
+                            <field name="l10n_es_mod200_is_microenterprise" />
+                            <field name="l10n_es_mod200_balance_type" />
+                            <field name="l10n_es_mod200_pyg_type" />
+                            <field name="l10n_es_mod200_ecpn_type" />
+                        </group>
+                        <group string="Accounting Accounts and Beneficial Owner">
+                            <field name="l10n_es_mod200_tax_expense_account_id" />
+                            <field name="l10n_es_mod200_tax_payable_account_id" />
+                            <field name="l10n_es_mod200_tax_receivable_account_id" />
+                            <field name="l10n_es_mod200_withholding_account_id" />
+                            <field name="l10n_es_mod200_secretary_partner_id" />
+                            <field name="l10n_es_mod200_beneficial_owner_exempt" />
+                            <field
+                                name="l10n_es_mod200_beneficial_owner_id"
+                                invisible="l10n_es_mod200_beneficial_owner_exempt"
+                            />
+                            <field
+                                name="l10n_es_mod200_beneficial_owner_birthdate"
+                                invisible="l10n_es_mod200_beneficial_owner_exempt"
+                            />
+                        </group>
+                    </group>
+                    <group string="Default Directors / Administrators (Page 2 A)">
+                        <field
+                            name="l10n_es_mod200_administrator_ids"
+                            nolabel="1"
+                            colspan="2"
+                        >
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle" />
+                                <field name="partner_id" />
+                                <field name="vat" />
+                                <field name="person_type" />
+                                <field name="is_representative" />
+                                <field name="name" />
+                                <field name="fiscal_address" />
+                                <field name="province_code" />
+                            </list>
+                        </field>
+                    </group>
+                    <group
+                        string="Default Shareholders / Participations in Entity (Page 2 B.2)"
+                    >
+                        <field
+                            name="l10n_es_mod200_shareholder_ids"
+                            nolabel="1"
+                            colspan="2"
+                        >
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle" />
+                                <field name="partner_id" />
+                                <field name="vat" />
+                                <field name="person_type" />
+                                <field name="is_representative" />
+                                <field name="name" />
+                                <field name="province_country_code" />
+                                <field name="nominal_value" />
+                                <field name="percentage" />
+                            </list>
+                        </field>
+                    </group>
+                    <group string="Default Legal Representatives (Page 2 bis G)">
+                        <field
+                            name="l10n_es_mod200_representative_ids"
+                            nolabel="1"
+                            colspan="2"
+                        >
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle" />
+                                <field name="partner_id" />
+                                <field name="name" />
+                                <field name="vat" />
+                                <field name="power_date" />
+                                <field name="notary" />
+                            </list>
+                        </field>
+                    </group>
+                </page>
+            </notebook>
+        </field>
+    </record>
+</odoo>
