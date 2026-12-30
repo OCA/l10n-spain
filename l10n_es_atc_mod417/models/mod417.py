@@ -49,7 +49,7 @@ class L10nEsAtcmod417Report(models.Model):
     casilla_23 = fields.Monetary(
         string="[23] Traveler Base",
         default=0,
-        help="Basis of the fee in the passenger regime made by the subject " "passive",
+        help="Basis of the fee in the passenger regime made by the subject passive",
     )
     casilla_24 = fields.Monetary(
         string="[24] Traveler Fees",
@@ -138,7 +138,7 @@ class L10nEsAtcmod417Report(models.Model):
     counterpart_account_id = fields.Many2one(
         comodel_name="account.account",
         string="Counterpart account",
-        default=_default_counterpart_417,
+        default=lambda self: self._default_counterpart_417(),
     )
     allow_posting = fields.Boolean(string="Allow posting", default=True)
 

@@ -401,7 +401,7 @@ class TestL10nEsAtcmod417Base(TestL10nEsAeatModBase):
         cls.env["account.chart.template"].try_loading(
             "es_canary_pymes", company=cls.company, install_demo=False
         )
-        cls.env.ref("base.group_multi_company").write({"users": [(4, cls.env.uid)]})
+        cls.env.ref("base.group_multi_company").write({"user_ids": [(4, cls.env.uid)]})
         cls.env.user.write(
             {"company_ids": [(4, cls.company.id)], "company_id": cls.company.id}
         )
