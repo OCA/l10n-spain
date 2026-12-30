@@ -1,0 +1,1228 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Acysos S.L.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_l10n_es_aeat_mod200_report_tree" model="ir.ui.view">
+        <field name="name">l10n.es.aeat.mod200.report.tree</field>
+        <field name="model">l10n.es.aeat.mod200.report</field>
+        <field name="inherit_id" ref="l10n_es_aeat.view_l10n_es_aeat_report_tree" />
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <list position="attributes">
+                <attribute name="string">AEAT Form 200 Returns (CIT)</attribute>
+            </list>
+            <field name="period_type" position="after">
+                <field name="declaration_type" />
+                <field
+                    name="box_00500"
+                    string="P&amp;L Result [00500]"
+                    sum="Total P&amp;L"
+                />
+                <field
+                    name="box_01330"
+                    string="Taxable Base [01330]"
+                    sum="Total Taxable Base"
+                />
+                <field
+                    name="box_00592"
+                    string="Net Tax Payable [00592]"
+                    sum="Total Net Tax"
+                />
+                <field
+                    name="box_00621"
+                    string="Net to Pay/Refund [00621]"
+                    sum="Total Net Result"
+                    decoration-bf="1"
+                />
+            </field>
+        </field>
+    </record>
+
+    <record id="view_l10n_es_aeat_mod200_report_form" model="ir.ui.view">
+        <field name="name">l10n.es.aeat.mod200.report.form</field>
+        <field name="model">l10n.es.aeat.mod200.report</field>
+        <field name="inherit_id" ref="l10n_es_aeat.view_l10n_es_aeat_report_form" />
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <button name="button_confirm" position="after">
+                <button
+                    name="action_open_export_xml_wizard"
+                    type="object"
+                    string="Export Accounting XML (Sociedades WEB)"
+                    invisible="state not in ('calculated', 'done', 'posted')"
+                    icon="fa-file-code-o"
+                />
+            </button>
+
+            <xpath expr="//sheet/h1" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button
+                        name="action_open_mis_balance"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-table"
+                        invisible="not mis_report_balance_id"
+                    >
+                        <div class="o_stat_info">
+                            <span class="o_stat_text">MIS Balance Sheet</span>
+                        </div>
+                    </button>
+                    <button
+                        name="action_open_mis_pyg"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-line-chart"
+                        invisible="not mis_report_pyg_id"
+                    >
+                        <div class="o_stat_info">
+                            <span class="o_stat_text">MIS P&amp;L</span>
+                        </div>
+                    </button>
+                </div>
+                <div
+                    class="alert alert-danger"
+                    role="alert"
+                    invisible="not validation_summary or state != 'calculated'"
+                >
+                    <field name="validation_summary" readonly="1" />
+                </div>
+            </xpath>
+
+            <field name="period_type" position="after">
+                <field
+                    name="exercise_type"
+                    readonly="state not in ('draft', 'calculated')"
+                />
+                <field
+                    name="cnae_code"
+                    readonly="state not in ('draft', 'calculated')"
+                />
+                <field
+                    name="target_move"
+                    readonly="state not in ('draft', 'calculated')"
+                />
+            </field>
+
+            <field name="contact_email" position="after">
+                <field
+                    name="contact_mobile"
+                    readonly="state not in ('draft', 'calculated')"
+                />
+                <field name="phone_2" readonly="state not in ('draft', 'calculated')" />
+            </field>
+
+            <field name="previous_number" position="after">
+                <field name="is_rectificative" readonly="state == 'done'" />
+                <field
+                    name="rectificative_reason"
+                    invisible="not is_rectificative"
+                    readonly="state == 'done'"
+                />
+                <field
+                    name="cancel_direct_debit"
+                    invisible="not is_rectificative"
+                    readonly="state == 'done'"
+                />
+            </field>
+
+            <group name="group_declaration" position="after">
+                <group
+                    string="CIT Settlement Executive Summary"
+                    col="4"
+                    name="group_mod200_kpi"
+                >
+                    <field name="currency_id" invisible="1" />
+                    <field name="box_00500" />
+                    <field name="box_01330" />
+                    <field name="box_00592" />
+                    <field name="box_00621" decoration-bf="1" />
+                </group>
+
+                <notebook>
+                    <!-- TAB 1: PAGES 1 AND 1 BIS -->
+                    <page
+                        string="Pages 1-1 bis: Characters &amp; Statements"
+                        name="page_01_characters"
+                    >
+                        <group>
+                            <group
+                                string="Financial Statements and OCA MIS Builder Templates"
+                            >
+                                <field
+                                    name="balance_type"
+                                    readonly="state not in ('draft', 'calculated')"
+                                />
+                                <field
+                                    name="mis_report_balance_id"
+                                    readonly="state not in ('draft', 'calculated')"
+                                />
+                                <field
+                                    name="pyg_type"
+                                    readonly="state not in ('draft', 'calculated')"
+                                />
+                                <field
+                                    name="mis_report_pyg_id"
+                                    readonly="state not in ('draft', 'calculated')"
+                                />
+                                <field
+                                    name="ecpn_type"
+                                    readonly="state not in ('draft', 'calculated')"
+                                />
+                                <field
+                                    name="mis_report_ecpn_id"
+                                    invisible="ecpn_type == '0'"
+                                    readonly="state not in ('draft', 'calculated')"
+                                />
+                            </group>
+                            <group string="Prior Turnover and Salaried Staff">
+                                <field
+                                    name="prior_turnover_bracket"
+                                    readonly="state not in ('draft', 'calculated')"
+                                />
+                                <field
+                                    name="has_agri_livestock"
+                                    readonly="state not in ('draft', 'calculated')"
+                                />
+                                <field
+                                    name="permanent_staff_avg"
+                                    readonly="state not in ('draft', 'calculated')"
+                                />
+                                <field
+                                    name="non_permanent_staff_avg"
+                                    readonly="state not in ('draft', 'calculated')"
+                                />
+                            </group>
+                        </group>
+                        <group string="Frequent Return Characters (Page 1)">
+                            <group>
+                                <field
+                                    name="char_00006_erd"
+                                    readonly="state not in ('draft', 'calculated')"
+                                />
+                                <field
+                                    name="char_00088_microenterprise"
+                                    readonly="state not in ('draft', 'calculated')"
+                                />
+                                <field
+                                    name="char_00071_new_entity"
+                                    readonly="state not in ('draft', 'calculated')"
+                                />
+                                <field
+                                    name="char_00083_startup"
+                                    readonly="state not in ('draft', 'calculated')"
+                                />
+                                <field
+                                    name="char_00023_large_company"
+                                    readonly="state not in ('draft', 'calculated')"
+                                />
+                            </group>
+                            <group>
+                                <field
+                                    name="char_00066_patrimonial"
+                                    readonly="state not in ('draft', 'calculated')"
+                                />
+                                <field
+                                    name="char_00026_inactive"
+                                    readonly="state not in ('draft', 'calculated')"
+                                />
+                                <field name="char_00027_negative_bi" readonly="1" />
+                                <field
+                                    name="char_00039_mercantile_group"
+                                    readonly="state not in ('draft', 'calculated')"
+                                />
+                                <field
+                                    name="char_00073_social_purposes"
+                                    readonly="state not in ('draft', 'calculated')"
+                                />
+                            </group>
+                        </group>
+                        <group
+                            string="Tax Group / Commercial Group Data (Page 1 bis)"
+                            invisible="not char_00039_mercantile_group and not fiscal_group_number"
+                        >
+                            <group>
+                                <field name="fiscal_group_number" />
+                                <field name="dominant_entity_vat" />
+                                <field name="mercantile_group_name" />
+                            </group>
+                            <group>
+                                <field name="parent_entity_vat" />
+                                <field name="parent_entity_name" />
+                                <field name="parent_country_id" />
+                                <field name="parent_tin" />
+                            </group>
+                        </group>
+                        <group
+                            string="Full AEAT Return Characters Catalog (75 Page 1 Codes)"
+                        >
+                            <field
+                                name="character_ids"
+                                widget="many2many_tags"
+                                nolabel="1"
+                                colspan="2"
+                                readonly="state not in ('draft', 'calculated')"
+                            />
+                        </group>
+                    </page>
+
+                    <!-- TAB 2: PAGES 2 AND 2 BIS -->
+                    <page
+                        string="Pages 2-2 bis: Shareholders &amp; Directors"
+                        name="page_02_governance"
+                    >
+                        <div class="mb-2">
+                            <button
+                                name="action_check_governance_partners_aeat"
+                                string="Check NIF Census in AEAT (OCA)"
+                                type="object"
+                                class="btn btn-secondary btn-sm"
+                                icon="fa-check-circle"
+                            />
+                        </div>
+                        <group string="A. List of Directors / Administrators (Page 2)">
+                            <field
+                                name="administrator_ids"
+                                nolabel="1"
+                                colspan="2"
+                                readonly="state in ('done', 'posted')"
+                            >
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle" />
+                                    <field name="partner_id" />
+                                    <field name="vat" />
+                                    <field name="person_type" />
+                                    <field name="is_representative" />
+                                    <field name="name" />
+                                    <field name="fiscal_address" />
+                                    <field name="province_code" />
+                                    <field name="aeat_check_result" optional="show" />
+                                </list>
+                            </field>
+                        </group>
+
+                        <group
+                            string="B.2 Shareholdings of Persons or Entities in the Reporting Entity (Shareholders)"
+                        >
+                            <group>
+                                <field
+                                    name="minor_shareholders_pct"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                            </group>
+                            <group>
+                                <field
+                                    name="special_shareholders_pct"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                            </group>
+                            <field
+                                name="participation_in_ids"
+                                nolabel="1"
+                                colspan="2"
+                                readonly="state in ('done', 'posted')"
+                            >
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle" />
+                                    <field name="partner_id" />
+                                    <field name="vat" />
+                                    <field name="person_type" />
+                                    <field name="is_representative" />
+                                    <field name="name" />
+                                    <field name="province_country_code" />
+                                    <field name="nominal_value" sum="Total Nominal" />
+                                    <field name="percentage" sum="Total %" />
+                                    <field name="aeat_check_result" optional="show" />
+                                </list>
+                            </field>
+                        </group>
+
+                        <group
+                            string="B.1 Reporting Entity Shareholdings in Other Entities"
+                        >
+                            <field
+                                name="participation_out_ids"
+                                nolabel="1"
+                                colspan="2"
+                                readonly="state in ('done', 'posted')"
+                            >
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle" />
+                                    <field name="partner_id" />
+                                    <field name="vat" />
+                                    <field name="name" />
+                                    <field name="province_country_code" />
+                                    <field name="percentage" />
+                                    <field name="nominal_value" sum="Total Nominal" />
+                                    <field
+                                        name="book_value"
+                                        sum="Total Carrying Amount"
+                                    />
+                                    <field
+                                        name="dividend_income"
+                                        sum="Total Dividends"
+                                    />
+                                    <field name="valuation_effect_bi" optional="show" />
+                                    <field name="investee_capital" optional="hide" />
+                                    <field name="investee_reserves" optional="hide" />
+                                    <field
+                                        name="investee_last_result"
+                                        optional="hide"
+                                    />
+                                </list>
+                            </field>
+                        </group>
+
+                        <group>
+                            <group
+                                string="F. Beneficial Owner Identification (Page 2 bis)"
+                            >
+                                <field
+                                    name="beneficial_owner_exempt"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="beneficial_owner_partner_id"
+                                    invisible="beneficial_owner_exempt"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="beneficial_owner_id_type"
+                                    invisible="beneficial_owner_exempt"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="beneficial_owner_vat"
+                                    invisible="beneficial_owner_exempt"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="beneficial_owner_name"
+                                    invisible="beneficial_owner_exempt"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="beneficial_owner_birthdate"
+                                    invisible="beneficial_owner_exempt"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="beneficial_owner_id_country_id"
+                                    invisible="beneficial_owner_exempt"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="beneficial_owner_residence_country_id"
+                                    invisible="beneficial_owner_exempt"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="beneficial_owner_nationality_id"
+                                    invisible="beneficial_owner_exempt"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                            </group>
+                            <group
+                                string="G. Secretary of the Board of Directors (Page 2 bis)"
+                            >
+                                <field
+                                    name="secretary_partner_id"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="secretary_name"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="secretary_vat"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                            </group>
+                        </group>
+
+                        <group string="G. Entity Legal Representatives (Page 2 bis)">
+                            <field
+                                name="legal_representative_ids"
+                                nolabel="1"
+                                colspan="2"
+                                readonly="state in ('done', 'posted')"
+                            >
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle" />
+                                    <field name="partner_id" />
+                                    <field name="name" />
+                                    <field name="vat" />
+                                    <field name="power_date" />
+                                    <field name="notary" />
+                                </list>
+                            </field>
+                        </group>
+                    </page>
+
+                    <!-- TAB 3: PAGES 3 TO 6 BALANCE SHEET -->
+                    <page string="Pages 3-6: Balance Sheet" name="page_03_06_balance">
+                        <group>
+                            <group string="Assets Summary">
+                                <field name="box_00101" />
+                                <field name="box_00136" />
+                                <field name="box_00180" decoration-bf="1" />
+                            </group>
+                            <group string="Equity and Liabilities Summary">
+                                <field name="box_00185" />
+                                <field name="box_00210" />
+                                <field name="box_00228" />
+                                <field name="box_00252" decoration-bf="1" />
+                                <field
+                                    name="balance_diff"
+                                    decoration-danger="balance_diff != 0"
+                                />
+                            </group>
+                        </group>
+
+                        <separator string="Balance Sheet: Assets (Pages 3 and 4)" />
+                        <field
+                            name="balance_asset_line_ids"
+                            readonly="state in ('done', 'posted')"
+                        >
+                            <list
+                                editable="bottom"
+                                create="0"
+                                delete="0"
+                                decoration-bf="is_subtotal"
+                                decoration-muted="amount == 0 and not is_subtotal"
+                            >
+                                <field name="page" readonly="1" />
+                                <field name="box_code" readonly="1" />
+                                <field name="name" readonly="1" />
+                                <field
+                                    name="mis_kpi_code"
+                                    readonly="1"
+                                    optional="hide"
+                                />
+                                <field name="xml_tag" readonly="1" optional="hide" />
+                                <field name="is_subtotal" column_invisible="True" />
+                                <field
+                                    name="computed_amount"
+                                    readonly="1"
+                                    optional="show"
+                                />
+                                <field name="manual_override" readonly="is_subtotal" />
+                                <field
+                                    name="manual_amount"
+                                    readonly="not manual_override or is_subtotal"
+                                />
+                                <field name="amount" readonly="1" />
+                            </list>
+                        </field>
+
+                        <separator
+                            string="Balance Sheet: Equity and Liabilities (Pages 5 and 6)"
+                        />
+                        <field
+                            name="balance_equity_line_ids"
+                            readonly="state in ('done', 'posted')"
+                        >
+                            <list
+                                editable="bottom"
+                                create="0"
+                                delete="0"
+                                decoration-bf="is_subtotal"
+                                decoration-muted="amount == 0 and not is_subtotal"
+                            >
+                                <field name="page" readonly="1" />
+                                <field name="box_code" readonly="1" />
+                                <field name="name" readonly="1" />
+                                <field
+                                    name="mis_kpi_code"
+                                    readonly="1"
+                                    optional="hide"
+                                />
+                                <field name="xml_tag" readonly="1" optional="hide" />
+                                <field name="is_subtotal" column_invisible="True" />
+                                <field
+                                    name="computed_amount"
+                                    readonly="1"
+                                    optional="show"
+                                />
+                                <field name="manual_override" readonly="is_subtotal" />
+                                <field
+                                    name="manual_amount"
+                                    readonly="not manual_override or is_subtotal"
+                                />
+                                <field name="amount" readonly="1" />
+                            </list>
+                        </field>
+                    </page>
+
+                    <!-- TAB 4: PAGES 7 AND 8 PROFIT AND LOSS -->
+                    <page string="Pages 7-8: Profit and Loss" name="page_07_08_pyg">
+                        <group>
+                            <group string="Key Figures">
+                                <field name="box_00255" />
+                                <field name="box_00296" />
+                                <field name="box_00324" />
+                            </group>
+                            <group string="Accounting Result">
+                                <field name="box_00325" />
+                                <field name="box_00326" />
+                                <field name="box_00500" decoration-bf="1" />
+                            </group>
+                        </group>
+                        <field
+                            name="pyg_line_ids"
+                            readonly="state in ('done', 'posted')"
+                        >
+                            <list
+                                editable="bottom"
+                                create="0"
+                                delete="0"
+                                decoration-bf="is_subtotal"
+                                decoration-muted="amount == 0 and not is_subtotal"
+                            >
+                                <field name="page" readonly="1" />
+                                <field name="box_code" readonly="1" />
+                                <field name="name" readonly="1" />
+                                <field
+                                    name="mis_kpi_code"
+                                    readonly="1"
+                                    optional="hide"
+                                />
+                                <field name="xml_tag" readonly="1" optional="hide" />
+                                <field name="is_subtotal" column_invisible="True" />
+                                <field
+                                    name="computed_amount"
+                                    readonly="1"
+                                    optional="show"
+                                />
+                                <field name="manual_override" readonly="is_subtotal" />
+                                <field
+                                    name="manual_amount"
+                                    readonly="not manual_override or is_subtotal"
+                                />
+                                <field name="amount" readonly="1" />
+                            </list>
+                        </field>
+                    </page>
+
+                    <!-- TAB 5: PAGES 9 TO 11 STATEMENT OF CHANGES IN EQUITY -->
+                    <page
+                        string="Pages 9-11: Changes in Equity (ECPN)"
+                        name="page_09_11_ecpn"
+                        invisible="ecpn_type == '0'"
+                    >
+                        <field
+                            name="ecpn_line_ids"
+                            readonly="state in ('done', 'posted')"
+                        >
+                            <list
+                                editable="bottom"
+                                create="0"
+                                delete="0"
+                                decoration-bf="is_subtotal"
+                                decoration-muted="amount == 0 and not is_subtotal"
+                            >
+                                <field name="page" readonly="1" />
+                                <field name="box_code" readonly="1" />
+                                <field name="name" readonly="1" />
+                                <field name="xml_tag" readonly="1" optional="hide" />
+                                <field name="is_subtotal" column_invisible="True" />
+                                <field
+                                    name="computed_amount"
+                                    readonly="1"
+                                    optional="show"
+                                />
+                                <field name="manual_override" readonly="is_subtotal" />
+                                <field
+                                    name="manual_amount"
+                                    readonly="not manual_override or is_subtotal"
+                                />
+                                <field name="amount" readonly="1" />
+                            </list>
+                        </field>
+                    </page>
+
+                    <!-- TAB 6: PAGES 12 AND 13 ADJUSTMENTS -->
+                    <page
+                        string="Pages 12-13: Result Adjustments"
+                        name="page_12_13_adjustments"
+                    >
+                        <group>
+                            <group string="Accounting Result and CIT Adjustment">
+                                <field name="box_00500" />
+                                <field
+                                    name="manual_is_correction"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="manual_box_00301"
+                                    invisible="not manual_is_correction"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="manual_box_00302"
+                                    invisible="not manual_is_correction"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field name="box_00301" />
+                                <field name="box_00302" />
+                                <field
+                                    name="box_00004"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                            </group>
+                            <group string="Totals Before Taxable Base">
+                                <field name="box_00501" decoration-bf="1" />
+                                <field name="box_00417" />
+                                <field name="box_00418" />
+                                <field name="box_00550" decoration-bf="1" />
+                            </group>
+                        </group>
+                        <separator
+                            string="Off-Book Adjustments Breakdown (Pages 12, 13, and 20 bis)"
+                        />
+                        <field
+                            name="adjustment_line_ids"
+                            readonly="state in ('done', 'posted')"
+                        >
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle" />
+                                <field name="adjustment_type_id" />
+                                <field name="page" readonly="1" optional="show" />
+                                <field name="nature" />
+                                <field
+                                    name="box_increase"
+                                    readonly="1"
+                                    optional="show"
+                                />
+                                <field
+                                    name="increase_amount"
+                                    sum="Total Increases [00417]"
+                                />
+                                <field
+                                    name="box_decrease"
+                                    readonly="1"
+                                    optional="show"
+                                />
+                                <field
+                                    name="decrease_amount"
+                                    sum="Total Decreases [00418]"
+                                />
+                                <field name="pending_start_increase" optional="hide" />
+                                <field name="pending_start_decrease" optional="hide" />
+                                <field name="pending_end_increase" optional="hide" />
+                                <field name="pending_end_decrease" optional="hide" />
+                                <field name="notes" optional="show" />
+                            </list>
+                        </field>
+                    </page>
+
+                    <!-- TAB 7: PAGES 14, 14 BIS, 15, AND 20 BIS TAX SETTLEMENT -->
+                    <page
+                        string="Pages 14-15: Tax Settlement, Losses &amp; Credits"
+                        name="page_14_15_liquidation"
+                    >
+                        <group>
+                            <group string="1. Taxable Base and Reserves">
+                                <field name="box_00550" />
+                                <field
+                                    name="box_01032"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field name="box_00547" />
+                                <field name="box_00552" decoration-bf="1" />
+                                <field
+                                    name="box_01033"
+                                    invisible="not char_00006_erd and box_01033 == 0"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_01034"
+                                    invisible="not char_00006_erd and box_01034 == 0"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field name="box_01330" decoration-bf="1" />
+                            </group>
+                            <group string="2. Tax Rate and Gross Tax Payable">
+                                <field
+                                    name="tax_rate"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="use_dual_tax_scale"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="tax_rate_second"
+                                    invisible="not use_dual_tax_scale"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="dual_scale_threshold"
+                                    invisible="not use_dual_tax_scale"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="manual_quota_integra"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="manual_box_00562"
+                                    invisible="not manual_quota_integra"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field name="box_00562" decoration-bf="1" />
+                                <field
+                                    name="box_01038"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                            </group>
+                        </group>
+
+                        <div class="mb-2">
+                            <button
+                                name="action_auto_compensate_bins"
+                                string="Auto-Offset Tax Losses (FIFO)"
+                                type="object"
+                                class="btn btn-secondary btn-sm"
+                                icon="fa-magic"
+                                invisible="state in ('done', 'posted')"
+                            />
+                        </div>
+                        <group
+                            string="Prior-Period Tax Loss Carryforwards Breakdown (Page 15)"
+                        >
+                            <field
+                                name="bin_line_ids"
+                                nolabel="1"
+                                colspan="2"
+                                readonly="state in ('done', 'posted')"
+                            >
+                                <list editable="bottom">
+                                    <field name="origin_year" />
+                                    <field
+                                        name="pending_start"
+                                        sum="Total Opening Pending [00670]"
+                                    />
+                                    <field
+                                        name="applied_amount"
+                                        sum="Total Applied [00547]"
+                                    />
+                                    <field
+                                        name="pending_end"
+                                        sum="Total Future Pending [00671]"
+                                    />
+                                </list>
+                            </field>
+                        </group>
+
+                        <group>
+                            <group
+                                string="3. Tax Reliefs and Double Taxation (Page 14)"
+                            >
+                                <field
+                                    name="box_00567"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00568"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00563"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00815"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00576"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00569"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00570"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_01344"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_01280"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00572"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00571"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00573"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00575"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field name="box_00582" decoration-bf="1" />
+                            </group>
+                            <group
+                                string="4. Incentive / R&amp;D&amp;i / Donation Tax Credits (Page 14 bis)"
+                            >
+                                <field
+                                    name="box_00583"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00585"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00584"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00588"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_01039"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_02314"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_02315"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00565"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00590"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00082"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_01040"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_01041"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00619"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field name="box_00592" decoration-bf="1" />
+                            </group>
+                        </group>
+
+                        <group>
+                            <group
+                                string="5. Withholdings and Payments on Account (Page 14 bis)"
+                            >
+                                <field
+                                    name="box_01785"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_01787"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_01789"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_01791"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_01793"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_01795"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00597"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_01798"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field name="box_01766" decoration-bf="1" />
+                                <field
+                                    name="box_01784"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field name="box_00599" decoration-bf="1" />
+                            </group>
+                            <group
+                                string="6. Instalment Payments (Form 202) and Final Result"
+                            >
+                                <field
+                                    name="box_00601"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00603"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00605"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field name="box_00611" decoration-bf="1" />
+                                <field
+                                    name="box_00615"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00617"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00083"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_01042"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_01893"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00032"
+                                    invisible="not is_rectificative"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field name="box_01586" decoration-bf="1" />
+                                <field
+                                    name="box_01578"
+                                    invisible="not is_rectificative"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_01584"
+                                    invisible="not is_rectificative"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field name="box_00621" decoration-bf="1" />
+                            </group>
+                        </group>
+
+                        <group
+                            string="Capitalization and Leveling Reserve Breakdown (Page 20 bis)"
+                        >
+                            <field
+                                name="reserve_line_ids"
+                                nolabel="1"
+                                colspan="2"
+                                readonly="state in ('done', 'posted')"
+                            >
+                                <list editable="bottom">
+                                    <field name="reserve_type" />
+                                    <field name="origin_year" />
+                                    <field name="pending_or_generated" />
+                                    <field name="applied_or_added" />
+                                    <field name="pending_future" />
+                                    <field name="reserve_allocated" />
+                                    <field name="reserve_disposed" optional="show" />
+                                </list>
+                            </field>
+                        </group>
+
+                        <group
+                            string="Withholding Lines Mapped from OCA Taxes (l10n_es_aeat)"
+                            invisible="not valued_tax_line_ids"
+                        >
+                            <field name="valued_tax_line_ids" nolabel="1" colspan="2" />
+                        </group>
+                    </page>
+
+                    <!-- TAB 8: PAGE 20D, DID PAYMENT/REFUND, AND ACCOUNTING ENTRY -->
+                    <page
+                        string="Page 20D, DID Payment &amp; Journal Entry"
+                        name="page_20d_did_accounting"
+                    >
+                        <group>
+                            <group
+                                string="Profit Allocation - Allocation Base (Page 20D)"
+                            >
+                                <field
+                                    name="box_00650"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00651"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00652"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field name="box_00653" decoration-bf="1" />
+                            </group>
+                            <group string="Profit Allocation - Distribution (Page 20D)">
+                                <field
+                                    name="box_01270"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_01271"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_01522"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field name="box_00654" />
+                                <field
+                                    name="box_00656"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00664"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00665"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field name="box_00666" decoration-bf="1" />
+                            </group>
+                        </group>
+
+                        <group>
+                            <group string="Payment or Refund Document (DP200DID)">
+                                <field name="declaration_type" />
+                                <field
+                                    name="payment_method"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="use_cct"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="include_did_in_boe"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="box_00866"
+                                    invisible="not is_rectificative"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="rectif_prev_to_pay_a"
+                                    invisible="not cancel_direct_debit"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                                <field
+                                    name="rectif_prev_cancelled_b"
+                                    invisible="not cancel_direct_debit"
+                                    readonly="state in ('done', 'posted')"
+                                />
+                            </group>
+                            <group string="Corporate Income Tax Accounting">
+                                <field
+                                    name="accrue_corporate_tax_expense"
+                                    readonly="state == 'posted'"
+                                />
+                                <field
+                                    name="tax_expense_account_id"
+                                    invisible="not accrue_corporate_tax_expense"
+                                    readonly="state == 'posted'"
+                                />
+                                <field
+                                    name="withholding_account_id"
+                                    readonly="state == 'posted'"
+                                />
+                                <field
+                                    name="move_id"
+                                    readonly="1"
+                                    invisible="not move_id"
+                                />
+                            </group>
+                        </group>
+                    </page>
+                </notebook>
+            </group>
+
+            <xpath expr="//sheet" position="after">
+                <chatter />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_l10n_es_aeat_mod200_report" model="ir.actions.act_window">
+        <field name="name">AEAT Form 200 (Corporate Income Tax)</field>
+        <field name="res_model">l10n.es.aeat.mod200.report</field>
+        <field name="view_mode">list,form</field>
+        <field
+            name="search_view_id"
+            ref="l10n_es_aeat.view_l10n_es_aeat_report_search"
+        />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new annual Form 200 return (Corporate Income Tax)
+            </p>
+            <p>
+                Automatically computes the Balance Sheet, Profit and Loss Statement, and
+                Statement of Changes in Equity via OCA MIS Builder templates, applies off-book
+                adjustments, tax loss carryforwards, reserves, and tax credits, and exports both
+                the official AEAT BOE filing file (<code
+            >.200</code>) and the Sociedades WEB
+                accounting XML.
+            </p>
+        </field>
+    </record>
+
+    <record
+        id="action_l10n_es_aeat_mod200_report_tree"
+        model="ir.actions.act_window.view"
+    >
+        <field name="sequence" eval="2" />
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_l10n_es_aeat_mod200_report_tree" />
+        <field name="act_window_id" ref="action_l10n_es_aeat_mod200_report" />
+    </record>
+
+    <record
+        id="action_l10n_es_aeat_mod200_report_form"
+        model="ir.actions.act_window.view"
+    >
+        <field name="sequence" eval="3" />
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_l10n_es_aeat_mod200_report_form" />
+        <field name="act_window_id" ref="action_l10n_es_aeat_mod200_report" />
+    </record>
+
+    <menuitem
+        id="menu_aeat_mod200_report"
+        name="AEAT 200 model"
+        parent="l10n_es_aeat.menu_l10n_es_aeat_submenu"
+        action="action_l10n_es_aeat_mod200_report"
+        sequence="200"
+        groups="l10n_es_aeat.group_account_aeat"
+    />
+</odoo>

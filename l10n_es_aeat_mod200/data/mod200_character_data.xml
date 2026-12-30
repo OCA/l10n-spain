@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Acysos S.L.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <record id="mod200_character_00001_166" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">10</field>
+        <field name="code">00001</field>
+        <field
+            name="name"
+        >Entidad sin ánimo de lucro acogida régimen fiscal Título II Ley 49/2002</field>
+        <field name="boe_pos">166</field>
+        <field name="boe_field_num">27</field>
+    </record>
+    <record id="mod200_character_00002_167" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">20</field>
+        <field name="code">00002</field>
+        <field name="name">Entidad parcialmente exenta</field>
+        <field name="boe_pos">167</field>
+        <field name="boe_field_num">28</field>
+    </record>
+    <record id="mod200_character_00080_168" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">30</field>
+        <field name="code">00080</field>
+        <field
+            name="name"
+        >Uniones, federaciones y confederaciones de cooperativas</field>
+        <field name="boe_pos">168</field>
+        <field name="boe_field_num">29</field>
+    </record>
+    <record id="mod200_character_00003_169" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">40</field>
+        <field name="code">00003</field>
+        <field
+            name="name"
+        >Sociedad de inversión de capital variable o fondo de inversión de carácter financiero</field>
+        <field name="boe_pos">169</field>
+        <field name="boe_field_num">30</field>
+    </record>
+    <record id="mod200_character_00008_170" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">50</field>
+        <field name="code">00008</field>
+        <field
+            name="name"
+        >Sociedad de inversión de capital variable que no cumpla los requisitos del art. 29.4 a) LIS</field>
+        <field name="boe_pos">170</field>
+        <field name="boe_field_num">31</field>
+    </record>
+    <record id="mod200_character_00004_171" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">60</field>
+        <field name="code">00004</field>
+        <field
+            name="name"
+        >Sociedad de inversión inmobiliaria o fondo de inversión inmobiliaria</field>
+        <field name="boe_pos">171</field>
+        <field name="boe_field_num">32</field>
+    </record>
+    <record id="mod200_character_00005_172" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">70</field>
+        <field name="code">00005</field>
+        <field
+            name="name"
+        >Comunidades titulares de montes vecinales en mano común</field>
+        <field name="boe_pos">172</field>
+        <field name="boe_field_num">33</field>
+    </record>
+    <record id="mod200_character_00011_173" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">80</field>
+        <field name="code">00011</field>
+        <field name="name">Entidad de tenencia de valores extranjeros</field>
+        <field name="boe_pos">173</field>
+        <field name="boe_field_num">34</field>
+    </record>
+    <record id="mod200_character_00085_174" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">90</field>
+        <field name="code">00085</field>
+        <field name="name">Unión temporal de empresas</field>
+        <field name="boe_pos">174</field>
+        <field name="boe_field_num">35</field>
+    </record>
+    <record id="mod200_character_00013_175" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">100</field>
+        <field name="code">00013</field>
+        <field name="name">Agrupación de interés económico española</field>
+        <field name="boe_pos">175</field>
+        <field name="boe_field_num">36</field>
+    </record>
+    <record id="mod200_character_00014_176" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">110</field>
+        <field name="code">00014</field>
+        <field name="name">Agrupación europea de interés económico</field>
+        <field name="boe_pos">176</field>
+        <field name="boe_field_num">37</field>
+    </record>
+    <record id="mod200_character_00017_177" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">120</field>
+        <field name="code">00017</field>
+        <field name="name">Cooperativa protegida</field>
+        <field name="boe_pos">177</field>
+        <field name="boe_field_num">38</field>
+    </record>
+    <record id="mod200_character_00018_178" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">130</field>
+        <field name="code">00018</field>
+        <field name="name">Cooperativa especialmente protegida</field>
+        <field name="boe_pos">178</field>
+        <field name="boe_field_num">39</field>
+    </record>
+    <record id="mod200_character_00019_179" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">140</field>
+        <field name="code">00019</field>
+        <field name="name">Resto cooperativas</field>
+        <field name="boe_pos">179</field>
+        <field name="boe_field_num">40</field>
+    </record>
+    <record id="mod200_character_00021_180" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">150</field>
+        <field name="code">00021</field>
+        <field name="name">Establecimiento permanente</field>
+        <field name="boe_pos">180</field>
+        <field name="boe_field_num">41</field>
+    </record>
+    <record id="mod200_character_00023_181" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">160</field>
+        <field name="code">00023</field>
+        <field name="name">Gran empresa</field>
+        <field name="boe_pos">181</field>
+        <field name="boe_field_num">42</field>
+    </record>
+    <record id="mod200_character_00024_182" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">170</field>
+        <field name="code">00024</field>
+        <field name="name">Entidad de crédito</field>
+        <field name="boe_pos">182</field>
+        <field name="boe_field_num">43</field>
+    </record>
+    <record id="mod200_character_00025_183" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">180</field>
+        <field name="code">00025</field>
+        <field name="name">Entidad aseguradora</field>
+        <field name="boe_pos">183</field>
+        <field name="boe_field_num">44</field>
+    </record>
+    <record id="mod200_character_00031_184" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">190</field>
+        <field name="code">00031</field>
+        <field name="name">Entidades de capital-riesgo</field>
+        <field name="boe_pos">184</field>
+        <field name="boe_field_num">45</field>
+    </record>
+    <record id="mod200_character_00032_185" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">200</field>
+        <field name="code">00032</field>
+        <field name="name">Sociedades desarrollo industrial regional</field>
+        <field name="boe_pos">185</field>
+        <field name="boe_field_num">46</field>
+    </record>
+    <record id="mod200_character_00036_186" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">210</field>
+        <field name="code">00036</field>
+        <field name="name">Sociedad de garantía recíproca o de reafianzamiento</field>
+        <field name="boe_pos">186</field>
+        <field name="boe_field_num">47</field>
+    </record>
+    <record id="mod200_character_00048_187" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">220</field>
+        <field name="code">00048</field>
+        <field
+            name="name"
+        >Fondo de Pensiones Real Decreto Legislativo 1/2002 de 29 de noviembre</field>
+        <field name="boe_pos">187</field>
+        <field name="boe_field_num">48</field>
+    </record>
+    <record id="mod200_character_00058_188" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">230</field>
+        <field name="code">00058</field>
+        <field name="name">Mutua de seguros o Mutualidad de previsión social</field>
+        <field name="boe_pos">188</field>
+        <field name="boe_field_num">49</field>
+    </record>
+    <record id="mod200_character_00060_189" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">240</field>
+        <field name="code">00060</field>
+        <field name="name">Fondos o activos de titulización</field>
+        <field name="boe_pos">189</field>
+        <field name="boe_field_num">50</field>
+    </record>
+    <record id="mod200_character_00066_190" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">250</field>
+        <field name="code">00066</field>
+        <field name="name">Entidad patrimonial</field>
+        <field name="boe_pos">190</field>
+        <field name="boe_field_num">51</field>
+    </record>
+    <record id="mod200_character_00078_191" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">260</field>
+        <field name="code">00078</field>
+        <field
+            name="name"
+        >Diócesis, provincia religiosa o entidad eclesiástica que integra entidades menores de ellas dependientes</field>
+        <field name="boe_pos">191</field>
+        <field name="boe_field_num">52</field>
+    </record>
+    <record id="mod200_character_00056_192" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">270</field>
+        <field name="code">00056</field>
+        <field
+            name="name"
+        >Entidad en régimen de atribución de rentas con tributación por el Impuesto sobre Sociedades</field>
+        <field name="boe_pos">192</field>
+        <field name="boe_field_num">53</field>
+    </record>
+    <record id="mod200_character_00006_193" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">280</field>
+        <field name="code">00006</field>
+        <field
+            name="name"
+        >Incentivos entidad de reducida dimensión ( cap XI, tít. VII LIS )</field>
+        <field name="boe_pos">193</field>
+        <field name="boe_field_num">54</field>
+    </record>
+    <record id="mod200_character_00015_194" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">290</field>
+        <field name="code">00015</field>
+        <field name="name">Entidad ZEC (sin consolidación fiscal)</field>
+        <field name="boe_pos">194</field>
+        <field name="boe_field_num">55</field>
+    </record>
+    <record id="mod200_character_00079_195" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">300</field>
+        <field name="code">00079</field>
+        <field name="name">Entidad ZEC en consolidación fiscal</field>
+        <field name="boe_pos">195</field>
+        <field name="boe_field_num">56</field>
+    </record>
+    <record id="mod200_character_00022_196" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">310</field>
+        <field name="code">00022</field>
+        <field name="name">Régimen entidades navieras en función del tonelaje</field>
+        <field name="boe_pos">196</field>
+        <field name="boe_field_num">57</field>
+    </record>
+    <record id="mod200_character_00028_197" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">320</field>
+        <field name="code">00028</field>
+        <field name="name">Tributación conjunta Estado/Diput.Cdad.Forales</field>
+        <field name="boe_pos">197</field>
+        <field name="boe_field_num">58</field>
+    </record>
+    <record id="mod200_character_00047_198" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">330</field>
+        <field name="code">00047</field>
+        <field name="name">Entidades sometidas a normativa foral</field>
+        <field name="boe_pos">198</field>
+        <field name="boe_field_num">59</field>
+    </record>
+    <record id="mod200_character_00049_199" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">340</field>
+        <field name="code">00049</field>
+        <field name="name">Regímenes especiales de normativa foral</field>
+        <field name="boe_pos">199</field>
+        <field name="boe_field_num">60</field>
+    </record>
+    <record id="mod200_character_00035_200" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">350</field>
+        <field name="code">00035</field>
+        <field
+            name="name"
+        >Régimen especial fusiones, escisiones, aportaciones activos y canjes valores (Cap.VII, Tit. VII)</field>
+        <field name="boe_pos">200</field>
+        <field name="boe_field_num">61</field>
+    </record>
+    <record id="mod200_character_00029_201" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">360</field>
+        <field name="code">00029</field>
+        <field name="name">Régimen especial Canarias</field>
+        <field name="boe_pos">201</field>
+        <field name="boe_field_num">62</field>
+    </record>
+    <record id="mod200_character_00069_202" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">370</field>
+        <field name="code">00069</field>
+        <field
+            name="name"
+        >Régimen especial de buques y empresas navieras en Canarias</field>
+        <field name="boe_pos">202</field>
+        <field name="boe_field_num">63</field>
+    </record>
+    <record id="mod200_character_00086_203" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">380</field>
+        <field name="code">00086</field>
+        <field name="name">Régimen especial Illes Balears</field>
+        <field name="boe_pos">203</field>
+        <field name="boe_field_num">64</field>
+    </record>
+    <record id="mod200_character_00033_204" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">390</field>
+        <field name="code">00033</field>
+        <field name="name">Régimen especial minería</field>
+        <field name="boe_pos">204</field>
+        <field name="boe_field_num">65</field>
+    </record>
+    <record id="mod200_character_00034_205" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">400</field>
+        <field name="code">00034</field>
+        <field name="name">Régimen especial hidrocarburos</field>
+        <field name="boe_pos">205</field>
+        <field name="boe_field_num">66</field>
+    </record>
+    <record id="mod200_character_00038_206" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">410</field>
+        <field name="code">00038</field>
+        <field name="name">Entidad dedicada al arrend. viviendas</field>
+        <field name="boe_pos">206</field>
+        <field name="boe_field_num">67</field>
+    </record>
+    <record id="mod200_character_00046_207" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">420</field>
+        <field name="code">00046</field>
+        <field
+            name="name"
+        >Entidad en rég. Atribuc. de rentas constituida en el extranjero con presencia en territorio español</field>
+        <field name="boe_pos">207</field>
+        <field name="boe_field_num">68</field>
+    </record>
+    <record id="mod200_character_00012_208" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">430</field>
+        <field name="code">00012</field>
+        <field name="name">SOCIMI</field>
+        <field name="boe_pos">208</field>
+        <field name="boe_field_num">69</field>
+    </record>
+    <record id="mod200_character_00064_209" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">440</field>
+        <field name="code">00064</field>
+        <field name="name">Régimen fiscal entrada SOCIMI</field>
+        <field name="boe_pos">209</field>
+        <field name="boe_field_num">70</field>
+    </record>
+    <record id="mod200_character_00057_210" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">450</field>
+        <field name="code">00057</field>
+        <field name="name">Régimen fiscal salida SOCIMI</field>
+        <field name="boe_pos">210</field>
+        <field name="boe_field_num">71</field>
+    </record>
+    <record id="mod200_character_00062_211" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">460</field>
+        <field name="code">00062</field>
+        <field
+            name="name"
+        >Reg.fiscal de operac.de aportación de activos a sdades. para la gestión de activos (ley 8/2012)</field>
+        <field name="boe_pos">211</field>
+        <field name="boe_field_num">72</field>
+    </record>
+    <record id="mod200_character_00020_212" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">470</field>
+        <field name="code">00020</field>
+        <field name="name">Otros regímenes especiales</field>
+        <field name="boe_pos">212</field>
+        <field name="boe_field_num">73</field>
+    </record>
+    <record id="mod200_character_00007_213" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">480</field>
+        <field name="code">00007</field>
+        <field
+            name="name"
+        >Imputación en base imponible rentas positivas art. 100 LIS</field>
+        <field name="boe_pos">213</field>
+        <field name="boe_field_num">74</field>
+    </record>
+    <record id="mod200_character_00009_214" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">490</field>
+        <field name="code">00009</field>
+        <field name="name">Entidad dominante de grupo fiscal</field>
+        <field name="boe_pos">214</field>
+        <field name="boe_field_num">75</field>
+    </record>
+    <record id="mod200_character_00010_215" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">500</field>
+        <field name="code">00010</field>
+        <field name="name">Entidad dependiente de grupo fiscal</field>
+        <field name="boe_pos">215</field>
+        <field name="boe_field_num">76</field>
+    </record>
+    <record id="mod200_character_00081_216" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">510</field>
+        <field name="code">00081</field>
+        <field
+            name="name"
+        >Filial grupo multinacional o grupo nacional de gran magnitud</field>
+        <field name="boe_pos">216</field>
+        <field name="boe_field_num">77</field>
+    </record>
+    <record id="mod200_character_00082_217" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">520</field>
+        <field name="code">00082</field>
+        <field
+            name="name"
+        >Sociedad matriz última grupo multinacional o grupo nacional de gran magnitud</field>
+        <field name="boe_pos">217</field>
+        <field name="boe_field_num">78</field>
+    </record>
+    <record id="mod200_character_00026_218" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">530</field>
+        <field name="code">00026</field>
+        <field name="name">Entidad inactiva</field>
+        <field name="boe_pos">218</field>
+        <field name="boe_field_num">79</field>
+    </record>
+    <record id="mod200_character_00027_219" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">540</field>
+        <field name="code">00027</field>
+        <field name="name">Base imponible negativa o cero</field>
+        <field name="boe_pos">219</field>
+        <field name="boe_field_num">80</field>
+    </record>
+    <record id="mod200_character_00030_220" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">550</field>
+        <field name="code">00030</field>
+        <field
+            name="name"
+        >Transmisión elementos patrimoniales arts. 27.2.d) y 77.1 L.I.S.</field>
+        <field name="boe_pos">220</field>
+        <field name="boe_field_num">81</field>
+    </record>
+    <record id="mod200_character_00039_221" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">560</field>
+        <field name="code">00039</field>
+        <field
+            name="name"
+        >Entidad que forma parte de un grupo mercantil (art. 42 del Cód. Comercio)</field>
+        <field name="boe_pos">221</field>
+        <field name="boe_field_num">82</field>
+    </record>
+    <record id="mod200_character_00043_222" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">570</field>
+        <field name="code">00043</field>
+        <field name="name">Obligación información DT 5ª RIS</field>
+        <field name="boe_pos">222</field>
+        <field name="boe_field_num">83</field>
+    </record>
+    <record id="mod200_character_00045_223" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">580</field>
+        <field name="code">00045</field>
+        <field
+            name="name"
+        >Inversiones anticipadas - reserva inversiones en Canarias (art. 27.11 Ley 19/1994)</field>
+        <field name="boe_pos">223</field>
+        <field name="boe_field_num">84</field>
+    </record>
+    <record id="mod200_character_00087_224" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">590</field>
+        <field name="code">00087</field>
+        <field
+            name="name"
+        >Inversiones anticipadas-reserva inversiones en Illes Balears (DA 70ª.Cuatro.10 Ley 31/2022)</field>
+        <field name="boe_pos">224</field>
+        <field name="boe_field_num">85</field>
+    </record>
+    <record id="mod200_character_00063_225" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">600</field>
+        <field name="code">00063</field>
+        <field
+            name="name"
+        >Tipo de gravamen reducido para entidades de nueva creación (DT 22ª LIS)</field>
+        <field name="boe_pos">225</field>
+        <field name="boe_field_num">86</field>
+    </record>
+    <record id="mod200_character_00071_226" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">610</field>
+        <field name="code">00071</field>
+        <field
+            name="name"
+        >Tipo gravamen reducido para entidades de nueva creación (art. 29.1 LIS)</field>
+        <field name="boe_pos">226</field>
+        <field name="boe_field_num">87</field>
+    </record>
+    <record id="mod200_character_00088_227" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">620</field>
+        <field name="code">00088</field>
+        <field
+            name="name"
+        >Tipo gravamen reducido para entidades con INCN periodo anterior inferior a 1 millón euros (art. 29.1 LIS)</field>
+        <field name="boe_pos">227</field>
+        <field name="boe_field_num">88</field>
+    </record>
+    <record id="mod200_character_00083_228" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">630</field>
+        <field name="code">00083</field>
+        <field name="name">Tipo gravamen reducido para empresa emergente</field>
+        <field name="boe_pos">228</field>
+        <field name="boe_field_num">89</field>
+    </record>
+    <record id="mod200_character_00070_229" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">640</field>
+        <field name="code">00070</field>
+        <field
+            name="name"
+        >Compensación bases imponibles negativas para entidades de nueva creación (art. 26.3 LIS)</field>
+        <field name="boe_pos">229</field>
+        <field name="boe_field_num">90</field>
+    </record>
+    <record id="mod200_character_00059_230" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">650</field>
+        <field name="code">00059</field>
+        <field name="name">Opción art. 39.2 LIS</field>
+        <field name="boe_pos">230</field>
+        <field name="boe_field_num">91</field>
+    </record>
+    <record id="mod200_character_00090_231" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">660</field>
+        <field name="code">00090</field>
+        <field name="name">Opción art. 39.3 LIS</field>
+        <field name="boe_pos">231</field>
+        <field name="boe_field_num">92</field>
+    </record>
+    <record id="mod200_character_00065_232" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">670</field>
+        <field name="code">00065</field>
+        <field name="name">Bonificación personal investigador (RD 475/2014)</field>
+        <field name="boe_pos">232</field>
+        <field name="boe_field_num">93</field>
+    </record>
+    <record id="mod200_character_00084_233" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">680</field>
+        <field name="code">00084</field>
+        <field
+            name="name"
+        >Régimen especial de disolución y liquidación de SICAV (DT 41ª LIS)</field>
+        <field name="boe_pos">233</field>
+        <field name="boe_field_num">94</field>
+    </record>
+    <record id="mod200_character_00072_234" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">690</field>
+        <field name="code">00072</field>
+        <field name="name">Extinción de entidad</field>
+        <field name="boe_pos">234</field>
+        <field name="boe_field_num">95</field>
+    </record>
+    <record id="mod200_character_00073_235" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">700</field>
+        <field name="code">00073</field>
+        <field
+            name="name"
+        >Opción del 0,7% de la cuota íntegra para fines sociales</field>
+        <field name="boe_pos">235</field>
+        <field name="boe_field_num">96</field>
+    </record>
+    <record id="mod200_character_00037_236" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">710</field>
+        <field name="code">00037</field>
+        <field name="name">Opción de fraccionamiento art. 19.1 LIS</field>
+        <field name="boe_pos">236</field>
+        <field name="boe_field_num">97</field>
+    </record>
+    <record id="mod200_character_00044_237" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">720</field>
+        <field name="code">00044</field>
+        <field
+            name="name"
+        >Contribuyente que genera deducciones del art. 36.1 y 36.3 LIS con financiación realizada por otros contribuyentes</field>
+        <field name="boe_pos">237</field>
+        <field name="boe_field_num">98</field>
+    </record>
+    <record id="mod200_character_00074_238" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">730</field>
+        <field name="code">00074</field>
+        <field
+            name="name"
+        >Contribuyente que financia producciones con derecho a la deducción del art. 36.1 y 36.3 LIS</field>
+        <field name="boe_pos">238</field>
+        <field name="boe_field_num">99</field>
+    </record>
+    <record id="mod200_character_00089_239" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">740</field>
+        <field name="code">00089</field>
+        <field
+            name="name"
+        >Partícipe de agrupación de interés económico o de unión temporal de empresas</field>
+        <field name="boe_pos">239</field>
+        <field name="boe_field_num">100</field>
+    </record>
+    <record id="mod200_character_P0240_240" model="l10n.es.aeat.mod200.character">
+        <field name="sequence">750</field>
+        <field name="code">P0240</field>
+        <field
+            name="name"
+        >SOCIMIS: Régimen fiscal de entrada-salida. Renta derivada de la transmisión de inmuebles poseídos con anterioridad a la aplicación de este régimen y otras transmisiones de participaciones y activos a las que se aplica un tipo impositivo distinto del general (Art. 12.1 c, Art. 12.1 y Art 12.2)</field>
+        <field name="boe_pos">240</field>
+        <field name="boe_field_num">101</field>
+    </record>
+</odoo>

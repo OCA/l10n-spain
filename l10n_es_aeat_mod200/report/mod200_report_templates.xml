@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Acysos S.L.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="action_report_mod200_xlsx" model="ir.actions.report">
+        <field name="name">Export Form 200 to Excel (.xlsx)</field>
+        <field name="model">l10n.es.aeat.mod200.report</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">l10n_es_aeat_mod200.mod200_xlsx</field>
+        <field name="report_file">Modelo_200</field>
+        <field name="binding_model_id" ref="model_l10n_es_aeat_mod200_report" />
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_mod200_summary" model="ir.actions.report">
+        <field name="name">Form 200 Summary (Corporate Income Tax)</field>
+        <field name="model">l10n.es.aeat.mod200.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_es_aeat_mod200.report_mod200_document</field>
+        <field name="report_file">l10n_es_aeat_mod200.report_mod200_document</field>
+        <field name="binding_model_id" ref="model_l10n_es_aeat_mod200_report" />
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_mod200_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>
+                            AEAT Form 200 — Corporate Income Tax (<span
+                            t-field="o.year"
+                        />)
+                        </h2>
+                        <p class="text-muted">
+                            Identifier: <strong t-field="o.name" /> |
+                            NIF: <strong t-field="o.company_vat" /> |
+                            Period: <span t-field="o.date_start" /> to <span
+                            t-field="o.date_end"
+                        /> |
+                            CNAE: <span t-field="o.cnae_code" /> |
+                            Declaration Type: <strong t-field="o.declaration_type" />
+                        </p>
+
+                        <h4
+                            class="mt-4"
+                        >1. Financial Statements Summary (Balance Sheet and P&amp;L)</h4>
+                        <table class="table table-sm table-bordered">
+                            <tbody>
+                                <tr>
+                                    <td>[00101] Non-current assets</td>
+                                    <td class="text-end">
+                                        <span t-field="o.box_00101" />
+                                    </td>
+                                    <td>[00185] Equity</td>
+                                    <td class="text-end">
+                                        <span t-field="o.box_00185" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>[00136] Current assets</td>
+                                    <td class="text-end">
+                                        <span t-field="o.box_00136" />
+                                    </td>
+                                    <td>[00210] + [00228] Total liabilities</td>
+                                    <td class="text-end">
+                                        <span
+                                            t-out="o.box_00210 + o.box_00228"
+                                            t-options='{"widget": "monetary", "display_currency": o.currency_id}'
+                                        />
+                                    </td>
+                                </tr>
+                                <tr class="fw-bold">
+                                    <td>[00180] TOTAL ASSETS</td>
+                                    <td class="text-end">
+                                        <span t-field="o.box_00180" />
+                                    </td>
+                                    <td>[00252] TOTAL EQUITY AND LIABILITIES</td>
+                                    <td class="text-end">
+                                        <span t-field="o.box_00252" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>[00255] Net turnover</td>
+                                    <td class="text-end">
+                                        <span t-field="o.box_00255" />
+                                    </td>
+                                    <td>[00296] Operating result</td>
+                                    <td class="text-end">
+                                        <span t-field="o.box_00296" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>[00324] Financial result</td>
+                                    <td class="text-end">
+                                        <span t-field="o.box_00324" />
+                                    </td>
+                                    <td>[00326] Booked income tax</td>
+                                    <td class="text-end">
+                                        <span t-field="o.box_00326" />
+                                    </td>
+                                </tr>
+                                <tr class="fw-bold">
+                                    <td>[00325] Profit before tax</td>
+                                    <td class="text-end">
+                                        <span t-field="o.box_00325" />
+                                    </td>
+                                    <td>[00500] P&amp;L STATEMENT RESULT</td>
+                                    <td class="text-end">
+                                        <span t-field="o.box_00500" />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4 class="mt-4">2. Corporate Income Tax Settlement</h4>
+                        <table class="table table-sm table-striped">
+                            <tbody>
+                                <tr>
+                                    <td>[00500] Profit and loss statement result</td>
+                                    <td class="text-end">
+                                        <span t-field="o.box_00500" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td
+                                    >[00301] / [00302] Corporate Income Tax adjustment (+Inc / -Dec)</td>
+                                    <td class="text-end">
+                                        +<span t-field="o.box_00301" /> / -<span
+                                        t-field="o.box_00302"
+                                    />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>[00501] Profit before Corporate Income Tax</td>
+                                    <td class="text-end">
+                                        <span t-field="o.box_00501" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td
+                                    >[00417] / [00418] Other adjustments to accounting result (+Inc / -Dec)</td>
+                                    <td class="text-end">
+                                        +<span t-field="o.box_00417" /> / -<span
+                                        t-field="o.box_00418"
+                                    />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td
+                                    >[00550] Taxable base before capitalization reserve and tax losses</td>
+                                    <td class="text-end">
+                                        <span t-field="o.box_00550" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>[01032] Capitalization reserve</td>
+                                    <td class="text-end">
+                                        <span t-field="o.box_01032" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td
+                                    >[00547] Offset of prior-period tax loss carryforwards</td>
+                                    <td class="text-end">
+                                        <span t-field="o.box_00547" />
+                                    </td>
+                                </tr>
+                                <tr class="fw-bold">
+                                    <td
+                                    >[00552] / [01330] TAXABLE BASE (after leveling reserve)</td>
+                                    <td class="text-end">
+                                        <span t-field="o.box_01330" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>[00558] Tax rate (%)</td>
+                                    <td class="text-end"><span
+                                        t-field="o.tax_rate"
+                                    /> %</td>
+                                </tr>
+                                <tr>
+                                    <td>[00562] Gross tax payable</td>
+                                    <td class="text-end">
+                                        <span t-field="o.box_00562" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>[00582] Positive adjusted gross tax</td>
+                                    <td class="text-end">
+                                        <span t-field="o.box_00582" />
+                                    </td>
+                                </tr>
+                                <tr class="fw-bold">
+                                    <td>[00592] NET TAX PAYABLE</td>
+                                    <td class="text-end">
+                                        <span t-field="o.box_00592" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td
+                                    >[01766] + [01784] Total withholdings and payments on account</td>
+                                    <td class="text-end">
+                                        <span
+                                            t-out="o.box_01766 + o.box_01784"
+                                            t-options='{"widget": "monetary", "display_currency": o.currency_id}'
+                                        />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td
+                                    >[00601] + [00603] + [00605] Form 202 instalment payments (1P + 2P + 3P)</td>
+                                    <td class="text-end">
+                                        <span
+                                            t-out="o.box_00601 + o.box_00603 + o.box_00605"
+                                            t-options='{"widget": "monetary", "display_currency": o.currency_id}'
+                                        />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>[00611] Differential tax</td>
+                                    <td class="text-end">
+                                        <span t-field="o.box_00611" />
+                                    </td>
+                                </tr>
+                                <tr class="fw-bold table-active">
+                                    <td>[00621] NET AMOUNT TO PAY (+) OR REFUND (-)</td>
+                                    <td class="text-end">
+                                        <span t-field="o.box_00621" />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,3284 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_es_aeat_mod200
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 08:44+0000\n"
+"PO-Revision-Date: 2026-12-30 08:44+0000\n"
+"Last-Translator: Acysos S.L.\n"
+"Language-Team: Spanish (https://www.transifex.com/oca/teams/23907/es/)\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_in__percentage
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__percentage
+msgid "% Ownership"
+msgstr "% Participación"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__beneficial_owner_id_type__0
+msgid "0 - Not applicable"
+msgstr "0 - No aplicable"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__ecpn_type__0
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__res_company__l10n_es_mod200_ecpn_type__0
+msgid "0 - Not applicable / Voluntary"
+msgstr "0 - No consta / Voluntario"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__exercise_type__1
+msgid "1 - 12-month fiscal year matching the calendar year"
+msgstr "1 - Ejercicio económico de 12 meses coincidente con el año natural"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__beneficial_owner_id_type__1
+msgid "1 - DNI, NIF or NIE"
+msgstr "1 - DNI, NIF o NIE"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__balance_type__1
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__ecpn_type__1
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__pyg_type__1
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__res_company__l10n_es_mod200_balance_type__1
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__res_company__l10n_es_mod200_ecpn_type__1
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__res_company__l10n_es_mod200_pyg_type__1
+msgid "1 - Normal format"
+msgstr "1 - Modelo normal"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,help:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_character__boe_pos
+msgid "1-based starting byte position within the DP200001 record."
+msgstr "Posición inicial (base 1) dentro del registro DP200001."
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "1. Financial Statements Summary (Balance Sheet and P&amp;L)"
+msgstr "1. Resumen de Estados Contables (Balance y PyG)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "1. Taxable Base and Reserves"
+msgstr "1. Base Imponible y Reservas"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "1st Form 202 instalment payment"
+msgstr "1er pago fraccionado Modelo 202"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__exercise_type__2
+msgid "2 - 12-month fiscal year not matching the calendar year"
+msgstr "2 - Ejercicio económico de 12 meses no coincidente con el año natural"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__balance_type__2
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__ecpn_type__2
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__pyg_type__2
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__res_company__l10n_es_mod200_balance_type__2
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__res_company__l10n_es_mod200_ecpn_type__2
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__res_company__l10n_es_mod200_pyg_type__2
+msgid "2 - Abbreviated format"
+msgstr "2 - Modelo abreviado"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__beneficial_owner_id_type__2
+msgid "2 - TIN"
+msgstr "2 - TIN"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "2. Corporate Income Tax Settlement"
+msgstr "2. Liquidación del Impuesto sobre Sociedades"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "2. Tax Rate and Gross Tax Payable"
+msgstr "2. Tipo de Gravamen y Cuota Íntegra"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "2nd Form 202 instalment payment"
+msgstr "2º pago fraccionado Modelo 202"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__exercise_type__3
+msgid "3 - Fiscal year shorter than 12 months"
+msgstr "3 - Ejercicio económico de duración inferior a 12 meses"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__beneficial_owner_id_type__3
+msgid "3 - Passport"
+msgstr "3 - Pasaporte"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__balance_type__3
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__ecpn_type__3
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__pyg_type__3
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__res_company__l10n_es_mod200_balance_type__3
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__res_company__l10n_es_mod200_ecpn_type__3
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__res_company__l10n_es_mod200_pyg_type__3
+msgid "3 - SME format"
+msgstr "3 - Modelo PYMES"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "3. Tax Reliefs and Double Taxation (Page 14)"
+msgstr "3. Bonificaciones y Doble Imposición (Pág. 14)"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "3rd Form 202 instalment payment"
+msgstr "3er pago fraccionado Modelo 202"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__beneficial_owner_id_type__4
+msgid "4 - Other"
+msgstr "4 - Otro"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,help:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__cnae_code
+msgid "4-digit numeric CNAE code (e.g. 6201)."
+msgstr "Código numérico CNAE de 4 dígitos (p. ej. 6201)."
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,help:l10n_es_aeat_mod200.field_res_company__l10n_es_mod200_cnae_code
+msgid "4-digit numeric CNAE code (without dots) for Page 1 of Form 200."
+msgstr "Código numérico CNAE de 4 dígitos (sin punto) para la Página 1 del Modelo 200."
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "4. Incentive / R&D&i / Donation Tax Credits (Page 14 bis)"
+msgstr "4. Deducciones Incentivos / I+D+i / Donativos (Pág. 14 bis)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "5. Withholdings and Payments on Account (Page 14 bis)"
+msgstr "5. Retenciones e Ingresos a Cuenta (Pág. 14 bis)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "6. Instalment Payments (Form 202) and Final Result"
+msgstr "6. Pagos Fraccionados (Mod. 202) y Resultado Final"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "<span class=\"o_stat_text\">MIS Balance Sheet</span>"
+msgstr "<span class=\"o_stat_text\">MIS Balance</span>"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "<span class=\"o_stat_text\">MIS P&amp;L</span>"
+msgstr "<span class=\"o_stat_text\">MIS PyG</span>"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_mod200_export_xml_wizard_form
+msgid ""
+"<strong>XML file successfully generated and validated</strong>\n"
+"                        against the official AEAT <code>mod2002025.xsd</code> schema\n"
+"                        for automatic import of financial statements into Sociedades WEB."
+msgstr ""
+"<strong>Fichero XML generado y validado correctamente</strong>\n"
+"                        conforme al esquema oficial <code>mod2002025.xsd</code> de la AEAT\n"
+"                        para importación automática de estados contables en Sociedades WEB."
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__administrator_ids
+msgid "A. List of Directors / Administrators"
+msgstr "A. Relación de administradores"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "A. List of Directors / Administrators (Page 2)"
+msgstr "A. Relación de administradores (Página 2)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.ui.menu,name:l10n_es_aeat_mod200.menu_aeat_mod200_report
+msgid "AEAT 200 model"
+msgstr "Modelo 200"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_administrator__aeat_check_result
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_in__aeat_check_result
+msgid "AEAT Census"
+msgstr "Censo AEAT"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_character__code
+msgid "AEAT Code"
+msgstr "Clave AEAT"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_line__adjustment_type_id
+msgid "AEAT Concept (Pages 12-13)"
+msgstr "Concepto AEAT (Págs. 12-13)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__declaration_type
+msgid "AEAT Declaration Type"
+msgstr "Tipo de declaración AEAT"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.actions.act_window,name:l10n_es_aeat_mod200.action_l10n_es_aeat_mod200_report
+msgid "AEAT Form 200 (Corporate Income Tax)"
+msgstr "AEAT Modelo 200 (Impuesto sobre Sociedades)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model,name:l10n_es_aeat_mod200.model_l10n_es_aeat_mod200_adjustment_type
+msgid "AEAT Form 200 - Accounting Result Adjustment Type"
+msgstr "AEAT Modelo 200 - Tipo de corrección al resultado contable"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model,name:l10n_es_aeat_mod200.model_l10n_es_aeat_mod200_reserve_line
+msgid ""
+"AEAT Form 200 - Capitalization and Leveling Reserve Breakdown (Page 20 bis)"
+msgstr "AEAT Modelo 200 - Desglose Reserva de Capitalización y Nivelación (Página 20 bis)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model,name:l10n_es_aeat_mod200.model_l10n_es_aeat_mod200_report
+msgid "AEAT Form 200 - Corporate Income Tax"
+msgstr "AEAT Modelo 200 - Impuesto sobre Sociedades"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model,name:l10n_es_aeat_mod200.model_l10n_es_aeat_mod200_administrator
+msgid "AEAT Form 200 - Director / Administrator (Page 2 - Section A)"
+msgstr "AEAT Modelo 200 - Administrador (Página 2 - Apartado A)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model,name:l10n_es_aeat_mod200.model_l10n_es_aeat_mod200_accounting_line
+msgid "AEAT Form 200 - Financial Statement Box (Pages 3 to 11)"
+msgstr "AEAT Modelo 200 - Casilla de Estados Contables (Págs. 3 a 11)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model,name:l10n_es_aeat_mod200.model_l10n_es_aeat_mod200_representative
+msgid "AEAT Form 200 - Legal Representative (Page 2 bis - Section G)"
+msgstr "AEAT Modelo 200 - Representante legal (Página 2 bis - Apartado G)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model,name:l10n_es_aeat_mod200.model_l10n_es_aeat_mod200_adjustment_line
+msgid "AEAT Form 200 - P&L Result Adjustment Line"
+msgstr "AEAT Modelo 200 - Línea de corrección al resultado de PyG"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model,name:l10n_es_aeat_mod200.model_l10n_es_aeat_mod200_participation_out
+msgid ""
+"AEAT Form 200 - Reporting Entity Shareholding in Other Entities (Page 2 B.1)"
+msgstr "AEAT Modelo 200 - Participación de la declarante en otras entidades (Pág. 2 B.1)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model,name:l10n_es_aeat_mod200.model_l10n_es_aeat_mod200_character
+msgid "AEAT Form 200 - Return Character (Page 1)"
+msgstr "AEAT Modelo 200 - Carácter de la declaración (Página 1)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model,name:l10n_es_aeat_mod200.model_l10n_es_aeat_mod200_participation_in
+msgid ""
+"AEAT Form 200 - Shareholder Participation in Reporting Entity (Page 2 B.2)"
+msgstr "AEAT Modelo 200 - Participación de personas/entidades en la declarante (Pág. 2 B.2)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model,name:l10n_es_aeat_mod200.model_l10n_es_aeat_mod200_bin_line
+msgid "AEAT Form 200 - Tax Loss Carryforward Offset (Page 15)"
+msgstr "AEAT Modelo 200 - Compensación de Bases Imponibles Negativas (Página 15)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_tree
+msgid "AEAT Form 200 Returns (CIT)"
+msgstr "Declaraciones Modelo 200 (IS)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "AEAT Form 200 — Corporate Income Tax ("
+msgstr "AEAT Modelo 200 — Impuesto sobre Sociedades ("
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_export_xml_wizard__data
+msgid "AEAT XML File"
+msgstr "Fichero XML AEAT"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__move_id
+msgid "Account entry"
+msgstr "Cuenta de entrada"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_company_form_mod200
+msgid "Accounting Accounts and Beneficial Owner"
+msgstr "Cuentas contables y Titular Real"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_accounting_line__name
+msgid "Accounting Concept"
+msgstr "Concepto contable"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_reserve_line__reserve_allocated
+msgid "Accounting Reserve Allocated"
+msgstr "Reserva dotada contablemente"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Accounting Result"
+msgstr "Resultado contable"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_mod200_adjustment_type_form
+msgid "Accounting Result Adjustment Type (Form 200)"
+msgstr "Concepto de corrección al resultado contable (Mod. 200)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__adjustment_line_ids
+msgid "Accounting Result Adjustments Breakdown (Pages 12-13)"
+msgstr "Detalle de correcciones al resultado contable (Págs. 12-13)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Accounting Result and CIT Adjustment"
+msgstr "Resultado contable y corrección por IS"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__accrue_corporate_tax_expense
+msgid "Accrue current corporate tax expense (6300) on posting"
+msgstr "Contabilizar gasto impuesto corriente (6300) al publicar"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__message_needaction
+msgid "Action Needed"
+msgstr "Acción Necesaria"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_type__active
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_character__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Actividad Excepción Decoración"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__activity_state
+msgid "Activity State"
+msgstr "Estado de la actividad"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icono del tipo de actividad"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_type__name
+msgid "Adjustment Concept"
+msgstr "Concepto de corrección"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__target_move__all
+msgid "All Entries"
+msgstr "Todos los asientos"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__target_move__posted
+msgid "All Posted Entries"
+msgstr "Solo asientos publicados"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__allow_posting
+msgid "Allow Posting"
+msgstr "Permitir la publicación"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "Amount"
+msgstr "Importe"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_reserve_line__applied_or_added
+msgid "Applied / Added in Assessment"
+msgstr "Aplicado / Adicionado en liquidación"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_bin_line__applied_amount
+msgid "Applied in Current Assessment"
+msgstr "Aplicado en esta liquidación"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,help:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__use_dual_tax_scale
+msgid ""
+"Applies the first rate up to the threshold (e.g. EUR 50,000 at 17%/21%) and "
+"the second rate to the remainder."
+msgstr "Aplica el primer tipo hasta el umbral (p. ej. 50.000 € al 17%/21%) y el segundo al resto."
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__use_dual_tax_scale
+msgid "Apply bracketed tax scale (Micro-enterprises Art. 29.1 / DT 44 LIS)"
+msgstr "Aplicar escala por tramos (Microempresas art. 29.1 / DT 44ª LIS)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Assets Summary"
+msgstr "Resumen Activo"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__prior_turnover_bracket__2
+msgid "At least 20 million but less than 60 million euros"
+msgstr "De al menos 20 millones pero inferior a 60 millones de euros"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__prior_turnover_bracket__3
+msgid "At least 60 million euros"
+msgstr "De al menos 60 millones de euros"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__message_attachment_count
+msgid "Attachment Count"
+msgstr "Conteo de archivos adjuntos"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Auto-Offset Tax Losses (FIFO)"
+msgstr "Compensar BINs automáticamente (FIFO)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.actions.act_window,help:l10n_es_aeat_mod200.action_l10n_es_aeat_mod200_report
+msgid ""
+"Automatically computes the Balance Sheet, Profit and Loss Statement, and\n"
+"                Statement of Changes in Equity via OCA MIS Builder templates, applies off-book\n"
+"                adjustments, tax loss carryforwards, reserves, and tax credits, and exports both\n"
+"                the official AEAT BOE filing file (<code>.200</code>) and the Sociedades WEB\n"
+"                accounting XML."
+msgstr ""
+"Calcula automáticamente Balance, Cuenta de Pérdidas y Ganancias y ECPN\n"
+"                mediante las plantillas OCA de MIS Builder, aplica ajustes extracontables,\n"
+"                BINs, reservas y deducciones, y exporta tanto el fichero BOE oficial de\n"
+"                presentación (<code>.200</code>) como el XML contable de Sociedades WEB."
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__participation_out_ids
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "B.1 Reporting Entity Shareholdings in Other Entities"
+msgstr "B.1 Participaciones de la declarante en otras entidades"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__participation_in_ids
+msgid "B.2 Shareholdings of Persons or Entities in the Reporting Entity"
+msgstr "B.2 Participaciones de personas o entidades en la declarante"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid ""
+"B.2 Shareholdings of Persons or Entities in the Reporting Entity "
+"(Shareholders)"
+msgstr "B.2 Participaciones de personas o entidades en la declarante (Socios)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_character__boe_field_num
+msgid "BOE Field Number"
+msgstr "Nº Campo BOE"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_accounting_line__boe_pos
+msgid "BOE Position"
+msgstr "Posición BOE"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_character__boe_pos
+msgid "BOE Position (Page 1)"
+msgstr "Posición BOE (Pág. 1)"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "Balance Sheet"
+msgstr "Balance"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__balance_diff
+msgid "Balance Sheet Discrepancy ([00180] - [00252])"
+msgstr "Descuadre Balance ([00180] - [00252])"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Balance Sheet: Assets (Pages 3 and 4)"
+msgstr "Balance: Activo (Páginas 3 y 4)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__balance_asset_line_ids
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_accounting_line__statement__balance_assets
+msgid "Balance Sheet: Assets (Pages 3-4)"
+msgstr "Balance: Activo (Págs. 3-4)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Balance Sheet: Equity and Liabilities (Pages 5 and 6)"
+msgstr "Balance: Patrimonio Neto y Pasivo (Páginas 5 y 6)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__balance_equity_line_ids
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_accounting_line__statement__balance_equity_liabilities
+msgid "Balance Sheet: Equity and Liabilities (Pages 5-6)"
+msgstr "Balance: Patrimonio Neto y Pasivo (Págs. 5-6)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__partner_bank_id
+msgid "Bank account"
+msgstr "Cuenta bancaria"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__beneficial_owner_birthdate
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_res_company__l10n_es_mod200_beneficial_owner_birthdate
+msgid "Beneficial Owner Birthdate"
+msgstr "Fecha nacimiento Titular Real"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__beneficial_owner_partner_id
+msgid "Beneficial Owner Contact"
+msgstr "Contacto Titular Real"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__beneficial_owner_residence_country_id
+msgid "Beneficial Owner Country of Residence"
+msgstr "País residencia Titular Real"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__beneficial_owner_id_type
+msgid "Beneficial Owner Id Type"
+msgstr "Tipo documento titular real"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__beneficial_owner_name
+msgid "Beneficial Owner Last and First Name"
+msgstr "Apellidos y nombre Titular Real"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__beneficial_owner_vat
+msgid "Beneficial Owner NIF/ID"
+msgstr "NIF/ID Titular Real"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__beneficial_owner_nationality_id
+msgid "Beneficial Owner Nationality"
+msgstr "Nacionalidad Titular Real"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_res_company__l10n_es_mod200_beneficial_owner_id
+msgid "Beneficial Owner of the Entity"
+msgstr "Titular Real de la entidad"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__secretary_name
+msgid "Board Secretary - Last and First Name"
+msgstr "Secretario Consejo - Apellidos y nombre"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__secretary_vat
+msgid "Board Secretary - NIF"
+msgstr "Secretario Consejo - NIF"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_accounting_line__box_code
+msgid "Box"
+msgstr "Casilla"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_type__code
+msgid "Boxes [Inc/Dec]"
+msgstr "Casillas [Aum/Dism]"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "CIT Settlement"
+msgstr "Liquidación IS"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "CIT Settlement Executive Summary"
+msgstr "Resumen Ejecutivo Liquidación IS"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__calculation_date
+msgid "Calculation Date"
+msgstr "Fecha de cálculo"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_report.py:0
+msgid ""
+"Cannot confirm Form 200 with validation errors:\n"
+"%s"
+msgstr ""
+"No se puede confirmar el Modelo 200 con errores de validación:\n"
+"%s"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__reserve_line_ids
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Capitalization and Leveling Reserve Breakdown (Page 20 bis)"
+msgstr "Desglose Reserva de Capitalización y Nivelación (Página 20 bis)"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "Capitalization reserve"
+msgstr "Reserva de capitalización"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_reserve_line__reserve_type__capitalization
+msgid "Capitalization reserve (Art. 25 LIS)"
+msgstr "Reserva de capitalización (art. 25 LIS)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__has_agri_livestock
+msgid "Carries out agricultural and/or livestock activities"
+msgstr "Realiza actividades agrícolas y/o ganaderas"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__book_value
+msgid "Carrying Amount"
+msgstr "Valor en libros"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Check NIF Census in AEAT (OCA)"
+msgstr "Verificar censo NIF en AEAT (OCA)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_mod200_export_xml_wizard_form
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_line__pending_end_decrease
+msgid "Closing Pending Future Dec. [02310]"
+msgstr "Saldo final dism. futuras [02310]"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_line__pending_end_increase
+msgid "Closing Pending Future Inc. [02309]"
+msgstr "Saldo final aum. futuros [02309]"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,help:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_type__account_prefixes
+msgid ""
+"Comma-separated account prefixes (e.g. '678') to automatically suggest "
+"positive adjustments for booked non-deductible expenses."
+msgstr "Prefijos separados por comas (p. ej. '678') para sugerir automáticamente aumentos por gastos contabilizados no deducibles."
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__mercantile_group_name
+msgid "Commercial Group Name"
+msgstr "Nombre del grupo mercantil"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model,name:l10n_es_aeat_mod200.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_administrator__company_default_id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_in__company_default_id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_representative__company_default_id
+msgid "Company (Default)"
+msgstr "Compañía (por defecto)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,help:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__partner_bank_id
+msgid "Company bank account used for the presentation"
+msgstr "Cuenta bancaria de la compañía usada para la presentación"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_accounting_line__computed_amount
+msgid "Computed Amount"
+msgstr "Importe calculado"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_report.py:0
+msgid "Computed from accounts %s"
+msgstr "Calculado desde cuentas %s"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "Concept"
+msgstr "Concepto"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_adjustment.py:0
+msgid "Concept '%s' does not allow a decrease box in Form 200."
+msgstr "El concepto '%s' no admite casilla de disminuciones en el Modelo 200."
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_adjustment.py:0
+msgid "Concept '%s' does not allow an increase box in Form 200."
+msgstr "El concepto '%s' no admite casilla de aumentos en el Modelo 200."
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "Concept - %(company)s (%(year)s)"
+msgstr "Concepto - %(company)s (%(year)s)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_export_xml_wizard__state__open
+msgid "Configure"
+msgstr "Configurar"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_administrator__partner_id
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__contact_email
+msgid "Contact Email"
+msgstr "Email de contacto"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__contact_mobile
+msgid "Contact Mobile Phone"
+msgstr "Teléfono móvil contacto"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_report.py:0
+msgid "Corporate Income Tax %s - Form 200"
+msgstr "Impuesto sobre Sociedades %s - Mod. 200"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Corporate Income Tax Accounting"
+msgstr "Contabilización del Impuesto sobre Sociedades"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_res_company__l10n_es_mod200_tax_payable_account_id
+msgid "Corporate Income Tax Payable Account (4752)"
+msgstr "Cuenta HP acreedora por IS (4752)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_res_company__l10n_es_mod200_tax_rate
+msgid "Corporate Income Tax Rate (%)"
+msgstr "Tipo de gravamen IS (%)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_res_company__l10n_es_mod200_tax_receivable_account_id
+msgid "Corporate Income Tax Refund Receivable Account (4709)"
+msgstr "Cuenta HP deudora por devolución IS (4709)"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "Corporate Income Tax adjustments - Decreases"
+msgstr "Correcciones por Impuesto sobre Sociedades - Disminuciones"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "Corporate Income Tax adjustments - Increases"
+msgstr "Correcciones por Impuesto sobre Sociedades - Aumentos"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_report.py:0
+msgid "Corporate Income Tax credit %s - Form 200"
+msgstr "Abono Impuesto sobre Sociedades %s - Mod. 200"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_report.py:0
+msgid "Corporate Income Tax payable %s - Form 200"
+msgstr "HP acreedora por IS %s - Mod. 200"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_report.py:0
+msgid "Corporate Income Tax refund receivable %s - Form 200"
+msgstr "HP deudora por devolución IS %s - Mod. 200"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__counterpart_account_id
+msgid "Counterpart account"
+msgstr "Cuenta contrapartida"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.actions.act_window,help:l10n_es_aeat_mod200.action_l10n_es_aeat_mod200_report
+msgid "Create a new annual Form 200 return (Corporate Income Tax)"
+msgstr "Crear una nueva declaración anual del Modelo 200 (Impuesto sobre Sociedades)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_accounting_line__create_uid
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_line__create_uid
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_type__create_uid
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_administrator__create_uid
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_bin_line__create_uid
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_character__create_uid
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_export_xml_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_in__create_uid
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__create_uid
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__create_uid
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_representative__create_uid
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_reserve_line__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_accounting_line__create_date
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_line__create_date
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_type__create_date
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_administrator__create_date
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_bin_line__create_date
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_character__create_date
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_export_xml_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_in__create_date
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__create_date
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__create_date
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_representative__create_date
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_reserve_line__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_accounting_line__currency_id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_line__currency_id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_bin_line__currency_id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_in__currency_id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__currency_id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__currency_id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_reserve_line__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__tax_expense_account_id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_res_company__l10n_es_mod200_tax_expense_account_id
+msgid "Current Corporate Tax Expense Account (6300)"
+msgstr "Cuenta gasto Impuesto corriente (6300)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__declaration_type__d
+msgid "D - Refund request"
+msgstr "D - Solicitud de devolución"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_type__pos_decrease
+msgid "Decrease BOE Position"
+msgstr "Posición BOE disminuciones"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_line__box_decrease
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_type__box_decrease
+msgid "Decrease Box"
+msgstr "Casilla disminuciones"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_line__decrease_amount
+msgid "Decreases"
+msgstr "Disminuciones"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_res_company__l10n_es_mod200_balance_type
+msgid "Default Balance Sheet Format (Form 200)"
+msgstr "Balance por defecto (Mod. 200)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_company_form_mod200
+msgid "Default Directors / Administrators (Page 2 A)"
+msgstr "Administradores por defecto (Pág. 2 A)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_company_form_mod200
+msgid "Default Legal Representatives (Page 2 bis G)"
+msgstr "Representantes legales por defecto (Pág. 2 bis G)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_type__default_nature
+msgid "Default Nature (Page 20 bis)"
+msgstr "Naturaleza por defecto (Pág. 20 bis)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_res_company__l10n_es_mod200_pyg_type
+msgid "Default Profit and Loss Format (Form 200)"
+msgstr "Cuenta de PyG por defecto (Mod. 200)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_company_form_mod200
+msgid "Default Shareholders / Participations in Entity (Page 2 B.2)"
+msgstr "Socios / Participaciones en la entidad por defecto (Pág. 2 B.2)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_res_company__l10n_es_mod200_ecpn_type
+msgid "Default Statement of Changes in Equity Format (Form 200)"
+msgstr "ECPN por defecto (Mod. 200)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_company_form_mod200
+msgid "Default Tax Parameters"
+msgstr "Parámetros fiscales por defecto"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_character__name
+msgid "Description"
+msgstr "Descripción"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "Differential tax"
+msgstr "Cuota diferencial"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__payment_method__domiciliation
+msgid "Direct debit (U)"
+msgstr "Domiciliación bancaria (U)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_res_company__l10n_es_mod200_administrator_ids
+msgid "Directors / Administrators (Form 200)"
+msgstr "Administradores (Mod. 200)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__rectificative_reason__discrepancy
+msgid "Discrepancy in administrative criteria"
+msgstr "Discrepancia de criterio administrativo"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_accounting_line__display_name
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_line__display_name
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_type__display_name
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_administrator__display_name
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_bin_line__display_name
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_character__display_name
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_export_xml_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_in__display_name
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__display_name
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__display_name
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_representative__display_name
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_reserve_line__display_name
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_report_export_to_boe__display_name
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_report_l10n_es_aeat_mod200_mod200_xlsx__display_name
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_res_company__display_name
+msgid "Display Name"
+msgstr "Nombre a mostrar"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_reserve_line__reserve_disposed
+msgid "Disposed Reserve"
+msgstr "Reserva dispuesta"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__dividend_income
+msgid "Dividend Income"
+msgstr "Ingresos por dividendos"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_mod200_export_xml_wizard_form
+msgid ""
+"Do not use the initial \"Importar\" button of Sociedades WEB,\n"
+"                        which only accepts the full BOE (.200) return file. Create a\n"
+"                        new return, fill in the characters and financial statement\n"
+"                        formats, and select this XML file in the accounting data\n"
+"                        import window."
+msgstr ""
+"No utilice el botón inicial \"Importar\" de Sociedades WEB,\n"
+"                        que solo admite el fichero BOE (.200) completo. Cree una\n"
+"                        nueva declaración, cumplimente los caracteres y formatos de\n"
+"                        estados contables y seleccione este fichero XML en la ventana\n"
+"                        de importación de datos contables."
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_export_xml_wizard__state__get
+msgid "Download"
+msgstr "Descargar"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__date_end
+msgid "Ending date"
+msgstr "Fecha de finalización"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Equity and Liabilities Summary"
+msgstr "Resumen Patrimonio Neto y Pasivo"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__error_count
+msgid "Error Count"
+msgstr "Número de errores"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_res_company__l10n_es_mod200_beneficial_owner_exempt
+msgid "Exempt from Identifying Beneficial Owner (Art. 4.2 Law 10/2010)"
+msgstr "Exenta de identificar Titular Real (art. 4.2 Ley 10/2010)"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/wizards/export_xml_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_mod200_export_xml_wizard_form
+msgid "Export AEAT Accounting XML (Sociedades WEB)"
+msgstr "Exportar XML Contable AEAT (Sociedades WEB)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Export Accounting XML (Sociedades WEB)"
+msgstr "Exportar XML Contable (Sociedades WEB)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model,name:l10n_es_aeat_mod200.model_l10n_es_aeat_mod200_export_xml_wizard
+msgid "Export Form 200 Financial Statements to AEAT XML (Sociedades WEB)"
+msgstr "Exportar estados contables Modelo 200 a XML AEAT (Sociedades WEB)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.actions.report,name:l10n_es_aeat_mod200.action_report_mod200_xlsx
+msgid "Export Form 200 to Excel (.xlsx)"
+msgstr "Exportar Modelo 200 a Excel (.xlsx)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model,name:l10n_es_aeat_mod200.model_l10n_es_aeat_report_export_to_boe
+msgid "Export Report to BOE Format"
+msgstr "Exportar declaración al formato BOE"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__export_config_id
+msgid "Export config"
+msgstr "Configuración de exportación"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_accounting_line__is_xsd
+msgid "Exportable in XSD XML"
+msgstr "Exportable en XML XSD"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "F. Beneficial Owner Identification (Page 2 bis)"
+msgstr "F. Identificación del Titular Real (Página 2 bis)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_administrator__person_type
+msgid "F/J"
+msgstr "F/J"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_in__person_type
+msgid "F/J/Other"
+msgstr "F/J/Otra"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_export_xml_wizard__name
+msgid "Filename"
+msgstr "Nombre del fichero"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_accounting_line__statement
+msgid "Financial Statement"
+msgstr "Estado contable"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__accounting_line_ids
+msgid "Financial Statement Boxes (Pages 3-11)"
+msgstr "Casillas contables (Págs. 3-11)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__balance_type
+msgid "Financial Statement: Balance Sheet"
+msgstr "Estado de cuentas: Balance"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__ecpn_type
+msgid "Financial Statement: Changes in Equity (ECPN)"
+msgstr "Estado de cuentas: ECPN"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__pyg_type
+msgid "Financial Statement: Profit and Loss"
+msgstr "Estado de cuentas: Pérdidas y ganancias"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Financial Statements and OCA MIS Builder Templates"
+msgstr "Estados de cuentas y plantillas OCA MIS Builder"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__dual_scale_threshold
+msgid "First Bracket Scale Threshold"
+msgstr "Umbral primer tramo escala"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__exercise_type
+msgid "Fiscal Year Type"
+msgstr "Tipo de ejercicio"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "Fiscal year tax payable or refundable"
+msgstr "Cuota del ejercicio a ingresar o a devolver"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (Socios)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,help:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Fuente awesome icon p.e. fa-tasks"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_company_form_mod200
+msgid "Form 200 (CIT)"
+msgstr "Modelo 200 (IS)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.actions.act_window,name:l10n_es_aeat_mod200.action_mod200_adjustment_type
+msgid "Form 200 - Accounting Result Adjustment Types"
+msgstr "Modelo 200 - Tipos de corrección contable"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.ui.menu,name:l10n_es_aeat_mod200.menu_mod200_character
+msgid "Form 200 - Characters"
+msgstr "Modelo 200 - Caracteres"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.ui.menu,name:l10n_es_aeat_mod200.menu_mod200_adjustment_type
+msgid "Form 200 - P&L Adjustments"
+msgstr "Modelo 200 - Correcciones PyG"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.actions.act_window,name:l10n_es_aeat_mod200.action_mod200_character
+msgid "Form 200 - Return Characters"
+msgstr "Modelo 200 - Caracteres de la declaración"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model,name:l10n_es_aeat_mod200.model_report_l10n_es_aeat_mod200_mod200_xlsx
+msgid "Form 200 Excel Export (OCA report_xlsx)"
+msgstr "Exportación Excel Modelo 200 (OCA report_xlsx)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_line__page
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_type__page
+msgid "Form 200 Page"
+msgstr "Página Modelo 200"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_accounting_line__report_id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_line__report_id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_administrator__report_id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_bin_line__report_id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_export_xml_wizard__report_id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_in__report_id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__report_id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_representative__report_id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_reserve_line__report_id
+msgid "Form 200 Return"
+msgstr "Declaración Modelo 200"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.actions.report,name:l10n_es_aeat_mod200.action_report_mod200_summary
+msgid "Form 200 Summary (Corporate Income Tax)"
+msgstr "Resumen Modelo 200 (Impuesto sobre Sociedades)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Frequent Return Characters (Page 1)"
+msgstr "Caracteres frecuentes de la declaración (Página 1)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Full AEAT Return Characters Catalog (75 Page 1 Codes)"
+msgstr "Catálogo completo de caracteres AEAT (75 claves Página 1)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__contact_name
+msgid "Full Name"
+msgstr "Nombre Completo"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_administrator__name
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_in__name
+msgid "Full Name / Company Name"
+msgstr "Apellidos y nombre / Razón social"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__declaration_type__g
+msgid "G - Payment recorded in Tax Current Account"
+msgstr "G - Ingreso anotado en Cuenta Corriente Tributaria"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__legal_representative_ids
+msgid "G. Entity Legal Representatives"
+msgstr "G. Representantes legales de la entidad"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "G. Entity Legal Representatives (Page 2 bis)"
+msgstr "G. Representantes legales de la entidad (Página 2 bis)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "G. Secretary of the Board of Directors (Page 2 bis)"
+msgstr "G. Secretario del Consejo de Administración (Página 2 bis)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_mod200_export_xml_wizard_form
+msgid "Generate XML"
+msgstr "Generar XML"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_reserve_line__pending_or_generated
+msgid "Generated / Opening Pending"
+msgstr "Generado / Pendiente inicio"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "Gross tax payable"
+msgstr "Cuota íntegra"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__has_message
+msgid "Has Message"
+msgstr "Hay mensajes"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__declaration_type__i
+msgid "I - Payment"
+msgstr "I - Ingreso"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_accounting_line__id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_line__id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_type__id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_administrator__id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_bin_line__id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_character__id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_export_xml_wizard__id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_in__id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_representative__id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_reserve_line__id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_report_export_to_boe__id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_report_l10n_es_aeat_mod200_mod200_xlsx__id
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_res_company__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__beneficial_owner_id_country_id
+msgid "ID Issuing Country"
+msgstr "País expedición documento"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__activity_exception_icon
+msgid "Icon"
+msgstr "Icono"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,help:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icono para indicar una actividad de excepción."
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "Identifier:"
+msgstr "Identificador:"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,help:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, los nuevos mensajes requerirán su atención."
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,help:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,help:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__accrue_corporate_tax_expense
+msgid ""
+"If enabled, the Form 200 journal entry posts the net tax payable to account "
+"6300 in addition to settling account 473 against 4752/4709. If you already "
+"accrued the corporate tax expense before year-end closing, leave it "
+"unchecked and select the accrued tax payable account in 'Counterpart "
+"Account'."
+msgstr "Si está activo, el asiento del Modelo 200 contabiliza la cuota líquida en la cuenta 6300 además de cancelar la 473 contra 4752/4709. Si ya contabilizó el devengo del impuesto antes del cierre, déjelo desmarcado y seleccione en 'Cuenta contrapartida' la cuenta puente o de impuesto devengado."
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__include_did_in_boe
+msgid "Include DID00 record in BOE export"
+msgstr "Incluir registro DID00 en exportación BOE"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_type__pos_increase
+msgid "Increase BOE Position"
+msgstr "Posición BOE aumentos"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_line__box_increase
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_type__box_increase
+msgid "Increase Box"
+msgstr "Casilla aumentos"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_adjustment.py:0
+msgid "Increase and decrease amounts must be positive or zero."
+msgstr "Los importes de aumentos y disminuciones deben ser positivos o cero."
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_line__increase_amount
+msgid "Increases"
+msgstr "Aumentos"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__partner_id
+msgid "Investee Entity"
+msgstr "Entidad participada"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__investee_last_result
+msgid "Investee Latest Net Result"
+msgstr "Resultado último ejercicio participada"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__investee_other_equity
+msgid "Investee Other Equity Items"
+msgstr "Otras partidas PN participada"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__investee_reserves
+msgid "Investee Reserves"
+msgstr "Reservas participada"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__investee_capital
+msgid "Investee Share Capital"
+msgstr "Capital participada"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_accounting_line__is_subtotal
+msgid "Is Subtotal/Total"
+msgstr "Es subtotal/total"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__journal_id
+msgid "Journal"
+msgstr "Diario"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,help:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__journal_id
+msgid "Journal in which post the move."
+msgstr "Diario en el que se publica el movimiento."
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Key Figures"
+msgstr "Magnitudes principales"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__representative_vat
+msgid "L.R. VAT number"
+msgstr "NIF del representante legal"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_representative__name
+msgid "Last Name and First Name"
+msgstr "Apellidos y nombre"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_accounting_line__write_uid
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_line__write_uid
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_type__write_uid
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_administrator__write_uid
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_bin_line__write_uid
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_character__write_uid
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_export_xml_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_in__write_uid
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__write_uid
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__write_uid
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_representative__write_uid
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_reserve_line__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_accounting_line__write_date
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_line__write_date
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_type__write_date
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_administrator__write_date
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_bin_line__write_date
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_character__write_date
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_export_xml_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_in__write_date
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__write_date
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__write_date
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_representative__write_date
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_reserve_line__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_administrator__person_type__j
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_participation_in__person_type__j
+msgid "Legal Entity"
+msgstr "Jurídica"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_representative__partner_id
+msgid "Legal Representative"
+msgstr "Representante legal"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,help:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__representative_vat
+msgid "Legal Representative VAT number."
+msgstr "NIF del representante legal."
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_res_company__l10n_es_mod200_representative_ids
+msgid "Legal Representatives (Form 200)"
+msgstr "Representantes legales (Mod. 200)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__prior_turnover_bracket__1
+msgid "Less than 20 million euros"
+msgstr "Inferior a 20 millones de euros"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__mis_report_balance_id
+msgid "MIS Balance Sheet Template"
+msgstr "Plantilla MIS Balance"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_accounting_line__mis_kpi_code
+msgid "MIS Builder KPI"
+msgstr "KPI MIS Builder"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__mis_report_pyg_id
+msgid "MIS Profit and Loss Template"
+msgstr "Plantilla MIS Pérdidas y Ganancias"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__mis_report_ecpn_id
+msgid "MIS Recognized Income and Expense Template"
+msgstr "Plantilla MIS Ingresos y Gastos Reconocidos"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__cnae_code
+msgid "Main Activity CNAE Code"
+msgstr "Código CNAE Actividad principal"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_res_company__l10n_es_mod200_cnae_code
+msgid "Main Activity CNAE Code (Form 200)"
+msgstr "Código CNAE Actividad Principal (Mod. 200)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_accounting_line__manual_amount
+msgid "Manual Amount"
+msgstr "Importe manual"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_accounting_line__manual_override
+msgid "Manual Override"
+msgstr "Ajuste manual"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__manual_is_correction
+msgid "Manually edit CIT adjustment ([00301]/[00302])"
+msgstr "Editar manualmente corrección por IS ([00301]/[00302])"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__manual_quota_integra
+msgid "Manually edit gross tax payable"
+msgstr "Editar cuota íntegra manualmente"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__message_has_error
+msgid "Message Delivery error"
+msgstr "Mensaje de error de la entrega"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_res_company__l10n_es_mod200_is_microenterprise
+msgid "Micro-enterprise Prior Turnover < 1M EUR [00088]"
+msgstr "Microempresa INCN < 1M€ [00088]"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_report.py:0
+msgid ""
+"Micro-enterprises [00088] must use the bracketed tax scale in box [00558] "
+"(e.g. 21% / 22% for 2025)."
+msgstr "Las microempresas [00088] deben aplicar el tipo de gravamen por tramos en la casilla [00558] (p. ej. 21% / 22% en 2025)."
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__number
+msgid "Model number"
+msgstr "Número de modelo"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,help:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__contact_name
+msgid "Must have name and surname."
+msgstr "Debe tener nombre y apellidos."
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Fecha límite de mi actividad"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__declaration_type__n
+msgid "N - Negative / Zero result"
+msgstr "N - Negativa / Resultado cero"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "NET AMOUNT TO PAY (+) OR REFUND (-)"
+msgstr "LÍQUIDO A INGRESAR (+) O A DEVOLVER (-)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_in__vat
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__vat
+msgid "NIF / Tax ID"
+msgstr "NIF / ID fiscal"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__name
+msgid "Name or Corporate Name"
+msgstr "Nombre o razón social"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_administrator__person_type__f
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_participation_in__person_type__f
+msgid "Natural Person"
+msgstr "Física"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_line__nature
+msgid "Nature (Page 20 bis)"
+msgstr "Naturaleza (Pág. 20 bis)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_tree
+msgid "Net Tax Payable [00592]"
+msgstr "Cuota Líquida [00592]"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_tree
+msgid "Net to Pay/Refund [00621]"
+msgstr "Líquido Ingresar/Devolver [00621]"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Fecha límite de la actividad siguiente"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__activity_summary
+msgid "Next Activity Summary"
+msgstr "Resumen de la actividad siguiente"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__activity_type_id
+msgid "Next Activity Type"
+msgstr "Siguiente tipo de la actividad"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_report.py:0
+msgid "No MIS Balance Sheet template is selected."
+msgstr "No hay plantilla MIS de Balance seleccionada."
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_report.py:0
+msgid "No MIS Profit and Loss template is selected."
+msgstr "No hay plantilla MIS de PyG seleccionada."
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__beneficial_owner_exempt
+msgid "No obligation to identify beneficial owner (Art. 4.2 Law 10/2010)"
+msgstr "Sin obligación de identificar titular real (art. 4.2 Ley 10/2010)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_in__nominal_value
+msgid "Nominal Value"
+msgstr "Valor nominal"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_representative__notary
+msgid "Notary Office"
+msgstr "Notaría"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_line__notes
+msgid "Notes"
+msgstr "Observaciones"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de Acciones"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,help:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,help:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de una entrega"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Off-Book Adjustments Breakdown (Pages 12, 13, and 20 bis)"
+msgstr "Detalle de correcciones extracontables (Páginas 12, 13 y desglose 20 bis)"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_report.py:0
+msgid "Offset of CIT withholdings and payments on account %s"
+msgstr "Aplicación retenciones y pagos a cuenta IS %s"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "Offset of prior-period tax loss carryforwards"
+msgstr "Compensación de bases imponibles negativas"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_report.py:0
+msgid "Offset of withholdings and instalment payments %s"
+msgstr "Aplicación retenciones y pagos fraccionados %s"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.constraint,message:l10n_es_aeat_mod200.constraint_l10n_es_aeat_mod200_bin_line_report_year_uniq
+msgid ""
+"Only one tax loss carryforward line per origin year is allowed in the "
+"return."
+msgstr "Solo puede existir una línea de BIN por ejercicio de generación en la declaración."
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_line__pending_start_decrease
+msgid "Opening Pending Future Dec. [02306]"
+msgstr "Saldo inicial dism. futuras [02306]"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_line__pending_start_increase
+msgid "Opening Pending Future Inc. [02305]"
+msgstr "Saldo inicial aum. futuros [02305]"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_bin_line__origin_year
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_reserve_line__origin_year
+msgid "Origin Fiscal Year"
+msgstr "Ejercicio generación"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_participation_in__person_type__o
+msgid "Other"
+msgstr "Otra"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__character_ids
+msgid "Other Return Characters (Page 1)"
+msgstr "Otros caracteres de la declaración (Página 1)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_tree
+msgid "P&L Result [00500]"
+msgstr "Resultado PyG [00500]"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_type__account_prefixes
+msgid "PGC Account Prefixes (optional)"
+msgstr "Prefijos de cuentas PGC (opcional)"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_accounting_line__page
+msgid "Page"
+msgstr "Página"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_adjustment_type__page__12
+msgid "Page 12 (Tax Settlement I)"
+msgstr "Página 12 (Liquidación I)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_adjustment_type__page__13
+msgid "Page 13 (Tax Settlement II)"
+msgstr "Página 13 (Liquidación II)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Page 20D, DID Payment & Journal Entry"
+msgstr "Pág. 20D, Pago DID y Asiento"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Pages 1-1 bis: Characters & Statements"
+msgstr "Págs. 1-1 bis: Caracteres y Estados"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Pages 12-13: Result Adjustments"
+msgstr "Págs. 12-13: Correcciones al Resultado"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Pages 14-15: Tax Settlement, Losses & Credits"
+msgstr "Págs. 14-15: Liquidación, BINs y Deducciones"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Pages 2-2 bis: Shareholders & Directors"
+msgstr "Págs. 2-2 bis: Socios y Administradores"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Pages 3-6: Balance Sheet"
+msgstr "Págs. 3-6: Balance"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Pages 7-8: Profit and Loss"
+msgstr "Págs. 7-8: Pérdidas y Ganancias"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Pages 9-11: Changes in Equity (ECPN)"
+msgstr "Págs. 9-11: ECPN"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__dominant_entity_vat
+msgid "Parent Entity NIF (Tax Group)"
+msgstr "NIF sociedad dominante grupo fiscal"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__parent_tin
+msgid "Parent TIN in Country of Residence"
+msgstr "TIN matriz en país residencia"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__partner_id
+msgid "Partner"
+msgstr "Socio"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_in__partner_id
+msgid "Partner / Shareholder"
+msgstr "Socio / Accionista"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__payment_method__income_nrc
+msgid "Payment / NRC (I)"
+msgstr "A ingresar / NRC (I)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__payment_method
+msgid "Payment / Refund Method"
+msgstr "Forma de ingreso / devolución"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Payment or Refund Document (DP200DID)"
+msgstr "Documento de Ingreso o Devolución (DP200DID)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_bin_line__pending_start
+msgid "Pending Offset at Period Start"
+msgstr "Pendiente aplicación inicio período"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_bin_line__pending_end
+msgid "Pending Offset for Future Periods"
+msgstr "Pendiente aplicación períodos futuros"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_reserve_line__pending_future
+msgid "Pending for Future Periods"
+msgstr "Pendiente períodos futuros"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__period_type
+msgid "Period Type"
+msgstr "Tipo de periodo"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_adjustment_line__nature__permanent
+msgid "Permanent"
+msgstr "Permanente"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_adjustment_type__default_nature__permanent
+msgid "Permanent adjustment"
+msgstr "Corrección permanente"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__contact_phone
+msgid "Phone"
+msgstr "Teléfono"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__phone_2
+msgid "Phone 2"
+msgstr "Teléfono 2"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "Positive adjusted gross tax"
+msgstr "Cuota íntegra ajustada positiva"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "Positive net tax payable"
+msgstr "Cuota líquida positiva"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_representative__power_date
+msgid "Power of Attorney Date"
+msgstr "Fecha de poder"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__rectif_prev_cancelled_b
+msgid "Previous amount to pay being cancelled (B)"
+msgstr "Resultado a ingresar anterior que se anula (B)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__rectif_prev_to_pay_a
+msgid "Previous amount to pay prior to rectification (A)"
+msgstr "Resultado a ingresar anterior previo a rectificación (A)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__previous_number
+msgid "Previous declaration number"
+msgstr "Número de declaración anterior"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__prior_turnover_bracket
+msgid "Prior 12-Month Net Turnover"
+msgstr "INCN 12 meses anteriores"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Prior Turnover and Salaried Staff"
+msgstr "Cifra de negocios previa y Personal asalariado"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "Prior taxable base"
+msgstr "Base imponible previa"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Prior-Period Tax Loss Carryforwards Breakdown (Page 15)"
+msgstr "Desglose de Bases Imponibles Negativas de períodos anteriores (Página 15)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Profit Allocation - Allocation Base (Page 20D)"
+msgstr "Aplicación de resultados - Base de reparto (Pág. 20D)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Profit Allocation - Distribution (Page 20D)"
+msgstr "Aplicación de resultados - Distribución (Pág. 20D)"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_report.py:0
+msgid ""
+"Profit allocation (Page 20D): Total allocation base [00653] (%(base).2f) "
+"does not match Total allocation [00666] (%(total).2f)."
+msgstr "Aplicación de resultados (Pág. 20D): Total base de reparto [00653] (%(base).2f) no coincide con Total aplicación [00666] (%(total).2f)."
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "Profit and Loss"
+msgstr "Pérdidas y Ganancias"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__pyg_line_ids
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_accounting_line__statement__pyg
+msgid "Profit and Loss Statement (Pages 7-8)"
+msgstr "Cuenta de Pérdidas y Ganancias (Págs. 7-8)"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "Profit and loss statement result"
+msgstr "Resultado de la cuenta de pérdidas y ganancias"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "Profit before Corporate Income Tax"
+msgstr "Resultado antes de Impuesto sobre Sociedades"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_in__province_country_code
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__province_country_code
+msgid "Province / Country"
+msgstr "Provincia / País"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_administrator__province_code
+msgid "Province Code"
+msgstr "Código provincial"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__declaration_type__r
+msgid "R - Waiver of refund"
+msgstr "R - Renuncia a la devolución"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__rectificative_reason
+msgid "Rectification Reason"
+msgstr "Motivo de la rectificación"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__rectificative_reason__rectification
+msgid "Rectifications (except administrative discrepancy)"
+msgstr "Rectificaciones (excepto discrepancia administrativa)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__is_rectificative
+msgid "Rectifying Self-Assessment"
+msgstr "Autoliquidación rectificativa"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__payment_method__refund_foreign
+msgid "Refund by international transfer (X)"
+msgstr "Devolución por transferencia al extranjero (X)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__payment_method__refund_transfer
+msgid "Refund request by bank transfer (D)"
+msgstr "Solicitud de devolución por transferencia (D)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__name
+msgid "Report identifier"
+msgstr "Identificador del informe"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_accounting_line__amount
+msgid "Reported Amount"
+msgstr "Importe declaración"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_administrator__is_representative
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_in__is_representative
+msgid "Representative"
+msgstr "Representante"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__cancel_direct_debit
+msgid "Request cancellation of direct debit made"
+msgstr "Solicito dar de baja la domiciliación efectuada"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_reserve_line__reserve_type
+msgid "Reserve Type"
+msgstr "Tipo de reserva"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario Responsable"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_reserve_line__reserve_type__leveling
+msgid "SME leveling reserve (Art. 105 LIS)"
+msgstr "Reserva de nivelación ERD (art. 105 LIS)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__tax_rate_second
+msgid "Second Tax Rate Bracket (%)"
+msgstr "Segundo tramo tipo de gravamen (%)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__secretary_partner_id
+msgid "Secretary of the Board (Contact)"
+msgstr "Secretario del Consejo (Contacto)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_res_company__l10n_es_mod200_secretary_partner_id
+msgid "Secretary of the Board of Directors"
+msgstr "Secretario del Consejo de Administración"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "Self-assessment result"
+msgstr "Resultado de la autoliquidación"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_accounting_line__sequence
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_line__sequence
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_adjustment_type__sequence
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_administrator__sequence
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_character__sequence
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_in__sequence
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__sequence
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_representative__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_report.py:0
+msgid "Settlement of CIT withholdings and payments on account %s"
+msgstr "Regularización retenciones y pagos a cuenta IS %s"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_report.py:0
+msgid ""
+"Shareholders (Page 2, B.2): tax ID, name, province/country, nominal value, "
+"and percentage are mandatory for: %s."
+msgstr "Participaciones de personas o entidades en la declarante (Página 2, B.2): NIF, nombre o razón social, provincia/país, valor nominal y porcentaje son obligatorios para: %s."
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_res_company__l10n_es_mod200_shareholder_ids
+msgid "Shareholders / Participations in Entity (Form 200)"
+msgstr "Socios / Participaciones en la entidad (Mod. 200)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_res_company__l10n_es_mod200_is_erd
+msgid "Small-Sized Entity (ERD) [00006]"
+msgstr "Entidad de reducida dimensión [00006]"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__date_start
+msgid "Starting date"
+msgstr "Fecha de inicio"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_export_xml_wizard__state
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__state
+msgid "State"
+msgstr "Estado"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__statement_type
+msgid "Statement Type"
+msgstr "Tipo de declaración"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__ecpn_line_ids
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_accounting_line__statement__ecpn
+msgid "Statement of Changes in Equity (Pages 9-11)"
+msgstr "Estado de Cambios en el Patrimonio Neto (Págs. 9-11)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,help:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Estado basado en actividades\n"
+"Atrasado: la fecha de vencimiento ya pasó.\n"
+"Hoy: la fecha de la actividad es hoy.\n"
+"Planificado: Actividades futuras."
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__support_type
+msgid "Support Type"
+msgstr "Tipo de soporte"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__target_move
+msgid "Target Moves"
+msgstr "Movimientos contables"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__tax_agency_ids
+msgid "Tax Agency"
+msgstr "Agencia Tributaria"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__use_cct
+msgid "Tax Current Account (CCT)"
+msgstr "Cuenta corriente tributaria (CCT)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_administrator__fiscal_address
+msgid "Tax Domicile"
+msgstr "Domicilio fiscal"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Tax Group / Commercial Group Data (Page 1 bis)"
+msgstr "Datos Grupo Fiscal / Grupo Mercantil (Pág. 1 bis)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_administrator__vat
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_representative__vat
+msgid "Tax ID (NIF)"
+msgstr "NIF"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__bin_line_ids
+msgid "Tax Loss Carryforwards Offset Breakdown (Page 15)"
+msgstr "Desglose compensación Bases Imponibles Negativas (Página 15)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_res_company__l10n_es_mod200_withholding_account_id
+msgid "Tax Withholdings and Payments on Account (473)"
+msgstr "Cuenta HP retenciones y pagos a cuenta (473)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__tax_line_ids
+msgid "Tax lines"
+msgstr "Líneas de impuestos"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_bin_reserve.py:0
+msgid "Tax loss carryforward amounts cannot be negative."
+msgstr "Los importes de bases imponibles negativas no pueden ser negativos."
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "Tax rate (%)"
+msgstr "Tipo de gravamen (%)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_tree
+msgid "Taxable Base [01330]"
+msgstr "Base Imponible [01330]"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "Taxable base"
+msgstr "Base imponible"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "Taxable base after leveling reserve"
+msgstr "Base imponible después de reserva de nivelación"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_adjustment_line__nature__temp_current
+msgid "Temporary (current year origin)"
+msgstr "Temporaria (origen ejercicio)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_adjustment_line__nature__temp_prior
+msgid "Temporary (prior years origin)"
+msgstr "Temporaria (origen ejerc. anteriores)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_adjustment_type__default_nature__temp_current
+msgid "Temporary adjustment (originating in current year)"
+msgstr "Corrección temporaria (origen en el ejercicio)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_adjustment_type__default_nature__temp_prior
+msgid "Temporary adjustment (originating in prior years)"
+msgstr "Corrección temporaria (origen en ejerc. anteriores)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.constraint,message:l10n_es_aeat_mod200.constraint_l10n_es_aeat_mod200_character_boe_pos_uniq
+msgid "The BOE position of each Page 1 return character must be unique."
+msgstr "La posición BOE de cada carácter de la Página 1 debe ser única."
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_report.py:0
+msgid ""
+"The Balance Sheet does not balance: Assets [00180] (%(assets).2f) != Equity "
+"and Liabilities [00252] (%(equity).2f)."
+msgstr "El Balance está descuadrado: Activo [00180] (%(assets).2f) != Patrimonio Neto y Pasivo [00252] (%(equity).2f)."
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/wizards/export_xml_wizard.py:0
+msgid ""
+"The generated XML failed validation against mod2002025.xsd:\n"
+"%s"
+msgstr ""
+"El XML generado no supera la validación contra mod2002025.xsd:\n"
+"%s"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_report.py:0
+msgid "The main CNAE code must be a 4-digit number."
+msgstr "El código CNAE principal debe ser numérico de 4 dígitos."
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_bin_reserve.py:0
+msgid ""
+"The offset tax loss amount for fiscal year %s cannot exceed the opening "
+"pending balance."
+msgstr "El importe compensado de BIN del ejercicio %s no puede superar el saldo pendiente inicial."
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_report.py:0
+msgid ""
+"The result for the year in the Balance Sheet [00199] (%(balance).2f) does "
+"not match the Profit and Loss Statement [00500] (%(pyg).2f). Check whether "
+"income and expense accounts have entries in the period or were already "
+"closed against account 129."
+msgstr "El resultado del ejercicio en el Balance [00199] (%(balance).2f) no coincide con el de Pérdidas y Ganancias [00500] (%(pyg).2f). Verifique si las cuentas de ingresos y gastos tienen movimientos en el período o si ya se regularizaron contra la cuenta 129."
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_report.py:0
+msgid ""
+"The sum of Capitalization reserve [01032] and Tax loss offset [00547] "
+"exceeds the Prior taxable base [00550]."
+msgstr "La suma de Reserva de capitalización [01032] y Compensación de BINs [00547] supera la Base imponible previa [00550]."
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_report.py:0
+msgid ""
+"There are no contacts with a NIF linked in directors, shareholders, or "
+"representatives."
+msgstr "No hay contactos con NIF vinculados en administradores, socios o representantes."
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,help:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__counterpart_account_id
+msgid ""
+"This account will be the counterpart for all the journal items that are "
+"regularized when posting the report."
+msgstr "Esta cuenta será la contrapartida para todos los elementos del diario que están regularizados al contabilizar el informe."
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Total %"
+msgstr "Total %"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__minor_shareholders_pct
+msgid "Total % of shareholdings < 5% (or < 1% if listed)"
+msgstr "Suma % participaciones < 5% (o < 1% cotizadas)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__special_shareholders_pct
+msgid "Total % of shareholdings in special situations"
+msgstr "Suma % participaciones en situaciones especiales"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Total Applied [00547]"
+msgstr "Total Aplicado [00547]"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Total Carrying Amount"
+msgstr "Total Libros"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Total Decreases [00418]"
+msgstr "Total Disminuciones [00418]"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Total Dividends"
+msgstr "Total Dividendos"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Total Future Pending [00671]"
+msgstr "Total Pendiente Futuro [00671]"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Total Increases [00417]"
+msgstr "Total Aumentos [00417]"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_tree
+msgid "Total Net Result"
+msgstr "Total Líquido"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_tree
+msgid "Total Net Tax"
+msgstr "Total Cuota"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Total Nominal"
+msgstr "Total Nominal"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__nominal_value
+msgid "Total Nominal Value"
+msgstr "Valor nominal total"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Total Opening Pending [00670]"
+msgstr "Total Pendiente Inicial [00670]"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_tree
+msgid "Total P&L"
+msgstr "Total PyG"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_tree
+msgid "Total Taxable Base"
+msgstr "Total BI"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "Total adjustments to accounting result - Decreases"
+msgstr "Total correcciones al resultado contable - Disminuciones"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "Total adjustments to accounting result - Increases"
+msgstr "Total correcciones al resultado contable - Aumentos"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/report/mod200_xlsx_report.py:0
+msgid "Total withholdings and payments on account"
+msgstr "Total retenciones e ingresos a cuenta"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Totals Before Taxable Base"
+msgstr "Totales antes de Base Imponible"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,help:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de actividad de excepción registrada."
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__declaration_type__u
+msgid "U - Direct debit payment to IBAN"
+msgstr "U - Domiciliación del ingreso en IBAN"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__parent_entity_name
+msgid "Ultimate Parent Corporate Name"
+msgstr "Razón social matriz última"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__parent_country_id
+msgid "Ultimate Parent Country of Residence"
+msgstr "País residencia matriz última"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__parent_entity_vat
+msgid "Ultimate Parent Entity NIF"
+msgstr "NIF sociedad matriz última"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__declaration_type__v
+msgid "V - Refund recorded in Tax Current Account"
+msgstr "V - Devolución anotada en Cuenta Corriente Tributaria"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__company_vat
+msgid "VAT number"
+msgstr "NIF"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_export_xml_wizard__validate_xsd
+msgid "Validate against official mod2002025.xsd schema"
+msgstr "Validar contra esquema oficial mod2002025.xsd"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__validation_summary
+msgid "Validation Warnings"
+msgstr "Avisos de validación"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__valued_tax_line_ids
+msgid "Valued tax lines"
+msgstr "Líneas de impuestos con valores"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__payment_method__refund_waiver
+msgid "Waiver of refund (R)"
+msgstr "Renuncia a la devolución (R)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,help:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.view_l10n_es_aeat_mod200_report_form
+msgid "Withholding Lines Mapped from OCA Taxes (l10n_es_aeat)"
+msgstr "Líneas de retenciones mapeadas desde impuestos OCA (l10n_es_aeat)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__withholding_account_id
+msgid "Withholdings and Payments on Account (473)"
+msgstr "Cuenta retenciones y pagos a cuenta (473)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields.selection,name:l10n_es_aeat_mod200.selection__l10n_es_aeat_mod200_report__declaration_type__x
+msgid "X - Refund by international transfer"
+msgstr "X - Devolución por transferencia al extranjero"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_accounting_line__xml_tag
+msgid "XML Tag (XSD)"
+msgstr "Etiqueta XML (XSD)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__year
+msgid "Year"
+msgstr "Año"
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/wizards/export_xml_wizard.py:0
+msgid "You must calculate the return before exporting the accounting XML."
+msgstr "Debe calcular la declaración antes de exportar el XML contable."
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_report.py:0
+msgid ""
+"You must configure the counterpart account (4752 Corporate Income Tax "
+"payable or 4709 Corporate Income Tax refund receivable)."
+msgstr "Debe configurar la cuenta de contrapartida (4752 HP acreedora por IS o 4709 HP deudora por devolución)."
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_report.py:0
+msgid ""
+"You must identify the Beneficial Owner NIF/ID (Page 2 bis) or mark the "
+"entity as exempt (Art. 4.2 Law 10/2010)."
+msgstr "Debe identificar el NIF/documento del Titular Real (Página 2 bis) o marcar la entidad como exenta (Art. 4.2 Ley 10/2010)."
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_report.py:0
+msgid "You must select account 473 for withholdings and payments on account."
+msgstr "Debe seleccionar la cuenta 473 de retenciones y pagos a cuenta."
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_report.py:0
+msgid ""
+"You must select an IBAN bank account for returns with direct debit or refund"
+" request (%s)."
+msgstr "Debe seleccionar una cuenta bancaria IBAN para declaraciones con domiciliación o solicitud de devolución (%s)."
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_report.py:0
+msgid "You must select an accounting journal to post the entry."
+msgstr "Debe seleccionar un diario contable para publicar el asiento."
+
+#. module: l10n_es_aeat_mod200
+#. odoo-python
+#: code:addons/l10n_es_aeat_mod200/models/mod200_report.py:0
+msgid ""
+"You must select the current Corporate Income Tax expense account (6300)."
+msgstr "Debe seleccionar la cuenta de gasto por Impuesto corriente (6300)."
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00004
+msgid "[00004] Complementary Tax adjustments"
+msgstr "[00004] Correcciones por Impuesto Complementario"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__char_00006_erd
+msgid "[00006] Small-sized entity incentives (ERD)"
+msgstr "[00006] Incentivos entidad de reducida dimensión (ERD)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__char_00023_large_company
+msgid "[00023] Large company"
+msgstr "[00023] Gran empresa"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__char_00026_inactive
+msgid "[00026] Inactive entity"
+msgstr "[00026] Entidad inactiva"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__char_00027_negative_bi
+msgid "[00027] Negative or zero taxable base"
+msgstr "[00027] Base imponible negativa o cero"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00032
+msgid "[00032] Discrepancy in administrative criteria (rectifying return)"
+msgstr "[00032] Discrepancia criterio administrativo (rectificativa)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__char_00039_mercantile_group
+msgid "[00039] Part of a commercial group (Art. 42 Commercial Code)"
+msgstr "[00039] Forma parte de grupo mercantil (art. 42 C.Com.)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__fiscal_group_number
+msgid "[00040] Tax Group Number"
+msgstr "[00040] Nº de grupo fiscal"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__permanent_staff_avg
+msgid "[00041] Permanent salaried staff (average)"
+msgstr "[00041] Personal asalariado fijo (media)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__non_permanent_staff_avg
+msgid "[00042] Non-permanent salaried staff (average)"
+msgstr "[00042] Personal asalariado no fijo (media)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__char_00066_patrimonial
+msgid "[00066] Asset-holding entity"
+msgstr "[00066] Entidad patrimonial"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__char_00071_new_entity
+msgid "[00071] Reduced rate for newly created entity (Art. 29.1 LIS)"
+msgstr "[00071] Tipo reducido entidad nueva creación (art. 29.1 LIS)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__char_00073_social_purposes
+msgid "[00073] Option to allocate 0.7% of gross tax to social purposes"
+msgstr "[00073] Opción 0,7% cuota íntegra para fines sociales"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00082
+msgid "[00082] R&D&i tax credits excluded from limit"
+msgstr "[00082] Deducciones I+D+i excluidas de límite"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00083
+msgid "[00083] Monetization of R&D&i tax credits due to insufficient tax"
+msgstr "[00083] Abono deducciones I+D+i por insuficiencia de cuota"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__char_00083_startup
+msgid "[00083] Reduced rate for startup company"
+msgstr "[00083] Tipo reducido empresa emergente"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__char_00088_microenterprise
+msgid "[00088] Reduced rate for prior turnover < 1M EUR (Art. 29.1 LIS)"
+msgstr "[00088] Tipo reducido INCN período anterior < 1M€ (art. 29.1 LIS)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00101
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[00101] Non-current assets"
+msgstr "[00101] Activo no corriente"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00136
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[00136] Current assets"
+msgstr "[00136] Activo corriente"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00180
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[00180] TOTAL ASSETS"
+msgstr "[00180] TOTAL ACTIVO"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00185
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[00185] Equity"
+msgstr "[00185] Patrimonio neto"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[00210] + [00228] Total liabilities"
+msgstr "[00210] + [00228] Pasivo total"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00210
+msgid "[00210] Non-current liabilities"
+msgstr "[00210] Pasivo no corriente"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00228
+msgid "[00228] Current liabilities"
+msgstr "[00228] Pasivo corriente"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00252
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[00252] TOTAL EQUITY AND LIABILITIES"
+msgstr "[00252] TOTAL PATRIMONIO NETO Y PASIVO"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00255
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[00255] Net turnover"
+msgstr "[00255] Importe neto cifra de negocios"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00296
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[00296] Operating result"
+msgstr "[00296] Resultado de explotación"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[00301] / [00302] Corporate Income Tax adjustment (+Inc / -Dec)"
+msgstr "[00301] / [00302] Corrección por Impuesto sobre Sociedades (+Aum / -Dism)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__manual_box_00301
+msgid "[00301] CIT adjustment - Increases (manual)"
+msgstr "[00301] Corrección IS - Aumentos (manual)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00301
+msgid "[00301] Corporate Income Tax adjustments - Increases"
+msgstr "[00301] Correcciones por Impuesto sobre Sociedades - Aumentos"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__manual_box_00302
+msgid "[00302] CIT adjustment - Decreases (manual)"
+msgstr "[00302] Corrección IS - Disminuciones (manual)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00302
+msgid "[00302] Corporate Income Tax adjustments - Decreases"
+msgstr "[00302] Correcciones por Impuesto sobre Sociedades - Disminuciones"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00324
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[00324] Financial result"
+msgstr "[00324] Resultado financiero"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00325
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[00325] Profit before tax"
+msgstr "[00325] Resultado antes de impuestos"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[00326] Booked income tax"
+msgstr "[00326] Impuesto sobre beneficios contable"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00326
+msgid "[00326] Income taxes"
+msgstr "[00326] Impuestos sobre beneficios"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[00417] / [00418] Other adjustments to accounting result (+Inc / -Dec)"
+msgstr "[00417] / [00418] Otras correcciones al resultado contable (+Aum / -Dism)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00417
+msgid "[00417] Total adjustments to P&L result - Increases"
+msgstr "[00417] Total correcciones al resultado PyG - Aumentos"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00418
+msgid "[00418] Total adjustments to P&L result - Decreases"
+msgstr "[00418] Total correcciones al resultado PyG - Disminuciones"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[00500] P&amp;L STATEMENT RESULT"
+msgstr "[00500] RESULTADO CUENTA DE PYG"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00500
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[00500] Profit and loss statement result"
+msgstr "[00500] Resultado de la cuenta de pérdidas y ganancias"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00501
+msgid "[00501] P&L result before Corporate Income Tax"
+msgstr "[00501] Resultado PyG antes de Impuesto sobre Sociedades"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[00501] Profit before Corporate Income Tax"
+msgstr "[00501] Resultado antes de Impuesto sobre Sociedades"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00547
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[00547] Offset of prior-period tax loss carryforwards"
+msgstr "[00547] Compensación de bases imponibles negativas períodos anteriores"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00550
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[00550] Taxable base before capitalization reserve and tax losses"
+msgstr "[00550] Base imponible antes de reserva capitalización y BINs"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[00552] / [01330] TAXABLE BASE (after leveling reserve)"
+msgstr "[00552] / [01330] BASE IMPONIBLE (tras reserva de nivelación)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00552
+msgid "[00552] Taxable base"
+msgstr "[00552] Base imponible"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__tax_rate
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[00558] Tax rate (%)"
+msgstr "[00558] Tipo de gravamen (%)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00562
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[00562] Gross tax payable"
+msgstr "[00562] Cuota íntegra"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__manual_box_00562
+msgid "[00562] Gross tax payable (manual)"
+msgstr "[00562] Cuota íntegra (manual)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00563
+msgid "[00563] Tax relief for tangible goods produced in Canary Islands"
+msgstr "[00563] Bonificación bienes corporales producidos en Canarias"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00565
+msgid "[00565] Donations to non-profit entities tax credit (Law 49/2002)"
+msgstr "[00565] Deducción donaciones entidades sin fines de lucro (Ley 49/2002)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00567
+msgid "[00567] Tax relief for income in Ceuta and Melilla (Art. 33 LIS)"
+msgstr "[00567] Bonificación rentas Ceuta y Melilla (art. 33 LIS)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00568
+msgid "[00568] Tax relief for provision of public services (Art. 34 LIS)"
+msgstr "[00568] Bonificación prestación servicios públicos (art. 34 LIS)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00569
+msgid "[00569] Other tax reliefs"
+msgstr "[00569] Otras bonificaciones"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00570
+msgid ""
+"[00570] Domestic double taxation from prior periods (Art. 30 RDLeg 4/2004)"
+msgstr "[00570] D.I. interna períodos anteriores (art. 30 RDLeg 4/2004)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00571
+msgid ""
+"[00571] International double taxation from prior periods (Arts. 31 & 32 LIS)"
+msgstr "[00571] D.I. internacional períodos anteriores (arts. 31 y 32 LIS)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00572
+msgid ""
+"[00572] International double taxation from prior periods (RDLeg 4/2004)"
+msgstr "[00572] D.I. internacional períodos anteriores (RDLeg 4/2004)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00573
+msgid ""
+"[00573] International double taxation generated and applied in year (Arts. "
+"31 & 32 LIS)"
+msgstr "[00573] D.I. internacional generada y aplicada ejercicio (arts. 31 y 32 LIS)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00575
+msgid "[00575] Controlled foreign company tax transparency (Art. 100.10 LIS)"
+msgstr "[00575] Transparencia fiscal internacional (art. 100.10 LIS)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00576
+msgid "[00576] Tax relief for housing rental entities"
+msgstr "[00576] Bonificación entidades arrendamiento de viviendas"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00582
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[00582] Positive adjusted gross tax"
+msgstr "[00582] Cuota íntegra ajustada positiva"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00583
+msgid "[00583] Tax support for investment and other tax credits"
+msgstr "[00583] Apoyo fiscal a la inversión y otras deducciones"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00584
+msgid "[00584] DT 24.1 LIS tax credits"
+msgstr "[00584] Deducciones DT 24ª.1 LIS"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00585
+msgid "[00585] Reinvestment of extraordinary profits credit (DT 24.7 LIS)"
+msgstr "[00585] Deducción reinversión beneficios extraord. (DT 24ª.7 LIS)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00588
+msgid ""
+"[00588] Tax credits to incentivize specific activities (R&D&i, Ch. IV Tit. "
+"VI LIS)"
+msgstr "[00588] Deducciones incentivar determinadas actividades (I+D+i, Cap. IV Tít. VI LIS)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00590
+msgid "[00590] Canary Islands investment tax credits"
+msgstr "[00590] Deducciones por inversión en Canarias"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[00592] NET TAX PAYABLE"
+msgstr "[00592] CUOTA LÍQUIDA"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00592
+msgid "[00592] Positive net tax payable"
+msgstr "[00592] Cuota líquida positiva"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00597
+msgid "[00597] Withholdings on lottery and gaming prizes"
+msgstr "[00597] Retenciones sobre premios de loterías y apuestas"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00599
+msgid "[00599] Fiscal year tax payable or refundable (State)"
+msgstr "[00599] Cuota del ejercicio a ingresar o a devolver (Estado)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid ""
+"[00601] + [00603] + [00605] Form 202 instalment payments (1P + 2P + 3P)"
+msgstr "[00601] + [00603] + [00605] Pagos fraccionados Modelo 202 (1P + 2P + 3P)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00601
+msgid "[00601] 1st Form 202 instalment payment (State)"
+msgstr "[00601] 1er pago fraccionado Modelo 202 (Estado)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00603
+msgid "[00603] 2nd Form 202 instalment payment (State)"
+msgstr "[00603] 2º pago fraccionado Modelo 202 (Estado)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00605
+msgid "[00605] 3rd Form 202 instalment payment (State)"
+msgstr "[00605] 3er pago fraccionado Modelo 202 (Estado)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[00611] Differential tax"
+msgstr "[00611] Cuota diferencial"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00611
+msgid "[00611] Differential tax (State)"
+msgstr "[00611] Cuota diferencial (Estado)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00615
+msgid "[00615] Increase due to loss of prior-period tax benefits"
+msgstr "[00615] Incremento por pérdida beneficios fiscales períodos anteriores"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00617
+msgid "[00617] Late-payment interest (State)"
+msgstr "[00617] Intereses de demora (Estado)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00619
+msgid "[00619] Minimum net tax payable (Art. 30 bis LIS)"
+msgstr "[00619] Cuota líquida mínima (art. 30 bis LIS)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[00621] NET AMOUNT TO PAY (+) OR REFUND (-)"
+msgstr "[00621] LÍQUIDO A INGRESAR (+) O A DEVOLVER (-)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00621
+msgid "[00621] NET AMOUNT TO PAY (+) OR REFUND (-) (State)"
+msgstr "[00621] LÍQUIDO A INGRESAR (+) O A DEVOLVER (-) (Estado)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00650
+msgid "[00650] Allocation base: Profit and loss"
+msgstr "[00650] Base reparto: Pérdidas y ganancias"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00651
+msgid "[00651] Allocation base: Retained earnings"
+msgstr "[00651] Base reparto: Remanente"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00652
+msgid "[00652] Allocation base: Reserves"
+msgstr "[00652] Base reparto: Reservas"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00653
+msgid "[00653] Total allocation base"
+msgstr "[00653] Total base de reparto"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00654
+msgid "[00654] Allocation: Total to reserves"
+msgstr "[00654] Aplicación: Total a reservas"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00656
+msgid "[00656] Allocation: To dividends"
+msgstr "[00656] Aplicación: A dividendos"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00664
+msgid "[00664] Allocation: To retained earnings and others"
+msgstr "[00664] Aplicación: A remanente y otros"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00665
+msgid "[00665] Allocation: To offset prior-year losses"
+msgstr "[00665] Aplicación: A compensación pérdidas ejercicios anteriores"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00666
+msgid "[00666] Total profit allocation"
+msgstr "[00666] Total aplicación de resultados"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00670
+msgid "[00670] Total pending tax losses at period start"
+msgstr "[00670] Total BINs pendientes a inicio del período"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00671
+msgid "[00671] Total pending tax losses for future periods"
+msgstr "[00671] Total BINs pendientes para períodos futuros"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00815
+msgid "[00815] Tax relief for tangible goods produced in Balearic Islands"
+msgstr "[00815] Bonificación bienes corporales producidos en Illes Balears"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_00866
+msgid "[00866] Refund amount requested due to rectification (State)"
+msgstr "[00866] Importe a devolver solicitado por rectificación (Estado)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[01032] Capitalization reserve"
+msgstr "[01032] Reserva de capitalización"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01032
+msgid "[01032] Capitalization reserve (Art. 25 LIS)"
+msgstr "[01032] Reserva de capitalización (art. 25 LIS)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01033
+msgid "[01033] SME leveling reserve - Increases"
+msgstr "[01033] Reserva de nivelación ERD - Aumentos"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01034
+msgid "[01034] SME leveling reserve - Decreases"
+msgstr "[01034] Reserva de nivelación ERD - Disminuciones"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01038
+msgid "[01038] Increase due to leveling reserve non-compliance"
+msgstr "[01038] Incremento por incumplimiento reserva de nivelación"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01039
+msgid "[01039] Foreign film production tax credits (Art. 36.2 LIS)"
+msgstr "[01039] Deducciones producciones cinematográficas extranjeras (art. 36.2 LIS)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01040
+msgid "[01040] Reversal of temporary measures tax credits (DT 37.1 LIS)"
+msgstr "[01040] Deducciones reversión medidas temporales (DT 37ª.1 LIS)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01041
+msgid "[01041] Reversal of temporary measures tax credits (DT 37.2 LIS)"
+msgstr "[01041] Deducciones reversión medidas temporales (DT 37ª.2 LIS)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01042
+msgid "[01042] Monetization of foreign film production tax credits"
+msgstr "[01042] Abono deducciones producciones cinematográficas extranjeras"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01270
+msgid "[01270] Allocation: To capitalization reserve"
+msgstr "[01270] Aplicación: A reserva de capitalización"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01271
+msgid "[01271] Allocation: To leveling reserve"
+msgstr "[01271] Aplicación: A reserva de nivelación"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01280
+msgid ""
+"[01280] Domestic double taxation generated and applied in year (DT 23.1 LIS)"
+msgstr "[01280] D.I. interna generada y aplicada en el ejercicio (DT 23ª.1 LIS)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01330
+msgid "[01330] Taxable base after leveling reserve"
+msgstr "[01330] Base imponible después de reserva de nivelación"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01344
+msgid "[01344] Domestic double taxation from prior periods (DT 23.1 LIS)"
+msgstr "[01344] D.I. interna períodos anteriores (DT 23ª.1 LIS)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01522
+msgid "[01522] Allocation: To other reserves (legal/voluntary)"
+msgstr "[01522] Aplicación: A otras reservas (legal/voluntarias)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01578
+msgid "[01578] Rectifying return: Previous amount to pay (State)"
+msgstr "[01578] Rectificativa: Resultado a ingresar anterior (Estado)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01584
+msgid "[01584] Rectifying return: Previous agreed refund (State)"
+msgstr "[01584] Rectificativa: Devolución acordada anterior (Estado)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01586
+msgid "[01586] Self-assessment result (State)"
+msgstr "[01586] Resultado de la autoliquidación (Estado)"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "[01766] + [01784] Total withholdings and payments on account"
+msgstr "[01766] + [01784] Total retenciones e ingresos a cuenta"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01766
+msgid "[01766] Total withholdings and payments on account made to the entity"
+msgstr "[01766] Total retenciones e ingresos a cuenta efectuados a la entidad"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01784
+msgid "[01784] Total withholdings imputed by EIGs and JVs (AIEs/UTEs)"
+msgstr "[01784] Total retenciones imputadas por AIEs y UTEs"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01785
+msgid "[01785] Withholdings on investment income"
+msgstr "[01785] Retenciones rendimientos capital mobiliario"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01787
+msgid "[01787] Withholdings on urban real estate leases"
+msgstr "[01787] Retenciones arrendamientos inmuebles urbanos"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01789
+msgid ""
+"[01789] Investment income withholdings attributed by pass-through entities"
+msgstr "[01789] Retenciones cap. mobiliario atribuidas por EAR"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01791
+msgid ""
+"[01791] Real estate lease withholdings attributed by pass-through entities"
+msgstr "[01791] Retenciones arrendamientos atribuidas por EAR"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01793
+msgid "[01793] Other withholdings attributed by pass-through entities"
+msgstr "[01793] Retenciones otros conceptos atribuidas por EAR"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01795
+msgid "[01795] Withholdings and payments on account on CIU shares"
+msgstr "[01795] Retenciones e ingresos a cuenta participaciones IIC"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01798
+msgid "[01798] Withholdings for other concepts not included above"
+msgstr "[01798] Retenciones por otros conceptos no incluidos anteriormente"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_01893
+msgid "[01893] Monetization of Canary Islands film production tax credits"
+msgstr "[01893] Abono deducciones producciones cinematográficas Canarias"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_02314
+msgid "[02314] Foreign film production tax credits in Canary Islands"
+msgstr "[02314] Deducciones producciones cinematográficas extranjeras en Canarias"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_report__box_02315
+msgid "[02315] Port authority investment tax credit (Art. 38 bis LIS)"
+msgstr "[02315] Deducción inversiones autoridades portuarias (art. 38 bis LIS)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__val_corr_pyg
+msgid "a) Value Adjustment in P&L"
+msgstr "a) Corrección valor en PyG"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__rev_impairment_dt16
+msgid "b) Impairment Reversal (DT 16 LIS)"
+msgstr "b) Reversión deterioro (DT 16ª LIS)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__elim_impairment_13_2b
+msgid "c) Impairment Elimination (Art. 13.2.b LIS)"
+msgstr "c) Eliminación deterioro (art. 13.2.b LIS)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__elim_impairment_15k
+msgid "d) Impairment Elimination (Art. 15.k LIS)"
+msgstr "d) Eliminación deterioro (art. 15.k LIS)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__fair_value_adj_15l
+msgid "e) Fair Value Adjustment (Art. 15.l LIS)"
+msgstr "e) Ajuste valor razonable (art. 15.l LIS)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__valuation_effect_bi
+msgid "f) Taxable Base Effect (a+b+c+d+e)"
+msgstr "f) Efecto en BI (a+b+c+d+e)"
+
+#. module: l10n_es_aeat_mod200
+#: model:ir.model.fields,field_description:l10n_es_aeat_mod200.field_l10n_es_aeat_mod200_participation_out__pending_fiscal_balance
+msgid "g) Pending Tax Adjustments Balance"
+msgstr "g) Saldo correcciones fiscales pdtes."
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid "to"
+msgstr "a"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid ""
+"|\n"
+"                            CNAE:"
+msgstr ""
+"|\n"
+"                            CNAE:"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid ""
+"|\n"
+"                            Declaration Type:"
+msgstr ""
+"|\n"
+"                            Tipo declaración:"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid ""
+"|\n"
+"                            NIF:"
+msgstr ""
+"|\n"
+"                            NIF:"
+
+#. module: l10n_es_aeat_mod200
+#: model_terms:ir.ui.view,arch_db:l10n_es_aeat_mod200.report_mod200_document
+msgid ""
+"|\n"
+"                            Period:"
+msgstr ""
+"|\n"
+"                            Período:"

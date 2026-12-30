@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Acysos S.L.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_mod200_export_xml_wizard_form" model="ir.ui.view">
+        <field name="name">l10n.es.aeat.mod200.export.xml.wizard.form</field>
+        <field name="model">l10n.es.aeat.mod200.export.xml.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Export AEAT Accounting XML (Sociedades WEB)">
+                <field name="state" invisible="1" />
+                <field name="report_id" invisible="1" />
+                <group invisible="state != 'open'">
+                    <field name="validate_xsd" />
+                </group>
+                <div
+                    invisible="state != 'get'"
+                    class="alert alert-success"
+                    role="status"
+                >
+                    <p class="mb-2">
+                        <strong>XML file successfully generated and validated</strong>
+                        against the official AEAT <code>mod2002025.xsd</code> schema
+                        for automatic import of financial statements into Sociedades WEB.
+                    </p>
+                    <p class="mb-2">
+                        Do not use the initial "Importar" button of Sociedades WEB,
+                        which only accepts the full BOE (.200) return file. Create a
+                        new return, fill in the characters and financial statement
+                        formats, and select this XML file in the accounting data
+                        import window.
+                    </p>
+                    <group>
+                        <field name="name" invisible="1" />
+                        <field name="data" filename="name" />
+                    </group>
+                </div>
+                <footer>
+                    <button
+                        name="action_generate_xml"
+                        string="Generate XML"
+                        type="object"
+                        class="btn-primary"
+                        invisible="state != 'open'"
+                    />
+                    <button string="Close" class="btn-secondary" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
