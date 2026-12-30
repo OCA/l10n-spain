@@ -1,0 +1,127 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* payment_redsys_token
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 08:13+0000\n"
+"PO-Revision-Date: 2026-08-28 10:30+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: payment_redsys_token
+#: model:ir.model.fields,field_description:payment_redsys_token.field_payment_token__redsys_card_brand
+msgid "Card Brand Code"
+msgstr "Código de Marca de la Tarjeta"
+
+#. module: payment_redsys_token
+#: model:ir.model.fields,field_description:payment_redsys_token.field_payment_token__redsys_expiry_date
+msgid "Card Expiry Date"
+msgstr "Fecha de Caducidad de la Tarjeta"
+
+#. module: payment_redsys_token
+#: model:ir.model.fields,field_description:payment_redsys_token.field_payment_token__redsys_card_last4
+msgid "Card Last 4 Digits"
+msgstr "Últimos 4 Dígitos de la Tarjeta"
+
+#. module: payment_redsys_token
+#. odoo-python
+#: code:addons/payment_redsys_token/models/payment_provider.py:0
+msgid "Could not parse the response from the Redsys REST API: %s"
+msgstr "No se pudo interpretar la respuesta de la API REST de Redsys: %s"
+
+#. module: payment_redsys_token
+#: model:ir.model.fields,field_description:payment_redsys_token.field_payment_provider__display_name
+#: model:ir.model.fields,field_description:payment_redsys_token.field_payment_token__display_name
+#: model:ir.model.fields,field_description:payment_redsys_token.field_payment_transaction__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: payment_redsys_token
+#: model:ir.model.fields,help:payment_redsys_token.field_payment_token__redsys_expiry_date
+msgid "Expiry date of the card as returned by Redsys (format AAMM)."
+msgstr "Fecha de caducidad de la tarjeta devuelta por Redsys (formato AAMM)."
+
+#. module: payment_redsys_token
+#: model:ir.model.fields,field_description:payment_redsys_token.field_payment_provider__id
+#: model:ir.model.fields,field_description:payment_redsys_token.field_payment_token__id
+#: model:ir.model.fields,field_description:payment_redsys_token.field_payment_transaction__id
+msgid "ID"
+msgstr "ID"
+
+#. module: payment_redsys_token
+#: model:ir.model.fields,help:payment_redsys_token.field_payment_token__redsys_cof_txnid
+msgid "Identifier of the original COF operation returned by Redsys."
+msgstr "Identificador de la operación COF original devuelto por Redsys."
+
+#. module: payment_redsys_token
+#: model:ir.model,name:payment_redsys_token.model_payment_provider
+msgid "Payment Provider"
+msgstr "Proveedor de pago"
+
+#. module: payment_redsys_token
+#: model:ir.model,name:payment_redsys_token.model_payment_token
+msgid "Payment Token"
+msgstr "Token de pago"
+
+#. module: payment_redsys_token
+#: model:ir.model,name:payment_redsys_token.model_payment_transaction
+msgid "Payment Transaction"
+msgstr "Transacción de pago"
+
+#. module: payment_redsys_token
+#: model:ir.model.fields,field_description:payment_redsys_token.field_payment_token__redsys_cof_txnid
+msgid "Redsys COF Transaction ID"
+msgstr "ID de Transacción COF de Redsys"
+
+#. module: payment_redsys_token
+#. odoo-python
+#: code:addons/payment_redsys_token/models/payment_provider.py:0
+msgid "Redsys REST API error %(code)s: %(description)s"
+msgstr "Error de la API REST de Redsys %(code)s: %(description)s"
+
+#. module: payment_redsys_token
+#. odoo-python
+#: code:addons/payment_redsys_token/models/payment_token.py:0
+msgid "Redsys could not delete the payment method. Response: %s"
+msgstr "Redsys no pudo eliminar el método de pago. Respuesta: %s"
+
+#. module: payment_redsys_token
+#: model_terms:ir.ui.view,arch_db:payment_redsys_token.payment_provider_form_redsys_token
+msgid ""
+"Redsys supports tokenized card storage when this module is installed.\n"
+"                    Enable \"Allow Saving Payment Methods\" to let customers save their cards."
+msgstr ""
+"Redsys admite el almacenamiento tokenizado de tarjetas cuando este módulo está instalado.\n"
+"                    Active \"Permitir Guardar Métodos de Pago\" para que los clientes puedan guardar sus tarjetas."
+
+#. module: payment_redsys_token
+#. odoo-python
+#: code:addons/payment_redsys_token/models/payment_transaction.py:0
+msgid "The card associated with this payment method has expired."
+msgstr "La tarjeta asociada a este método de pago ha caducado."
+
+#. module: payment_redsys_token
+#. odoo-python
+#: code:addons/payment_redsys_token/models/payment_transaction.py:0
+msgid "The payment token is missing or inactive."
+msgstr "Falta el token de pago o no está activo."
+
+#. module: payment_redsys_token
+#. odoo-python
+#: code:addons/payment_redsys_token/models/payment_provider.py:0
+msgid "The response from the Redsys REST API failed signature verification."
+msgstr "La respuesta de la API REST de Redsys no ha superado la verificación de la firma."
+
+#. module: payment_redsys_token
+#. odoo-python
+#: code:addons/payment_redsys_token/models/payment_token.py:0
+msgid "This payment method cannot be removed. Please ensure you have at least one active payment method available."
+msgstr "Este método de pago no se puede eliminar. Asegúrese de mantener al menos un método de pago activo disponible."
