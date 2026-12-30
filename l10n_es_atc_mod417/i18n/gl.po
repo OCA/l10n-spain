@@ -1,0 +1,748 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_es_atc_mod417
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+"PO-Revision-Date: 2026-12-15 19:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: l10n_es_atc_mod417
+#. odoo-python
+#: code:addons/l10n_es_atc_mod417/models/mod417.py:0
+#, fuzzy
+msgid "- Select a payment type"
+msgstr "- Seleccione un tipo de pagamento"
+
+#. module: l10n_es_atc_mod417
+#. odoo-python
+#: code:addons/l10n_es_atc_mod417/models/mod417.py:0
+#, fuzzy
+msgid ""
+"- The selected payment type is not compatible with the output type. Please "
+"select a different payment type."
+msgstr ""
+"- O tipo de pagamento seleccionado é incompatible co tipo de saída. "
+"Seleccione un tipo de pagamento diferente."
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model,name:l10n_es_atc_mod417.model_l10n_es_atc_mod417_report
+#, fuzzy
+msgid "ATC 417 Report"
+msgstr "Informe ATC 417"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__move_id
+#, fuzzy
+msgid "Account entry"
+msgstr "Asento contable"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__message_needaction
+#, fuzzy
+msgid "Action Needed"
+msgstr "Acción necesaria"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__activity_ids
+#, fuzzy
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__activity_exception_decoration
+#, fuzzy
+msgid "Activity Exception Decoration"
+msgstr "Indicador de excepción de actividade"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__activity_state
+#, fuzzy
+msgid "Activity State"
+msgstr "Estado da actividade"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__activity_type_icon
+#, fuzzy
+msgid "Activity Type Icon"
+msgstr "Icona do tipo de actividade"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__allow_posting
+#, fuzzy
+msgid "Allow posting"
+msgstr "Permitir publicar"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,help:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__regularizacion_cuotas
+#, fuzzy
+msgid ""
+"Amount corresponding to the quotas supported that could not be deducted and "
+"from which it is a debtor to the Treasury Public"
+msgstr ""
+"Importe correspondente ás cotas soportadas que non puideron ser deducidas e "
+"das que é debedeor coa Facenda Pública"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__message_attachment_count
+#, fuzzy
+msgid "Attachment Count"
+msgstr "Número de ficheiros adxuntos"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__bank_account_id
+#, fuzzy
+msgid "Bank Account"
+msgstr "Conta bancaria"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__partner_bank_id
+#, fuzzy
+msgid "Bank account"
+msgstr "Conta bancaria"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,help:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__casilla_23
+#, fuzzy
+msgid "Basis of the fee in the passenger regime made by the subject passive"
+msgstr "Base da taxa en réxime de pasaxeiros realizada polo suxeito pasivo"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__calculation_date
+#, fuzzy
+msgid "Calculation Date"
+msgstr "Data de cálculo"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__company_id
+#, fuzzy
+msgid "Company"
+msgstr "Empresa"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__company_partner_id
+#, fuzzy
+msgid "Company Partner"
+msgstr "Empresa asociada"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,help:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__partner_bank_id
+#, fuzzy
+msgid "Company bank account used for the presentation"
+msgstr "Conta bancaria da empresa usada para a presentación"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__contact_email
+#, fuzzy
+msgid "Contact Email"
+msgstr "Correo electrónico de contacto"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__counterpart_account_id
+#, fuzzy
+msgid "Counterpart account"
+msgstr "Conta de contrapartida"
+
+#. module: l10n_es_atc_mod417
+#: model_terms:ir.actions.act_window,help:l10n_es_atc_mod417.action_l10n_es_atc_mod417_report
+#, fuzzy
+msgid "Crear y consultar declaraciones del modelo ATC 417"
+msgstr "Crear e consultar declaracións do modelo ATC 417"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__create_uid
+#, fuzzy
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__create_date
+#, fuzzy
+msgid "Created on"
+msgstr "Creado o"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__currency_id
+#, fuzzy
+msgid "Currency"
+msgstr "Moeda"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,help:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__diferencia
+#, fuzzy
+msgid ""
+"Difference between the amounts of boxes 25-40, either its import positive or"
+" negative"
+msgstr ""
+"Diferenza entre os importes das casillas 25 a 40, xa sexa a súa importación "
+"positiva ou negativa"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__display_name
+#, fuzzy
+msgid "Display Name"
+msgstr "Nome para mostrar"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__date_end
+#, fuzzy
+msgid "Ending date"
+msgstr "Data de finalización"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__error_count
+#, fuzzy
+msgid "Error Count"
+msgstr "Número de erros"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__export_config_id
+#, fuzzy
+msgid "Export config"
+msgstr "Exportar configuración"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,help:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__casilla_24
+#, fuzzy
+msgid "Fee in the passenger regime made by the taxpayer"
+msgstr "Taxa en réxime de pasaxeiros efectuada polo contribuínte"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__message_follower_ids
+#, fuzzy
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__message_partner_ids
+#, fuzzy
+msgid "Followers (Partners)"
+msgstr "Seguidores (Contactos)"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,help:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__activity_type_icon
+#, fuzzy
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icona de Font Awesome p. ex. fa-tasks"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__payment_type
+#, fuzzy
+msgid "Forma de pago"
+msgstr "Forma de pagamento"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__contact_name
+#, fuzzy
+msgid "Full Name"
+msgstr "Nome completo"
+
+#. module: l10n_es_atc_mod417
+#: model_terms:ir.ui.view,arch_db:l10n_es_atc_mod417.view_l10n_es_atc_mod417_report_form
+#, fuzzy
+msgid "Generar declaración"
+msgstr "Xerar declaración"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__has_message
+#, fuzzy
+msgid "Has Message"
+msgstr "Ten unha mensaxe"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__id
+#, fuzzy
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__activity_exception_icon
+#, fuzzy
+msgid "Icon"
+msgstr "Icona"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,help:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__activity_exception_icon
+#, fuzzy
+msgid "Icon to indicate an exception activity."
+msgstr "Icona para indicar unha actividade de excepción."
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,help:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__message_needaction
+#, fuzzy
+msgid "If checked, new messages require your attention."
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,help:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__message_has_error
+#, fuzzy
+msgid "If checked, some messages have a delivery error."
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__message_is_follower
+#, fuzzy
+msgid "Is Follower"
+msgstr "É seguidor"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__journal_id
+#, fuzzy
+msgid "Journal"
+msgstr "Diario"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,help:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__journal_id
+#, fuzzy
+msgid "Journal in which post the move."
+msgstr "Diario no que se publica o movemento."
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__representative_vat
+#, fuzzy
+msgid "L.R. VAT number"
+msgstr "NIF do representante legal"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__write_uid
+#, fuzzy
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__write_date
+#, fuzzy
+msgid "Last Updated on"
+msgstr "Última actualización o"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,help:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__representative_vat
+#, fuzzy
+msgid "Legal Representative VAT number."
+msgstr "NIF do representante legal."
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__message_has_error
+#, fuzzy
+msgid "Message Delivery error"
+msgstr "Erro de envío de mensaxe"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__message_ids
+#, fuzzy
+msgid "Messages"
+msgstr "Mensaxes"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.actions.report,name:l10n_es_atc_mod417.mod417_xml_report
+#, fuzzy
+msgid "Mod 417 xml report"
+msgstr "Informe XML modelo 417"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__number
+#, fuzzy
+msgid "Model number"
+msgstr "Número de modelo"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.ui.menu,name:l10n_es_atc_mod417.menu_atc_mod417_report
+#, fuzzy
+msgid "Modelo 417"
+msgstr "Modelo 417"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.actions.act_window,name:l10n_es_atc_mod417.action_l10n_es_atc_mod417_report
+#: model_terms:ir.ui.view,arch_db:l10n_es_atc_mod417.view_l10n_es_atc_mod417_report_tree
+#, fuzzy
+msgid "Modelo ATC 417"
+msgstr "Modelo ATC 417"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,help:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__contact_name
+#, fuzzy
+msgid "Must have name and surname."
+msgstr "Debe ter nome e apelidos."
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__my_activity_date_deadline
+#, fuzzy
+msgid "My Activity Deadline"
+msgstr "Data límite da miña actividade"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__activity_date_deadline
+#, fuzzy
+msgid "Next Activity Deadline"
+msgstr "Data límite da seguinte actividade"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__activity_summary
+#, fuzzy
+msgid "Next Activity Summary"
+msgstr "Resumo da seguinte actividade"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__activity_type_id
+#, fuzzy
+msgid "Next Activity Type"
+msgstr "Tipo da seguinte actividade"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields.selection,name:l10n_es_atc_mod417.selection__l10n_es_atc_mod417_report__result_type__n
+#, fuzzy
+msgid "No activity/Zero result"
+msgstr "Sen actividade/Resultado cero"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__message_needaction_counter
+#, fuzzy
+msgid "Number of Actions"
+msgstr "Número de accións"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__message_has_error_counter
+#, fuzzy
+msgid "Number of errors"
+msgstr "Número de erros"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,help:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__message_needaction_counter
+#, fuzzy
+msgid "Number of messages requiring action"
+msgstr "Número de mensaxes que requiren unha acción"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,help:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__message_has_error_counter
+#, fuzzy
+msgid "Number of messages with delivery error"
+msgstr "Número de mensaxes con erro de envío"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__partner_id
+#, fuzzy
+msgid "Partner"
+msgstr "Contacto"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__period_type
+#, fuzzy
+msgid "Period Type"
+msgstr "Tipo de período"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__contact_phone
+#, fuzzy
+msgid "Phone"
+msgstr "Teléfono"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__previous_number
+#, fuzzy
+msgid "Previous declaration number"
+msgstr "Número de declaración anterior"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,help:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__casilla_36
+#, fuzzy
+msgid ""
+"Quota of taxpayers covered by the special regime of the agriculture, "
+"Livestock and fishing"
+msgstr ""
+"Cota de contribuíntes acollidos ao réxime especial da Agricultura, Gandería "
+"e Pesca"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,help:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__casilla_37
+#, fuzzy
+msgid ""
+"Quota with positive or negative sign, of the regularization of the quotas "
+"supported by the acquisition or import of goods of investment"
+msgstr ""
+"Cota con signo positivo ou negativo, da regularización das cotas soportadas "
+"pola adquisición ou importación de bens de investimento"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,help:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__casilla_39
+#, fuzzy
+msgid "Quotas for application of the final percentage of pro rata"
+msgstr "Continxentes para a aplicación da porcentaxe final de rateo"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,help:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__casilla_38
+#, fuzzy
+msgid ""
+"Quotas supported by the acquisition or importation of goods or services "
+"before the start of business activities or professionals"
+msgstr ""
+"Continxentes soportados pola adquisición ou importación de bens ou servizos "
+"antes do inicio de actividades empresariais ou profesionais"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__rating_ids
+#, fuzzy
+msgid "Ratings"
+msgstr "Valoracións"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__name
+#, fuzzy
+msgid "Report identifier"
+msgstr "Identificador do informe"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__activity_user_id
+#, fuzzy
+msgid "Responsible User"
+msgstr "Usuario responsable"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__result_type
+#, fuzzy
+msgid "Result type"
+msgstr "Tipo de resultado"
+
+#. module: l10n_es_atc_mod417
+#: model_terms:ir.ui.view,arch_db:l10n_es_atc_mod417.view_l10n_es_atc_mod417_report_form
+#, fuzzy
+msgid "Resultado"
+msgstr "Resultado"
+
+#. module: l10n_es_atc_mod417
+#. odoo-python
+#: code:addons/l10n_es_atc_mod417/models/mod417.py:0
+#, fuzzy
+msgid "Select an account for making the charge"
+msgstr "Seleccione unha conta bancaria para realizar o cargo"
+
+#. module: l10n_es_atc_mod417
+#. odoo-python
+#: code:addons/l10n_es_atc_mod417/models/mod417.py:0
+#, fuzzy
+msgid "Select an account for receiving the money"
+msgstr "Seleccione unha conta bancaria para recibir o diñeiro"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__date_start
+#, fuzzy
+msgid "Starting date"
+msgstr "Data de inicio"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__state
+#, fuzzy
+msgid "State"
+msgstr "Estado"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__statement_type
+#, fuzzy
+msgid "Statement Type"
+msgstr "Tipo de declaración"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,help:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__activity_state
+#, fuzzy
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Estado baseado en actividades\n"
+"Vencida: a data límite xa pasou\n"
+"Hoxe: a data límite é hoxe\n"
+"Planificada: actividades futuras."
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__support_type
+#, fuzzy
+msgid "Support Type"
+msgstr "Tipo de soporte"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__tax_agency_ids
+#, fuzzy
+msgid "Tax Agency"
+msgstr "Axencia Tributaria"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__tax_line_ids
+#, fuzzy
+msgid "Tax lines"
+msgstr "Liñas de impostos"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,help:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__cuotas_compensar
+#, fuzzy
+msgid ""
+"The installments in favor of the taxpayer from previous periods pending "
+"compensation "
+msgstr ""
+"As cotas a favor do contribuínte de períodos anteriores pendentes de "
+"indemnización "
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,help:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__counterpart_account_id
+#, fuzzy
+msgid ""
+"This account will be the counterpart for all the journal items that are "
+"regularized when posting the report."
+msgstr ""
+"Esta conta será a contrapartida de todos os apuntes do diario que se "
+"regularizan ao publicar o informe."
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,help:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__a_deducir
+#, fuzzy
+msgid ""
+"This box will only be completed in the event of complementary self-"
+"assessment"
+msgstr "Esta casilla só se completará en caso de autoliquidación complementaria"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__output_type
+#, fuzzy
+msgid "Tipo de salida"
+msgstr "Tipo de saída"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields.selection,name:l10n_es_atc_mod417.selection__l10n_es_atc_mod417_report__result_type__c
+#, fuzzy
+msgid "To compensate"
+msgstr "Solicitude de compensación"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields.selection,name:l10n_es_atc_mod417.selection__l10n_es_atc_mod417_report__result_type__i
+#, fuzzy
+msgid "To enter"
+msgstr "A ingresar"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields.selection,name:l10n_es_atc_mod417.selection__l10n_es_atc_mod417_report__result_type__d
+#, fuzzy
+msgid "To return"
+msgstr "Negativa"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,help:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__activity_exception_decoration
+#, fuzzy
+msgid "Type of the exception activity on record."
+msgstr "Tipo de actividade de excepción no rexistro."
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__company_vat
+#, fuzzy
+msgid "VAT number"
+msgstr "NIF"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__valued_tax_line_ids
+#, fuzzy
+msgid "Valued tax lines"
+msgstr "Liñas de impostos con valores"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__website_message_ids
+#, fuzzy
+msgid "Website Messages"
+msgstr "Mensaxes do sitio web"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,help:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__website_message_ids
+#, fuzzy
+msgid "Website communication history"
+msgstr "Historial de comunicación do sitio web"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__year
+#, fuzzy
+msgid "Year"
+msgstr "Ano"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__casilla_23
+#, fuzzy
+msgid "[23] Traveler Base"
+msgstr "[23] Base de viaxeiros"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__casilla_24
+#, fuzzy
+msgid "[24] Traveler Fees"
+msgstr "[24] Tarifas de viaxeiro"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__total_devengado
+#, fuzzy
+msgid "[25] Total accrued installments"
+msgstr "[25] Total de cotas acumuladas"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__casilla_36
+#, fuzzy
+msgid "[36] Livestock and fishing quotas"
+msgstr "[36] Cotas gandeiras e pesqueiras."
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__casilla_37
+#, fuzzy
+msgid "[37] Quotas Investment goods"
+msgstr "[37] Continxentes de bens de investimento"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__casilla_38
+#, fuzzy
+msgid "[38] Fee Before activity start"
+msgstr "[38] Tarifa antes do inicio da actividade"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__casilla_39
+#, fuzzy
+msgid "[39] Pro rata fee"
+msgstr "[39] Taxa rateada."
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__total_deducir
+#, fuzzy
+msgid "[40] Total deductible installments"
+msgstr "[40] Total de cotas deducibles"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__diferencia
+#, fuzzy
+msgid "[41] Difference"
+msgstr "[41] Diferenza"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__regularizacion_cuotas
+#, fuzzy
+msgid "[42] Regularization of quotas"
+msgstr "[42] Regularización das cotas."
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__cuotas_compensar
+#, fuzzy
+msgid "[43] quotas to compensate"
+msgstr "[43] Cotas de compensación"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__a_deducir
+#, fuzzy
+msgid "[44] To deduct"
+msgstr "[44] Para deducir"
+
+#. module: l10n_es_atc_mod417
+#: model:ir.model.fields,field_description:l10n_es_atc_mod417.field_l10n_es_atc_mod417_report__resultado_autoliquidacion
+#, fuzzy
+msgid "[45] Self-assessment result"
+msgstr "[45] Resultado da autoavaliación"
