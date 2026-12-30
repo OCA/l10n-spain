@@ -18,7 +18,7 @@ import requests
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import ustr
-from odoo.tools.float_utils import float_is_zero, float_round
+from odoo.tools.float_utils import float_round
 
 from odoo.addons.l10n_es_aeat.models.spanish_states_mapping import SPANISH_STATES
 
@@ -420,7 +420,7 @@ class L10nEsAtcReport(models.AbstractModel):
         report_data = []
         for field_base, field_amount in fields:
             line_vals = self._get_amount_by_field(field_base, field_amount)
-            if float_is_zero(line_vals["base"], precision_digits=2):
+            if not line_vals["base"]:
                 continue
             report_data.append(line_vals)
         return report_data
@@ -467,7 +467,7 @@ class L10nEsAtcReport(models.AbstractModel):
                 base = map_line._get_amount_from_moves(base_aml)
                 data_total["base"] += base
                 data_total["amount_by_tax"].setdefault(tax, dict(default_tax_data))
-                data_total["amount_by_tax"][tax]["base"] += self._amount_to_cents(base)
+                data_total["amount_by_tax"][tax]["base"] += base
         for tax_line in tax_lines:
             map_line = tax_line.map_line_id
             taxes = tax_line.move_line_ids.tax_line_id
@@ -478,19 +478,18 @@ class L10nEsAtcReport(models.AbstractModel):
                 amount = map_line._get_amount_from_moves(tax_aml)
                 data_total["amount"] += amount
                 data_total["amount_by_tax"].setdefault(tax, dict(default_tax_data))
-                data_total["amount_by_tax"][tax]["amount"] += self._amount_to_cents(
-                    amount
-                )
+                data_total["amount_by_tax"][tax]["amount"] += amount
                 data_total["amount_by_tax"][tax]["percentage"] = self._amount_to_cents(
                     tax.amount
                 )
         # format amount
-        data_total.update(
-            {
-                "base": self._amount_to_cents(data_total["base"]),
-                "amount": self._amount_to_cents(data_total["amount"]),
-            }
-        )
+        for data in (data_total, *data_total["amount_by_tax"].values()):
+            data.update(
+                {
+                    "base": self._format_amount(data["base"]),
+                    "amount": self._format_amount(data["amount"]),
+                }
+            )
         return data_total
 
     def _amount_to_cents(self, amount):
