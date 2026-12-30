@@ -70,6 +70,22 @@ class L10nEsAeatMod303Report(models.Model):
                 self.env._("VAT prorate percent must be between 0.00 and 100")
             )
 
+    def _get_previous_prorate_reports(self):
+        """Declaration of each earlier period of the year whose deductible
+        amount is regularized with the definitive prorate: drafts and cancelled
+        declarations were not filed, and a complementary or substitutive
+        declaration replaces the previous ones of its period, so only the
+        latest one of each period is taken.
+        """
+        self.ensure_one()
+        reports = self._get_previous_fiscalyear_reports(self.date_start).filtered(
+            lambda report: report.state not in ("draft", "cancelled")
+        )
+        res = self.browse()
+        for period_reports in reports.grouped("period_type").values():
+            res |= period_reports.sorted("id")[-1:]
+        return res
+
     def _general_prorate_method(self):
         self.ensure_one()
         theoretical_prorate = self.prorate_id.vat_prorate
@@ -85,15 +101,14 @@ class L10nEsAeatMod303Report(models.Model):
             return
         result = 0
         # Get the difference for the previous reports
-        prev_reports = self._get_previous_fiscalyear_reports(self.date_start)
-        for report in prev_reports:
+        for report in self._get_previous_prorate_reports():
             result += diff_perc * report.total_deducir / theoretical_prorate
         # Get the diff for this declaration (the last of the year)
         diff_amount = round(diff_perc * self.total_deducir / theoretical_prorate, 2)
         result += diff_amount
-        # Change the amount to deduce and set field 44
-        self.total_deducir += diff_amount
+        # Set field 44 and add it to the amount to deduce ([45] includes [44])
         self.casilla_44 = round(result, 2)
+        self.total_deducir += self.casilla_44
 
     def _special_prorate_method(self):
         self.ensure_one()
@@ -140,6 +155,14 @@ class L10nEsAeatMod303Report(models.Model):
             if report.period_type not in {"4T", "12"} or not report.with_vat_prorate:
                 continue
             report._calculate_casilla_44_mod303_vat_prorate()
+            # The quota to compensate [78] is limited to the result, which [44]
+            # changes after l10n_es_aeat_mod303 calculated it
+            if not report.return_last_period:
+                report.cuota_compensar = 0
+                report.cuota_compensar = max(
+                    0,
+                    min(report.potential_cuota_compensar, report.resultado_liquidacion),
+                )
             account_number = "6391%" if report.casilla_44 >= 0 else "6341%"
             # Choose default account according result
             report.prorate_account_id = self.env["account.account"].search(
