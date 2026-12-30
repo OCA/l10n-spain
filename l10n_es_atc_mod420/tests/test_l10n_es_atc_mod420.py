@@ -21,6 +21,7 @@ from freezegun import freeze_time
 from lxml import etree
 
 from odoo.exceptions import UserError, ValidationError
+from odoo.fields import Command
 from odoo.tests import Form, tagged
 
 from odoo.addons.l10n_es_aeat.tests.test_l10n_es_aeat_mod_base import (
@@ -525,11 +526,12 @@ class TestL10nEsAtcMod420Base(TestL10nEsAeatModBase):
         ):
             yield runs
 
-    def _generated_files(self):
+    def _generated_files(self, report=None):
+        report = report or self.model420
         return self.env["ir.attachment"].search(
             [
-                ("res_model", "=", self.model420._name),
-                ("res_id", "=", self.model420.id),
+                ("res_model", "=", report._name),
+                ("res_id", "=", report.id),
             ]
         )
 
@@ -741,6 +743,34 @@ class TestL10nEsAeatMod420(TestL10nEsAtcMod420Base):
         self.assertEqual(
             etree.fromstring(generated.raw.content).xpath("//IDE/OTP")[0].attrib["NIF"],
             "B00000000",
+        )
+        # The ATC program needs at least 2 digits: 7% of 1.00 is "07", not "7"
+        tax = self._get_taxes("l10n_es.account_tax_template_igic_r_7")
+        line_vals = {
+            "name": "Test small amount",
+            "account_id": self.accounts["700000"].id,
+            "price_unit": 1,
+            "tax_ids": [Command.set(tax.ids)],
+        }
+        self._invoice_sale_create(
+            "2026-04-01", {"invoice_line_ids": [Command.create(line_vals)]}
+        )
+        model420_2t = self.model420.copy(
+            {
+                "name": "9990000000421",
+                "period_type": "2T",
+                "date_start": "2026-04-01",
+                "date_end": "2026-06-30",
+            }
+        )
+        model420_2t.button_calculate()
+        model420_2t.button_confirm()
+        with self._atc_program():
+            model420_2t.action_generar_mod420()
+        dec_node = etree.fromstring(self._generated_files(model420_2t).raw.content)
+        self.assertEqual(
+            [dict(node.attrib) for node in dec_node.xpath("//IGI_DEV/DEV")],
+            [{"BAS": "100", "CUO": "07", "TIP": "700"}],
         )
 
     @freeze_time("2026-04-01")
