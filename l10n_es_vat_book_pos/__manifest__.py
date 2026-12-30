@@ -3,7 +3,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 {
     "name": "Libro de IVA Adaptado al Punto de Venta",
-    "version": "18.0.1.0.0",
+    "version": "19.0.1.0.0",
     "category": "Accounting",
     "website": "https://github.com/OCA/l10n-spain",
     "author": "APSL-Nagarro, Odoo Community Association (OCA)",
