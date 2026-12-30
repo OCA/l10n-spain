@@ -467,10 +467,10 @@ class TestL10nEsAeatMod322Base(TestL10nEsAeatModBase):
                 "statement_type": "N",
                 "support_type": "T",
                 "contact_phone": "911234455",
-                "year": 2024,
+                "year": 2026,
                 "period_type": "11",
-                "date_start": "2024-11-01",
-                "date_end": "2024-11-30",
+                "date_start": "2026-11-01",
+                "date_end": "2026-11-30",
                 "journal_id": cls.journal_misc.id,
             }
         )
@@ -478,8 +478,8 @@ class TestL10nEsAeatMod322Base(TestL10nEsAeatModBase):
             {
                 "name": "9994000000322",
                 "period_type": "12",
-                "date_start": "2024-12-01",
-                "date_end": "2024-12-31",
+                "date_start": "2026-12-01",
+                "date_end": "2026-12-31",
             }
         )
 
@@ -502,18 +502,18 @@ class TestL10nEsAeatMod322(TestL10nEsAeatMod322Base):
             }
         )
         cls._invoice_purchase_create(
-            "2024-11-01", extra_vals={"partner_id": cls.related_partner.id}
+            "2026-11-01", extra_vals={"partner_id": cls.related_partner.id}
         )
-        cls._invoice_purchase_create("2024-11-02")
-        purchase = cls._invoice_purchase_create("2024-11-03")
-        cls._invoice_refund(purchase, "2024-11-18")
+        cls._invoice_purchase_create("2026-11-02")
+        purchase = cls._invoice_purchase_create("2026-11-03")
+        cls._invoice_refund(purchase, "2026-11-18")
         # Sale invoices
         cls._invoice_sale_create(
-            "2024-11-11", extra_vals={"partner_id": cls.related_partner.id}
+            "2026-11-11", extra_vals={"partner_id": cls.related_partner.id}
         )
-        cls._invoice_sale_create("2024-11-12")
-        sale = cls._invoice_sale_create("2024-11-13")
-        cls._invoice_refund(sale, "2024-11-14")
+        cls._invoice_sale_create("2026-11-12")
+        sale = cls._invoice_sale_create("2026-11-13")
+        cls._invoice_refund(sale, "2026-11-14")
 
     def _check_tax_lines(self):
         for field, result in iter(self.taxes_result.items()):
@@ -529,7 +529,7 @@ class TestL10nEsAeatMod322(TestL10nEsAeatMod322Base):
             )
 
     def test_model_322(self):
-        _logger.debug("Calculate AEAT 322 11 2024")
+        _logger.debug("Calculate AEAT 322 11 2026")
         self.model322.button_calculate()
         self.model322.env.invalidate_all()
         # Test default counterpart.
@@ -618,6 +618,7 @@ class TestL10nEsAeatMod322(TestL10nEsAeatMod322Base):
         )
         export_config_xml_ids = [
             "l10n_es_aeat_mod322.aeat_mod322_2024_10_main_export_config",
+            "l10n_es_aeat_mod322.aeat_mod322_2026_02_main_export_config",
         ]
         for xml_id in export_config_xml_ids:
             export_config = self.env.ref(xml_id)
@@ -718,8 +719,8 @@ class TestL10nEsAeatMod322(TestL10nEsAeatMod322Base):
         dependent_report = self.model322.copy(
             {
                 "name": "9990000000323",
-                "date_start": "2024-11-01",
-                "date_end": "2024-11-30",
+                "date_start": "2026-11-01",
+                "date_end": "2026-11-30",
             }
         )
         self.assertEqual(dependent_report.company_type, "P")
