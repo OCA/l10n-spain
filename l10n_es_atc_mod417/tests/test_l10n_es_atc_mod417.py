@@ -445,8 +445,10 @@ class TestL10nEsAeatmod417(TestL10nEsAtcmod417Base):
         cls._invoice_sale_create("2017-01-12")
         sale = cls._invoice_sale_create("2017-01-13")
         cls._invoice_refund(sale, "2017-01-14")
-        # Sale invoice for the yearly boxes of period 12
+        # Sale invoices for the yearly boxes of period 12
+        cls._invoice_sale_create("2016-12-31")
         cls._invoice_sale_create("2017-12-11")
+        cls._invoice_sale_create("2018-01-01")
         cls.bank_account = cls.env["res.partner.bank"].create(
             {
                 "acc_number": "ES9121000418450200051332",
@@ -626,7 +628,8 @@ class TestL10nEsAeatmod417(TestL10nEsAtcmod417Base):
         self.assertEqual(res_node[0].attrib["IMP"], "78385")
         self.assertEqual(res_node[0].attrib["FPA"], "5")
         self.assertFalse(res_node[0].attrib.get("IBAN"))
-        # One December sale invoice, no refund: casilla 52 sums the bases to 12300.
+        # Casilla 52 sums the bases (12300 per sale invoice) of the whole year: three
+        # invoices of January, one of them refunded, and the December one.
         model417_12 = self.env["l10n.es.atc.mod417.report"].create(
             {
                 "name": "9990000000418",
@@ -644,7 +647,7 @@ class TestL10nEsAeatmod417(TestL10nEsAtcmod417Base):
             }
         )
         model417_12.button_calculate()
-        self.assertAlmostEqual(model417_12.casilla_52, 12300, 2)
+        self.assertAlmostEqual(model417_12.casilla_52, 36900, 2)
         model417_12.write(
             {
                 "casilla_54": 1000,
@@ -652,8 +655,8 @@ class TestL10nEsAeatmod417(TestL10nEsAtcmod417Base):
                 "casilla_63": 500,
             }
         )
-        # 12300 + 1000 (54) + 2000 (58) - 500 (63)
-        self.assertAlmostEqual(model417_12.casilla_65, 14800, 2)
+        # 36900 + 1000 (54) + 2000 (58) - 500 (63)
+        self.assertAlmostEqual(model417_12.casilla_65, 39400, 2)
         xml_data = self.env["ir.actions.report"]._render_qweb_xml(
             report_name, model417_12.ids
         )[0]
@@ -661,11 +664,11 @@ class TestL10nEsAeatmod417(TestL10nEsAtcmod417Base):
         ope_nodes = doc.xpath("//OPE")
         self.assertEqual(len(ope_nodes), 1)
         ope_node = ope_nodes[0]
-        self.assertEqual(ope_node.attrib["REG"], "1230000")
+        self.assertEqual(ope_node.attrib["REG"], "3690000")
         self.assertEqual(ope_node.attrib["EXP"], "100000")
         self.assertEqual(ope_node.attrib["ESD"], "200000")
         self.assertEqual(ope_node.attrib["EBI"], "50000")
-        self.assertEqual(ope_node.attrib["TOT"], "1480000")
+        self.assertEqual(ope_node.attrib["TOT"], "3940000")
         self.assertNotIn("REC", ope_node.attrib)
 
     @freeze_time("2026-01-01")

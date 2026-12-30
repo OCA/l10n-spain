@@ -1,7 +1,10 @@
 # Copyright 2023 Binhex - Nicolás Ramos
 # Copyright 2024 Binhex - Christian Ramos
 # Copyright 2025 Tecnativa - Carlos Lopez
+# Copyright 2026 Tecnativa - Carlos Dauden
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl
+
+from datetime import date
 
 from odoo import _, api, fields, models
 
@@ -121,10 +124,8 @@ class L10nEsAtcmod417Report(models.Model):
         compute="_compute_casilla_52",
         store=True,
         readonly=False,
-        help="Computed from the accrued bases of this period "
-        "(casillas 01, 04, 07, 10, 13 and 16). In period 12 it must "
-        "reflect the operations of the whole year, so adjust it if "
-        "the taxpayer had operations in earlier periods.",
+        help="Computed in period 12 from the accrued bases of the whole year "
+        "(boxes 01, 04, 07, 10, 13 and 16), less the sales refunds (box 21).",
     )
     casilla_53 = fields.Monetary(
         string="[53] Cash-basis regime operations",
@@ -238,12 +239,25 @@ class L10nEsAtcmod417Report(models.Model):
 
     @api.depends("tax_line_ids", "tax_line_ids.amount")
     def _compute_casilla_52(self):
-        casillas_base = (1, 4, 7, 10, 13, 16)
-        for report in self:
-            tax_lines = report.tax_line_ids.filtered(
-                lambda x: x.field_number in casillas_base
+        # Box 21 also has the refunds of reverse charge purchases, which are not
+        # operations of the taxpayer, so only its sales line is taken
+        refund_map_line = self.env.ref(
+            "l10n_es_atc_mod417.atc_mod417_map_line_21_sale", raise_if_not_found=False
+        )
+        self.casilla_52 = 0
+        for report in self.filtered(lambda r: r.period_type == "12"):
+            map_lines = report.tax_line_ids.map_line_id.filtered(
+                lambda x: x.field_number in (1, 4, 7, 10, 13, 16)
+                or x == refund_map_line
             )
-            report.casilla_52 = sum(tax_lines.mapped("amount"))
+            date_start = date(report.year, 1, 1)
+            date_end = date(report.year, 12, 31)
+            report.casilla_52 = sum(
+                map_line._get_amount_from_moves(
+                    report._get_tax_lines(date_start, date_end, map_line)
+                )
+                for map_line in map_lines
+            )
 
     @api.depends(
         "casilla_52",

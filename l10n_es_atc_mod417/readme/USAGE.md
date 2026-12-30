@@ -19,9 +19,9 @@ Para crear un modelo, por ejemplo de un trimestre del año:
     - Cuotas a compensar: Casilla \[43\]
     - A deducir: Casilla \[44\]
     - Operaciones realizadas en el ejercicio (solo en el período 12,
-      casillas \[52\] a \[65\]; la \[52\] se calcula desde las bases
-      devengadas del período y puede ajustarse al total anual, y la
-      \[65\] es la suma 52+53+54+55+56+57+58+59+60+61+62-63-64):
+      casillas \[52\] a \[65\]; la \[52\] suma las bases devengadas de
+      todo el año y resta las rectificativas de venta, y la \[65\] es la
+      suma 52+53+54+55+56+57+58+59+60+61+62-63-64):
       - Operaciones en régimen general: Casilla \[52\] (calculada)
       - Operaciones en régimen especial del criterio de caja: Casilla \[53\]
       - Exportaciones definitivas y asimiladas: Casilla \[54\]
@@ -37,8 +37,8 @@ Para crear un modelo, por ejemplo de un trimestre del año:
       - Entregas de bienes de inversión para el transmitente: Casilla \[64\]
       - Total volumen de operaciones: Casilla \[65\] (calculada)
 
-      La casilla \[52\] debe ajustarse después de pulsar «Calcular»,
-      porque volver a calcular sobrescribe el ajuste manual.
+      La casilla \[52\] se puede corregir a mano después de pulsar
+      «Calcular», pero volver a calcular sobrescribe la corrección.
 
 6.  Cuando los valores sean los correctos, pulsar en el botón
     "Confirmar"
