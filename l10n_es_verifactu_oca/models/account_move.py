@@ -434,7 +434,7 @@ class AccountMove(models.Model):
         receiver = self._aeat_get_partner()
         country_code, identifier_type, identifier = receiver._parse_aeat_vat_info()
         if identifier:
-            identifier = "".join(e for e in identifier if e.isalnum()).upper()
+            identifier = receiver._normalize_aeat_identifier(identifier)
         else:
             identifier = "NO_DISPONIBLE"
             identifier_type = "06"

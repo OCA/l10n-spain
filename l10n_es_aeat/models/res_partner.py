@@ -2,7 +2,7 @@
 # Copyright 2017 Tecnativa - Pedro M. Baeza
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
-from odoo import fields, models
+from odoo import api, fields, models
 from odoo.tools import ormcache
 
 AEAT_IDENTIFICATION_TYPE = [
@@ -135,6 +135,11 @@ class ResPartner(models.Model):
             self.aeat_identification_type or identifier_type,
             self.aeat_identification if self.aeat_identification_type else vat_number,
         )
+
+    @api.model
+    def _normalize_aeat_identifier(self, identifier):
+        """Return the AEAT identifier without separators, uppercased."""
+        return "".join(e for e in (identifier or "") if e.isalnum()).upper()
 
     def _has_valid_aeat_identification(self, allow_alternative_identification=True):
         """Check whether a partner has a valid identification for AEAT reports."""
