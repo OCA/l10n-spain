@@ -5,6 +5,7 @@
 
 import logging
 from datetime import datetime
+from unittest import mock
 
 import requests
 from freezegun import freeze_time
@@ -620,6 +621,13 @@ class TestL10nEsAeatMod420(TestL10nEsAtcMod420Base):
         self.assertEqual(res_node[0].attrib["TIP"], "I")
         self.assertEqual(res_node[0].attrib["IMP"], "78385")
         self.assertEqual(res_node[0].attrib["FPA"], "5")
+        map_line_model = self.env["l10n.es.aeat.map.tax.line"]
+        with mock.patch.object(
+            type(map_line_model), "_get_amount_from_moves", return_value=0.07
+        ):
+            data = self.model420._get_amount_by_field(4, 6)
+        amount = next(iter(data["amount_by_tax"].values()))["amount"]
+        self.assertEqual(amount, "07")
 
     @freeze_time("2025-01-01")
     def test_model_420_declaration_pdf(self):
