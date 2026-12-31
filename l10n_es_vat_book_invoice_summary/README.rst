@@ -65,6 +65,7 @@ Contributors
 
   - Víctor Martínez
   - Pedro M. Baeza
+  - Carlos Dauden
 
 Maintainers
 -----------
