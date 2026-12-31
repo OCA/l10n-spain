@@ -81,3 +81,14 @@ class PosOrder(models.Model):
                 }
             )
         return res
+
+    def action_pos_order_paid(self):
+        res = super().action_pos_order_paid()
+        if (
+            self.config_id.iface_l10n_es_simplified_invoice
+            and not self.is_l10n_es_simplified_invoice
+            and self.refunded_order_id
+            and self.refunded_order_id.account_move
+        ):
+            self.action_pos_order_invoice()
+        return res
