@@ -54,13 +54,24 @@ class RedsysTest(RedsysCommon):
         )
 
         self.assertEqual(
-            form_info["action"], "https://sis-t.redsys.es:25443/sis/realizarPago/"
+            form_info["action"], "https://sis-t.redsys.es:25443/sis/realizarPago"
         )
         self.assertDictEqual(
             expected_values,
             form_info["inputs"],
             "Redsys: invalid inputs specified in the redirect form.",
         )
+
+    def test_redirect_form_production_url(self):
+        self.redsys.state = "enabled"
+        tx = self._create_transaction(flow="redirect", reference="Production")
+        with mute_logger("odoo.addons.payment.models.payment_transaction"):
+            processing_values = tx._get_processing_values()
+        form_info = self._extract_values_from_html_form(
+            processing_values["redirect_form_html"]
+        )
+        # Redsys answers 404 to this address with a trailing slash
+        self.assertEqual(form_info["action"], "https://sis.redsys.es/sis/realizarPago")
 
     def _prepare_post_data(self, values):
         # Simulate data received from Redsys
