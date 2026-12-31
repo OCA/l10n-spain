@@ -202,3 +202,10 @@ class TestL10nEsAtcMod415(TestL10nEsAeatModBase):
         )
         self.assertEqual(partner_record.partner_vat, "B29805314")
         self.assertEqual(partner_record.partner_country_code, "ES")
+        # Recompute a record with cash
+        partner_record = self.model415.partner_record_ids.filtered(
+            lambda x: x.partner_id == self.customer_4
+        )
+        partner_record.button_recompute()
+        self.assertAlmostEqual(partner_record.amount, 6420)
+        self.assertAlmostEqual(partner_record.cash_amount, 6420)
