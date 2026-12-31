@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_vat_book_line_tree_sii" model="ir.ui.view">
+        <field name="name">l10n.es.vat.book.line.list.sii</field>
+        <field name="model">l10n.es.vat.book.line</field>
+        <field name="inherit_id" ref="l10n_es_vat_book.view_vat_book_line_tree" />
+        <field name="arch" type="xml">
+            <list position="attributes">
+                <attribute
+                    name="decoration-warning"
+                >sii_deducir_en_periodo_posterior</attribute>
+            </list>
+            <field name="invoice_date" position="after">
+                <field name="sii_deducir_en_periodo_posterior" optional="show" />
+                <field name="sii_ejercicio_deduccion" optional="show" />
+                <field name="sii_periodo_deduccion" optional="show" />
+            </field>
+        </field>
+    </record>
+    <record id="view_vat_book_line_form_sii" model="ir.ui.view">
+        <field name="name">l10n.es.vat.book.line.form.sii</field>
+        <field name="model">l10n.es.vat.book.line</field>
+        <field name="inherit_id" ref="l10n_es_vat_book.view_vat_book_line_form" />
+        <field name="arch" type="xml">
+            <field name="invoice_date" position="after">
+                <field name="sii_deducir_en_periodo_posterior" />
+                <field name="sii_ejercicio_deduccion" />
+                <field name="sii_periodo_deduccion" />
+            </field>
+        </field>
+    </record>
+    <record id="view_l10n_es_vat_book_form_sii" model="ir.ui.view">
+        <field name="name">l10n.es.vat.book.form.sii</field>
+        <field name="model">l10n.es.vat.book</field>
+        <field name="inherit_id" ref="l10n_es_vat_book.view_l10n_es_vat_book_form" />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//page[@name='received_invoices']/separator[1]"
+                position="before"
+            >
+                <group>
+                    <field
+                        name="later_deduction_filter"
+                        widget="boolean_toggle"
+                        string="Later deduction"
+                    />
+                </group>
+            </xpath>
+            <xpath
+                expr="//page[@name='received_invoices']/field[@name='received_line_ids']"
+                position="attributes"
+            >
+                <attribute name="invisible">later_deduction_filter</attribute>
+            </xpath>
+            <xpath
+                expr="//page[@name='received_invoices']/field[@name='received_line_ids']"
+                position="after"
+            >
+                <field
+                    name="received_later_line_ids"
+                    nolabel="1"
+                    colspan="2"
+                    invisible="not later_deduction_filter"
+                />
+            </xpath>
+            <xpath
+                expr="//page[@name='received_invoices']/field[@name='rectification_received_line_ids']"
+                position="attributes"
+            >
+                <attribute name="invisible">later_deduction_filter</attribute>
+            </xpath>
+            <xpath
+                expr="//page[@name='received_invoices']/field[@name='rectification_received_line_ids']"
+                position="after"
+            >
+                <field
+                    name="rectification_later_line_ids"
+                    nolabel="1"
+                    colspan="2"
+                    invisible="not later_deduction_filter"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
