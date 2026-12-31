@@ -163,6 +163,23 @@ class TestL10nEsSigausInvoice(TestL10nEsSigausCommon):
         invoice.is_sigaus = False
         self.assertEqual(invoice.amount_untaxed, 22.00)
 
+    def test_invoice_copy_does_not_share_sigaus_exception_activity(self):
+        lines = [
+            {"product": self.product_sigaus_no_weight, "quantity": 2.0, "price_unit": 1}
+        ]
+        invoice = self.create_invoice("2023-01-01", lines)
+        original_activity = invoice.sigaus_automated_exception_id
+        self.assertTrue(original_activity)
+        duplicate = invoice.copy()
+        self.assertTrue(duplicate.sigaus_automated_exception_id)
+        self.assertNotEqual(duplicate.sigaus_automated_exception_id, original_activity)
+        self.assertEqual(invoice.sigaus_automated_exception_id, original_activity)
+        credit_note = invoice._reverse_moves()
+        self.assertTrue(credit_note.sigaus_automated_exception_id)
+        self.assertNotEqual(
+            credit_note.sigaus_automated_exception_id, original_activity
+        )
+
     def test_invoice_with_sigaus_general_reverse(self):
         lines = [
             {

@@ -25,7 +25,7 @@ class SigausMixin(models.AbstractModel):
     # It cannot be a related field as sigaus.mixin does not have a company_id field
     sigaus_company = fields.Boolean(compute="_compute_sigaus_company")
     sigaus_automated_exception_id = fields.Many2one(
-        comodel_name="mail.activity", readonly=True
+        comodel_name="mail.activity", readonly=True, copy=False
     )
 
     _sigaus_secondary_unit_fields = {}
