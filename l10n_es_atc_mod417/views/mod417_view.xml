@@ -78,6 +78,33 @@
                         <field name="a_deducir" readonly="state == 'done'" />
                     </group>
                 </group>
+                <group
+                    string="Operaciones realizadas en el ejercicio"
+                    name="group_ope"
+                    invisible="period_type != '12'"
+                    col="3"
+                >
+                    <group>
+                        <field name="casilla_52" readonly="state == 'done'" />
+                        <field name="casilla_53" readonly="state == 'done'" />
+                        <field name="casilla_54" readonly="state == 'done'" />
+                        <field name="casilla_55" readonly="state == 'done'" />
+                    </group>
+                    <group>
+                        <field name="casilla_56" readonly="state == 'done'" />
+                        <field name="casilla_57" readonly="state == 'done'" />
+                        <field name="casilla_58" readonly="state == 'done'" />
+                        <field name="casilla_59" readonly="state == 'done'" />
+                    </group>
+                    <group>
+                        <field name="casilla_60" readonly="state == 'done'" />
+                        <field name="casilla_61" readonly="state == 'done'" />
+                        <field name="casilla_62" readonly="state == 'done'" />
+                        <field name="casilla_63" readonly="state == 'done'" />
+                        <field name="casilla_64" readonly="state == 'done'" />
+                        <field name="casilla_65" />
+                    </group>
+                </group>
 
                 <group
                     class="oe_subtotal_footer oe_right"
