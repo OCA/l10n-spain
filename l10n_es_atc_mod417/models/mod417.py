@@ -171,6 +171,11 @@ class L10nEsAtcmod417Report(models.Model):
                 - report.casilla_64
             )
 
+    def _has_accrued_amounts(self):
+        """The travelers boxes are not in the model 417, so they do not count."""
+        self.ensure_one()
+        return any(line.amount for line in self.tax_line_ids if line.field_number <= 22)
+
     def action_generar_mod417(self):
         self.ensure_one()
         self._atc_validate_fields()

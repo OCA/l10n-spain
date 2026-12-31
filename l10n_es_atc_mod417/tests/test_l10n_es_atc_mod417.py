@@ -841,6 +841,82 @@ class TestL10nEsAeatmod417(TestL10nEsAtcmod417Base):
         self.assertEqual(res_node.attrib["IMP"], "5460")
 
     @freeze_time("2026-02-01")
+    def test_model_417_declaration_deductible_boxes(self):
+        """The boxes 36 to 39 entered by hand are part of the deductible total."""
+        self.model417.button_calculate()
+        self._set_f417_fields()
+        total = self.model417.total_deducir
+        result = self.model417.resultado_autoliquidacion
+        with Form(self.model417) as report_form:
+            report_form.casilla_36 = 10
+            report_form.casilla_37 = -20
+            report_form.casilla_38 = 30
+            report_form.casilla_39 = 40
+        # 10 - 20 + 30 + 40
+        self.assertAlmostEqual(self.model417.total_deducir, total + 60, 2)
+        self.assertAlmostEqual(self.model417.resultado_autoliquidacion, result - 60, 2)
+        self.model417.button_confirm()
+        with self._atc_program():
+            self.model417.action_generar_mod417()
+        dec_node = etree.fromstring(self._generated_files().raw.content)
+        self.assertEqual(
+            dec_node.find("IGI_DED").attrib["TOT"], f"{(total + 60) * 100:.0f}"
+        )
+        self.assertEqual(
+            dec_node.find("RES").attrib["IMP"], f"{(result - 60) * 100:.0f}"
+        )
+
+    @freeze_time("2026-02-01")
+    def test_model_417_zero_result(self):
+        """A zero result with activity is declared as to compensate."""
+        self.model417.button_calculate()
+        self._set_f417_fields()
+        with Form(self.model417) as report_form:
+            report_form.potential_cuotas_compensar = self.model417.diferencia
+            report_form.cuotas_compensar = self.model417.diferencia
+        self.assertEqual(self.model417.result_type, "C")
+        self.model417.button_confirm()
+        with self._atc_program():
+            self.model417.action_generar_mod417()
+        dec_node = etree.fromstring(self._generated_files().raw.content)
+        self.assertEqual(dec_node.find("LIQ").attrib["RLI"], "00")
+        self.assertEqual(dict(dec_node.find("RES").attrib), {"TIP": "C", "IMP": "00"})
+
+    @freeze_time("2026-02-01")
+    def test_model_417_declaration_no_activity(self):
+        """A period with nothing to declare has no blocks nor amounts, and the
+        deductible boxes that add up to 0 are declared."""
+        self._set_f417_fields()
+        report = self.model417.copy(
+            {"period_type": "02", "date_start": "2026-02-01", "date_end": "2026-02-28"}
+        )
+        report.button_calculate()
+        self.assertEqual(report.result_type, "N")
+        # Nor do the old travelers boxes count, not in the file of the model 417
+        report.write({"casilla_23": 100, "casilla_24": 7})
+        self.assertEqual(report.result_type, "N")
+        report.button_confirm()
+        with self._atc_program():
+            report.action_generar_mod417()
+        dec_node = etree.fromstring(self._generated_files(report).raw.content)
+        self.assertEqual([node.tag for node in dec_node], ["IDE", "LIQ", "RES"])
+        self.assertFalse(dec_node.find("LIQ").attrib)
+        self.assertEqual(dict(dec_node.find("RES").attrib), {"TIP": "S"})
+        self._generated_files(report).unlink()
+        report.button_cancel()
+        report.button_recover()
+        report.button_calculate()
+        report.write({"casilla_37": 10, "casilla_39": -10})
+        self.assertEqual(report.result_type, "C")
+        report.button_confirm()
+        with self._atc_program():
+            report.action_generar_mod417()
+        dec_node = etree.fromstring(self._generated_files(report).raw.content)
+        self.assertEqual(dec_node.find("IGI_DED").attrib["TOT"], "00")
+        self.assertEqual(dict(dec_node.find("LIQ").attrib), {"DIF": "00", "RLI": "00"})
+        self.assertEqual(dict(dec_node.find("RES").attrib), {"TIP": "C", "IMP": "00"})
+
+    @freeze_time("2026-02-01")
     def test_model_417_declaration_old_traveler_boxes(self):
         """The travelers boxes entered in a report before the ATC removed them
         do not change the total nor reach the file."""
