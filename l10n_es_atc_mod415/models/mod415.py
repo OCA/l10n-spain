@@ -107,9 +107,13 @@ class L10nEsAtcMod415Report(models.Model):
             else:
                 partner_record_obj.create(vals)
 
-    def _create_cash_moves(self):
+    def _create_cash_moves(self, partners=None):
         partner_obj = self.env["res.partner"]
         move_line_obj = self.env["account.move.line"]
+        if partners is not None:
+            self.partner_record_ids.filtered(
+                lambda r: r.partner_id in partners and r.operation_key == "B"
+            ).write({"cash_record_ids": [(5, 0, 0)], "cash_amount": 0})
         cash_journals = self.env["account.journal"].search(
             [("type", "=", "cash")],
         )
@@ -122,6 +126,8 @@ class L10nEsAtcMod415Report(models.Model):
             ("date", "<=", self.date_end),
             ("partner_id.not_in_mod415", "=", False),
         ]
+        if partners is not None:
+            domain += [("partner_id", "in", partners.ids)]
         cash_groups = move_line_obj.read_group(
             domain, ["partner_id", "balance"], ["partner_id"]
         )
