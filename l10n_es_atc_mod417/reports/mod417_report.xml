@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="mod417_report_xml">
+        <t t-foreach="docs" t-as="doc">
+            <!-- The file has the elements of the one of the 420. TODO: support
+            for ACT_EST, ACT_PRO, ACT_DED of the 417 -->
+            <t t-call="l10n_es_atc_mod420.mod420_report_xml_doc" />
+        </t>
+    </template>
+    <template
+        id="mod420_report_xml_doc"
+        inherit_id="l10n_es_atc_mod420.mod420_report_xml_doc"
+    >
+        <!-- The ATC program of the 417 (v2.3.2) rejects the travelers element -->
+        <xpath expr="//CRV" position="attributes">
+            <attribute
+                name="t-if"
+            >doc._aeat_number != '417' and doc.casilla_23</attribute>
+        </xpath>
+        <xpath expr="//RES" position="after">
+            <OPE
+                t-if="doc._aeat_number == '417' and doc.period_type == '12'"
+                t-att-REG="doc._format_amount(doc.casilla_52) or '00'"
+                t-att-REC="doc._format_amount(doc.casilla_53)"
+                t-att-EXP="doc._format_amount(doc.casilla_54)"
+                t-att-EXE="doc._format_amount(doc.casilla_55)"
+                t-att-OIE="doc._format_amount(doc.casilla_56)"
+                t-att-ECD="doc._format_amount(doc.casilla_57)"
+                t-att-ESD="doc._format_amount(doc.casilla_58)"
+                t-att-NSJ="doc._format_amount(doc.casilla_59)"
+                t-att-REAG="doc._format_amount(doc.casilla_60)"
+                t-att-REBU="doc._format_amount(doc.casilla_61)"
+                t-att-REAV="doc._format_amount(doc.casilla_62)"
+                t-att-EBI="doc._format_amount(doc.casilla_63)"
+                t-att-EBT="doc._format_amount(doc.casilla_64)"
+                t-att-TOT="doc._format_amount(doc.casilla_65) or '00'"
+            />
+        </xpath>
+    </template>
+    <record id="mod417_xml_report" model="ir.actions.report">
+        <field name="name">Mod 417 xml report</field>
+        <field name="model">l10n.es.atc.mod417.report</field>
+        <field name="report_type">qweb-xml</field>
+        <field name="report_name">l10n_es_atc_mod417.mod417_report_xml</field>
+        <field name="binding_model_id" eval="False" />
+        <field
+            name="xsd_schema"
+            type="bytes"
+            file="l10n_es_atc_mod417/reports/Presentacion-417-XMLSchema.xsd"
+        />
+    </record>
+</odoo>
