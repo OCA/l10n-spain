@@ -3,6 +3,8 @@
 
 from odoo import fields, models
 
+from .caser_price_range import CASER_SURCHARGE_RATES
+
 
 class ResConfigSettings(models.TransientModel):
     _inherit = "res.config.settings"
@@ -36,6 +38,28 @@ class ResConfigSettings(models.TransientModel):
         config_parameter="sale_insurance_caser.product_categ_id",
         help="Category of the insurance products created from the price ranges. "
         "Set its income account to book the insurance on it.",
+    )
+    caser_ips_rate = fields.Float(
+        string="Caser IPS (%)",
+        digits=(16, 4),
+        config_parameter="sale_insurance_caser.ips_rate",
+        default=CASER_SURCHARGE_RATES["ips"],
+        help="Insurance Premium Tax, applied on the net premium",
+    )
+    caser_lea_rate = fields.Float(
+        string="Caser LEA (%)",
+        digits=(16, 4),
+        config_parameter="sale_insurance_caser.lea_rate",
+        default=CASER_SURCHARGE_RATES["lea"],
+        help="Insurance companies liquidation surcharge, applied on the net premium",
+    )
+    caser_consorcio_rate = fields.Float(
+        string="Caser Consorcio (%)",
+        digits=(16, 4),
+        config_parameter="sale_insurance_caser.consorcio_rate",
+        default=CASER_SURCHARGE_RATES["consorcio"],
+        help="Consorcio de Compensación de Seguros surcharge, applied on the price "
+        "of the insured device",
     )
 
     def action_open_caser_price_ranges(self):

@@ -8,6 +8,8 @@ from odoo.exceptions import UserError, ValidationError
 
 from .caser_asset_types import CASER_ASSET_TYPES, CASER_PROTOCOL_BY_ASSET_TYPE
 
+CASER_SURCHARGE_RATES = {"ips": 8.0, "lea": 0.15, "consorcio": 0.018}
+
 
 class CaserPriceRange(models.Model):
     _name = "caser.price.range"
@@ -64,21 +66,41 @@ class CaserPriceRange(models.Model):
                 )
 
     @api.model
-    def get_insurance_product_for_price(self, price, asset_type=None):
-        if not price:
-            return self.env["product.product"]
-        domain = [("min_price", "<=", price), ("max_price", ">=", price)]
-        if asset_type:
-            domain.append(("caser_asset_type", "=", asset_type))
-        price_range = self.search(domain, limit=1)
-        return price_range.product_id if price_range else self.env["product.product"]
-
-    @api.model
-    def get_code_for_amount(self, amount, asset_type=None):
+    def _get_price_range_for_amount(self, amount, asset_type=None):
+        if not amount:
+            return self.browse()
         domain = [("min_price", "<=", amount), ("max_price", ">=", amount)]
         if asset_type:
             domain.append(("caser_asset_type", "=", asset_type))
-        price_range = self.search(domain, limit=1)
+        return self.search(domain, limit=1)
+
+    @api.model
+    def get_insurance_product_for_price(self, price, asset_type=None):
+        return self._get_price_range_for_amount(price, asset_type).product_id
+
+    @api.model
+    def get_insurance_price_for_amount(self, amount, asset_type=None):
+        price_range = self._get_price_range_for_amount(amount, asset_type)
+        product = price_range.product_id
+        net = price_range.insurance_price_notax
+        if not product or not net:
+            return product.list_price
+        icp = self.env["ir.config_parameter"].sudo()
+        ips, lea, consorcio = (
+            float(icp.get_param(f"sale_insurance_caser.{surcharge}_rate", rate)) / 100
+            for surcharge, rate in CASER_SURCHARGE_RATES.items()
+        )
+        round_amount = self.env.company.currency_id.round
+        return round_amount(
+            net
+            + round_amount(net * ips)
+            + round_amount(net * lea)
+            + round_amount(amount * consorcio)
+        )
+
+    @api.model
+    def get_code_for_amount(self, amount, asset_type=None):
+        price_range = self._get_price_range_for_amount(amount, asset_type)
         if not price_range:
             raise ValidationError(self.env._("No price range configured for amount"))
         return price_range.code

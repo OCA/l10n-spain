@@ -109,8 +109,18 @@ msgid "Caser Codes"
 msgstr ""
 
 #. module: sale_insurance_caser
+#: model:ir.model.fields,field_description:sale_insurance_caser.field_res_config_settings__caser_consorcio_rate
+msgid "Caser Consorcio (%)"
+msgstr ""
+
+#. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_sale_order_line__caser_error_message
 msgid "Caser Error Message"
+msgstr ""
+
+#. module: sale_insurance_caser
+#: model:ir.model.fields,field_description:sale_insurance_caser.field_res_config_settings__caser_ips_rate
+msgid "Caser IPS (%)"
 msgstr ""
 
 #. module: sale_insurance_caser
@@ -161,6 +171,11 @@ msgid "Caser Insurance State"
 msgstr ""
 
 #. module: sale_insurance_caser
+#: model:ir.model.fields,field_description:sale_insurance_caser.field_res_config_settings__caser_lea_rate
+msgid "Caser LEA (%)"
+msgstr ""
+
+#. module: sale_insurance_caser
 #: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_order_form_caser
 msgid "Caser Policy"
 msgstr ""
@@ -168,6 +183,11 @@ msgstr ""
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_sale_order_line__caser_policy_number
 msgid "Caser Policy Number"
+msgstr ""
+
+#. module: sale_insurance_caser
+#: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_sale_config_settings_form
+msgid "Caser Premium Surcharges"
 msgstr ""
 
 #. module: sale_insurance_caser
@@ -300,6 +320,13 @@ msgid "Configure price ranges for insurance policies."
 msgstr ""
 
 #. module: sale_insurance_caser
+#: model:ir.model.fields,help:sale_insurance_caser.field_res_config_settings__caser_consorcio_rate
+msgid ""
+"Consorcio de Compensación de Seguros surcharge, applied on the price of the "
+"insured device"
+msgstr ""
+
+#. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_caser_price_range__create_uid
 msgid "Created by"
 msgstr ""
@@ -377,6 +404,11 @@ msgid "ID"
 msgstr ""
 
 #. module: sale_insurance_caser
+#: model:ir.model.fields,help:sale_insurance_caser.field_res_config_settings__caser_ips_rate
+msgid "Insurance Premium Tax, applied on the net premium"
+msgstr ""
+
+#. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_caser_price_range__insurance_price
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_sale_order_line__caser_insurance_price
 msgid "Insurance Price"
@@ -390,6 +422,11 @@ msgstr ""
 #. module: sale_insurance_caser
 #: model:ir.model.fields,field_description:sale_insurance_caser.field_caser_price_range__product_id
 msgid "Insurance Product"
+msgstr ""
+
+#. module: sale_insurance_caser
+#: model:ir.model.fields,help:sale_insurance_caser.field_res_config_settings__caser_lea_rate
+msgid "Insurance companies liquidation surcharge, applied on the net premium"
 msgstr ""
 
 #. module: sale_insurance_caser
@@ -525,6 +562,11 @@ msgstr ""
 #. module: sale_insurance_caser
 #: model:ir.model.fields.selection,name:sale_insurance_caser.selection__sale_order__caser_insurance_state__to_send
 msgid "Pending"
+msgstr ""
+
+#. module: sale_insurance_caser
+#: model_terms:ir.ui.view,arch_db:sale_insurance_caser.view_sale_config_settings_form
+msgid "Percentages Caser adds to the net premium of each range."
 msgstr ""
 
 #. module: sale_insurance_caser

@@ -7,13 +7,6 @@ from odoo import models
 class SaleOrder(models.Model):
     _inherit = "sale.order"
 
-    def _get_update_prices_lines(self):
-        return (
-            super()
-            ._get_update_prices_lines()
-            .filtered(lambda line: not line.is_caser_insurance)
-        )
-
     def _cart_update(self, product_id, line_id=None, add_qty=0, set_qty=0, **kwargs):
         if line_id:
             line = self.order_line.filtered(lambda ln: ln.id == line_id)
