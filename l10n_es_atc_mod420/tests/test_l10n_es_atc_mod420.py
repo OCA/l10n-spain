@@ -854,8 +854,14 @@ class TestL10nEsAeatMod420(TestL10nEsAtcMod420Base):
         self.assertAlmostEqual(
             third.remaining_cuotas_compensar, pending - third.diferencia, 2
         )
-        self.assertEqual(third.result_type, "N")
+        # A zero result with activity is declared as to compensate
+        self.assertEqual(third.result_type, "C")
         third.button_confirm()
+        with self._atc_program():
+            third.action_generar_mod420()
+        dec_node = etree.fromstring(self._generated_files(third).raw.content)
+        self.assertEqual(dec_node.find("LIQ").attrib["RLI"], "00")
+        self.assertEqual(dict(dec_node.find("RES").attrib), {"TIP": "C", "IMP": "00"})
         # The last quarter takes the rest, which is returned
         fourth = self._report_of_quarter("4T")
         self.assertAlmostEqual(fourth.cuotas_compensar, pending - third.diferencia, 2)
@@ -922,6 +928,14 @@ class TestL10nEsAeatMod420(TestL10nEsAtcMod420Base):
         report_form.save()
         self.model420.button_confirm()
         self.assertEqual(self.model420.state, "done")
+        # The ATC wants the bank account of the refund and no payment type
+        with self._atc_program():
+            self.model420.action_generar_mod420()
+        dec_node = etree.fromstring(self._generated_files().raw.content)
+        self.assertEqual(
+            dict(dec_node.find("RES").attrib),
+            {"TIP": "D", "IMP": "10000", "IBAN": "ES9121000418450200051332"},
+        )
 
     def test_model_420_substitutive(self):
         """The ATC file of the model 420 has the complementary declaration and
@@ -963,6 +977,63 @@ class TestL10nEsAeatMod420(TestL10nEsAtcMod420Base):
         res_node = dec_node.xpath("//RES")[0]
         self.assertEqual(res_node.attrib["TIP"], "C")
         self.assertEqual(res_node.attrib["IMP"], "5460")
+
+    @freeze_time("2026-04-01")
+    def test_model_420_declaration_deductible_boxes(self):
+        """The boxes 36 to 39 entered by hand are part of the deductible total."""
+        self.model420.button_calculate()
+        self._set_f420_fields()
+        total = self.model420.total_deducir
+        result = self.model420.resultado_autoliquidacion
+        with Form(self.model420) as report_form:
+            report_form.casilla_36 = 10
+            report_form.casilla_37 = -20
+            report_form.casilla_38 = 30
+            report_form.casilla_39 = 40
+        # 10 - 20 + 30 + 40
+        self.assertAlmostEqual(self.model420.total_deducir, total + 60, 2)
+        self.assertAlmostEqual(self.model420.resultado_autoliquidacion, result - 60, 2)
+        self.model420.button_confirm()
+        with self._atc_program():
+            self.model420.action_generar_mod420()
+        dec_node = etree.fromstring(self._generated_files().raw.content)
+        self.assertEqual(
+            dec_node.find("IGI_DED").attrib["TOT"], f"{(total + 60) * 100:.0f}"
+        )
+        self.assertEqual(
+            dec_node.find("RES").attrib["IMP"], f"{(result - 60) * 100:.0f}"
+        )
+
+    @freeze_time("2026-04-01")
+    def test_model_420_declaration_no_activity(self):
+        """A period with nothing to declare has no blocks nor amounts, and the
+        deductible boxes that add up to 0 are declared."""
+        self._set_f420_fields()
+        report = self.model420.copy(
+            {"period_type": "2T", "date_start": "2026-04-01", "date_end": "2026-06-30"}
+        )
+        report.button_calculate()
+        self.assertEqual(report.result_type, "N")
+        report.button_confirm()
+        with self._atc_program():
+            report.action_generar_mod420()
+        dec_node = etree.fromstring(self._generated_files(report).raw.content)
+        self.assertEqual([node.tag for node in dec_node], ["IDE", "LIQ", "RES"])
+        self.assertFalse(dec_node.find("LIQ").attrib)
+        self.assertEqual(dict(dec_node.find("RES").attrib), {"TIP": "S"})
+        self._generated_files(report).unlink()
+        report.button_cancel()
+        report.button_recover()
+        report.button_calculate()
+        report.write({"casilla_37": 10, "casilla_39": -10})
+        self.assertEqual(report.result_type, "C")
+        report.button_confirm()
+        with self._atc_program():
+            report.action_generar_mod420()
+        dec_node = etree.fromstring(self._generated_files(report).raw.content)
+        self.assertEqual(dec_node.find("IGI_DED").attrib["TOT"], "00")
+        self.assertEqual(dict(dec_node.find("LIQ").attrib), {"DIF": "00", "RLI": "00"})
+        self.assertEqual(dict(dec_node.find("RES").attrib), {"TIP": "C", "IMP": "00"})
 
     @freeze_time("2026-04-01")
     def test_model_420_declaration_pdf(self):
