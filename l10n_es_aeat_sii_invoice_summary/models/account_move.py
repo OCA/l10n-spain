@@ -49,6 +49,17 @@ class AccountMove(models.Model):
                 inv_dict["IDFactura"]["NumSerieFacturaEmisorResumenFin"] = (
                     self.sii_invoice_summary_end
                 )
+        elif (
+            self.is_invoice_summary
+            and self.sii_invoice_summary_start
+            and self.sii_invoice_summary_start == self.sii_invoice_summary_end
+            and not self.reversed_entry_id
+        ):
+            # A single simplified invoice is sent with its ticket number. A credit
+            # note reversing the summary copies that number, but it has its own
+            inv_dict["IDFactura"]["NumSerieFacturaEmisor"] = (
+                self.sii_invoice_summary_start
+            )
         return inv_dict
 
     def write(self, vals):
