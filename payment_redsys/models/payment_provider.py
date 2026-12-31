@@ -25,9 +25,9 @@ class PaymentProvider(models.Model):
 
     def _redsys_get_api_url(self):
         if self.state == "enabled":
-            return "https://sis.redsys.es/sis/realizarPago/"
+            return "https://sis.redsys.es/sis/realizarPago"
         else:  # test environment
-            return "https://sis-t.redsys.es:25443/sis/realizarPago/"
+            return "https://sis-t.redsys.es:25443/sis/realizarPago"
 
     code = fields.Selection(
         selection_add=[("redsys", "Redsys")], ondelete={"redsys": "set default"}
