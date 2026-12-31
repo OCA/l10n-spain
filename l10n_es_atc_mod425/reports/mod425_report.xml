@@ -119,11 +119,6 @@
                             t-att-BAS="doc._format_amount(doc.casilla_75)"
                             t-att-CUO="doc._format_amount(doc.casilla_76)"
                         />
-                        <CRV
-                            t-if="doc.casilla_77"
-                            t-att-BAS="doc._format_amount(doc.casilla_77)"
-                            t-att-CUO="doc._format_amount(doc.casilla_78)"
-                        />
                     </DEV>
                 </t>
                 <t t-if="doc.casilla_94">

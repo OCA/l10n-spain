@@ -277,14 +277,8 @@
                                     name="casilla_76"
                                     readonly="state != 'calculated'"
                                 />
-                                <field
-                                    name="casilla_77"
-                                    readonly="state != 'calculated'"
-                                />
-                                <field
-                                    name="casilla_78"
-                                    readonly="state != 'calculated'"
-                                />
+                                <field name="casilla_77" invisible="1" />
+                                <field name="casilla_78" invisible="1" />
                             </group>
                             <group>
                                 <field
