@@ -1,6 +1,7 @@
 # Copyright 2023 Binhex - Nicolás Ramos
 # Copyright 2024 Binhex - Christian Ramos
 # Copyright 2025 Tecnativa - Carlos Lopez
+# Copyright 2026 Tecnativa - Carlos Dauden
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl
 
 from odoo import _, api, fields, models
@@ -148,14 +149,27 @@ class L10nEsAtcmod417Report(models.Model):
             )
             report.total_devengado = sum(tax_lines.mapped("amount"))
 
-    @api.depends("tax_line_ids", "tax_line_ids.amount")
+    @api.depends(
+        "tax_line_ids",
+        "tax_line_ids.amount",
+        "casilla_36",
+        "casilla_37",
+        "casilla_38",
+        "casilla_39",
+    )
     def _compute_total_deducir(self):
-        casillas_deducir = (27, 29, 31, 33, 35, 36, 37, 38, 39)
+        casillas_deducir = (27, 29, 31, 33, 35)
         for report in self:
             tax_lines = report.tax_line_ids.filtered(
                 lambda x: x.field_number in casillas_deducir
             )
-            report.total_deducir = sum(tax_lines.mapped("amount"))
+            report.total_deducir = (
+                sum(tax_lines.mapped("amount"))
+                + report.casilla_36
+                + report.casilla_37
+                + report.casilla_38
+                + report.casilla_39
+            )
 
     @api.depends("total_devengado", "total_deducir")
     def _compute_diferencia(self):
@@ -175,11 +189,46 @@ class L10nEsAtcmod417Report(models.Model):
     def _compute_allow_posting(self):
         self.allow_posting = True
 
-    @api.depends("resultado_autoliquidacion", "period_type")
+    def _has_accrued_amounts(self):
+        """Whether the accrued block of the file has any box to declare."""
+        self.ensure_one()
+        return any(line.amount for line in self.tax_line_ids if line.field_number <= 22)
+
+    def _has_deductible_amounts(self):
+        """Whether the deductible block of the file has any box to declare, even if
+        they add up to 0."""
+        self.ensure_one()
+        return bool(
+            self.casilla_36 or self.casilla_37 or self.casilla_38 or self.casilla_39
+        ) or any(
+            line.amount for line in self.tax_line_ids if 26 <= line.field_number <= 35
+        )
+
+    @api.depends(
+        "resultado_autoliquidacion",
+        "period_type",
+        "tax_line_ids.amount",
+        "casilla_36",
+        "casilla_37",
+        "casilla_38",
+        "casilla_39",
+        "regularizacion_cuotas",
+        "cuotas_compensar",
+        "a_deducir",
+    )
     def _compute_result_type(self):
         for report in self:
             if report.resultado_autoliquidacion == 0:
-                report.result_type = "N"
+                # The ATC only takes "no activity" when there is nothing to declare:
+                # a zero result with activity is declared as "to compensate"
+                has_activity = (
+                    report._has_accrued_amounts()
+                    or report._has_deductible_amounts()
+                    or report.regularizacion_cuotas
+                    or report.cuotas_compensar
+                    or report.a_deducir
+                )
+                report.result_type = "C" if has_activity else "N"
             elif report.resultado_autoliquidacion > 0:
                 report.result_type = "I"
             else:

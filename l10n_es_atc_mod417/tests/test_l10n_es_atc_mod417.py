@@ -577,6 +577,73 @@ class TestL10nEsAeatmod417(TestL10nEsAtcmod417Base):
         self.model417.button_cancel()
         self.assertEqual(self.model417.state, "cancelled")
 
+    def _get_xml_nodes(self, report):
+        xml_data = self.env["ir.actions.report"]._render_qweb_xml(
+            "l10n_es_atc_mod417.mod417_report_xml", report.ids
+        )[0]
+        doc = etree.XML(xml_data)
+        return [doc.find(tag) for tag in ("IGI_DEV", "IGI_DED", "LIQ", "RES")]
+
+    def test_model_417_manual_deductible_boxes(self):
+        self.model417.button_calculate()
+        self._set_f417_fields()
+        self.assertAlmostEqual(self.model417.total_deducir, 2133.45, 2)
+        self.model417.write(
+            {
+                "casilla_36": 10,
+                "casilla_37": -20,
+                "casilla_38": 30,
+                "casilla_39": 40,
+            }
+        )
+        # 2133.45 + 10 - 20 + 30 + 40
+        self.assertAlmostEqual(self.model417.total_deducir, 2193.45, 2)
+        self.assertAlmostEqual(self.model417.diferencia, 723.85, 2)
+        self.assertAlmostEqual(self.model417.resultado_autoliquidacion, 723.85, 2)
+        _dev, ded, liq, res = self._get_xml_nodes(self.model417)
+        self.assertEqual(ded.attrib["TOT"], "219345")
+        self.assertEqual(liq.attrib["DIF"], "72385")
+        self.assertEqual(res.attrib["IMP"], "72385")
+
+    def test_model_417_zero_result(self):
+        self.model417.button_calculate()
+        self._set_f417_fields()
+        self.model417.cuotas_compensar = self.model417.diferencia
+        self.assertEqual(self.model417.resultado_autoliquidacion, 0)
+        self.assertEqual(self.model417.result_type, "C")
+        _dev, _ded, liq, res = self._get_xml_nodes(self.model417)
+        self.assertEqual(liq.attrib["RLI"], "00")
+        # The payment type is only for the results to enter
+        self.assertEqual(self.model417.payment_type, "5")
+        self.assertEqual(dict(res.attrib), {"TIP": "C", "IMP": "00"})
+
+    def test_model_417_no_activity(self):
+        self._set_f417_fields()
+        report = self.model417.copy(
+            {
+                "name": "9990000000499",
+                "year": 2017,
+                "period_type": "02",
+                "date_start": "2017-02-01",
+                "date_end": "2017-02-28",
+            }
+        )
+        report.button_calculate()
+        self.assertEqual(report.result_type, "N")
+        dev, ded, liq, res = self._get_xml_nodes(report)
+        self.assertIsNone(dev)
+        self.assertIsNone(ded)
+        self.assertFalse(liq.attrib)
+        self.assertEqual(dict(res.attrib), {"TIP": "S"})
+        # Deductible boxes that add up to 0 are declared too
+        report.write({"casilla_37": 10, "casilla_39": -10})
+        self.assertEqual(report.result_type, "C")
+        dev, ded, liq, res = self._get_xml_nodes(report)
+        self.assertIsNone(dev)
+        self.assertEqual(ded.attrib["TOT"], "00")
+        self.assertEqual(dict(liq.attrib), {"DIF": "00", "RLI": "00"})
+        self.assertEqual(dict(res.attrib), {"TIP": "C", "IMP": "00"})
+
     @freeze_time("2026-01-01")
     def test_model_417_declaration_xml(self):
         """
