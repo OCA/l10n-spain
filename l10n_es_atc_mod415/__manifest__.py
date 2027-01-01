@@ -4,15 +4,19 @@
 # Basado en el modelo 347 de la AEAT
 {
     "name": "ATC Modelo 415",
-    "version": "18.0.1.0.1",
+    "version": "18.0.1.1.0",
     "author": "Binhex, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/l10n-spain",
     "category": "Accounting",
     "license": "AGPL-3",
     "depends": [
+        "base_location",
         "l10n_es_aeat_mod347",
         "l10n_es_atc",
     ],
+    "external_dependencies": {
+        "deb": ["openjdk-8-jdk", "ttf-mscorefonts-installer", "fontconfig"],
+    },
     "data": [
         "data/l10n.es.aeat.map.tax.line.tax.csv",
         "data/l10n.es.aeat.map.tax.csv",

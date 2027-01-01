@@ -81,3 +81,11 @@ class TestAtcJarSecurity(BaseCommon):
         self.assertEqual(
             cmd[:6], ["java", "-Xmx64M;", "touch", "/tmp/atc", "-cp", jar_path]
         )
+        # The second input file is passed as its own /A: argument, on request
+        additional = self.report._atc_make_tmp_dir("m999")["additional_path"]
+        self.assertTrue(additional.endswith("_adicional.txt"))
+        cmd_with_additional = self.report._atc_make_cmd(
+            dir_paths, "m999", JAR_FILENAME, "Main", additional_path=additional
+        )
+        self.assertIn(f"/A:{additional}", cmd_with_additional)
+        self.assertFalse(any(arg.startswith("/A:") for arg in cmd))
