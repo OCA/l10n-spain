@@ -614,6 +614,34 @@ class TestL10nEsAeatMod420(TestL10nEsAtcMod420Base):
         self.assertEqual(res_node[0].attrib["TIP"], "I")
         self.assertEqual(res_node[0].attrib["IMP"], "78385")
         self.assertEqual(res_node[0].attrib["FPA"], "5")
+        # The ATC program needs at least 2 digits: 7% of 1.00 is "07", not "7"
+        tax = self._get_taxes("l10n_es_igic.account_tax_template_igic_r_7")
+        line_vals = {
+            "name": "Test small amount",
+            "account_id": self.accounts["700000"].id,
+            "price_unit": 1,
+            "tax_ids": [(6, 0, tax.ids)],
+        }
+        self._invoice_sale_create(
+            "2017-04-03", {"invoice_line_ids": [(0, 0, line_vals)]}
+        )
+        model420_2t = self.model420.copy(
+            {
+                "name": "9990000000421",
+                "year": 2017,
+                "period_type": "2T",
+                "date_start": "2017-04-01",
+                "date_end": "2017-06-30",
+            }
+        )
+        model420_2t.button_calculate()
+        xml_data = self.env["ir.actions.report"]._render_qweb_xml(
+            report_name, model420_2t.ids
+        )[0]
+        dev_node = etree.XML(xml_data).xpath("//IGI_DEV/DEV")
+        self.assertEqual(len(dev_node), 1)
+        self.assertEqual(dev_node[0].attrib["BAS"], "100")
+        self.assertEqual(dev_node[0].attrib["CUO"], "07")
 
     @freeze_time("2026-01-01")
     def test_model_420_declaration_pdf(self):

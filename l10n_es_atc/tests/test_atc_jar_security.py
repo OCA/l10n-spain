@@ -86,3 +86,9 @@ class TestAtcJarSecurity(BaseCommon):
         self.assertEqual(
             cmd[:6], ["java", "-Xmx64M;", "touch", "/tmp/atc", "-cp", jar_path]
         )
+
+    def test_format_amount(self):
+        self.assertEqual(self.report._format_amount(0.05), "05")
+        self.assertEqual(self.report._format_amount(-0.05), "-05")
+        self.assertEqual(self.report._format_amount(1234.56), "123456")
+        self.assertIs(self.report._format_amount(0), False)
