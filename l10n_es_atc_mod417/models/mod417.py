@@ -1,7 +1,10 @@
 # Copyright 2023 Binhex - Nicolás Ramos
 # Copyright 2024 Binhex - Christian Ramos
 # Copyright 2025 Tecnativa - Carlos Lopez
+# Copyright 2026 Tecnativa - Carlos Dauden
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl
+
+from datetime import date
 
 from odoo import _, api, fields, models
 
@@ -115,6 +118,83 @@ class L10nEsAtcmod417Report(models.Model):
         help="This box will only be completed in the event of "
         "complementary self-assessment",
     )
+    # Operaciones realizadas en el ejercicio (casillas 52-65), only in period 12.
+    casilla_52 = fields.Monetary(
+        string="[52] General regime operations",
+        compute="_compute_casilla_52",
+        store=True,
+        readonly=False,
+        help="Computed in period 12 from the accrued bases of the whole year "
+        "(boxes 01, 04, 07, 10, 13 and 16), less the sales refunds (box 21).",
+    )
+    casilla_53 = fields.Monetary(
+        string="[53] Cash-basis regime operations",
+        default=0,
+        help="Operations that, had the special cash-basis regime not "
+        "applied, would have accrued under the general rule",
+    )
+    casilla_54 = fields.Monetary(
+        string="[54] Exports and assimilated operations",
+        default=0,
+        help="Definitive exports and operations assimilated to exports",
+    )
+    casilla_55 = fields.Monetary(
+        string="[55] Exempt-area operations",
+        default=0,
+        help="Operations relating to exempt areas",
+    )
+    casilla_56 = fields.Monetary(
+        string="[56] Exempt operations art. 25 Ley 19/1994",
+        default=0,
+        help="Domestic deliveries of investment goods exempt under "
+        "article 25 of Ley 19/1994",
+    )
+    casilla_57 = fields.Monetary(
+        string="[57] Other exempt operations with deduction",
+        default=0,
+    )
+    casilla_58 = fields.Monetary(
+        string="[58] Exempt operations without deduction",
+        default=0,
+    )
+    casilla_59 = fields.Monetary(
+        string="[59] Non-subject / reverse-charge operations",
+        default=0,
+        help="Operations not subject due to place-of-supply rules "
+        "and reverse-charge deliveries made by the taxpayer",
+    )
+    casilla_60 = fields.Monetary(
+        string="[60] Agriculture and livestock regime operations",
+        default=0,
+        help="Operations under the special agriculture, livestock "
+        "and fishing regime, including compensations received",
+    )
+    casilla_61 = fields.Monetary(
+        string="[61] Used goods regime operations",
+        default=0,
+        help="Operations under the special used goods, art and antiques regime",
+    )
+    casilla_62 = fields.Monetary(
+        string="[62] Travel agencies regime operations",
+        default=0,
+    )
+    casilla_63 = fields.Monetary(
+        string="[63] Occasional real estate / financial operations",
+        default=0,
+        help="Occasional deliveries of real estate and non-habitual "
+        "financial operations",
+    )
+    casilla_64 = fields.Monetary(
+        string="[64] Investment goods deliveries",
+        default=0,
+        help="Deliveries of goods considered investment goods for the transferor",
+    )
+    casilla_65 = fields.Monetary(
+        string="[65] Total volume of operations",
+        compute="_compute_casilla_65",
+        store=True,
+        help="52+53+54+55+56+57+58+59+60+61+62-63-64",
+    )
 
     resultado_autoliquidacion = fields.Monetary(
         string="[45] Self-assessment result",
@@ -156,6 +236,61 @@ class L10nEsAtcmod417Report(models.Model):
                 lambda x: x.field_number in casillas_deducir
             )
             report.total_deducir = sum(tax_lines.mapped("amount"))
+
+    @api.depends("tax_line_ids", "tax_line_ids.amount")
+    def _compute_casilla_52(self):
+        # Box 21 also has the refunds of reverse charge purchases, which are not
+        # operations of the taxpayer, so only its sales line is taken
+        refund_map_line = self.env.ref(
+            "l10n_es_atc_mod417.atc_mod417_map_line_21_sale", raise_if_not_found=False
+        )
+        self.casilla_52 = 0
+        for report in self.filtered(lambda r: r.period_type == "12"):
+            map_lines = report.tax_line_ids.map_line_id.filtered(
+                lambda x: x.field_number in (1, 4, 7, 10, 13, 16)
+                or x == refund_map_line
+            )
+            date_start = date(report.year, 1, 1)
+            date_end = date(report.year, 12, 31)
+            report.casilla_52 = sum(
+                map_line._get_amount_from_moves(
+                    report._get_tax_lines(date_start, date_end, map_line)
+                )
+                for map_line in map_lines
+            )
+
+    @api.depends(
+        "casilla_52",
+        "casilla_53",
+        "casilla_54",
+        "casilla_55",
+        "casilla_56",
+        "casilla_57",
+        "casilla_58",
+        "casilla_59",
+        "casilla_60",
+        "casilla_61",
+        "casilla_62",
+        "casilla_63",
+        "casilla_64",
+    )
+    def _compute_casilla_65(self):
+        for report in self:
+            report.casilla_65 = (
+                report.casilla_52
+                + report.casilla_53
+                + report.casilla_54
+                + report.casilla_55
+                + report.casilla_56
+                + report.casilla_57
+                + report.casilla_58
+                + report.casilla_59
+                + report.casilla_60
+                + report.casilla_61
+                + report.casilla_62
+                - report.casilla_63
+                - report.casilla_64
+            )
 
     @api.depends("total_devengado", "total_deducir")
     def _compute_diferencia(self):
