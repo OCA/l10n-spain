@@ -227,6 +227,11 @@ class AccountMove(models.Model):
                         not sii_csv
                         and cuadre_state
                         and res_line["DatosPresentacion"]["CSV"]
+                        # The record may be the one of other document with the
+                        # same issuer, number and date
+                        and not invoice._get_sii_registered_duplicate(
+                            inv_dict["IDFactura"]
+                        )
                     ):
                         # A failed send (e.g. "3000 | Factura duplicada")
                         # usually means the AEAT already accepted an earlier

@@ -472,6 +472,39 @@ class AccountMove(models.Model):
                 inv_dict["FacturaRecibida"]["Contraparte"]["NIF"] = nif
         return inv_dict
 
+    def _get_sii_registered_duplicate(self, id_factura):
+        self.ensure_one()
+        if self.is_purchase_document():
+            move_types = self.get_purchase_types()
+            number_domain = [("ref", "=", self.ref)]
+        else:
+            move_types = self.get_sale_types()
+            number = self._get_document_serial_number()
+            number_domain = [
+                "|",
+                ("name", "=", number),
+                ("thirdparty_number", "=", number),
+            ]
+        candidates = self.search(
+            [
+                ("id", "not in", self.ids),
+                ("company_id", "=", self.company_id.id),
+                ("move_type", "in", move_types),
+                ("invoice_date", "=", self.invoice_date),
+                ("aeat_state", "in", ["sent", "sent_w_errors", "sent_modified"]),
+                ("aeat_content_sent", "!=", False),
+            ]
+            + number_domain
+        )
+        # The content sent has the issuer as it was identified in the AEAT
+        key = self._get_sii_invoice_key(id_factura)
+        return candidates.filtered(
+            lambda move: self._get_sii_invoice_key(
+                json.loads(move.aeat_content_sent)["IDFactura"]
+            )
+            == key
+        )[:1]
+
     def _get_cancel_sii_invoice_dict(self):
         self.ensure_one()
         self._aeat_check_exceptions()

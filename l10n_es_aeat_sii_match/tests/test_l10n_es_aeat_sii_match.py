@@ -137,6 +137,57 @@ class TestL10nEsAeatSiiMatch(TestL10nEsAeatSiiBase):
         self.assertFalse(invoice.sii_csv)
         self.assertEqual(invoice.aeat_state, "not_sent")
 
+    def test_contrast_aeat_duplicated_of_other_document(self):
+        """The record found in the AEAT is the original bill, not the refund
+        entered with its same number and date."""
+        self._activate_certificate()
+        moves = self.env["account.move"]
+        service = FakeSiiService()
+        for move_type in ("in_invoice", "in_refund"):
+            move = self._create_invoice(move_type)
+            move.ref = "SUP-1"
+            move.action_post()
+            moves |= move
+        bill, refund = moves
+        supplier_nif = bill.partner_id._parse_aeat_vat_info()[2]
+
+        def consulta(header, inv_dict):
+            return {
+                "RegistroRespuestaConsultaLRFacturasRecibidas": [
+                    {
+                        "IDFactura": inv_dict["IDFactura"],
+                        "DatosPresentacion": {"CSV": bill.sii_csv},
+                        "DatosFacturaRecibida": {},
+                        "EstadoFactura": {
+                            "EstadoRegistro": "Correcta",
+                            "EstadoCuadre": "3",
+                        },
+                    }
+                ]
+            }
+
+        service.ConsultaLRFacturasRecibidas = consulta
+        cron = self.env.ref("l10n_es_aeat_sii_oca.invoice_send_to_sii")
+        with patch.object(
+            type(bill), "_connect_aeat", lambda move, mapping_key: service
+        ):
+            bill.send_sii_now()
+            cron.method_direct_trigger()
+            service.results[(supplier_nif, "SUP-1")] = {
+                "EstadoRegistro": "Incorrecto",
+                "CodigoErrorRegistro": 3000,
+                "DescripcionErrorRegistro": "Factura duplicada",
+                "RegistroDuplicado": {"EstadoRegistro": "Correcta"},
+            }
+            refund.send_sii_now()
+            cron.method_direct_trigger()
+            refund.contrast_aeat()
+        self.assertTrue(bill.sii_csv)
+        self.assertFalse(refund.sii_csv)
+        self.assertEqual(refund.aeat_state, "not_sent")
+        self.assertTrue(refund.aeat_send_failed)
+        self.assertEqual(refund.sii_contrast_state, "no_exist")
+
     def test_contrast_aeat_guard_rejects_never_sent(self):
         """An invoice that was never even attempted (no send, no failure) has
         nothing to contrast and must keep raising, as before."""
