@@ -2,6 +2,7 @@
 # License AGPL-3 - See https://www.gnu.org/licenses/agpl-3.0
 
 import logging
+from unittest.mock import patch
 
 from odoo import exceptions
 
@@ -573,6 +574,48 @@ class TestL10nEsAeatMod303(TestL10nEsAeatMod303Base):
         # Check change of period type
         self.model303_4t.period_type = "1T"
         self.assertEqual(self.model303_4t.exonerated_390, "2")
+
+    def test_model_303_exempt_with_deduction_right(self):
+        """Exempt sales under arts. 21 to 25 LIVA (with right to deduction) go to
+        boxes [60] and [94], and not to [83], with both 2023 and 2024-10 maps.
+        """
+        exempt_taxes = {"S_IVA0_ART22": (2600, 0), "S_IVA0_ART23": (2700, 0)}
+        expected = 2600 + 2700
+        # No other exempt sales are created in 2023 and 2025 by the setup
+        cases = [
+            (2023, "l10n_es_aeat_mod303.aeat_mod303_2023_map"),
+            (2025, "l10n_es_aeat_mod303.aeat_mod303_2024_10_map"),
+        ]
+        with patch.object(type(self), "taxes_sale", exempt_taxes):
+            for year, _map_xmlid in cases:
+                self._invoice_sale_create(f"{year}-11-15")
+        for year, map_xmlid in cases:
+            model303 = self.model303.copy(
+                {
+                    "name": f"999400000{year}",
+                    "year": year,
+                    "period_type": "4T",
+                    "date_start": f"{year}-10-01",
+                    "date_end": f"{year}-12-31",
+                }
+            )
+            # Annual summary boxes [83] and [94] are only computed when exonerated
+            model303.exonerated_390 = "1"
+            model303.button_calculate()
+            tax_lines = model303.tax_line_ids
+            self.assertEqual(
+                tax_lines.map_line_id.map_parent_id, self.env.ref(map_xmlid)
+            )
+            for field, amount in ((60, expected), (94, expected), (83, 0)):
+                lines = tax_lines.filtered(
+                    lambda x, field=field: x.field_number == field
+                )
+                self.assertAlmostEqual(
+                    sum(lines.mapped("amount")),
+                    amount,
+                    2,
+                    f"Incorrect result in field {field} ({year})",
+                )
 
     @classmethod
     def change_taxes_negative_special_case(cls):
